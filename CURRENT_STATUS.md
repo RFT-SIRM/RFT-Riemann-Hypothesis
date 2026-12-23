@@ -177,3 +177,19 @@ The normalized log-determinant difference and the normalized resolvent-trace dif
 The fixed-angle small-mass limit is now also established at written-proof level. Every elementary face has exactly one flux edge; the face-edge incidence count equals the graph edge count, so the faces partition the edges. The 6-by-6 face operator has least eigenvalue \(2-2\cos(\arccos(\cos(\theta/2))/3)\), positive for \(\theta\notin4\pi\mathbb Z\). Summing the local quadratic-form bounds gives a level-independent global spectral gap for both connections. At \(\theta\in2\pi\mathbb Z\) the two connections coincide exactly. Hence the normalized log-determinant difference has a finite \(\mu\downarrow0\) limit at every angle. For nontrivial angles the unshifted limiting spectral-zeta difference is entire, not a direct source of the Riemann-zeta pole. Full derivation: [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §7.
 
 The all-order recurrence remains a written proof rather than a complete Lean theorem; no RH bridge is identified. Next: investigate a separately specified, level-rescaled operator and test whether it has a proved arithmetic transform. S14 remains open and no RFT-SIRM RH proof is claimed.
+
+
+## 18. Continuum-scaling audit of the GFT connection family
+
+The standard positive Sierpiński-gasket graph Laplacian scale is \((3/2)5^m\). Applied to the fixed-angle SU(2) family, the proved local-face gap gives
+
+$$
+\lambda_{\min}\!\left(\frac32 5^mH_m(\theta)\right)
+\geq\frac32 5^m\lambda_{\mathrm{face}}(\theta)\to\infty
+$$
+
+for every fixed \(\theta\notin4\pi\mathbb Z\). Thus the present fixed-angle family is not a finite continuum connection-Laplacian limit under the standard scaling.
+
+For a level-dependent angle \(\theta_m\), the local obstruction is asymptotic to \(5^m\operatorname{dist}(\theta_m,4\pi\mathbb Z)^2/24\). Keeping this bounded requires \(\operatorname{dist}(\theta_m,4\pi\mathbb Z)=O(5^{-m/2})\); this is necessary, not sufficient. The repository source does not define the connection curvature or any canonical angle scaling on the resistance space. Numerical scaling scenarios and the distinction between the SG dynamical zeta polynomial \(z(5-4z)\) and the interval polynomial \(2z(2-z)\) are recorded in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §8.
+
+The standard SG spectral zeta therefore cannot be relabelled as the Riemann zeta. The fixed-angle FT-4 candidate does not supply an RH bridge; S14 remains open. The next task is to define and prove a continuum gauge-field scaling, not to start a release.

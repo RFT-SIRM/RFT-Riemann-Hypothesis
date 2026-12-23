@@ -171,3 +171,12 @@ $$
 This is positive for theta outside 4πZ and independent of the Pauli axis. Summing face energies gives the same level-independent lower bound for both the non-commuting operator and its commuting control. At theta in 2πZ the two global operators coincide exactly. Consequently the normalized log-determinant difference has a finite mu-down-to-zero limit for every angle; the unshifted limiting zeta difference is entire (or zero). The proof and source boundaries are in [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §7.
 
 Next mathematical target: inspect a separately defined, level-rescaled operator and its normalization. Do not infer a Riemann-zeta connection from the unscaled entire transform. The all-order recurrence still lacks a complete Lean formalization; S14 remains open until a genuine map to an exact RH criterion is proved.
+
+
+## Latest mathematical continuation — 23 December 2026 (continuum scaling)
+
+The standard Sierpiński-gasket Laplacian scale is \((3/2)5^m\). The local gap proved in §7 implies that fixed nontrivial face holonomy makes the rescaled bottom diverge. A level-dependent face angle must approach trivial holonomy at least at the necessary scale \(O(5^{-m/2})\) to avoid that obstruction. This is not sufficient for operator convergence, and no connection curvature/holonomy scaling is specified in the current source.
+
+For the standard gasket, the spectral-zeta formula uses the polynomial \(R_{SG}(z)=z(5-4z)\); the Riemann zeta corresponds in Teplyaev's theorem to the distinct interval polynomial \(R_I(z)=2z(2-z)\). The standard gasket formula is not itself an RH bridge. See §8 of [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md).
+
+Next: formulate an admissible connection scaling on the resistance space and prove its discrete-to-continuum convergence before any further spectral-zeta calculation. Do not run CI or open a release until there is an actual source change; S14 remains open.

@@ -432,3 +432,120 @@ $$
 
 is entire in z, since its measure is supported in the compact interval [λ_face(θ),8]. For θ∈2πℤ it is identically zero. Consequently this particular unscaled limiting spectral-zeta difference has no Riemann-zeta-type pole. This rules out a direct identification of this transform with ζ(s), but does not rule out a different rescaled operator, renormalization, or an independent arithmetic bridge.
 
+
+
+## 8. Scaling audit: the continuum operator is a different limit
+
+### 8.1 The standard Sierpiński-gasket scale
+
+For the standard resistance-form Laplacian on the Sierpiński gasket, the positive graph Laplacian is rescaled by
+
+$$
+\mathcal L_m=\frac32\,5^m H_m
+$$
+
+(up to boundary and measure conventions). The factor 5 is the spectral-decimation scale; the factor 3/2 is the common normalization associated with the natural self-similar probability measure. This convention is recorded in [Phi-Genesis, spectral-limit.md](https://github.com/RFT-SIRM/Phi-Genesis/blob/917d29113462a162c7db4d243580bbecee68a589/docs/spectral-limit.md) and in the standard analysis of the gasket Laplacian; see Strichartz–Teplyaev, [arXiv:1011.1049](https://arxiv.org/abs/1011.1049).
+
+For a fixed angle θ outside 4πℤ, Section 7 therefore gives
+
+$$
+\lambda_{\min}(\mathcal L_m(\theta))
+\geq\frac32\,5^m\lambda_{\mathrm{face}}(\theta)
+\longrightarrow+\infty.
+$$
+
+Thus the fixed-angle family used in the moment calculation is not a finite continuum magnetic Laplacian under the standard Sierpiński scaling. Its microscopic face holonomy stays nontrivial as the face size shrinks, and the local lower bound forces the rescaled bottom of the spectrum to escape to infinity.
+
+### 8.2 How fast would the face holonomy have to shrink?
+
+Let θ depend on the refinement level and set
+
+$$
+\varepsilon_m=\operatorname{dist}(\theta_m,4\pi\mathbb Z)\in[0,2\pi].
+$$
+
+Then the exact local gap is
+
+$$
+\lambda_{\mathrm{face}}(\theta_m)
+=2-2\cos(\varepsilon_m/6)
+=\frac{\varepsilon_m^2}{36}
+-\frac{\varepsilon_m^4}{15552}
++O(\varepsilon_m^6).
+$$
+
+Consequently,
+
+$$
+\frac32\,5^m\lambda_{\mathrm{face}}(\theta_m)
+=\frac{5^m\varepsilon_m^2}{24}
+\left(1+O(\varepsilon_m^2)\right).
+$$
+
+For a finite continuum bottom to be possible, it is therefore necessary that
+
+$$
+\varepsilon_m=O(5^{-m/2}).
+$$
+
+This is only a necessary condition from the local lower bound; it is not a construction of a limiting connection or a proof of convergence of the full operators.
+
+Three candidate scalings illustrate the distinction. For θ₀=π/2, the table records the rescaled **local lower bound** \((3/2)5^m\lambda_{\mathrm{face}}(\theta_m)\), not a computed global eigenvalue:
+
+| Level m | Fixed θ₀ | θ₀·4⁻ᵐ | θ₀·3⁻ᵐ | θ₀·5⁻ᵐᐟ² |
+|---:|---:|---:|---:|---:|
+| 1 | 0.511112606 | 0.032116151 | 0.057079528 | 0.102690993 |
+| 2 | 2.555563029 | 0.010039657 | 0.031728744 | 0.102784893 |
+| 4 | 63.889075708 | 0.000980457 | 0.009793504 | 0.102807440 |
+| 8 | 39930.672317 | 0.000009350 | 0.000932928 | 0.102808378 |
+| 10 | 998266.807937 | 0.000000914 | 0.000287940 | 0.102808380 |
+
+The fixed-angle lower bound diverges. If the face angle is assumed proportional to Euclidean face area, θ_m=θ₀4⁻ᵐ, this lower bound tends to zero at rate (5/16)^m. If it is proportional to the natural self-similar cell mass, θ_m=θ₀3⁻ᵐ, it tends to zero at rate (5/9)^m. Those two decaying lower bounds do not prove that the actual spectral gap closes. The scale θ_m=θ₀5⁻ᵐᐟ² keeps the local lower bound finite and gives the limit θ₀²/24; no geometric or gauge-theoretic derivation of that scaling is present in the pinned sources.
+
+The source does not define a connection 1-form, a curvature measure on the resistance space, or a rule relating face holonomy to face level. Therefore choosing among 4⁻ᵐ, 3⁻ᵐ, 5⁻ᵐᐟ², or another law would currently be an additional model assumption, not a consequence of the existing construction.
+
+### 8.3 Scalar rescaling does not change the normalized determinant defect
+
+For any common scalar c_m>0 and any level where the massless determinants are defined,
+
+$$
+\frac{
+\log\det(c_mH_m)-\log\det(c_mH_m^c)
+}{N_m}
+=
+\frac{
+\log\det H_m-\log\det H_m^c
+}{N_m},
+$$
+
+because both matrices have the same dimension. Thus the standard factor (3/2)5^m does not change the massless normalized log-determinant difference. At positive mass the same cancellation holds when the mass is scaled together with the operator; holding μ fixed instead changes the regularization and must be treated as a different limit.
+
+For the normalized unshifted spectral-zeta difference at fixed nontrivial θ, define
+
+$$
+Z_m(s)=\frac1{N_m}
+\left(\operatorname{Tr}H_m^{-s}
+-\operatorname{Tr}(H_m^c)^{-s}\right).
+$$
+
+With c_m=(3/2)5^m, the scaled transform is exactly c_m^{-s}Z_m(s). The uniform gap makes Z_m(s) uniformly bounded on compact s-sets, so c_m^{-s}Z_m(s) tends locally uniformly to zero in Re(s)>0. Multiplying back by c_m^s simply recovers the entire unscaled limit from Section 7. This normalized empirical transform is not the unnormalized spectral zeta of the continuum Laplacian; constructing the latter requires spectral decimation or another analysis of the unnormalized eigenvalue sequence and multiplicities.
+
+### 8.4 The classical gasket zeta is not the Riemann zeta
+
+The distinction is explicit in Teplyaev's spectral-zeta formula. For the standard Sierpiński-gasket Laplacian, the polynomial in the dynamical zeta factors is
+
+$$
+R_{SG}(z)=z(5-4z),
+$$
+
+and the spectral zeta is a product of the corresponding polynomial zeta functions and geometric factors. In the same paper, the Riemann zeta function is represented using a different polynomial,
+
+$$
+R_I(z)=2z(2-z),
+$$
+
+arising from the Laplacian on an interval, not the Sierpiński gasket. See Teplyaev, [Spectral zeta functions of fractals and the complex dynamics of polynomials](https://arxiv.org/abs/math/0505546), especially Theorem 3 and the Sierpiński-gasket formula (1.7). The article also lists the gasket's complex spectral dimensions in terms of log 5 and log 9, not the nontrivial zero set of ζ(s).
+
+This literature does not prove that no other operator on a gasket can encode arithmetic. It does show that the standard SG spectral-decimation formula is not itself the missing RH bridge. For the present SU(2) family, the fixed-angle version has already been excluded as a direct route by the local gap, and a level-dependent continuum connection remains undefined.
+
+**Scaling verdict:** do not proceed by simply multiplying the current fixed-angle matrices by 5^m and calling the result a continuum operator. First define a gauge field/holonomy scaling compatible with the gasket resistance form; then establish convergence and only afterwards compute its spectral zeta. S14 remains open.
