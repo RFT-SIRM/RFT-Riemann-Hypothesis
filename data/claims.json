@@ -110,6 +110,23 @@
       "open_obligations": [
         "Complete exact criterion passports and perform a proof-obligation comparison."
       ]
+    },
+    {
+      "id": "RFT-SG-GREEN-001",
+      "title": "For every level m of the pinned index-oriented Sierpiński graph, the scalar cycle-space Gram eigenvalue difference between the non-commuting SU(2) connection and its commuting control is exactly (2*3^(m-1)+1)/36.",
+      "status": "WRITTEN_PROOF",
+      "scope": "A classical all-level induction for the fixed finite-graph family and its infinitesimal SU(2) connections. This is not a continuum determinant theorem, does not justify exchanging the zero-angle and infinite-refinement limits, and does not imply the Riemann Hypothesis.",
+      "sources": [
+        "proof_audit/CYCLE_GREEN_PAIR_RECURSION.md",
+        "proof_audit/BOUNDARY_SCHUR_RECURSION.md",
+        "references/PRIMARY_SOURCES.md"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Obtain independent mathematical review and, if appropriate, a Lean formalization.",
+        "Determine the refinement asymptotics of the commuting control Gram scalar and prove estimates uniform in graph level for the finite-angle determinant remainder.",
+        "Establish a separate theorem-level bridge to a zeta function, an L-function, or an RH-equivalent criterion; none is currently known."
+      ]
     }
   ]
 }

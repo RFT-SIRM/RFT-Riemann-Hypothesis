@@ -648,7 +648,23 @@ $$
 }
 $$
 
-**Normalization audit.** Proposition 7.2 in Kassel--Lévy writes the coefficient as \(|V_m|^N T_m^N\) times the squared norm of the projected wedge of an orthonormal basis of the flat zero-mode space. For the rank-two trivial connection, an orthonormal basis consists of the constant spin sections divided by \(\sqrt{|V_m|}\). Consequently the two columns entering that projected wedge are \(A_1/\sqrt{|V_m|}\) and \(A_2/\sqrt{|V_m|}\). Their wedge norm squared is \(|V_m|^{-2}\Gamma_m(A)\), so the vertex factor cancels and the coefficient in terms of the raw-column Gram determinant is \(T_m^2\Gamma_m(A)\). This is independently calibrated by the one-flux-edge three-cycle: \(\Gamma=1/144\), \(T=3\), and the direct determinant coefficient is \(1/16=T^2\Gamma\). The source-pinned script now runs this calibration before the level-1--6 SU(2) computation.
+**Zero-mode normalization.** The DLSF paper's 0-form inner product is unnormalised:
+\[
+(f,g)_{\Omega^0}=\sum_{v\in V}\langle f(v),g(v)\rangle_v
+\qquad\text{(Eq. 12),}
+\]
+while its 1-form inner product is
+\[
+(\omega_1,\omega_2)_{\Omega^1}
+=\frac12\sum_{e\in\vec E}x_e\langle\omega_1(e),\omega_2(e)\rangle_e
+\qquad\text{(Eq. 13).}
+\]
+For the trivial rank-two connection, \(H_0=\ker d_{h_0}\) consists of constant sections. Its orthonormal basis is therefore \(u_j(v)=|V_m|^{-1/2}e_j\), not the unnormalised constant sections \(v\mapsto e_j\). In the Schur-complement expansion (Section 7, Eqs. 50--58), the first-order map on \(H_0\) has columns \(A_j/\sqrt{|V_m|}\). Hence its \(2\times2\) Gram determinant is \(|V_m|^{-2}\Gamma_m(A)\), where \(\Gamma_m(A)\) is the determinant formed from the **raw edge columns** \(A_1,A_2\) with the unit edge inner product. The nonzero-mode determinant contributes \((|V_m|T_m)^2\) by the matrix-tree theorem, so the product is
+\[
+\boxed{\det H_m(\theta)
+=\theta^4\,T_m^2\,\Gamma_m(A)+O_m(\theta^5).}
+\]
+This normalization is independently calibrated on the one-flux-edge triangle: the exact cycle-space Gram gives \(\Gamma=1/144\), \(T=3\), and the direct determinant has leading coefficient \(1/16=T^2\Gamma\). The source-pinned CI script checks the calibration before the level-1--6 SU(2) Gram calculation.
 
 ### 19.2 Quaternionic scalarity of the rank-two Gram matrix
 

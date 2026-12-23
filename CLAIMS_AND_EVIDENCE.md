@@ -11,6 +11,7 @@ The machine-readable registry is data/claims.json. This document explains the ev
 | LEAN_CHECKED_LOCAL | A theorem is built by the Lean kernel in this repository at the recorded revision. |
 | LEAN_CHECKED_IMPORTED | A local theorem uses a theorem proved upstream at an exact pinned revision. |
 | HUMAN_RECONSTRUCTED | A complete classical proof has been written and independently checked against its dependencies. |
+| WRITTEN_PROOF | A complete classical proof is present in the repository with stated sources and reproducible checks, but has not been Lean-checked or independently peer-reviewed. |
 | EXACT_CERTIFICATE | An exact finite computation proves the stated finite claim. |
 | NUMERICALLY_REPRODUCED | A finite numerical experiment is repeatable under stated settings. |
 | PROPOSED | A precisely described candidate, not yet proved. |
@@ -29,6 +30,7 @@ The machine-readable registry is data/claims.json. This document explains the ev
 | EXT-HUMAN-001 | A full human-readable reconstruction of all central proof obligations is complete. | OPEN | The public exposition remains a work in progress. |
 | RFT-RH-001 | The RFT-SIRM portfolio currently supplies a proved bridge to the nontrivial zeros of zeta. | NOT_ESTABLISHED | No such bridge is claimed in this repository. |
 | RFT-RH-002 | An independent RFT-SIRM proof of RH has been established. | NOT_ESTABLISHED | No proof is claimed. |
+| RFT-SG-GREEN-001 | The infinitesimal cycle-space Gram eigenvalue difference for the pinned non-commuting SU(2) gasket connection and its commuting control is exactly (2·3^(m−1)+1)/36 for every level m≥1. | WRITTEN_PROOF | Exact finite-graph induction; no continuum limit or RH bridge is established. |
 | CRIT-001 | A criterion-by-criterion comparison has selected the first independent research target. | OPEN | Selection follows proof audit and reconstruction. |
 
 ## Required fields for every new claim

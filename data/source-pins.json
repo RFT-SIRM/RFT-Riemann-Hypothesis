@@ -76,5 +76,39 @@
       "commit": "e60ee92593b49a9a1cebc8f7701998b53e6f6393",
       "purpose": "methodological_context_only"
     }
+  ],
+  "research_dependencies": [
+    {
+      "repository": "RFT-SIRM/Evgeny-Theorem",
+      "commit": "f3f0442c2070d938d72a7487260d1a50784ab687",
+      "files": [
+        "src/graph/sg_graph.py",
+        "src/operators/operators.py",
+        "src/su2/su2_utils.py"
+      ],
+      "purpose": "Frozen graph, face traversal, SU(2) connection and increasing-index edge-block convention used by the Schur and Green-pair calculations.",
+      "handling": "READ_ONLY_EXTERNAL_SOURCE"
+    },
+    {
+      "repository": "RFT-SIRM/General-Field-Theory",
+      "commit": "cb553d701feac8cbeab3ddbe49dc77fb6f0be82b",
+      "file": "LEVEL_RECURRENCE.md",
+      "section": "Lemma 2",
+      "purpose": "Three-copy graph gluing and the exceptional copy-2 edge-order reversal.",
+      "handling": "READ_ONLY_EXTERNAL_SOURCE"
+    },
+    {
+      "repository": "arXiv:2610.16963",
+      "authors": "Adrien Kassel and Thierry Lévy",
+      "title": "Determinantal linear spanning forests",
+      "date": "2026-10-12",
+      "sections": [
+        "Section 7",
+        "Theorem 7.1",
+        "Propositions 7.2--7.3"
+      ],
+      "purpose": "Fixed-graph infinitesimal determinant expansion for finite-rank unitary local systems.",
+      "handling": "LITERATURE_REFERENCE"
+    }
   ]
 }

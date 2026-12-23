@@ -47,3 +47,10 @@ Bibliographic records are maintained in bibliography.bib. Exact statements, conv
 ## Graph connections and infinitesimal covariant Laplacians
 
 - Adrien Kassel and Thierry Lévy, “Determinantal linear spanning forests,” arXiv:2610.16963 (12 October 2026): https://arxiv.org/abs/2610.16963. The paper treats covariant graph Laplacians for arbitrary finite-rank unitary local systems, including SU(2), and proves a leading-order determinant expansion near the trivial connection (Section 7, Theorem 7.1). Its Schur-expansion proposition identifies the leading coefficient with the squared norm of the wedge of the infinitesimal connection columns projected onto \\(\\ker d_{h_0}^*\\). For the trivial connection, this is the graph cycle space. The theorem is finite-graph and fixed-rank; it does not establish a refinement limit.
+
+
+## Frozen graph-theoretic research sources
+
+- RFT-SIRM, [Evgeny-Theorem at commit f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/tree/f3f0442c2070d938d72a7487260d1a50784ab687): graph builder, ordered face traversal, and SU(2) operator files. This is the immutable graph and operator convention used in the finite-graph calculations.
+- RFT-SIRM, [General-Field-Theory LEVEL_RECURRENCE.md at commit cb553d701feac8cbeab3ddbe49dc77fb6f0be82b](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/LEVEL_RECURRENCE.md), Lemma 2: three-copy gluing and the exceptional copy-2 edge-order reversal.
+- Adrien Kassel and Thierry Lévy, [“Determinantal linear spanning forests,” arXiv:2610.16963](https://arxiv.org/abs/2610.16963), 12 October 2026, Section 7: fixed-graph infinitesimal covariant-Laplacian determinant expansion. The theorem does not provide an infinite-refinement limit.

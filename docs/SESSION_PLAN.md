@@ -89,7 +89,7 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 ### S14 — Select one independent RFT-SIRM target
 Choose one exact target with a proved route to an RH criterion. Perform novelty and literature checks before calculations.
 
-**Preliminary portfolio audit:** the closest inspectable substrate is General-Field-Theory FT-4 (small-mass spectral zeta / heat kernel). Its finite-dimensional identities are straightforward, but the refinement limit and any connection to the Riemann zeta function or an RH criterion are open. See [RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). This is not yet selected as an RH proof route.
+**Finite-graph result obtained:** the pinned index-oriented SU(2) gasket connections have an exact all-level infinitesimal cycle-space Gram difference, \(\lambda_m^{NC}-\lambda_m^C=(2\cdot3^{m-1}+1)/36\), with a written Green-pair induction in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). This is a concrete graph-spectral theorem, but it does not determine the continuum zero-angle/refinement limit or give a theorem-level map to zeta or an RH criterion. The broader bridge audit remains in [RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md).
 
 **Acceptance:** precise theorem statement, legitimate bridge, assumptions, and proof plan.
 

@@ -1,6 +1,6 @@
 # Current status
 
-**Snapshot date: 23 December 2026**
+**Snapshot date: 24 December 2026**
 
 This is a dated status record. When a primary source changes, update this file and the corresponding claim-ledger entry with the new date and source revision.
 
@@ -332,16 +332,23 @@ The green CI run 51431143712 computed \\(\\log(\\Gamma_m^{NC}/\\Gamma_m^C)\\) at
 The raw-column Gram convention is now explicit: for rank two, the determinant coefficient is (T_m^2Gamma_m(A)), not (|V_m|^2T_m^2Gamma_m(A)). The (|V_m|^2) appearing in the orthonormal-zero-mode form of the Schur expansion cancels against the (1/sqrt{|V_m|}) normalization of each of the two constant spin sections. A direct three-cycle with one twisted edge independently gives (Gamma=1/144), (T=3), and (lim_{	heta	o0}det H(	heta)/	heta^4=1/16=T^2Gamma). This calibration is now part of the DLSF CI script. The NC/control Gram-ratio data are unaffected.
 
 
-## 36. Cycle-source Green-pair reduction
+## 36. All-level Green-pair theorem for the infinitesimal SU(2) coefficient
 
-A second, independent calculation now isolates the candidate exact refinement law for the DLSF Gram scalar. For the three flux-edge colour classes \(q_{m,0},q_{m,1},q_{m,2}\), form the divergence sources \(b_{m,a}=B_mq_{m,a}\) and their reduced-Laplacian Green matrix \(E_{m,ab}=b_{m,a}^{T}(B_mB_m^{T})^{-1}b_{m,b}\).
+The three scalar Green-pair identities are now proved for every refinement level in [proof_audit/CYCLE_GREEN_PAIR_RECURSION.md](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). The induction uses the single colour-1 orientation reversal in copy 2, invariant local Green drops across the distinguished edge, and the one-dimensional macro-cycle complement in the parent cycle space.
 
-The source-pinned CI check uses fraction-free exact arithmetic through level 4 and a floating solve through level 6. It verifies the off-diagonal identities
+For every \(m\ge1\),
 \[
-E_{01}=-1/18,\quad E_{02}=3^{m-3},\quad E_{12}=1/9
+E_{m,01}=-\frac1{18},\qquad
+E_{m,02}=3^{m-3},\qquad
+E_{m,12}=\frac19,
 \]
-on those finite levels. Since \(\lambda_m^{NC}-\lambda_m^C=(E_{01}+E_{02}+E_{12})/2\), this independently reproduces the candidate
+and hence
 \[
-\lambda_m^{NC}-\lambda_m^C=(2\cdot3^{m-1}+1)/36.
+\boxed{\lambda_m^{NC}-\lambda_m^C
+=\frac{2\cdot3^{m-1}+1}{36}.}
 \]
-This is a finite-level certificate and a candidate all-level Green-pair recurrence, not yet a proof for every \(m\). The remaining mathematical obligation is the exact three-copy update of these source Green pairings, including the exceptional copy-2 orientation reversal.
+This is an exact classical theorem about the infinitesimal cycle-space Gram coefficient of the pinned finite-graph SU(2) connections. It is recorded as WRITTEN_PROOF: the proof is not yet Lean-checked or independently peer-reviewed.
+
+The source-pinned regression uses fraction-free exact arithmetic through level 4 and an independent floating-point solve through level 6. The maximum observed floating-point discrepancy for the three colour pairings and two local transfer pairings is \(3.755\times10^{-13}\) in run 51440995064. The independent triangle calibration gives \(\Gamma=1/144\), \(T=3\), and direct leading determinant coefficient \(1/16=T^2\Gamma\).
+
+The DLSF application and fixed-level finite-angle determinant checks are recorded in §19 of [BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md). They do not determine the commuting control scalar, give estimates uniform in graph level, or justify exchanging \(m\to\infty\) and \(\theta\downarrow0\). No zeta/L-function identity or RH-equivalent bridge has been established.

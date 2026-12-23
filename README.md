@@ -16,6 +16,22 @@ This repository is an evidence-first research programme for the Riemann Hypothes
 
 The project does **not** claim to have proved RH. A computational pattern, spectral analogy, finite certificate, or result about a different operator family is not an RH proof.
 
+**Development note:** the author reports approximately **six hours of work** and **$0.00 in direct out-of-pocket spending** for this research snapshot. These are author-reported figures, not an independent time or infrastructure-cost audit.
+
+## Exact finite-graph result — 24 December 2026
+
+For the pinned index-oriented Sierpiński graph family, a written all-level induction proves that the scalar cycle-space Gram eigenvalue difference of the non-commuting rank-two SU(2) connection and its commuting control is
+
+$
+\boxed{\lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}\qquad(m\ge1).}
+$
+
+The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+
+This is a theorem about the infinitesimal coefficient on each finite graph in the specified family. The proof is written but not Lean-checked or independently peer-reviewed. It does **not** establish a continuum limit, an identity with the Riemann zeta function, or the Riemann Hypothesis.
+
+
+
 ## The mathematical target
 
 For the meromorphic continuation of the Riemann zeta function, RH states that every nontrivial zero lies on the critical line:
@@ -27,7 +43,7 @@ For the meromorphic continuation of the Riemann zeta function, RH states that ev
 
 The exact statement, conventions, and the separate scope of Dirichlet (L)-function results are recorded in [RH_STATEMENT.md](RH_STATEMENT.md).
 
-## Current mathematical context — 23 December 2026
+## Current mathematical context — 24 December 2026
 
 A formal Lean proof of RH was announced by Levent Alpöge on 20 November 2026. On 21 November, the Lean FRO and Mathlib Initiative published a joint statement saying that they had checked the theorem statement, compilation, correspondence with Mathlib's RH statement, and the validity of the exported proof using multiple checkers. A shorter rewrite of the same five theorem statements was published on 25 November.
 
@@ -96,7 +112,7 @@ Start each new work session with [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md) an
 3. Follow the pinned source and reproduction plan in [references/PINNED_SOURCES.md](references/PINNED_SOURCES.md) and [proof_audit/README.md](proof_audit/README.md).
 4. Consult [ROADMAP.md](ROADMAP.md) before starting a new proof or computation.
 
-The first external reproduction is deliberately not part of ordinary CI: the upstream compact build reports a requirement of roughly 24 GB RAM, and its Comparator run requires substantially more. Standard hosted runners must not be used to imply that a full reproduction passed. The lightweight CI in this repository validates the research registry and project structure only; it does not certify RH.
+The external Lean reproductions are deliberately not part of ordinary CI: the pinned Alpöge/Sernau compact build reports a requirement of roughly 24 GB RAM, and its Comparator run requires substantially more; the pinned OpenAI Math environment also requires its own separately provisioned Lean/Lake setup. Standard hosted runners must not be used to imply either external reproduction passed. The current CI validates the claims registry and local links, runs the project tests, checks the pinned Sierpiński operator source, and executes the Schur, high-precision small-angle, DLSF, and Green-pair regression scripts. These checks do not certify RH or a continuum zero-angle/refinement limit.
 
 ## Authorship and license
 

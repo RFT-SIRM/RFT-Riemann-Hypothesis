@@ -314,22 +314,18 @@ A general SU(2)-compatible theorem has now been matched exactly to the pinned gr
 This isolates a concrete sequence \(\log(\Gamma_m^{NC}/\Gamma_m^C)/N_m\). Its refinement behaviour is the next task; the fixed-graph theorem does not justify interchanging \(m\to\infty\) and \(\theta\downarrow0\).
 
 
-## Latest continuation — DLSF finite-level sequence
+## Latest continuation — 24 December 2026: all-level finite-graph theorem
 
-The corrected DLSF leading coefficient includes the common factor \(|V_m|^2T_m^2\), which cancels in the NC/control ratio. The green run 51431143712 gives raw log-Gram ratios from 0.5753641 (level 1) down to 0.3310015 (level 6); after division by \(2|V_m|\), the sequence falls from 0.0479470 to 0.000151142. Direct finite-angle determinants at levels 1--3 converge toward the Gram prediction as the angle is halved. This does not yet prove convergence of the level sequence.
+The Green-pair recursion is now proved for every level in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). It establishes
+\[
+E_{m,01}=-\frac1{18},\qquad
+E_{m,02}=3^{m-3},\qquad
+E_{m,12}=\frac19,
+\qquad
+\lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}.
+\]
+The proof uses the unique colour-1 edge reversal in copy 2, two invariant local Green drops, and the one-dimensional macro-cycle created by three-copy gluing. Exact rational regressions cover levels 1--4; independent floating-point regressions cover levels 5--6 and the local edge-transfer constants.
 
-Next: determine whether the cycle-space Gram pair has an exact recursion under the three-copy graph construction. This is the cleanest route to prove the observed level dependence without relying on large dense matrices.
+The DLSF normalization is calibrated against both its fixed-graph expansion and a direct one-flux triangle determinant. In the raw-column Gram convention used by the source-pinned script, the leading coefficient is \(T_m^2\Gamma_m(A)\). The finite-angle determinant checks converge to the fixed-level Gram prediction as the angle is halved.
 
-
-## Latest continuation — DLSF normalization calibration
-
-The finite-graph coefficient is now written in a consistent raw-column Gram convention. The orthonormal basis of the rank-two constant zero-mode space contributes \(1/\sqrt{|V_m|}\) to each column, cancelling the explicit \(|V_m|^2\) prefactor in the Schur formulation of the DLSF theorem. An independent one-flux-edge triangle calculation verifies \(T^2\Gamma=1/16\) against the direct determinant limit; the regression is run before the existing level-1--6 Gram calculation. The non-commuting/control ratio table is unchanged.
-
-Next: derive the level recursion of the three coloured divergence fields \(B_m q_{m,a}\), or obtain an equivalent finite-dimensional boundary-state recursion for their Green-energy Gram matrix. This is the route to convert the numerical \(\lambda_m^{NC}-\lambda_m^C\) pattern into a proof. Do not infer the infinite-level/zero-angle exchange from the fixed-level DLSF expansion.
-
-
-## Latest continuation — Green-pair reduction of the DLSF coefficient
-
-The DLSF scalar difference has been reduced to three pairings of ordinary graph-Laplacian Green functions. For the colour-source divergences \(b_{m,a}=B_mq_{m,a}\), the independently computed off-diagonal Green pairings satisfy \(E_{01}=-1/18\), \(E_{02}=3^{m-3}\), \(E_{12}=1/9\): exact rationally through level 4 and numerically through level 6. Their half-sum gives the candidate \((2\cdot3^{m-1}+1)/36\).
-
-The new CI step runs [check_cycle_green_pairings.py](../proof_audit/check_cycle_green_pairings.py). The next proof task is to derive the three Green-pair updates directly from the three-copy graph gluing and the unique reversed flux edge in copy 2. The current finite checks do not establish the all-level formulas or a uniform zero-angle/refinement limit.
+**Next mathematical gate:** determine the refinement behaviour of the commuting control scalar \(\lambda_m^C\) and prove a remainder estimate uniform in \(m\) for the finite-angle determinant. The fixed-level DLSF theorem and the all-level infinitesimal coefficient difference do not justify exchanging \(m\to\infty\) and \(\theta\downarrow0\). S14 remains open: no map to a zeta function, an \(L\)-function, or an RH-equivalent criterion has been established.

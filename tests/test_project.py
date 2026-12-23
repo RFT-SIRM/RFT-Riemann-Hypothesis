@@ -73,6 +73,30 @@ class ResearchProjectTests(unittest.TestCase):
                 self.assertNotIn(r"\[", content)
                 self.assertNotIn(r"\]", content)
 
+    def test_all_level_green_pair_result_is_a_written_proof(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(
+            item for item in registry["claims"]
+            if item["id"] == "RFT-SG-GREEN-001"
+        )
+        self.assertEqual(claim["status"], "WRITTEN_PROOF")
+        self.assertIsNone(claim["source_revision"])
+        self.assertIn("does not imply the Riemann Hypothesis", claim["scope"])
+        for source in claim["sources"]:
+            self.assertTrue((ROOT / source).is_file(), source)
+
+        proof = (ROOT / "proof_audit" / "CYCLE_GREEN_PAIR_RECURSION.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("2\\cdot3^{m-1}+1", proof)
+        self.assertIn("f3f0442c2070d938d72a7487260d1a50784ab687", proof)
+        self.assertIn("cb553d701feac8cbeab3ddbe49dc77fb6f0be82b", proof)
+
+        pins = read_json(ROOT / "data" / "source-pins.json")
+        dependencies = pins["research_dependencies"]
+        self.assertEqual(dependencies[0]["commit"], "f3f0442c2070d938d72a7487260d1a50784ab687")
+        self.assertEqual(dependencies[1]["commit"], "cb553d701feac8cbeab3ddbe49dc77fb6f0be82b")
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         pins = read_json(ROOT / "data" / "source-pins.json")
         for item in pins["programme_context"]:

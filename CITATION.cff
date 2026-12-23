@@ -2,10 +2,18 @@ cff-version: 1.2.0
 message: "If you use this research repository, please cite it as a software and research project."
 type: software
 title: "RFT-Riemann-Hypothesis: Independent Verification and Mathematical Reconstruction"
+abstract: "An evidence-first research repository auditing public Lean formalizations of the Riemann Hypothesis, reconstructing their proof obligations, comparing classical RH criteria, and developing exact finite-graph spectral results. The current research result includes a written all-level Green-pair induction for a pinned index-oriented Sierpinski SU(2) graph family. No proof of the Riemann Hypothesis is claimed."
 authors:
   - family-names: Zaprudnov
     given-names: Evgeny
     affiliation: RFT-SIRM Research
     orcid: "https://orcid.org/0009-0007-8052-390X"
+keywords:
+  - Riemann Hypothesis
+  - Sierpinski gasket
+  - graph Laplacian
+  - SU(2) connection
+  - cycle space
+  - spectral determinant
 license: Apache-2.0
 repository-code: "https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis"

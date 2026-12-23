@@ -147,3 +147,6 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **DLSF normalization calibration:** the finite-level determinant coefficient is expressed using raw edge-column forms as \(T_m^2\Gamma_m(A)\). The explicit \(|V_m|^2\) in the Schur formula is cancelled by the normalization of the two constant zero modes. A three-cycle regression verifies this normalization directly.
+
+
+**All-level infinitesimal graph theorem (24 December 2026):** the three colour-source Green pairings for the pinned index-oriented SU(2) gasket are now derived by an exact three-copy induction. This proves \(\lambda_m^{NC}-\lambda_m^C=(2\cdot3^{m-1}+1)/36\) for every finite level \(m\ge1\); see [CYCLE_GREEN_PAIR_RECURSION.md](CYCLE_GREEN_PAIR_RECURSION.md). The theorem is a finite-graph result and does not imply a continuum limit, a zeta/L-function identity, or RH.
