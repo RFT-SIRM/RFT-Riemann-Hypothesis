@@ -56,5 +56,5 @@ jobs:
 
       - name: Verify cycle-source Green-pair recurrences
         env:
-          ET_PATH: \${{ github.workspace }}/external/Evgeny-Theorem
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
         run: python proof_audit/check_cycle_green_pairings.py
