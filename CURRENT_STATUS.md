@@ -248,3 +248,8 @@ C_\\mu=\\max\\{|\\log\\mu|,\\log(8+\\mu)\\}.
 $$
 
 Subtracting the two connection configurations gives the effective-action density difference with tail at most \\(2C_\\mu/3^{M+1}\\). This formula holds for all positive masses, not merely \\(\\mu>8\\). It is derived in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §9. The current numerical script evaluates 30 terms and reports the analytic truncation bound separately from floating-point roundoff.
+
+
+## 23. Independent determinant/moment cross-check
+
+The source-pinned Schur script now checks a fourth parameter case at \(\theta=\pi/2,\ \mu=100\). It compares the 30-term fixed-size determinant series for the non-commuting-minus-control density with the independently derived GFT moment partial sum \(\sum_{k=4}^8(-1)^{k+1}I_k/(k\mu^k)\). The test uses the exact pinned \(I_4,\ldots,I_8\) coefficients and the analytic all-order remainder \(2(8/\mu)^9/[9(1-8/\mu)]\), together with the separate determinant-series tail and a \(10^{-12}\) floating-point allowance. Full formulas and the check are in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §10. This is a cross-representation regression test, not an interval-arithmetic certificate or an RH bridge.

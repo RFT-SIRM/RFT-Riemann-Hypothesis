@@ -27,7 +27,7 @@ from su2.su2_utils import su2_rotation  # noqa: E402
 
 IDENTITY_2 = np.eye(2, dtype=complex)
 OFFSETS = ((0.0, 0.0), (0.5, 0.0), (0.0, 0.5))
-CASES = ((0.7, -1.37), (2.0, -0.7), (math.pi, -4.0))
+CASES = ((0.7, -1.37), (2.0, -0.7), (math.pi, -4.0), (math.pi / 2, -100.0))
 RESPONSE_TOLERANCE = 2.0e-10
 LOGDET_TOLERANCE = 2.0e-9
 
@@ -263,6 +263,33 @@ def limiting_logdet_density(
     return total, tail_bound
 
 
+def moment_truncation_k4_k8(theta: float, mu: float) -> tuple[float, float]:
+    """Independent GFT moment expansion through k=8 plus its rigorous tail."""
+    if mu <= 8:
+        raise ValueError("The trace-moment series comparison requires mu>8.")
+    s = math.sin(theta / 2.0)
+    c = math.cos(theta / 2.0)
+    limits = {
+        4: -16.0 * s**2 / 9.0,
+        5: -20.0 * s**2 * (16.0 - c) / 9.0,
+        6: 16.0 * s**2 * (30.0 * c - 257.0) / 9.0,
+        7: s**2 * (-130368.0 + 22260.0 * c + 56.0 * s) / 27.0,
+        8: s**2 * (
+            -1236736.0
+            + 282240.0 * c
+            - 2016.0 * c**2
+            + s * (1792.0 - 192.0 * c)
+        ) / 27.0,
+    }
+    partial = sum(
+        ((-1.0) ** (k + 1)) * value / (k * mu**k)
+        for k, value in limits.items()
+    )
+    q = 8.0 / mu
+    tail = 2.0 * q**9 / (9.0 * (1.0 - q))
+    return partial, tail
+
+
 def check_case(theta: float, z: float, commuting: bool, max_level: int):
     if z >= 0:
         raise ValueError("The spectral parameter z must be negative.")
@@ -407,6 +434,19 @@ def main() -> int:
             f"(analytic series tail <= {difference_tail:.3e}; "
             "floating-point roundoff is additional)"
         )
+        if math.isclose(theta, math.pi / 2.0) and math.isclose(-z, 100.0):
+            moment_partial, moment_tail = moment_truncation_k4_k8(theta, -z)
+            crosscheck_bound = moment_tail + difference_tail + 1.0e-12
+            discrepancy = abs(difference - moment_partial)
+            print(
+                f"  independent moment k=4..8: {moment_partial:.15g}; "
+                f"discrepancy={discrepancy:.3e}; "
+                f"moment tail<={moment_tail:.3e}; "
+                f"combined bound+roundoff={crosscheck_bound:.3e}"
+            )
+            assert discrepancy <= crosscheck_bound, (
+                theta, z, difference, moment_partial, crosscheck_bound
+            )
 
     print(
         "Boundary-response, Dirichlet-determinant, and normalized "

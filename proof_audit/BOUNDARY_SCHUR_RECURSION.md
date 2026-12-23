@@ -327,3 +327,47 @@ with truncation error at most \(2C_\mu/3^{M+1}\). Here every \(G_j\) is obtained
 The regression script evaluates this series for 30 terms at each tested angle and mass and prints both the analytic truncation bound and the distinction that floating-point roundoff is additional. This is a new fixed-size representation of the normalized log-determinant density for all \(\mu>0\). It is independent of the large-\(\mu\) trace-moment expansion and gives a practical route to evaluating the density at small positive mass.
 
 For the massless limit, at any fixed \(\theta\notin2\pi\mathbb Z\), Section 7 supplies a level-independent gap \(\lambda_{\mathrm{face}}(\theta)>0\). The same proof then applies with the lower spectral bound \(\mu+\lambda_{\mathrm{face}}(\theta)\), and remains valid at \(\mu=0\). At \(\theta\in2\pi\mathbb Z\) the two connections coincide exactly, so their normalized log-determinant difference is zero. The separate individual log-determinant densities at angles with zero modes are not asserted by this massless extension.
+
+
+## 10. Independent high-mass comparison with the trace-moment expansion
+
+The fixed-size determinant series is independent of the trace-moment representation derived in [FIXED_MASS_SPECTRAL_LIMIT.md](FIXED_MASS_SPECTRAL_LIMIT.md). The two representations overlap when \(\mu>8\). For a reproducible cross-check, the script evaluates the determinant series for
+
+$$
+\theta=\frac{\pi}{2},\qquad \mu=100,
+$$
+
+and compares its non-commuting-minus-control value with the exact normalized GFT moments \(I_4,\ldots,I_8\) from the pinned source file NORMALIZED_LIMITS.md:
+
+$$
+I_4=-\frac{16s^2}{9},\quad
+I_5=-\frac{20s^2(16-c)}9,\quad
+I_6=\frac{16s^2(30c-257)}9,
+$$
+
+$$
+I_7=\frac{s^2(-130368+22260c+56s)}{27},
+$$
+
+$$
+I_8=\frac{s^2(-1236736+282240c-2016c^2+s(1792-192c))}{27},
+\qquad
+s=\sin(\theta/2),\ c=\cos(\theta/2).
+$$
+
+The independent partial sum is
+
+$$
+M_8(\mu,\theta)=
+\sum_{k=4}^8\frac{(-1)^{k+1}I_k(\theta)}{k\mu^k}.
+$$
+
+The all-order norm bound \(|I_k|\leq2\cdot8^k\) gives
+
+$$
+|\mathcal F(\mu,\theta)-M_8(\mu,\theta)|
+\leq
+\frac{2(8/\mu)^9}{9(1-8/\mu)}.
+$$
+
+The determinant-series truncation contributes the separate bound \(2C_\mu/3^{M+1}\). The regression test checks that the numerical discrepancy between the two independent partial calculations is no larger than the sum of these two analytic bounds plus an explicit \(10^{-12}\) floating-point allowance. This does not turn floating-point arithmetic into an interval proof, but it is an independent consistency check of the block recursion against the already certified moment coefficients.

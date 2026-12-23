@@ -227,3 +227,10 @@ $$
 The 6-by-6 glue blocks have spectrum in \\([\\mu,8+\\mu]\\), giving the explicit tail bound \\(C_\\mu/3^{M+1}\\) after M terms, with \\(C_\\mu=\\max(|\\log\\mu|,\\log(8+\\mu))\\). The NC-minus-control difference has twice this bound. This representation is independent of the large-mass moment expansion and can be evaluated at small positive mass using only fixed-size matrices. Full proof: §9 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
 Next: compare its finite-term values with the independent heat-kernel/moment representation at overlapping masses, then map how the fixed-size recursion behaves as \\(\\mu\\downarrow0\\). The massless extension follows from the fixed-angle gap except at angles where the two operators coincide; separate individual determinants at zero modes are not claimed. No RH bridge is established.
+
+
+## Latest mathematical continuation — 23 December 2026 (independent high-mass check)
+
+The Schur determinant series is now compared directly with the separate GFT moment expansion at \(\theta=\pi/2,\ \mu=100\). The regression uses exact normalized moment formulas \(I_4,\ldots,I_8\), the rigorous tail \(2(8/\mu)^9/[9(1-8/\mu)]\), the determinant-series remainder, and a stated roundoff allowance. It tests the two representations against one another rather than only testing each recursion against its own finite matrices. See §10 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+
+Next: use the fixed-size recursion at much smaller positive masses, study the \(\mu\downarrow0\) regime with the established face gap, and derive a numerical/analytic fixed-point description. Do not claim a zeta/RH bridge from agreement of two determinant representations.

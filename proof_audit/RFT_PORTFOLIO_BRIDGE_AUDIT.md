@@ -132,3 +132,6 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **Normalized determinant density:** the boundary/Dirichlet recursion also yields a convergent series for the per-degree-of-freedom log-determinant at every positive mass, with a rigorous geometric tail bound; see §9 of [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). This supplies a fixed-size evaluation method, not an arithmetic RH identity.
+
+
+**Independent representation check:** a pinned-source test at \(\theta=\pi/2,\mu=100\) now compares the constant-size determinant series with the exact GFT moment expansion through \(k=8\), including separate analytic tail bounds. This cross-check supports the determinant recursion independently of its finite-level Schur regression, but it is not an RH bridge.
