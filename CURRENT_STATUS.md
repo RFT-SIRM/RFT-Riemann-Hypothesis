@@ -330,3 +330,18 @@ The green CI run 51431143712 computed \\(\\log(\\Gamma_m^{NC}/\\Gamma_m^C)\\) at
 ## 35. DLSF zero-mode normalization calibrated
 
 The raw-column Gram convention is now explicit: for rank two, the determinant coefficient is (T_m^2Gamma_m(A)), not (|V_m|^2T_m^2Gamma_m(A)). The (|V_m|^2) appearing in the orthonormal-zero-mode form of the Schur expansion cancels against the (1/sqrt{|V_m|}) normalization of each of the two constant spin sections. A direct three-cycle with one twisted edge independently gives (Gamma=1/144), (T=3), and (lim_{	heta	o0}det H(	heta)/	heta^4=1/16=T^2Gamma). This calibration is now part of the DLSF CI script. The NC/control Gram-ratio data are unaffected.
+
+
+## 36. Cycle-source Green-pair reduction
+
+A second, independent calculation now isolates the candidate exact refinement law for the DLSF Gram scalar. For the three flux-edge colour classes \(q_{m,0},q_{m,1},q_{m,2}\), form the divergence sources \(b_{m,a}=B_mq_{m,a}\) and their reduced-Laplacian Green matrix \(E_{m,ab}=b_{m,a}^{T}(B_mB_m^{T})^{-1}b_{m,b}\).
+
+The source-pinned CI check uses fraction-free exact arithmetic through level 4 and a floating solve through level 6. It verifies the off-diagonal identities
+\[
+E_{01}=-1/18,\quad E_{02}=3^{m-3},\quad E_{12}=1/9
+\]
+on those finite levels. Since \(\lambda_m^{NC}-\lambda_m^C=(E_{01}+E_{02}+E_{12})/2\), this independently reproduces the candidate
+\[
+\lambda_m^{NC}-\lambda_m^C=(2\cdot3^{m-1}+1)/36.
+\]
+This is a finite-level certificate and a candidate all-level Green-pair recurrence, not yet a proof for every \(m\). The remaining mathematical obligation is the exact three-copy update of these source Green pairings, including the exceptional copy-2 orientation reversal.

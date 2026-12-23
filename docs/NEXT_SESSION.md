@@ -326,3 +326,10 @@ Next: determine whether the cycle-space Gram pair has an exact recursion under t
 The finite-graph coefficient is now written in a consistent raw-column Gram convention. The orthonormal basis of the rank-two constant zero-mode space contributes \(1/\sqrt{|V_m|}\) to each column, cancelling the explicit \(|V_m|^2\) prefactor in the Schur formulation of the DLSF theorem. An independent one-flux-edge triangle calculation verifies \(T^2\Gamma=1/16\) against the direct determinant limit; the regression is run before the existing level-1--6 Gram calculation. The non-commuting/control ratio table is unchanged.
 
 Next: derive the level recursion of the three coloured divergence fields \(B_m q_{m,a}\), or obtain an equivalent finite-dimensional boundary-state recursion for their Green-energy Gram matrix. This is the route to convert the numerical \(\lambda_m^{NC}-\lambda_m^C\) pattern into a proof. Do not infer the infinite-level/zero-angle exchange from the fixed-level DLSF expansion.
+
+
+## Latest continuation — Green-pair reduction of the DLSF coefficient
+
+The DLSF scalar difference has been reduced to three pairings of ordinary graph-Laplacian Green functions. For the colour-source divergences \(b_{m,a}=B_mq_{m,a}\), the independently computed off-diagonal Green pairings satisfy \(E_{01}=-1/18\), \(E_{02}=3^{m-3}\), \(E_{12}=1/9\): exact rationally through level 4 and numerically through level 6. Their half-sum gives the candidate \((2\cdot3^{m-1}+1)/36\).
+
+The new CI step runs [check_cycle_green_pairings.py](../proof_audit/check_cycle_green_pairings.py). The next proof task is to derive the three Green-pair updates directly from the three-copy graph gluing and the unique reversed flux edge in copy 2. The current finite checks do not establish the all-level formulas or a uniform zero-angle/refinement limit.

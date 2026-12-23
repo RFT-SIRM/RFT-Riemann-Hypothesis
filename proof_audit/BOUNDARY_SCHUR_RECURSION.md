@@ -671,3 +671,50 @@ This is a fixed-graph infinitesimal theorem applied to the actual SU(2) connecti
 
 
 The finite-level coefficient identity is therefore expressed in terms of the unnormalised edge-column Gram as \(T_m^2\Gamma_m(A)\). The common factor \(T_m^2\) cancels from the non-commuting/control ratio, exactly as used in the table. No vertex-count factor remains in this raw-Gram convention.
+
+
+## 19.4 Green-pair reduction of the scalar Gram difference
+
+Let \(q_{m,a}\in\mathbb R^{E_m}\), \(a=0,1,2\), be the indicator of the flux edges whose face index is congruent to \(a\pmod3\), with each edge oriented in increasing vertex-index order. The three supports are disjoint and
+\[
+q_m^{NC}=q_{m,0}+q_{m,1}+q_{m,2},\qquad q_m^C=q_{m,0}+q_{m,1}+q_{m,2}
+\]
+as edge supports; the distinction is that the non-commuting rank-two connection assigns the three Pauli axes to the three colour classes, while the commuting control assigns one axis to their union.
+
+Let \(B_m\) be the reduced incidence matrix, \(L_m=B_mB_m^{\mathsf T}\), and \(b_{m,a}=B_mq_{m,a}\). Define the scalar Green-pairing matrix
+\[
+E_{m,ab}=b_{m,a}^{\mathsf T}L_m^{-1}b_{m,b}.
+\]
+Since \(P_m=I-B_m^{\mathsf T}L_m^{-1}B_m\) and the supports of distinct \(q_{m,a}\) are disjoint,
+\[
+q_{m,a}^{\mathsf T}P_mq_{m,b}=-E_{m,ab}\quad(a\ne b).
+\]
+The quaternionic Gram scalar is one quarter of the projected Frobenius norm of the corresponding matrix-valued one-form. Expanding the square of the sum of the three colour fields therefore gives
+\[
+\boxed{\lambda_m^{NC}-\lambda_m^C
+=\frac12(E_{m,01}+E_{m,02}+E_{m,12}).}
+\]
+
+The new script [check_cycle_green_pairings.py](check_cycle_green_pairings.py) computes these three Green pairings independently of the SU(2) Gram assembly. Fraction-free Bareiss elimination gives exact rational values for levels 1--4; a double-precision reduced-Laplacian solve extends the check through level 6. The off-diagonal data are:
+
+| \(m\) | \(E_{01}\) | \(E_{02}\) | \(E_{12}\) | \(\frac12(E_{01}+E_{02}+E_{12})\) |
+|---:|---:|---:|---:|---:|
+| 1 | \(-1/18\) | \(1/9\) | \(1/9\) | \(1/12\) |
+| 2 | \(-1/18\) | \(1/3\) | \(1/9\) | \(7/36\) |
+| 3 | \(-1/18\) | \(1\) | \(1/9\) | \(19/36\) |
+| 4 | \(-1/18\) | \(3\) | \(1/9\) | \(55/36\) |
+| 5 | \(-1/18\) | \(9\) | \(1/9\) | \(163/36\) |
+| 6 | \(-1/18\) | \(27\) | \(1/9\) | \(487/36\) |
+
+These data are consistent with the simple all-level identities
+\[
+E_{m,01}=-\frac1{18},\qquad
+E_{m,02}=3^{m-3},\qquad
+E_{m,12}=\frac19,
+\]
+which would imply
+\[
+\boxed{\lambda_m^{NC}-\lambda_m^C
+=\frac{2\cdot3^{m-1}+1}{36}.}
+\]
+The first three Green-pair identities are exact certificates only for \(m=1,\ldots,4\); levels 5 and 6 are floating-point checks. No all-level induction has yet been supplied. The proof target has been reduced to showing that, under the three-copy graph construction with its single copy-2 edge reversal, \(E_{01}\) and \(E_{12}\) remain fixed while \(E_{02}\) is multiplied by three. The correction is a Green-function problem at the three glue vertices and the distinguished flipped edge; the finite-level table is not a substitute for that induction.
