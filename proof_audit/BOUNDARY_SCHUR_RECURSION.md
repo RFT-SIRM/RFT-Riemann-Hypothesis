@@ -526,3 +526,6 @@ $$
 $$
 
 and reports both \(\mathcal F(0,\theta_j)\) and \(\mathcal F(0,\theta_j)/\theta_j^{d_s}\), together with the analytic series-tail estimate. Constancy or convergence of the scaled values would support the exponent but would not prove it: log-periodic modulation and the nonuniformity of the \(\theta\downarrow0\) limit remain possible. The exact spectral dimension by itself does not force this determinant asymptotic.
+
+
+The second run uses the same scale factor \(5^{-1/2}\) but starts at \(\theta_0=0.1\), rather than \(0.2\). Comparing the two scaled sequences tests whether the normalized amplitude has phase dependence in \(\log\theta\). A persistent difference between limiting amplitudes would be evidence of log-periodic modulation; agreement would be evidence for a constant leading coefficient. Neither outcome alone proves an asymptotic law.

@@ -538,22 +538,26 @@ def main() -> int:
         f"Self-similar small-angle scaling diagnostic, d_s={spectral_dimension:.12g}:"
     )
     scaling_values = []
-    for j in range(6):
-        theta = 0.2 * 5.0 ** (-0.5 * j)
-        nc, nc_tail = limiting_logdet_density(
-            theta, 0.0, False, args.series_terms
-        )
-        control, control_tail = limiting_logdet_density(
-            theta, 0.0, True, args.series_terms
-        )
-        difference = nc - control
-        tail = nc_tail + control_tail
-        scaled = difference / (theta ** spectral_dimension)
-        scaling_values.append((theta, difference, scaled, tail))
-        print(
-            f"  j={j}, theta={theta:.12g}: F0={difference:.15g}, "
-            f"F0/theta^d_s={scaled:.15g}, tail<={tail:.3e}"
-        )
+    for start_angle in (0.2, 0.1):
+        print(f"  phase start theta_0={start_angle:.8g}:")
+        phase_values = []
+        for j in range(7):
+            theta = start_angle * 5.0 ** (-0.5 * j)
+            nc, nc_tail = limiting_logdet_density(
+                theta, 0.0, False, args.series_terms
+            )
+            control, control_tail = limiting_logdet_density(
+                theta, 0.0, True, args.series_terms
+            )
+            difference = nc - control
+            tail = nc_tail + control_tail
+            scaled = difference / (theta ** spectral_dimension)
+            phase_values.append((theta, difference, scaled, tail))
+            scaling_values.append((theta, difference, scaled, tail))
+            print(
+                f"    j={j}, theta={theta:.12g}: F0={difference:.15g}, "
+                f"F0/theta^d_s={scaled:.15g}, tail<={tail:.3e}"
+            )
 
     print(
         "Boundary-response, Dirichlet-determinant, normalized logdet-density, "

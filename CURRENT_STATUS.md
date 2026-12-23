@@ -284,3 +284,8 @@ The fixed-size determinant series is additionally evaluated at \\(\\mu=0\\) for 
 ## 27. Self-similar small-angle scaling diagnostic
 
 The massless determinant series is evaluated on \\(\\theta_j=0.2\\,5^{-j/2}\\), \\(j=0,\\ldots,5\\), and the scaled ratio \\(\\mathcal F(0,\\theta_j)/\\theta_j^{d_s}\\) is reported for \\(d_s=\\log9/\\log5\\). This tests a candidate spectral-dimension exponent motivated by the gasket's eigenvalue and volume renormalization factors. The scaling is a conjectural diagnostic; neither convergence to a constant nor absence of log-periodic oscillation is assumed.
+
+
+## 28. Second phase in the spectral-dimension scaling scan
+
+The self-similar scan now runs two starting phases, \\(\\theta_0=0.2\\) and \\(\\theta_0=0.1\\), each with seven points \\(\\theta_j=\\theta_0 5^{-j/2}\\). Comparing \\(\\mathcal F(0,\\theta_j)/\\theta_j^{d_s}\\) across the two sequences is intended to detect possible log-periodic phase dependence, not to assume a constant amplitude.

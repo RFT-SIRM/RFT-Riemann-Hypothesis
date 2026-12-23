@@ -278,3 +278,8 @@ Next: inspect the small-angle trend, then use the finite-graph infinitesimal-con
 The small-angle density difference decreases with an empirical local exponent moving from about 1.267 to 1.346 on the current \(0.2,\ldots,0.01\) sample. This approaches the Sierpiński-gasket spectral dimension \(d_s=\log9/\log5\approx1.36521\). A targeted scan now uses the self-similar sequence \(\theta_j=0.2\,5^{-j/2}\) and reports \(\mathcal F(0,\theta_j)/\theta_j^{d_s}\). This tests, but does not establish, a possible \(\theta^{d_s}\) law. Log-periodic modulation and nonuniform limit issues remain open.
 
 Next: interpret the self-similar scan, then attempt to derive the small-angle exponent from the fixed-point structure of the boundary Schur recursion or a spectral-measure scaling theorem.
+
+
+## Additional small-angle phase test
+
+The self-similar scan now uses two initial angles, \(0.2\) and \(0.1\), with the same geometric ratio \(5^{-1/2}\) and seven points each. The scaled ratios \(\mathcal F(0,\theta)/\theta^{d_s}\) can now be compared at two phases of the possible log-periodic modulation. This should clarify whether the apparent approach to \(d_s\) carries a periodic amplitude. No exponent or amplitude is yet proved.
