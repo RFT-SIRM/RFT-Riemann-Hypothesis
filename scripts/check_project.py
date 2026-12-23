@@ -177,6 +177,8 @@ def validate_math_delimiters() -> list[str]:
     markdown_files = [
         "README.md",
         "docs/RELEASE_NOTES_0.1.0.md",
+        "docs/RELEASE_NOTES_0.1.1.md",
+        "ENGINE_AND_RESEARCH_PROVENANCE.md",
         "RH_STATEMENT.md",
         "criteria/LI_CRITERION.md",
         "criteria/WEIL_CRITERION.md",
@@ -234,6 +236,9 @@ def validate_project() -> list[str]:
         "docs/SESSION_PLAN.md",
         "LICENSE",
         "NOTICE",
+        ".zenodo.json",
+        "ENGINE_AND_RESEARCH_PROVENANCE.md",
+        "docs/RELEASE_NOTES_0.1.1.md",
         "CITATION.cff",
         "CHARTER.md",
         "RH_STATEMENT.md",

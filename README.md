@@ -16,7 +16,11 @@ This repository is an evidence-first research programme for the Riemann Hypothes
 
 The project does **not** claim to have proved RH. A computational pattern, spectral analogy, finite certificate, or result about a different operator family is not an RH proof.
 
-**Development note:** the author reports that this research snapshot was developed in **six hours**, with **USD 0.00 in direct out-of-pocket spending**. These are author-reported figures, not an independent time or infrastructure-cost audit.
+## Computational platform and research provenance
+
+The wider RFT-SIRM programme includes [ARITHION v0.2.1](https://github.com/RFT-SIRM/ARITHION/releases/tag/v0.2.1), a typed source-language and exact mathematical-computing toolkit. Its implemented components include exact rational and Gaussian-rational arithmetic, typed finite-dimensional algebra, proof-carrying rational-equality certificates, independent verification, selected Lean 4 formal models, explicit numerical semantics, and finite graph and operator libraries.
+
+For this Riemann-Hypothesis snapshot, ARITHION is documented as related research infrastructure, not as a direct runtime dependency. The Riemann-specific scripts use pinned graph/operator sources and a separately tested Python workflow. The distinction, engine verification record, research chronology, and performance-measurement boundary are documented in [ENGINE_AND_RESEARCH_PROVENANCE.md](ENGINE_AND_RESEARCH_PROVENANCE.md).
 
 ## Exact finite-graph result — 24 December 2026
 
@@ -69,6 +73,7 @@ The Clay Mathematics Institute's RH page still lists the problem as **Active**. 
 | [Classical reconstruction](proof_audit/RECONSTRUCTION_STATUS.md) | Rebuild the argument step by step, including the reduction to prime sums and the central theorems A, B and C. |
 | [Equivalent criteria](criteria/README.md) | Compare Li, Weil, Nyman–Beurling, Robin/Lagarias, and prime-counting formulations with exact hypotheses. |
 | [RFT-SIRM methodology](METHODOLOGY.md) | Define objects first, derive exact invariants, prove bridges, then formalize and independently verify. |
+| [Computational platform and provenance](ENGINE_AND_RESEARCH_PROVENANCE.md) | ARITHION architecture, verification record, research lineage, direct-dependency boundary, and performance/energy status. |
 | [Claims and evidence](CLAIMS_AND_EVIDENCE.md) | Maintain a claim-by-claim record with evidence status, source revision, and open obligations. |
 | [Open problems](OPEN_PROBLEMS.md) | Keep unresolved mathematical and engineering questions explicit. |
 | [Roadmap](ROADMAP.md) | Work through acceptance-gated research stages. |
@@ -97,7 +102,7 @@ This project uses the wider RFT-SIRM portfolio as methodological context, not as
 - [Phi-Genesis](https://github.com/RFT-SIRM/Phi-Genesis) — Schur recursion and formal spectral convergence results for a distinct signed-graph operator family.
 - [RFT-Cosmology-Genesis](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis) — exact scalar spectral invariant and separately scoped phenomenological research.
 - [General-Field-Theory](https://github.com/RFT-SIRM/General-Field-Theory) — graph field models and effective-action trace defects, with distinct local Lean, written-proof, and exact-certificate boundaries.
-- [ARITHION](https://github.com/RFT-SIRM/ARITHION) — typed source language and exact mathematical computing with selected Lean formalizations.
+- [ARITHION v0.2.1](https://github.com/RFT-SIRM/ARITHION/releases/tag/v0.2.1) — the programme's typed source-language and exact mathematical-computing platform, with proof-carrying certificates, independent verification, selected Lean formalizations, numerical semantics, and finite operator libraries.
 - [Evgeny's Theory of Everything](https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything) — synthesis and claim/evidence ledger.
 - [UltraCore-RFT](https://github.com/RFT-SIRM/UltraCore-RFT) — portfolio navigation and research evidence hub.
 

@@ -87,11 +87,13 @@ The portfolio provides research practices, not automatic mathematical consequenc
 - Phi-Genesis: exact Schur recursion, root selection, and proof boundaries for a different signed-graph operator family.
 - RFT-Cosmology-Genesis: separation of exact scalar limits from phenomenological interpretation and numerical diagnostics.
 - General-Field-Theory: separation of local Lean theorems, imported theorems, written proofs, and exact finite certificates.
-- ARITHION: exact arithmetic, canonical certificates, and independent verification; its current mathematical scope is not a general analytic-number-theory library.
+- ARITHION v0.2.1: the programme's typed source-language and exact mathematical-computing platform, including proof-carrying rational-equality certificates, independent verification, selected Lean 4 models, explicit numerical semantics, and finite graph/operator libraries. Its current scope is not a general analytic-number-theory or complex-analysis library.
 - Evgeny's Theory of Everything: pinned source revisions and claim-by-claim synthesis.
 - UltraCore-RFT: portfolio-level navigation and evidence boundaries.
 
 Current contextual source revisions are listed in references/PROGRAMME_SOURCE_PINS.md.
+
+The relationship is not a blanket software dependency. In the RFT-Riemann-Hypothesis v0.1.1 source snapshot, the research scripts use pinned Evgeny-Theorem graph/operator modules and the repository's own Python checks; they do not import ARITHION as a runtime package. ARITHION is therefore cited as associated programme infrastructure and a platform direction, not as the engine that has already executed or formally certified the Riemann-specific calculations. See [ENGINE_AND_RESEARCH_PROVENANCE.md](ENGINE_AND_RESEARCH_PROVENANCE.md) for the implementation and verification boundaries.
 
 ## 4. Prohibited shortcuts
 

@@ -15,3 +15,5 @@ This NOTICE is informational. It does not grant rights to third-party works, cha
 Author: Evgeny Zaprudnov
 Affiliation: RFT-SIRM Research
 ORCID: https://orcid.org/0009-0007-8052-390X
+
+ARITHION is a separate RFT-SIRM software repository: https://github.com/RFT-SIRM/ARITHION. Its v0.2.1 source and documentation are distributed under Apache License 2.0 in that repository. This Riemann-Hypothesis repository references ARITHION as related programme infrastructure; it does not copy or relicense ARITHION source code.
