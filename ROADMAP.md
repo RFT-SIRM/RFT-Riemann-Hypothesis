@@ -21,11 +21,11 @@ The roadmap is acceptance-gated. Work proceeds in order unless a documented depe
 - Build the compact edition with Lean v4.35.0 and the pinned Mathlib revision.
 - Build the OpenAI extended artifact separately with Lean v4.34.1 and its pinned Mathlib revision.
 - Compare the two proof dependency graphs without presuming mathematical independence.
-- Run the theorem axiom report.
-- Run Comparator and the available independent kernel checks.
+- For Alpöge/Sernau, run PrintAxioms, Comparator, and the available independent kernel checks as documented by that upstream source.
+- For OpenAI, run its documented theorem-specific axiom inspection and independent checker sequence; do not assume Alpöge's Comparator commands apply.
 - Preserve commands, logs, checksums, resources, and any failures.
 
-**Resource constraint:** the upstream README reports 24 GB RAM for the build and around 64 GB for its Comparator run. Do not start on a standard GitHub-hosted runner or claim success from a workflow that cannot satisfy those requirements.
+**Resource constraint:** the Alpöge/Sernau upstream README reports 24 GB RAM for its compact build and around 64 GB for its Comparator run. These figures apply to that artifact only. Do not infer the OpenAI artifact's resource requirements from them; measure and record its environment separately. Do not start the Alpöge/Sernau build on a standard GitHub-hosted runner or claim success from a workflow that cannot satisfy its requirements.
 
 **Acceptance:** a reproducible report for the exact pinned source, with the status of every check explicit.
 

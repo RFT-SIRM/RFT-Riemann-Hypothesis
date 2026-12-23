@@ -10,8 +10,8 @@
 
 This repository is an evidence-first research programme for the Riemann Hypothesis (RH). It has three connected objectives:
 
-1. Independently reproduce and audit the published Lean formalization.
-2. Reconstruct its mathematical argument in a transparent, classical form, with every dependency and proof obligation exposed.
+1. Independently reproduce and audit the published Lean formalizations.
+2. Reconstruct their mathematical arguments in a transparent, classical form, with every dependency and proof obligation exposed.
 3. Develop an independent RFT-SIRM line of research through exact invariants, equivalent RH criteria, and formally justified bridges to the zeta function or prime-counting functions.
 
 The project does **not** claim to have proved RH. A computational pattern, spectral analogy, finite certificate, or result about a different operator family is not an RH proof.

@@ -82,7 +82,7 @@ As of this snapshot:
 - No local Lean formalization of RH or of one of the equivalent criteria has been added.
 - No independent full reproduction of either external Lean proof line has been run by this repository.
 
-The current project phase is R0: source and research-baseline setup. The acceptance criteria for later phases are in ROADMAP.md.
+Phase R0 (source and research-baseline setup) is complete at this bootstrap. The next acceptance-gated phase is R1: separate reproduction and audit of the two pinned external Lean proof lines. The acceptance criteria are in ROADMAP.md.
 
 ## 7. Update procedure
 
