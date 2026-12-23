@@ -25,6 +25,9 @@ jobs:
       - name: Validate project registry and local links
         run: python scripts/check_project.py
 
+      - name: Run project tests
+        run: python -m unittest discover -s tests -v
+
       - name: Check out the pinned SU(2) graph and operator source
         uses: actions/checkout@v4
         with:
@@ -39,6 +42,3 @@ jobs:
         env:
           ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
         run: python proof_audit/check_boundary_schur_recursion.py
-
-      - name: Run project tests
-        run: python -m unittest discover -s tests -v
