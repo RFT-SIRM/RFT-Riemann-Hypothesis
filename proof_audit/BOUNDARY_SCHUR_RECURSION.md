@@ -529,3 +529,17 @@ and reports both \(\mathcal F(0,\theta_j)\) and \(\mathcal F(0,\theta_j)/\theta_
 
 
 The second run uses the same scale factor \(5^{-1/2}\) but starts at \(\theta_0=0.1\), rather than \(0.2\). Comparing the two scaled sequences tests whether the normalized amplitude has phase dependence in \(\log\theta\). A persistent difference between limiting amplitudes would be evidence of log-periodic modulation; agreement would be evidence for a constant leading coefficient. Neither outcome alone proves an asymptotic law.
+
+
+## 15. High-precision small-angle scaling
+
+The double-precision angle scan suggests that
+
+$$
+\mathcal F(0,\theta)\sim C\,\theta^{d_s},
+\qquad d_s=\frac{\log9}{\log5}.
+$$
+
+A high-precision companion script now repeats the two self-similar sequences with 50 decimal digits and nine points per phase. It checks its first two points against the established NumPy calculations, reports the scaled ratios and local exponents, and retains the same rigorous analytic series-tail bound. The purpose is to separate the small-angle scaling trend from ill-conditioning and cancellation in double precision.
+
+No asymptotic theorem is claimed. A constant limiting ratio, a phase-dependent log-periodic amplitude, or a different exponent must be distinguished from the finite scan before a proof is attempted.

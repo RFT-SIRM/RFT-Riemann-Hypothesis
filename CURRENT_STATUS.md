@@ -289,3 +289,8 @@ The massless determinant series is evaluated on \\(\\theta_j=0.2\\,5^{-j/2}\\), 
 ## 28. Second phase in the spectral-dimension scaling scan
 
 The self-similar scan now runs two starting phases, \\(\\theta_0=0.2\\) and \\(\\theta_0=0.1\\), each with seven points \\(\\theta_j=\\theta_0 5^{-j/2}\\). Comparing \\(\\mathcal F(0,\\theta_j)/\\theta_j^{d_s}\\) across the two sequences is intended to detect possible log-periodic phase dependence, not to assume a constant amplitude.
+
+
+## 29. High-precision small-angle computation
+
+A separate mpmath implementation at 50 decimal digits now evaluates nine points for each of the two self-similar phases \\(\\theta_j=\\theta_0 5^{-j/2}\\), \\(\\theta_0=0.2,0.1\\). It cross-checks the first point of each phase against the double-precision script, then reports \\(\\mathcal F(0,\\theta)/\\theta^{d_s}\\), local exponents, and the analytic series-tail bounds. This reduces numerical-conditioning concerns but remains numerical evidence; the candidate \\(\\theta^{d_s}\\) asymptotic is unproved.

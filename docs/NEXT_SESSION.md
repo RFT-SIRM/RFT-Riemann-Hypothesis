@@ -283,3 +283,10 @@ Next: interpret the self-similar scan, then attempt to derive the small-angle ex
 ## Additional small-angle phase test
 
 The self-similar scan now uses two initial angles, \(0.2\) and \(0.1\), with the same geometric ratio \(5^{-1/2}\) and seven points each. The scaled ratios \(\mathcal F(0,\theta)/\theta^{d_s}\) can now be compared at two phases of the possible log-periodic modulation. This should clarify whether the apparent approach to \(d_s\) carries a periodic amplitude. No exponent or amplitude is yet proved.
+
+
+## Latest mathematical continuation — 23 December 2026 (50-digit small-angle scan)
+
+The new [high-precision small-angle script](../proof_audit/high_precision_small_angle.py) evaluates nine points in each of the two self-similar phases using 50 decimal digits. It cross-checks the large-angle edge of each phase against the numpy implementation and reports the scaled ratio \(\mathcal F(0,\theta)/\theta^{d_s}\), local exponents, and analytic tail bounds. This is intended to settle whether the drift toward \(d_s\) is a floating-point artefact and whether the scaled amplitude depends on the phase.
+
+Next: read the high-precision output before deciding whether to pursue a \(\theta^{d_s}\) theorem, a log-periodic amplitude, or another low-angle scaling.
