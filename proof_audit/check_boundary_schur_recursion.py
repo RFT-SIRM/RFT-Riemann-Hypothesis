@@ -467,9 +467,58 @@ def main() -> int:
                 theta, z, difference, moment_partial, crosscheck_bound
             )
 
+    sweep = {}
+    print("Massless angle sweep on one 4*pi SU(2) period:")
+    for k in range(1, 24):
+        theta = k * math.pi / 6.0
+        nc, nc_tail = limiting_logdet_density(
+            theta, 0.0, False, args.series_terms
+        )
+        control, control_tail = limiting_logdet_density(
+            theta, 0.0, True, args.series_terms
+        )
+        difference = nc - control
+        tail = nc_tail + control_tail
+        sweep[k] = (difference, tail)
+        print(
+            f"  theta={k}/6*pi: F0={difference:.15g}, "
+            f"series tail<={tail:.3e}"
+        )
+        if k == 12:
+            assert abs(difference) <= tail + 1.0e-12, (
+                "At theta=2*pi the two connections must coincide",
+                difference, tail
+            )
+
+    reflection_errors = []
+    for k in range(1, 12):
+        left, left_tail = sweep[k]
+        right, right_tail = sweep[24 - k]
+        reflection_errors.append(
+            (k, abs(left - right), left_tail + right_tail)
+        )
+    max_reflection = max((x[1] for x in reflection_errors), default=0.0)
+    max_reflection_bound = max((x[2] for x in reflection_errors), default=0.0)
     print(
-        "Boundary-response, Dirichlet-determinant, and normalized "
-        f"logdet-density recursions checked through level {args.max_level}."
+        "  theta -> 4*pi-theta reflection diagnostic: "
+        f"max discrepancy={max_reflection:.3e}, "
+        f"combined analytic tails<={max_reflection_bound:.3e} "
+        "(floating-point roundoff is additional)"
+    )
+
+    min_nonzero = min(
+        (value for k, (value, _tail) in sweep.items() if k != 12),
+        default=float("nan")
+    )
+    max_value = max((value for value, _tail in sweep.values()), default=float("nan"))
+    print(
+        f"  sampled nonzero-angle range excluding theta=2*pi: "
+        f"min={min_nonzero:.15g}, max={max_value:.15g}"
+    )
+
+    print(
+        "Boundary-response, Dirichlet-determinant, normalized logdet-density, "
+        f"and 4*pi angle sweep checked through level {args.max_level}."
     )
     return 0
 

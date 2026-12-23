@@ -241,3 +241,10 @@ Next: use the fixed-size recursion at much smaller positive masses, study the \(
 For fixed \(\theta\notin4\pi\mathbb Z\), the local-face gap gives the lower spectral bound \(\mu+\lambda_{\mathrm{face}}(\theta)\). Therefore the determinant-series tail estimate remains valid at \(\mu=0\) after replacing \(|\log\mu|\) by \(|\log(\mu+\lambda_{\mathrm{face}}(\theta))|\). The source-pinned CI script now evaluates \(\theta=\pi/2\) at \(\mu=0.1,\ 0.001,\ 0\), alongside the high-mass moment comparison. At angles in \(2\pi\mathbb Z\) the difference is identically zero; separate individual massless determinants at \(4\pi\mathbb Z\) are not asserted.
 
 Next: use the fixed-size series and its analytic tail to map the full \(\mu\in[0,100]\) profile at fixed angles, then inspect whether the matrix recursion has a limiting fixed point. This still does not produce a zeta or RH identity.
+
+
+## Latest mathematical continuation — 23 December 2026 (full-period massless angle scan)
+
+The fixed-size determinant series is now evaluated at \(\mu=0\) on the grid \(\theta=k\pi/6\), \(k=1,\ldots,23\), spanning one \(4\pi\) SU(2) period except for the two gap-closing endpoints. The exact equality of both connections at \(\theta=2\pi\) is checked numerically, and the scan reports the range of the density difference and its \(\theta\leftrightarrow4\pi-\theta\) reflection diagnostic. The grid is not a universal positivity or symmetry proof.
+
+Next: inspect those data, formulate only conjectures supported by the scan, and then seek an analytic inequality or exact symmetry from the operator recursion. Do not label a sampled pattern as a theorem.

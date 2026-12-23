@@ -253,3 +253,8 @@ Subtracting the two connection configurations gives the effective-action density
 ## 23. Independent determinant/moment cross-check
 
 The source-pinned Schur script now checks a fourth parameter case at \(\theta=\pi/2,\ \mu=100\). It compares the 30-term fixed-size determinant series for the non-commuting-minus-control density with the independently derived GFT moment partial sum \(\sum_{k=4}^8(-1)^{k+1}I_k/(k\mu^k)\). The test uses the exact pinned \(I_4,\ldots,I_8\) coefficients and the analytic all-order remainder \(2(8/\mu)^9/[9(1-8/\mu)]\), together with the separate determinant-series tail and a \(10^{-12}\) floating-point allowance. Full formulas and the check are in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §10. This is a cross-representation regression test, not an interval-arithmetic certificate or an RH bridge.
+
+
+## 24. One-period massless angle sweep
+
+The CI script now evaluates the normalized effective-action density difference at \(\mu=0\) for \(\theta=k\pi/6,\ k=1,\ldots,23\), covering one \(4\pi\)-period without the gap-closing endpoints. It checks the exact zero at \(\theta=2\pi\), reports the sampled sign/range away from that angle, and compares the pairs \(\theta\) and \(4\pi-\theta\). This is an exploratory finite grid, not a proof of positivity or reflection symmetry. The fixed-size determinant-series tail is printed at each point.

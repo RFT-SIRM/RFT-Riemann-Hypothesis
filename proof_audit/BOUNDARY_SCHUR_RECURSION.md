@@ -371,3 +371,16 @@ $$
 $$
 
 The determinant-series truncation contributes the separate bound \(2C_\mu/3^{M+1}\). The regression test checks that the numerical discrepancy between the two independent partial calculations is no larger than the sum of these two analytic bounds plus an explicit \(10^{-12}\) floating-point allowance. This does not turn floating-point arithmetic into an interval proof, but it is an independent consistency check of the block recursion against the already certified moment coefficients.
+
+
+## 11. Full-period massless angle diagnostic
+
+The fixed-size determinant series is now evaluated at \(\mu=0\) on the 23-point grid
+
+$$
+\theta_k=\frac{k\pi}{6},\qquad k=1,\ldots,23,
+$$
+
+which covers one \(4\pi\)-period of the SU(2) connection while omitting the two endpoints where the local-face gap closes. The point \(k=12\), i.e. \(\theta=2\pi\), is included: there the flux matrices are all \(-I\), so the non-commuting and commuting operators coincide and \(\mathcal F(0,2\pi)=0\).
+
+The script reports the sampled range of \(\mathcal F(0,\theta)\) away from \(2\pi\) and compares pairs \(\theta\) and \(4\pi-\theta\). These are numerical diagnostics only. In particular, a positive value at every sampled point would not prove strict positivity for every angle, and a small reflection discrepancy must be assessed against the separately reported analytic truncation tails and floating-point error. No reflection identity or sign theorem is claimed by this grid.
