@@ -90,15 +90,18 @@ This measurement describes only the temporary execution container, not the user'
 
 No build was launched. S4 is complete as a readiness decision, not as a reproduction. Full measurements and limitations are in [docs/RESOURCE_AUDIT.md](docs/RESOURCE_AUDIT.md). The next plan remains sequential and acceptance-gated in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md).
 
-## 9. Preliminary dependency comparison
+## 9. Dependency and source-overlap comparison
 
-S8 is in progress. The static audit compares the pinned theorem entry points and proof architectures, the nine package names shared by both Lake manifests, all nine differing package revisions, and the common ancestry / diverged history of the Mathlib pins. The OpenAI manifest's fifty additional entries are project-wide; they are not treated as dependencies of the RH theorem without import-closure evidence.
+S8 remains **in progress**. The pinned Alpöge/Sernau and OpenAI formalizations have different top-level proof architectures. Their exact theorem targets overlap at RH over Q, but the scopes are not identical: OpenAI's root theorem covers Dedekind zeta functions of number fields and also exports Hecke and Artin consequences with finite-Euler-factor qualifications.
 
-The Alpöge/Sernau route uses short, enough, and integral forms, a covolume/height estimate, and a one-sided prime-error argument. The OpenAI route derives recurring Frobenius-weighted prime excess from an off-line Dedekind-zeta zero and contradicts it with arithmetic and geometric gain bounds. The comparison is documented in [proof_audit/DEPENDENCY_COMPARISON.md](proof_audit/DEPENDENCY_COMPARISON.md).
+The expanded source audit distinguishes theorem paths from project build scopes. Sernau's compact root imports New.Main, which imports Statements, which imports the Mathlib umbrella. The compact Lake project also sets Lib, New, and Main as default targets. The OpenAI RH root imports selected OAI proof modules and selected Mathlib modules; its 59-entry manifest and multiple Lake libraries are project-wide, not a theorem dependency list.
 
-This is not a proof-independence result. Complete transitive import closures and theorem-level shared-library dependencies have not been established; neither pinned proof has been locally rebuilt or given a theorem-specific axiom audit in this repository.
+At the two pinned Mathlib snapshots, Mathlib.lean contains 8,626 and 8,531 public imports, with 8,502 common module names. These percentages describe the overlap of the aggregate module inventories, **not** the number of declarations used by either RH proof. Five selected Mathlib modules on the inspected OpenAI RH path were compared at both pins. The audit records one identical source blob, identical non-import content for the Dedekind-zeta module, identical inspected central non-vanishing proofs despite three auxiliary tactic-token differences, and version drift in NormalForm and Valuation. The exact findings and limits are documented in [proof_audit/DEPENDENCY_COMPARISON.md](proof_audit/DEPENDENCY_COMPARISON.md).
 
-A further limited text scan covered nine Alpöge/Sernau root/proof-spine modules and eight OpenAI root/proof-spine modules. No explicit \`sorry\` token or top-level \`axiom\` declaration was found in those files. This is not a transitive scan, a Lean \`#print axioms\` report, or an independent kernel check. Details and exact module list are in [proof_audit/DEPENDENCY_COMPARISON.md](proof_audit/DEPENDENCY_COMPARISON.md).
+A limited textual scan of nine Sernau and eight OpenAI root/proof-spine modules found no explicit sorry token or top-level axiom declaration. This is not a transitive scan, a Lean #print axioms report, or a kernel replay. Neither source has been locally rebuilt here.
+
+The audit does not establish the complete OAI transitive import closure, all target-reachable external package roots, complete theorem-term provenance, theorem-specific axiom sets, or mathematical independence of the two proof lines. S8 remains open; no stronger conclusion is justified.
+
 
 
 ## 10. RFT-SIRM portfolio bridge audit

@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-Run 51382274118 completed with success for commit 369eaed86c31ed8408996fb47bd2e7536c06a8d4. The registry/source-pin/document-link validation and project-test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
+Immediately before this handoff update, run 51382639345 completed with success for commit 13443f3de0bc9620cc40a82c673a25232aeeb901. The source-pin/document-link validation and project-test steps completed successfully. This was not a Lean build. Inspect the live Actions status again at the beginning of the next session.
 
 ## External source pins
 
@@ -54,21 +54,21 @@ The Alpöge/Sernau A/B/C route and the OpenAI finite-comparison route are distin
 
 Neither proof line has been locally rebuilt in this repository. Their mathematical dependency independence remains unassessed; S8 must compare the actual import and theorem dependency graphs.
 
-## S8 dependency audit — current result
+## S8 dependency audit — expanded current result
 
-The static comparison is in progress; read [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md) before continuing. The limited scan of nine Sernau and eight OpenAI proof-spine modules found no explicit `sorry` or top-level `axiom` declarations, but is not a transitive or kernel axiom audit. The two proof architectures differ at source level. Their Lake manifests have nine common package names and none has an identical pinned revision. The Mathlib pins share an ancestor but have diverged histories.
+The source-level comparison is still in progress; read [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md). The Sernau target path is Main.lean → New.Main → Statements → Mathlib; its compact Lake project also sets the full local Lib and New globs as default targets. The OpenAI RH root imports selected OAI modules and selected Mathlib modules; the 59-entry manifest and multiple declared libraries are project-wide scope.
 
-Do not describe the proofs as mathematically independent or as the same proof. The target transitive import closure, target-reachable third-party package roots, detailed Mathlib theorem overlap, and axiom/provenance reports remain to be established. The 59-entry OpenAI manifest is project-wide and is not a target dependency list.
+The pinned Mathlib umbrella inventories contain 8,626 and 8,531 public imports, with 8,502 common module names. This is broad library-inventory overlap, not proof-term overlap. Five Mathlib modules on the inspected OpenAI path were compared at both pins: CStarAlgebra.Classes is blob-identical; NumberField.DedekindZeta has identical non-import content; the inspected central non-vanishing proofs are identical, although three auxiliary tactics differ; Meromorphic.NormalForm and RamificationInertia.Valuation show version drift. These facts establish common source at selected module level, not the complete target dependency graph.
 
-Finish S8 using the exact immutable source pins. Do not repeat the completed manifest comparison or rerun successful project-integrity CI without a new commit. Record incomplete import paths explicitly.
+The earlier text scan of nine Sernau and eight OpenAI core modules found no explicit sorry or top-level axiom declarations, but is not a transitive or kernel axiom audit. No pinned Lean build has been performed here. Full OAI import closure, reachable package roots, theorem-term provenance, and theorem-specific axiom reports remain open. Do not describe the proofs as mathematically independent or as the same proof.
 
 ## Current continuation point
 
-- Last verified commit: \`369eaed86c31ed8408996fb47bd2e7536c06a8d4\`.
-- Its project-integrity Actions run \`51382274118\` completed successfully, including document-link validation and project tests.
+- Last verified baseline before this documentation update: \`13443f3de0bc9620cc40a82c673a25232aeeb901\`.
+- Its project-integrity Actions run \`51382639345\` completed successfully, including source-pin/document-link validation and project tests. This was not a Lean build.
 - The RH target in README.md and RH_STATEMENT.md is now displayed in Unicode notation with no visible TeX dollar delimiters.
 - The portfolio bridge review is recorded in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). General-Field-Theory FT-4 is a research candidate, not an RH proof route.
-- S8 remains open. The manifest comparison and source-level proof-architecture comparison are done; complete transitive import closures, theorem-level Mathlib overlap, and theorem-specific axiom/provenance audits remain open.
+- S8 remains open. The expanded Mathlib inventory and five-module comparison are recorded; the complete OAI target import closure, reachable package roots, theorem-term provenance, and theorem-specific axiom checks remain open.
 
 ## RFT-SIRM portfolio bridge audit
 

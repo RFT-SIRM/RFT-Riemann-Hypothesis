@@ -95,10 +95,49 @@ No explicit \`sorry\` token or top-level \`axiom\` declaration was found in thes
 
 The inspected direct imports of these OpenAI modules are OAI modules and Mathlib modules. The Sernau compact root ultimately imports Mathlib via \`Statements.lean\` and uses local \`New\` / \`Lib\` modules. These observations are limited to the named modules, not the complete import closure.
 
+## Target-import path and Mathlib source-overlap check
+
+**Pins used:** the immutable Sernau commit and Mathlib revision in the table above, and the immutable OpenAI commit and Mathlib revision in the same table. The checks below are source-level comparisons, not local builds.
+
+### Target path versus project build scope
+
+For Alpöge/Sernau, the compact root grh-compact/src/Main.lean imports New.Main; New.Main imports Statements; and Statements.lean imports the aggregate module Mathlib. The pinned lakefile.toml also declares Lib, New, and Main as default targets, with Lib and New globs covering their local source trees. Thus the standard project build scope is broader than the single root theorem path, while the theorem path itself also reaches the broad Mathlib umbrella.
+
+For OpenAI, the pinned RH root imports the OAI proof modules Rational, Comparison.CriticalLine, Primes.Theorem, Primes.Digit.Exists, Activation.Theorem, Comparison.UnboundedGain, and LFunction.CriticalStrip. The inspected branch through Rational imports DedekindZeta and Mathlib.NumberTheory.LSeries.Nonvanishing; DedekindZeta imports Mathlib.Analysis.CStarAlgebra.Classes, Mathlib.Analysis.Meromorphic.NormalForm, and Mathlib.NumberTheory.NumberField.DedekindZeta. Primes.Digit.Exists imports Mathlib.NumberTheory.RamificationInertia.Valuation. The OpenAI Lake project declares many separate libraries, including OAI.NumberTheory; its 59-entry manifest is project-wide and must not be read as the RH target's dependency closure.
+
+### Mathlib aggregate inventory
+
+At the two pinned Mathlib revisions, the aggregate Mathlib.lean files contain the following numbers of public import entries:
+
+| Measure | Sernau Mathlib pin | OpenAI Mathlib pin |
+|---|---:|---:|
+| Public imports in Mathlib.lean | 8,626 | 8,531 |
+| Common module names | 8,502 | 8,502 |
+| Names present only in this aggregate | 124 | 29 |
+
+The common names are 98.56% of the Sernau aggregate list and 99.66% of the OpenAI aggregate list. This is a comparison of the two umbrella module inventories. It is **not** a count of theorem-used declarations and does not show that OpenAI's RH target imports all those modules. The Sernau path through Statements does import the Mathlib umbrella; the OpenAI target instead imports selected Mathlib modules through its OAI modules.
+
+### Five Mathlib modules checked at both pins
+
+The five inspected Mathlib modules listed above are present in both pinned Mathlib.lean inventories. Their source comparison gives a more precise result:
+
+| Module | Source comparison |
+|---|---|
+| Mathlib.Analysis.CStarAlgebra.Classes | Identical Git blob at both revisions. |
+| Mathlib.Analysis.Meromorphic.NormalForm | Different source revisions. Sernau has one additional lemma, MeromorphicNFAt.isTheta_pow_sub; the inspected OpenAI DedekindZeta module uses the normal-form API but does not use this additional lemma. |
+| Mathlib.NumberTheory.NumberField.DedekindZeta | Non-import source content is identical; the import lines/order differ. |
+| Mathlib.NumberTheory.LSeries.Nonvanishing | Both snapshots expose the same 27 declaration names. Three tactic tokens in auxiliary proofs differ (convert / convert!); the inspected proofs of LFunction_ne_zero_of_one_le_re and riemannZeta_ne_zero_of_one_le_re are identical. The OpenAI rational specialization calls the latter result directly when locating nontrivial zeros in the open strip. |
+| Mathlib.NumberTheory.RamificationInertia.Valuation | Both snapshots expose the same three declaration names, but the ramification-index API is expressed differently: Sernau uses w.asIdeal.ramificationIdx A, while OpenAI uses v.asIdeal.ramificationIdx' w.asIdeal. The Sernau proof explicitly rewrites between the primed and unprimed forms. This is evidence of an API-level presentation change, not a demonstrated mathematical discrepancy; a separate cross-version theorem replay has not been run. |
+
+This comparison establishes actual common source at the selected module level, including identical Dedekind-zeta source and identical central non-vanishing proofs in the inspected ranges. It also records limited version drift. It does **not** establish complete theorem-term overlap: imported source modules may contain declarations not used by the final proof term, and the OpenAI OAI import closure remains incomplete.
+
 ## Evidence limits
 
 Established:
 - the pinned theorem targets and their overlap at Riemann zeta;
+- the Sernau target path through Statements.lean to the Mathlib umbrella and the distinct project-wide default build scope;
+- a comparison of 8,626 versus 8,531 Mathlib umbrella imports, with 8,502 common module names (inventory overlap only, not theorem-term dependency overlap);
+- five selected Mathlib modules on the inspected OpenAI RH source path, including one identical blob, one module with identical non-import contents, identical inspected central non-vanishing proofs, and two version-drift cases;
 - different top-level proof architectures;
 - exact root imports and a sample of intermediate imports; a limited textual scan of 17 core files found no explicit `sorry` or top-level `axiom` declarations;
 - nine common package names, zero identical revisions, and 50 additional OpenAI project-wide manifest entries;
@@ -107,7 +146,7 @@ Established:
 Not established:
 - complete transitive-import closure for either RH theorem;
 - which third-party package roots are reachable from the target closures;
-- theorem-by-theorem overlap in the two Mathlib revisions;
+- complete theorem-term overlap in the two Mathlib revisions or the entire OpenAI target import closure;
 - complete proof-term provenance, theorem-specific axiom reports, or independent kernel replay;
 - mathematical independence of the two proofs.
 

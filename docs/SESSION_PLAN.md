@@ -43,13 +43,15 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 **Acceptance:** reproducible build/check report. Measure this source's resources independently.
 
 ### S8 — Compare the two formalization lines
-**IN PROGRESS — PRELIMINARY STATIC AUDIT:** theorem targets and proof architectures are compared; the manifests share nine package names but none of those packages has an identical pinned revision; the Mathlib snapshots share an ancestor but have diverged histories. See [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md).
+**IN PROGRESS — EXPANDED STATIC SOURCE AUDIT:** the pinned proof entry paths and their project build scopes have been distinguished. Sernau's Main.lean → New.Main → Statements → Mathlib path imports the Mathlib umbrella; its default Lake targets also include the full local Lib and New globs. The OpenAI RH root imports selected OAI modules and, through the inspected branches, selected Mathlib modules; its 59 manifest entries and multiple Lake libraries remain project-wide metadata.
 
-**Additional static check:** a textual scan of 9 Alpöge/Sernau and 8 OpenAI root/proof-spine modules found no explicit `sorry` or top-level `axiom` declarations. This does not inspect their full transitive closures and is not a Lean axiom report.
+**Mathlib inventory check:** the two pinned Mathlib.lean aggregate inventories contain 8,626 and 8,531 public imports, with 8,502 common module names (98.56% of the Sernau list; 99.66% of the OpenAI list). This measures umbrella inventory overlap, not the OpenAI theorem's transitive import closure or used declarations. Five Mathlib modules on the inspected OpenAI RH source path were compared at both pins: one source blob is identical; the Dedekind-zeta module has identical non-import source; the central non-vanishing theorem proofs are identical in the inspected ranges despite three auxiliary tactic-token changes; NormalForm and Valuation record version drift. Details are in [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md).
 
-**Still required:** complete transitive import closures, target-reachable external package roots, theorem-level Mathlib overlap, and theorem-specific axiom/provenance checks. Full builds are blocked by the measured execution environment.
+**Additional static check:** a textual scan of 9 Alpöge/Sernau and 8 OpenAI root/proof-spine modules found no explicit sorry or top-level axiom declarations. This does not inspect their full transitive closures and is not a Lean axiom report.
 
-**Acceptance:** evidence-backed dependency comparison with conclusions limited to the verified closure.
+**Still required:** complete target import closures (especially the OAI closure), external package roots reachable from those closures, theorem-term dependency/provenance overlap, theorem-specific axiom reports, and pinned builds/checker replay. Full builds remain blocked by the measured execution environment.
+
+**Acceptance:** an evidence-backed comparison separating umbrella inventory, imported module source, actual theorem dependencies, proof provenance, and theorem-specific axiom evidence. Do not infer mathematical independence from source-level architecture or module counts.
 
 ### S9 — Reconstruct theorem A
 Recover the short-forms statement, all assumptions, and the arithmetic, automorphic, and analytic inputs.
