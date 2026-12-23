@@ -65,3 +65,6 @@ A successful build confirms that Lean accepts the development in the pinned envi
 
 
 - [Fixed-positive-mass spectral limit and heat-kernel representation](FIXED_MASS_SPECTRAL_LIMIT.md): weak convergence of the two empirical spectral measures and an all-mu-positive heat/log-determinant/resolvent limit derived from the pinned GFT all-order recurrence. Written-proof boundary and the still-open small-mass/RH bridge are explicit.
+
+
+- [Magnetic spectral-decimation compatibility audit](MAGNETIC_DECIMATION_COMPATIBILITY.md): exact orientation profile of the current Abelian control, a gauge-invariant non-Abelian obstruction, and exact finite symbolic fourth-trace comparisons. Includes a reproducible SymPy script.

@@ -180,3 +180,12 @@ The standard Sierpiński-gasket Laplacian scale is \((3/2)5^m\). The local gap p
 For the standard gasket, the spectral-zeta formula uses the polynomial \(R_{SG}(z)=z(5-4z)\); the Riemann zeta corresponds in Teplyaev's theorem to the distinct interval polynomial \(R_I(z)=2z(2-z)\). The standard gasket formula is not itself an RH bridge. See §8 of [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md).
 
 Next: formulate an admissible connection scaling on the resistance space and prove its discrete-to-continuum convergence before any further spectral-zeta calculation. Do not run CI or open a release until there is an actual source change; S14 remains open.
+
+
+## Latest mathematical continuation — 23 December 2026 (magnetic flux orientation)
+
+A source-level audit has been added at [MAGNETIC_DECIMATION_COMPATIBILITY.md](../proof_audit/MAGNETIC_DECIMATION_COMPATIBILITY.md). The commuting control is not the uniform-flux \((\alpha,\beta)\) magnetic gasket used by Chen–Guo: the edge phase is assigned after sorting vertex indices, so exactly \((3^{m-1}-1)/2\) upward-face fluxes are reversed. The non-commuting connection has a gauge-invariant based-loop commutator trace \(2(1-2\sin^4(\theta/2))\), excluding an Abelian gauge reduction for \(\theta\notin2\pi\mathbb Z\).
+
+An exact SymPy finite check confirms that changing to a separately defined face-oriented Abelian reference changes the scalar fourth trace by \(-16n_m\sin^2(\theta/2)\) for levels 1–5. The existing operator has not been modified.
+
+Next mathematical task: derive a Schur-complement recursion for the actual index-oriented pattern, keeping the face sign and axis labels. The uniform-flux published decimation formula is not directly applicable. S14 remains open; no RH claim or release is made.

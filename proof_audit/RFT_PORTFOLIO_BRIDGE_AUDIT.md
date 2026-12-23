@@ -124,3 +124,5 @@ A meaningful zeta connection would require additional mathematics: for example, 
 5. Compare the resulting unnormalized spectral zeta with the established gasket decimation formula, and seek an exact theorem-level identity with one fixed RH criterion only if a genuine arithmetic formula appears. Stop the route if it does not; shared spectral terminology is not evidence.
 
 This is a candidate research substrate, not a selected independent proof route. The formalization choice remains deferred until the external dependency audit and the criterion-by-criterion comparison are complete.
+
+**Additional model audit:** the exact compatibility check in [MAGNETIC_DECIMATION_COMPATIBILITY.md](MAGNETIC_DECIMATION_COMPATIBILITY.md) shows that the commuting control's upward flux signs are nonuniform because edge transports are assigned after sorting vertex indices. It also gives a gauge-invariant commutator certificate for the non-Abelian connection. Chen–Guo magnetic spectral decimation is therefore not a theorem about the current operator.

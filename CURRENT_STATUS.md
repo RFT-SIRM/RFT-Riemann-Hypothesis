@@ -193,3 +193,12 @@ for every fixed \(\theta\notin4\pi\mathbb Z\). Thus the present fixed-angle fami
 For a level-dependent angle \(\theta_m\), the local obstruction is asymptotic to \(5^m\operatorname{dist}(\theta_m,4\pi\mathbb Z)^2/24\). Keeping this bounded requires \(\operatorname{dist}(\theta_m,4\pi\mathbb Z)=O(5^{-m/2})\); this is necessary, not sufficient. The repository source does not define the connection curvature or any canonical angle scaling on the resistance space. Numerical scaling scenarios and the distinction between the SG dynamical zeta polynomial \(z(5-4z)\) and the interval polynomial \(2z(2-z)\) are recorded in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §8.
 
 The standard SG spectral zeta therefore cannot be relabelled as the Riemann zeta. The fixed-angle FT-4 candidate does not supply an RH bridge; S14 remains open. The next task is to define and prove a continuum gauge-field scaling, not to start a release.
+
+
+## 19. Magnetic spectral-decimation compatibility audit
+
+The current GFT operator uses the geometric ordering of each face but assigns its flux matrix to the edge after sorting vertex indices. These conventions differ on exactly \((3^{m-1}-1)/2\) upward faces at level \(m\), with every reversed face carrying the y-axis label. Thus the commuting control has a nonuniform upward magnetic flux profile for generic angles. It is not the uniform \((\alpha,\beta)\) model in Chen–Guo's Sierpiński magnetic spectral-decimation theorem; that theorem also uses a degree-normalized Laplacian, while GFT uses the combinatorial Laplacian.
+
+The non-commuting operator is genuinely non-Abelian: two based level-1 cycle holonomies have commutator trace \(2(1-2\sin^4(\theta/2))\), different from 2 for \(\theta\notin2\pi\mathbb Z\). The source convention is left unchanged. A separate exact finite symbolic check compares it with a separately defined face-oriented Abelian reference and finds the fourth-trace defect \(-16n_m\sin^2(\theta/2)\) for levels 1–5. Full derivation and reproduction script: [proof_audit/MAGNETIC_DECIMATION_COMPATIBILITY.md](proof_audit/MAGNETIC_DECIMATION_COMPATIBILITY.md).
+
+This is a model-compatibility result, not an RH bridge. The next candidate calculation is the Schur-complement recursion for the actual index-oriented flux pattern; no published uniform-flux formula is transferred without proof.
