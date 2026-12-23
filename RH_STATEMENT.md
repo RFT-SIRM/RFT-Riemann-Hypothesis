@@ -2,31 +2,27 @@
 
 ## 1. Zeta function and zeros
 
-For complex $s$ with real part greater than $1$, the Riemann zeta function is initially defined by the absolutely convergent Dirichlet series
+For complex s with real part greater than 1, the Riemann zeta function is initially defined by the absolutely convergent Dirichlet series
 
-$$
-\zeta(s)=\sum_{n=1}^{\infty} n^{-s}.
-$$
+<p align="center">
+  <strong>ζ(s) = 1 + 2⁻ˢ + 3⁻ˢ + 4⁻ˢ + ⋯</strong><br>
+  <span>Re(s) &gt; 1</span>
+</p>
 
-The function has a meromorphic continuation to the complex plane with a simple pole at $s=1$. Its trivial zeros occur at the negative even integers. A **nontrivial zero** is a zero in the open critical strip
+The function has a meromorphic continuation to the complex plane with a simple pole at s = 1. Its trivial zeros occur at the negative even integers. A **nontrivial zero** is a zero in the open critical strip
 
-$$
-0<\Re(s)<1.
-$$
+<p align="center"><strong>0 &lt; Re(s) &lt; 1</strong></p>
 
 ## 2. Riemann Hypothesis
 
 The target statement is
 
-$$
-\boxed{
-\forall \rho\in\mathbb C,\quad
-\bigl(\zeta(\rho)=0\ \land\ 0<\Re(\rho)<1\bigr)
-\Longrightarrow \Re(\rho)=\frac12.
-}
-$$
+<p align="center">
+  <strong>For every complex number ρ:</strong><br>
+  <strong>ζ(ρ) = 0 and 0 &lt; Re(ρ) &lt; 1&nbsp; ⟹ &nbsp;Re(ρ) = ½.</strong>
+</p>
 
-Equivalently, every nontrivial zero of the meromorphic continuation of $\zeta(s)$ lies on the critical line $\Re(s)=1/2$.
+Equivalently, every nontrivial zero of the meromorphic continuation of ζ(s) lies on the critical line Re(s) = ½.
 
 This document fixes the mathematical target. It is not a proof and makes no claim that this repository has established the statement.
 
@@ -51,13 +47,13 @@ The present project is named for RH. It audits the Dirichlet L-function results 
 
 ## 5. Notation
 
-- $\Re(s)$: real part of a complex number $s$.
-- $\Im(s)$: imaginary part of $s$.
-- $\zeta(s)$: meromorphic continuation of the Riemann zeta function.
-- $\rho$: a nontrivial zero of $\zeta(s)$.
-- $\Lambda(n)$: von Mangoldt function.
-- $\psi(x)=\sum_{n\le x}\Lambda(n)$: second Chebyshev function.
-- $\pi(x)$: prime-counting function.
-- $\operatorname{Li}(x)$: logarithmic integral, with the convention stated by the cited source.
+- **Re(s):** real part of a complex number s.
+- **Im(s):** imaginary part of s.
+- **ζ(s):** meromorphic continuation of the Riemann zeta function.
+- **ρ:** a nontrivial zero of ζ(s).
+- **Λ(n):** von Mangoldt function.
+- **ψ(x):** the sum of Λ(n) over positive integers n ≤ x (the second Chebyshev function).
+- **π(x):** prime-counting function.
+- **Li(x):** logarithmic integral, with the convention stated by the cited source.
 
 For every later document, a formula that depends on a convention must state that convention locally or point to a pinned definition.

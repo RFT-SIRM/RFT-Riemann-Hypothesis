@@ -19,11 +19,11 @@ The project does **not** claim to have proved RH. A computational pattern, spect
 ## The mathematical target
 
 For the meromorphic continuation of the Riemann zeta function, RH states that every nontrivial zero lies on the critical line:
-$$
-\zeta(\rho)=0,\quad 0<\Re(\rho)<1
-\quad\Longrightarrow\quad
-\Re(\rho)=\tfrac12.
-$$
+
+<p align="center">
+  <strong>ζ(ρ) = 0,&nbsp; 0 &lt; Re(ρ) &lt; 1</strong><br>
+  <strong>⟹ Re(ρ) = ½</strong>
+</p>
 
 The exact statement, conventions, and the separate scope of Dirichlet (L)-function results are recorded in [RH_STATEMENT.md](RH_STATEMENT.md).
 
