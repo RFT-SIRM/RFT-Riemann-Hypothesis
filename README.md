@@ -30,7 +30,7 @@ $$
 \boxed{\lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}\qquad(m\ge1).}
 $$
 
-The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md). The release-specific summary is in [Release notes 0.1.0](docs/RELEASE_NOTES_0.1.0.md).
+The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md). The release-specific summary is in [Release notes 0.1.1](docs/RELEASE_NOTES_0.1.1.md).
 
 This is a theorem about the infinitesimal coefficient on each finite graph in the specified family. The proof is written but not Lean-checked or independently peer-reviewed. It does **not** establish a continuum limit, an identity with the Riemann zeta function, or the Riemann Hypothesis.
 

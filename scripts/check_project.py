@@ -172,33 +172,44 @@ def validate_registry() -> list[str]:
     return errors
 
 
-def validate_math_delimiters() -> list[str]:
-    errors: list[str] = []
-    markdown_files = [
-        "README.md",
-        "docs/RELEASE_NOTES_0.1.0.md",
-        "docs/RELEASE_NOTES_0.1.1.md",
-        "ENGINE_AND_RESEARCH_PROVENANCE.md",
-        "RH_STATEMENT.md",
-        "criteria/LI_CRITERION.md",
-        "criteria/WEIL_CRITERION.md",
-        "criteria/NYMAN_BEURLING.md",
-        "criteria/ROBIN_LAGARIAS.md",
-        "criteria/PRIME_COUNTING.md",
-    ]
-    for relative in markdown_files:
-        path = ROOT / relative
-        if not path.is_file():
+def markdown_without_code(content: str) -> str:
+    """Remove fenced and inline code so only rendered Markdown is inspected."""
+    kept: list[str] = []
+    fence_char: str | None = None
+    fence_length = 0
+    backtick = chr(96)
+    for line in content.splitlines():
+        opening = re.match(r"^ {0,3}(" + re.escape(backtick) + r"{3,}|~{3,})", line)
+        if fence_char is None and opening:
+            fence_char = opening.group(1)[0]
+            fence_length = len(opening.group(1))
             continue
-        content = path.read_text(encoding="utf-8")
-        if r"\[" in content or r"\]" in content:
-            errors.append(f"{relative} must use GitHub display-math delimiters ($$...$$)")
-        if re.search(r"(?m)^[ \t]*\$(?!\$)[ \t]*$", content):
-            errors.append(f"{relative} uses a standalone single-dollar delimiter; use $...$")
-        if content.count("$") % 2:
-            errors.append(f"{relative} has an unmatched display-math delimiter")
-    return errors
+        if fence_char is not None:
+            marker = re.escape(fence_char)
+            if re.match(rf"^ {{0,3}}{marker}{{{fence_length},}}[ \t]*$", line):
+                fence_char = None
+                fence_length = 0
+            continue
+        kept.append(re.sub(r"(" + re.escape(backtick) + r"+).*?\1", "", line))
+    return "\n".join(kept)
 
+
+def validate_math_delimiters() -> list[str]:
+    """Require GitHub-native $...$ and $$...$$ syntax in every Markdown file."""
+    errors: list[str] = []
+    for path in ROOT.rglob("*.md"):
+        relative = path.relative_to(ROOT)
+        if any(part.startswith(".") for part in relative.parts):
+            continue
+        content = markdown_without_code(path.read_text(encoding="utf-8"))
+        for marker in (r"\(", r"\)", r"\[", r"\]"):
+            if marker in content:
+                errors.append(f"{relative} uses unsupported math delimiter {marker}; use $...$ or $$...$$")
+        if content.count("$") % 2:
+            errors.append(f"{relative} has an unmatched dollar math delimiter")
+        if re.search(r"(?m)^[ \t]*\$(?!\$)[ \t]*$", content):
+            errors.append(f"{relative} uses a standalone single-dollar delimiter")
+    return errors
 
 def validate_local_links() -> list[str]:
     errors: list[str] = []
