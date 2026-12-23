@@ -56,7 +56,7 @@ Neither proof line has been locally rebuilt in this repository. Their mathematic
 
 ## S8 dependency audit — current result
 
-The static comparison is in progress; read [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md) before continuing. The two proof architectures differ at source level. Their Lake manifests have nine common package names and none has an identical pinned revision. The Mathlib pins share an ancestor but have diverged histories.
+The static comparison is in progress; read [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md) before continuing. The limited scan of nine Sernau and eight OpenAI proof-spine modules found no explicit `sorry` or top-level `axiom` declarations, but is not a transitive or kernel axiom audit. The two proof architectures differ at source level. Their Lake manifests have nine common package names and none has an identical pinned revision. The Mathlib pins share an ancestor but have diverged histories.
 
 Do not describe the proofs as mathematically independent or as the same proof. The target transitive import closure, target-reachable third-party package roots, detailed Mathlib theorem overlap, and axiom/provenance reports remain to be established. The 59-entry OpenAI manifest is project-wide and is not a target dependency list.
 

@@ -45,6 +45,8 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 ### S8 — Compare the two formalization lines
 **IN PROGRESS — PRELIMINARY STATIC AUDIT:** theorem targets and proof architectures are compared; the manifests share nine package names but none of those packages has an identical pinned revision; the Mathlib snapshots share an ancestor but have diverged histories. See [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md).
 
+**Additional static check:** a textual scan of 9 Alpöge/Sernau and 8 OpenAI root/proof-spine modules found no explicit `sorry` or top-level `axiom` declarations. This does not inspect their full transitive closures and is not a Lean axiom report.
+
 **Still required:** complete transitive import closures, target-reachable external package roots, theorem-level Mathlib overlap, and theorem-specific axiom/provenance checks. Full builds are blocked by the measured execution environment.
 
 **Acceptance:** evidence-backed dependency comparison with conclusions limited to the verified closure.

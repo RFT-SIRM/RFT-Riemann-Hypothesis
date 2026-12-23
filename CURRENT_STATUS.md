@@ -98,6 +98,8 @@ The Alpöge/Sernau route uses short, enough, and integral forms, a covolume/heig
 
 This is not a proof-independence result. Complete transitive import closures and theorem-level shared-library dependencies have not been established; neither pinned proof has been locally rebuilt or given a theorem-specific axiom audit in this repository.
 
+A further limited text scan covered nine Alpöge/Sernau root/proof-spine modules and eight OpenAI root/proof-spine modules. No explicit \`sorry\` token or top-level \`axiom\` declaration was found in those files. This is not a transitive scan, a Lean \`#print axioms\` report, or an independent kernel check. Details and exact module list are in [proof_audit/DEPENDENCY_COMPARISON.md](proof_audit/DEPENDENCY_COMPARISON.md).
+
 
 ## 10. RFT-SIRM portfolio bridge audit
 

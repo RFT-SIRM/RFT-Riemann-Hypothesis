@@ -82,12 +82,25 @@ The two Mathlib pins share an ancestor but are different snapshots. GitHub's com
 
 This establishes shared formal-library ancestry and different pinned revisions. It does not establish identical imported declarations, nor mathematical independence.
 
+## Limited textual scan of the core proof files
+
+The following proof-spine files were read at the immutable pins and scanned for explicit \`sorry\` tokens and top-level \`axiom\` declarations:
+
+- **Alpöge/Sernau:** \`src/Main.lean\`, \`src/New/Main.lean\`, \`src/Statements.lean\`, \`src/New/Endgame/ShortAndEnough.lean\`, \`src/New/Endgame/LongForms.lean\`, \`src/New/Data/DataExist.lean\`, \`src/New/Endgame/OneSidedCriterion.lean\`, \`src/New/Endgame/PrimeError.lean\`, and \`src/Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean\`.
+- **OpenAI:** \`OAI.NumberTheory.ExtendedRiemannHypothesis.Main\`, \`Rational\`, \`Comparison.CriticalLine\`, \`Primes.Theorem\`, \`Primes.Digit.Exists\`, \`Activation.Theorem\`, \`Comparison.UnboundedGain\`, and \`LFunction.CriticalStrip\`.
+
+No explicit \`sorry\` token or top-level \`axiom\` declaration was found in these 17 inspected files.
+
+**Scope limitation:** this is a textual scan of selected root and proof-spine files only. It is not a complete transitive scan, does not inspect all imported Mathlib or OAI declarations, and does not replace Lean's theorem-specific \`#print axioms\` report or an independent kernel replay. No build was run.
+
+The inspected direct imports of these OpenAI modules are OAI modules and Mathlib modules. The Sernau compact root ultimately imports Mathlib via \`Statements.lean\` and uses local \`New\` / \`Lib\` modules. These observations are limited to the named modules, not the complete import closure.
+
 ## Evidence limits
 
 Established:
 - the pinned theorem targets and their overlap at Riemann zeta;
 - different top-level proof architectures;
-- exact root imports and a sample of intermediate imports;
+- exact root imports and a sample of intermediate imports; a limited textual scan of 17 core files found no explicit `sorry` or top-level `axiom` declarations;
 - nine common package names, zero identical revisions, and 50 additional OpenAI project-wide manifest entries;
 - a shared Mathlib ancestor and diverged pinned snapshots.
 
