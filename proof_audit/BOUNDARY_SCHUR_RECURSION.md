@@ -598,19 +598,21 @@ where \(\mathcal C(G,N)\) consists of \(N\)-tuples of connected spanning subgrap
 
 ### 19.1 Exact matching to the pinned SU(2) operator
 
-For a flux edge oriented from its smaller to its larger vertex index, the pinned GFT matrix stores
+For a flux edge with endpoints \(u<v\), the pinned GFT builder sets
 
-$$
+$
+H_m[u,v]=-U_e(\theta),\qquad
+H_m[v,u]=-U_e(\theta)^\dagger,\qquad
 U_e(\theta)=\exp(-i\theta\sigma_{a(e)}/2).
-$$
+$
 
-In the half-edge convention of Kassel--Lévy, take the skew-Hermitian infinitesimal 1-form
+Orient the DLSF edge as \(e:u\to v\) and take the skew-Hermitian infinitesimal 1-form
 
-$$
+$
 A_e=\frac{i}{2}\sigma_{a(e)},\qquad A_{e^{-1}}=-A_e,
-$$
+$
 
-and \(A_e=0\) on non-flux edges. Then \(U_e(\theta)=\exp(-\theta A_e)\), which reproduces both off-diagonal blocks of the GFT connection Laplacian. The non-commuting model uses \(a(e)=i\bmod3\) for face index \(i\); the commuting control uses \(a(e)=z\). This is a rank-two unitary local system, so the theorem applies with \(N=2\).
+with \(A_e=0\) on non-flux edges. In the paper's half-edge convention, the forward transport is \(\exp(\theta A_e)=U_e(\theta)^\dagger\), and the reverse transport is \(\exp(-\theta A_e)=U_e(\theta)\). Thus \(d_h^*d_h\) reproduces exactly both GFT off-diagonal blocks, without changing the pinned edge orientation convention. The non-commuting model uses \(a(e)=i\bmod3\) for face index \(i\); the commuting control uses \(a(e)=z\). This is a rank-two unitary local system, so the theorem applies with \(N=2\).
 
 Let \(B_m\) be an oriented incidence matrix of the unweighted graph, with one vertex row deleted, and let
 
@@ -631,7 +633,7 @@ The edge inner product is the unit-weight inner product in the paper, equivalent
 
 $$
 \det H_m(\theta)
-=\theta^4\,T_m^2\,\Gamma_m(A)+O_m(\theta^5),
+=\theta^4\,|V_m|^2\,T_m^2\,\Gamma_m(A)+O_m(\theta^5),
 $$
 
 where \(T_m\) is the ordinary spanning-tree count of the level-\(m\) graph. Therefore the spanning-tree factor cancels exactly between the two GFT connections:
@@ -645,6 +647,23 @@ $$
 \log\frac{\Gamma_m(A^{\rm NC})}{\Gamma_m(A^{\rm C})}.
 }
 $$
+
+The factor \(|V_m|^2\) is part of the theorem's finite-graph prefactor; it, like \(T_m^2\), cancels in the ratio of the two configurations.
+
+The successful pinned CI run on 23 December 2026 gives:
+
+| Level \(m\) | \(\log\Gamma_m^{NC}\) | \(\log\Gamma_m^{C}\) | \(\log(\Gamma_m^{NC}/\Gamma_m^{C})\) | Ratio divided by \(2|V_m|\) |
+|---:|---:|---:|---:|---:|
+| 1 | -2.19722457733622 | -2.77258872223978 | 0.575364144903562 | 0.0479470120752968 |
+| 2 | 0.177106794682890 | -0.214840497241674 | 0.391947291924564 | 0.0130649097308188 |
+| 3 | 2.38350052866009 | 2.03412591928388 | 0.349374609376209 | 0.00415922154019296 |
+| 4 | 4.57822737955285 | 4.24174546663578 | 0.336481912917069 | 0.00136781265413443 |
+| 5 | 6.77376199071265 | 6.44141153083484 | 0.332350459877810 | 0.000454030682893182 |
+| 6 | 8.97026838090831 | 8.63926691285483 | 0.331001468053481 | 0.000151142222855471 |
+
+For levels 1--3, the direct finite-\(\theta\) determinant ratios converge toward the cycle-space prediction as \(\theta\) is halved from \(0.02\) to \(0.005\); the worst observed absolute error is \(1.129\\times10^{-3}\) at level 1 and \(\theta=0.02\). The first two finite-level Gram eigenvalues are exactly equal up to numerical precision in both models, but no all-level symmetry proof has yet been supplied.
+
+The raw log-Gram ratio decreases toward approximately \(0.33\) across these six levels, while its per-spin-degree normalization decreases by approximately a factor of three per refinement. This is a finite-level numerical trend only: the data do not prove convergence of the raw sequence, identify its limiting constant, or justify exchanging the graph-level limit with the infinitesimal-angle limit.
 
 The projection formula is computationally preferable to enumerating the subgraphs \(\underline K\): it needs only a reduced graph Laplacian solve and a \(2\times2\) Gram determinant. The new source-pinned script [check_dlsf_infinitesimal.py](check_dlsf_infinitesimal.py) evaluates this ratio through level 6 and compares it against direct finite-angle determinants at levels 1--3.
 

@@ -312,3 +312,10 @@ Two small-angle phases give limiting-amplitude estimates separated by about \(10
 A general SU(2)-compatible theorem has now been matched exactly to the pinned graph. Kassel--Lévy's DLSF expansion reduces the leading \(\theta^4\) coefficient of each finite graph determinant to a cycle-space Gram determinant of the two columns of the infinitesimal connection. The spanning-tree factor is the same in both configurations and cancels in their determinant ratio. A new script computes this ratio through level 6 and checks its convergence against direct finite-\(\theta\) determinants through level 3.
 
 This isolates a concrete sequence \(\log(\Gamma_m^{NC}/\Gamma_m^C)/N_m\). Its refinement behaviour is the next task; the fixed-graph theorem does not justify interchanging \(m\to\infty\) and \(\theta\downarrow0\).
+
+
+## Latest continuation — DLSF finite-level sequence
+
+The corrected DLSF leading coefficient includes the common factor \(|V_m|^2T_m^2\), which cancels in the NC/control ratio. The green run 51431143712 gives raw log-Gram ratios from 0.5753641 (level 1) down to 0.3310015 (level 6); after division by \(2|V_m|\), the sequence falls from 0.0479470 to 0.000151142. Direct finite-angle determinants at levels 1--3 converge toward the Gram prediction as the angle is halved. This does not yet prove convergence of the level sequence.
+
+Next: determine whether the cycle-space Gram pair has an exact recursion under the three-copy graph construction. This is the cleanest route to prove the observed level dependence without relying on large dense matrices.
