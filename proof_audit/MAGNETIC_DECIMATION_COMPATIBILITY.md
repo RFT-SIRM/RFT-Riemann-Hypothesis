@@ -23,19 +23,19 @@ This is a legitimate, definite connection convention. It is not silently replace
 
 Put \(\phi=\theta/2\). In the \(z\)-eigenbasis, the commuting SU(2) operator splits into two conjugate scalar magnetic channels. In one channel, the edge transport in the increasing-index direction is
 
-\[
+$$
 u=e^{-i\phi}.
-\]
+$$
 
 For an ordered, counterclockwise upward face \(f_i=(a_i,b_i,c_i)\), its scalar holonomy is therefore
 
-\[
+$$
 \operatorname{Hol}(f_i)=
 \begin{cases}
 e^{-i\phi},&a_i<b_i,\\
 e^{+i\phi},&a_i>b_i.
 \end{cases}
-\]
+$$
 
 The sign is not an arbitrary choice of cycle orientation: the geometric face order is fixed by the graph builder, while the connection matrix is attached to the edge after sorting its vertex indices.
 
@@ -47,11 +47,11 @@ Let \(n_m\) be the number of upward faces with \(a_i>b_i\) at level \(m\). The G
 
 Every old reversed face is inherited in each of the three copies. Hence
 
-\[
+$$
 n_1=0,\qquad n_{m+1}=3n_m+1,
 \qquad
 \boxed{n_m=\frac{3^{m-1}-1}{2}}.
-\]
+$$
 
 The new reversed face at each stage has index \((3^m-1)/2\), which is \(1\pmod 3\). Since each copy block has length divisible by three, all reversed faces have index \(1\pmod 3\). Thus in the non-commuting model the orientation reversals occur only among the \(y\)-axis faces; the \(x\)- and \(z\)-axis upward faces retain the positive sign.
 
@@ -72,10 +72,10 @@ The reversed fraction tends to \(1/6\). For the commuting control and generic \(
 
 Chen and Guo define a magnetic Laplacian on the Sierpiński gasket by requiring **the same flux \(\alpha\) through every upward unit triangle and the same flux \(\beta\) through every downward unit triangle**. Their edge transports are unit complex numbers and their operator is the degree-normalized Laplacian
 
-\[
+$$
 (L_N^\omega f)(x)=\frac{1}{\deg(x)}
 \sum_{y\sim x}\bigl(f(x)-\omega_{xy}f(y)\bigr),
-\]
+$$
 
 self-adjoint in the weighted space \(L^2(V_N,\deg)\). Their spectral-decimation theorem uses the resulting uniform \((\alpha,\beta)\) data and a three-parameter map. See Chen–Guo, [arXiv:1909.05662](https://arxiv.org/abs/1909.05662), especially Definition 1.2, equations (1.4), (3.23)–(3.31), and Proposition 3.3; the paper's text is also available at [this full-text page](https://www.researchgate.net/publication/335788181_Spectral_decimation_of_the_magnetic_Laplacian_on_the_Sierpinski_gasket_Solving_the_Hofstadter-Sierpinski_butterfly).
 
@@ -90,20 +90,20 @@ The flux-matching issue is present before the normalization issue. It is therefo
 
 One can define a different scalar comparison connection by assigning the phase in the **oriented face direction**, rather than in the increasing-index direction. That makes every upward face holonomy \(e^{-i\phi}\). A finite enumeration through level 6 finds the downward unit triangles have the opposite holonomy \(e^{+i\phi}\), corresponding to the uniform pair
 
-\[
+$$
 \alpha=-\frac{\theta}{4\pi}\pmod1,\qquad
 \beta=+\frac{\theta}{4\pi}\pmod1
-\]
+$$
 
 under Chen–Guo's convention \(\operatorname{Hol}(\gamma)=e^{2\pi i\alpha}\). This is a **different connection**, not a gauge rewriting of the current one. Moreover, to use the published spectral-decimation formula one must still replace or separately analyze the combinatorial operator normalization.
 
 The distinction is visible in an exact finite calculation. For one scalar channel, let \(H_m^{\mathrm{index}}\) be the current commuting control and \(H_m^{\mathrm{face}}\) the separately defined face-oriented comparison. Exact symbolic matrix arithmetic gives, for \(m=1,\ldots,5\),
 
-\[
+$$
 \operatorname{Tr}\bigl((H_m^{\mathrm{index}})^4\bigr)
 -\operatorname{Tr}\bigl((H_m^{\mathrm{face}})^4\bigr)
 =-16n_m\sin^2(\theta/2).
-\]
+$$
 
 The values of \(n_m\) are \(0,1,4,13,40\). This is an **exact finite certificate for those five levels**, not an all-level theorem about the fourth trace. The reproducible calculation is [check_magnetic_flux_profile.py](check_magnetic_flux_profile.py).
 
@@ -111,27 +111,27 @@ The values of \(n_m\) are \(0,1,4,13,40\). This is an **exact finite certificate
 
 At level 1 the first three ordered faces are
 
-\[
+$$
 (0,1,2),\qquad(1,3,4),\qquad(2,4,5).
-\]
+$$
 
 Their flux edges carry \(U_x,U_y,U_z\), respectively. Based at vertex 0, the corresponding three fundamental cycle holonomies can be chosen to be exactly these matrices: the connecting paths for the second and third cycles use only identity edges. The first-level subgraph and these three assignments persist in the first copy at every higher level.
 
 Set
 
-\[
+$$
 U_x=cI-is\sigma_x,\qquad U_y=cI-is\sigma_y,
 \qquad c=\cos(\theta/2),\quad s=\sin(\theta/2).
-\]
+$$
 
 A direct Pauli-matrix calculation gives the exact gauge-invariant commutator trace
 
-\[
+$$
 \boxed{
 \operatorname{tr}(U_xU_yU_x^{-1}U_y^{-1})
 =2\bigl(1-2s^4\bigr).
 }
-\]
+$$
 
 For \(\theta\notin2\pi\mathbb Z\), this differs from \(2\), so these based holonomies do not commute. A vertex gauge transformation conjugates all loops based at vertex 0 by the same matrix; it cannot change the trace of their commutator. Consequently the current non-commuting connection is not gauge-equivalent to a connection whose holonomies all lie in one \(U(1)\) subgroup. The scalar Chen–Guo theorem cannot be applied to it by diagonalizing each face separately.
 
