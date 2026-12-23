@@ -299,3 +299,8 @@ A separate mpmath implementation at 50 decimal digits now evaluates nine points 
 ## 30. Extended 80-digit small-angle scan
 
 The mpmath calculation now uses \\(80\\) decimal digits, \\(45\\) determinant-series terms, and \\(16\\) self-similar scales for each of \\(\\theta_0=0.2,0.1\\). The smaller angles test convergence of the normalized amplitude and the subleading correction beyond the earlier 50-digit range. Numerical fitting does not itself prove an asymptotic coefficient.
+
+
+## 31. Two-term small-angle asymptotic diagnostic
+
+The high-precision scan now uses 90 decimal digits, 55 series terms, and 25 scales per phase. In addition to the local exponent, it tests the exact contraction \\(5^{-(2-d_s)/2}=3/5\\), implied by \\(d_s=\\log9/\\log5\\). Under the conjectural expansion \\(\\mathcal F(0,\\theta)=C\\theta^{d_s}+A\\theta^2+o(\\theta^2)\\), the script computes fixed-ratio Richardson and Aitken extrapolations for \\(C\\), plus the corresponding \\(A\\) estimates. These diagnostics do not establish the expansion.

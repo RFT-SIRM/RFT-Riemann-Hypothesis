@@ -548,3 +548,22 @@ No asymptotic theorem is claimed. A constant limiting ratio, a phase-dependent l
 ## 16. Extended 80-digit small-angle scan
 
 The high-precision calculation has been extended to 80 decimal digits, 45 determinant-series terms, and 16 scales in each of the two starting phases. This moves the smallest sampled angle below \(10^{-7}\). The analytic series-tail bound remains explicit at every scale. The extended run is intended to resolve the limiting coefficient and the decay rate of the normalized-amplitude correction; any fitted subleading exponent remains conjectural unless derived from the matrix renormalization recursion.
+
+
+## 17. Testing the first analytic correction
+
+For \(d_s=\log9/\log5\),
+
+$$
+5^{-(2-d_s)/2}=\frac35
+$$
+
+exactly. Thus the candidate two-term expansion
+
+$$
+\mathcal F(0,\theta)=C\theta^{d_s}+A\theta^2+o(\theta^2)
+$$
+
+predicts that the normalized amplitude \(R(\theta)=\mathcal F(0,\theta)/\theta^{d_s}\) has first correction \(A\theta^{2-d_s}\), contracting by exactly \(3/5\) under \(\theta\mapsto\theta/\sqrt5\).
+
+The high-precision script is extended to 90 digits, 55 determinant-series terms, and 25 scales in each phase. It now prints the local exponents, the observed ratio of consecutive increments, and two extrapolations of \(C\): a fixed-\(3/5\) Richardson estimate and an Aitken \(\Delta^2\) estimate. It also reports the corresponding estimate of \(A\). These are numerical diagnostics for the proposed two-term asymptotic, not a proof of it.

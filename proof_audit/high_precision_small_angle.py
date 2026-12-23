@@ -19,8 +19,8 @@ UPSTREAM = Path(os.environ.get("ET_PATH", ROOT / "external" / "Evgeny-Theorem"))
 sys.path.insert(0, str(UPSTREAM / "src"))
 from graph.sg_graph import sg_tree_graph_with_faces  # noqa: E402
 
-mp.mp.dps = 80
-TERMS = 45
+mp.mp.dps = 90
+TERMS = 55
 I = mp.j
 I2 = mp.eye(2)
 PAULI = (
@@ -219,7 +219,7 @@ def main():
     for start in (mp.mpf("0.2"), mp.mpf("0.1")):
         print(f"phase start={mp.nstr(start, 8)}")
         values = []
-        for j in range(16):
+        for j in range(25):
             theta = start / mp.sqrt(5) ** j
             nc, nc_tail = determinant_density(theta, False)
             control, control_tail = determinant_density(theta, True)
@@ -245,7 +245,28 @@ def main():
             local_exponents.append(
                 mp.log(curr[1] / prev[1]) / mp.log(1 / mp.sqrt(5))
             )
-        print("  local exponents:", " ".join(mp.nstr(x, 12) for x in local_exponents))
+        print("  local exponents:", " ".join(mp.nstr(x, 14) for x in local_exponents))
+
+        beta = 2 - ds
+        q_exact = mp.mpf(3) / 5
+        q_from_ds = 5 ** (-beta / 2)
+        assert abs(q_from_ds - q_exact) < mp.mpf("1e-70")
+        print(
+            f"  predicted correction contraction 5^(-(2-d_s)/2)="
+            f"{mp.nstr(q_from_ds, 24)}"
+        )
+        for index in range(len(values) - 5, len(values) - 2):
+            r0, r1, r2 = values[index][2], values[index + 1][2], values[index + 2][2]
+            c_richardson = (r1 - q_exact * r0) / (1 - q_exact)
+            a_richardson = (r0 - c_richardson) / (values[index][0] ** beta)
+            increment_ratio = (r2 - r1) / (r1 - r0)
+            c_aitken = r0 - (r1 - r0) ** 2 / (r2 - 2 * r1 + r0)
+            print(
+                f"  tail fit j={index}: C_R={mp.nstr(c_richardson, 24)}, "
+                f"A_R={mp.nstr(a_richardson, 24)}, "
+                f"q_obs={mp.nstr(increment_ratio, 18)}, "
+                f"C_Aitken={mp.nstr(c_aitken, 24)}"
+            )
 
     print("High-precision small-angle calculation passed.")
 

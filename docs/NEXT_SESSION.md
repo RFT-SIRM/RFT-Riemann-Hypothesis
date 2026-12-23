@@ -295,3 +295,8 @@ Next: read the high-precision output before deciding whether to pursue a \(\thet
 ## Latest continuation — extended small-angle precision
 
 The high-precision scan is extended to 80 digits, 45 terms, and 16 scales in each phase. The smallest angles are below \(10^{-7}\). Next: inspect the two scaled-amplitude sequences, estimate their common limit and first correction with an explicit fit residual, and then derive or disprove that correction from the linearization of the boundary recursion.
+
+
+## Latest continuation — two-term asymptotic test
+
+The high-precision scan is now 90 digits, 55 terms, and 25 scales per phase. It tests the candidate expansion \(\mathcal F(0,\theta)=C\theta^{d_s}+A\theta^2+o(\theta^2)\). The exact ratio \(5^{-(2-d_s)/2}=3/5\) is checked in the script, and the output includes observed increment ratios, Richardson/Aitken estimates of \(C\), and estimates of \(A\). These are numerical diagnostics to guide a later renormalization proof.
