@@ -58,6 +58,7 @@ class ResearchProjectTests(unittest.TestCase):
     def test_github_math_display_delimiters_are_balanced(self) -> None:
         markdown_files = [
             "README.md",
+            "docs/RELEASE_NOTES_0.1.0.md",
             "RH_STATEMENT.md",
             "criteria/LI_CRITERION.md",
             "criteria/WEIL_CRITERION.md",

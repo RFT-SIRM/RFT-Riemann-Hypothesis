@@ -176,6 +176,7 @@ def validate_math_delimiters() -> list[str]:
     errors: list[str] = []
     markdown_files = [
         "README.md",
+        "docs/RELEASE_NOTES_0.1.0.md",
         "RH_STATEMENT.md",
         "criteria/LI_CRITERION.md",
         "criteria/WEIL_CRITERION.md",
