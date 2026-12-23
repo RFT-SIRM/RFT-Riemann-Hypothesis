@@ -3,18 +3,18 @@
 ## Exact \(L^2\) statement
 
 For \(0<\theta\leq1\) and \(0<t\leq1\), define
-\[
+$$
 \rho_\theta(t)=\left\{\frac{\theta}{t}\right\},
-\]
+$$
 where \(\{u\}=u-\lfloor u\rfloor\) is the fractional part.
 
 Let \(\mathcal B\) be the complex linear space of finite combinations
-\[
+$$
 f(t)=\sum_{k=1}^{N}c_k\rho_{\theta_k}(t),
 \qquad
 c_k\in\mathbb C,\quad 0<\theta_k\leq1,\quad
 \sum_{k=1}^{N}c_k\theta_k=0.
-\]
+$$
 The ambient space is complex \(L^2((0,1),dt)\), with Lebesgue measure.
 
 The following statements are equivalent:

@@ -5,16 +5,16 @@ These are two distinct arithmetic equivalences. Their inequalities, quantifiers,
 ## Robin criterion
 
 Let
-\[
+$$
 \sigma(n)=\sum_{d\mid n}d
-\]
+$$
 be the sum-of-divisors function and let \(\gamma\) be Euler's constant.
 
 **Robin's criterion:** RH is equivalent to
-\[
+$$
 \sigma(n)<e^\gamma n\log\log n
 \qquad\text{for every integer }n\geq5041.
-\]
+$$
 The strict inequality and cutoff \(n>5040\) are part of the theorem.
 
 **Original source:** Guy Robin, “Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann,” *Journal de Mathématiques Pures et Appliquées* 63 (1984), fascicle 2, 187–213. A scan of the original paper is available [here](https://zakuski.utsa.edu/~jagy/Robin_1984.pdf). The previous journal attribution to *Journal de théorie des nombres de Bordeaux* was incorrect.
@@ -22,15 +22,15 @@ The strict inequality and cutoff \(n>5040\) are part of the theorem.
 ## Lagarias criterion
 
 Let
-\[
+$$
 H_n=\sum_{j=1}^{n}\frac1j.
-\]
+$$
 
 **Lagarias's criterion:** RH is equivalent to
-\[
+$$
 \sigma(n)\leq H_n+\exp(H_n)\log(H_n)
 \qquad\text{for every integer }n\geq1,
-\]
+$$
 with equality only for \(n=1\).
 
 The all-\(n\) quantifier and equality exception are part of the formulation. This is not Robin's inequality with only a changed constant; it is a separate equivalent statement.

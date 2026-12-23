@@ -3,42 +3,42 @@
 ## Definitions
 
 Let the von Mangoldt function be
-\[
+$$
 \Lambda(n)=
 \begin{cases}
 \log p,&n=p^k\text{ for a prime }p\text{ and integer }k\geq1,\\
 0,&\text{otherwise},
 \end{cases}
-\]
+$$
 and define, for real \(x\geq2\),
-\[
+$$
 \psi(x)=\sum_{n\leq x}\Lambda(n),
 \qquad
 \pi(x)=\#\{p\leq x:p\text{ prime}\}.
-\]
+$$
 Fix the logarithmic-integral normalization
-\[
+$$
 \operatorname{Li}_2(x)=\int_2^x\frac{dt}{\log t}.
-\]
+$$
 It differs by an additive constant from the principal-value convention \(\operatorname{li}(x)\); this does not affect the asymptotic error term below.
 
 ## Equivalent RH statements
 
 **von Koch's prime-counting form** is
-\[
+$$
 \boxed{
 \pi(x)=\operatorname{Li}_2(x)+O\!\left(\sqrt{x}\log x\right)
 \quad(x\to\infty).
 }
-\]
+$$
 
 An equivalent Chebyshev-function form is
-\[
+$$
 \boxed{
 \psi(x)=x+O\!\left(\sqrt{x}(\log x)^2\right)
 \quad(x\to\infty).
 }
-\]
+$$
 Both estimates are equivalent to RH. The equivalence uses the explicit formula and the standard relations between \(\pi(x)\), prime powers, and \(\psi(x)\); the two error expressions are not identical term by term.
 
 ## Sources
