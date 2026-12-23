@@ -31,9 +31,11 @@ PAULI = (
 
 
 def dagger(a: mp.matrix) -> mp.matrix:
-    return mp.matrix(
-        a.cols, a.rows, lambda i, j: mp.conj(a[j, i])
-    )
+    result = mp.matrix(a.cols, a.rows)
+    for i in range(a.cols):
+        for j in range(a.rows):
+            result[i, j] = mp.conj(a[j, i])
+    return result
 
 
 def rotation(axis: int, theta: mp.mpf) -> mp.matrix:
@@ -53,17 +55,19 @@ def vertex_dofs(vertices: list[int]) -> list[int]:
 
 
 def principal(matrix: mp.matrix, indices: list[int]) -> mp.matrix:
-    return mp.matrix(
-        len(indices), len(indices),
-        lambda i, j: matrix[indices[i], indices[j]]
-    )
+    result = mp.matrix(len(indices), len(indices))
+    for i, source_i in enumerate(indices):
+        for j, source_j in enumerate(indices):
+            result[i, j] = matrix[source_i, source_j]
+    return result
 
 
 def rectangular(matrix: mp.matrix, rows: list[int], cols: list[int]) -> mp.matrix:
-    return mp.matrix(
-        len(rows), len(cols),
-        lambda i, j: matrix[rows[i], cols[j]]
-    )
+    result = mp.matrix(len(rows), len(cols))
+    for i, source_i in enumerate(rows):
+        for j, source_j in enumerate(cols):
+            result[i, j] = matrix[source_i, source_j]
+    return result
 
 
 def schur_reduce(
@@ -141,11 +145,11 @@ def initial_state(theta: mp.mpf, commuting: bool):
 def embed_response(target: mp.matrix, response: mp.matrix, node_map: list[int]):
     for i, parent_i in enumerate(node_map):
         for j, parent_j in enumerate(node_map):
-            block = mp.matrix(
-                2, 2,
-                lambda a, b: response[2 * i + a, 2 * j + b]
-            )
-            add_block(target, parent_i, parent_j, block)
+            for a in range(2):
+                for b in range(2):
+                    target[2 * parent_i + a, 2 * parent_j + b] += (
+                        response[2 * i + a, 2 * j + b]
+                    )
 
 
 def glue_logdet(skeleton: mp.matrix) -> mp.mpf:
