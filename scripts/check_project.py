@@ -146,6 +146,7 @@ def validate_project() -> list[str]:
     errors.extend(validate_local_links())
     required_files = [
         "README.md",
+        "docs/NEXT_SESSION.md",
         "LICENSE",
         "NOTICE",
         "CITATION.cff",

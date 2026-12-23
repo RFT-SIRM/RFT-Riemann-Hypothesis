@@ -75,6 +75,8 @@ The exact contextual revisions inspected for this project are recorded in [refer
 
 ## Getting started
 
+Start each new work session with [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md), then:
+
 1. Read [CURRENT_STATUS.md](CURRENT_STATUS.md) and [CHARTER.md](CHARTER.md).
 2. Read the precise target in [RH_STATEMENT.md](RH_STATEMENT.md).
 3. Follow the pinned source and reproduction plan in [references/PINNED_SOURCES.md](references/PINNED_SOURCES.md) and [proof_audit/README.md](proof_audit/README.md).
