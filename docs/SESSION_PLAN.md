@@ -43,9 +43,11 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 **Acceptance:** reproducible build/check report. Measure this source's resources independently.
 
 ### S8 — Compare the two formalization lines
-Compare definitions, theorem statements, imports, intermediate lemmas, shared Mathlib content, and dependencies. Different repositories or toolchains alone do not establish independence.
+**IN PROGRESS — PRELIMINARY STATIC AUDIT:** theorem targets and proof architectures are compared; the manifests share nine package names but none of those packages has an identical pinned revision; the Mathlib snapshots share an ancestor but have diverged histories. See [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md).
 
-**Acceptance:** evidence-backed dependency comparison.
+**Still required:** complete transitive import closures, target-reachable external package roots, theorem-level Mathlib overlap, and theorem-specific axiom/provenance checks. Full builds are blocked by the measured execution environment.
+
+**Acceptance:** evidence-backed dependency comparison with conclusions limited to the verified closure.
 
 ### S9 — Reconstruct theorem A
 Recover the short-forms statement, all assumptions, and the arithmetic, automorphic, and analytic inputs.

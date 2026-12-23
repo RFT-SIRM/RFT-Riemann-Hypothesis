@@ -19,11 +19,11 @@ The target, charter, status snapshot, source pins, RFT-SIRM context, claim ledge
 | S5 | Alpöge/Sernau compact build | BLOCKED — runner below published requirements |
 | S6 | Alpöge/Sernau axiom and independent checker sequence | BLOCKED — depends on S5; Comparator needs more RAM |
 | S7 | OpenAI Math target build/check in its own environment | BLOCKED — Lean/Lake and dependency access unavailable |
-| S8 | Dependency comparison between both formalization lines | OPEN |
+| S8 | Dependency comparison between both formalization lines | IN PROGRESS — preliminary static audit |
 
 S3 is complete: the OpenAI target theorem, the prime-excess / finite-comparison proof spine, the Hecke and Artin extensions, the finite Euler-factor convention, and the pinned 59-package environment are mapped in proof_audit/OPENAI_ERH.md. This does not represent a local Lean build.
 
-S4 is complete as a readiness assessment. The available execution container is insufficient for the Alpöge/Sernau build and lacks the Lean/Lake installation and dependency access required to reproduce OpenAI Math. The measured environment and source-specific decisions are in docs/RESOURCE_AUDIT.md. These are execution-environment blockers, not repository or mathematical counterexamples.
+S4 is complete as a readiness assessment. The available execution container is insufficient for the Alpöge/Sernau build and lacks the Lean/Lake installation and dependency access required to reproduce OpenAI Math. The measured environment and source-specific decisions are in docs/RESOURCE_AUDIT.md. These are execution-environment blockers, not repository or mathematical counterexamples. S8 is now in progress as a source-level dependency comparison; preliminary findings and remaining checks are recorded in proof_audit/DEPENDENCY_COMPARISON.md.
 
 ## R2 — Classical reconstruction
 **OPEN**

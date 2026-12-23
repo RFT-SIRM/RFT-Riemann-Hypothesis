@@ -89,3 +89,11 @@ This measurement describes only the temporary execution container, not the user'
 **OpenAI Math:** NO-GO for a Lean build on this container because Lean/Lake and dependency access are unavailable and the machine is resource-limited. Its own exact resource requirement has not been established; the Alpöge/Sernau estimate must not be reused for it.
 
 No build was launched. S4 is complete as a readiness decision, not as a reproduction. Full measurements and limitations are in [docs/RESOURCE_AUDIT.md](docs/RESOURCE_AUDIT.md). The next plan remains sequential and acceptance-gated in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md).
+
+## 9. Preliminary dependency comparison
+
+S8 is in progress. The static audit compares the pinned theorem entry points and proof architectures, the nine package names shared by both Lake manifests, all nine differing package revisions, and the common ancestry / diverged history of the Mathlib pins. The OpenAI manifest's fifty additional entries are project-wide; they are not treated as dependencies of the RH theorem without import-closure evidence.
+
+The Alpöge/Sernau route uses short, enough, and integral forms, a covolume/height estimate, and a one-sided prime-error argument. The OpenAI route derives recurring Frobenius-weighted prime excess from an off-line Dedekind-zeta zero and contradicts it with arithmetic and geometric gain bounds. The comparison is documented in [proof_audit/DEPENDENCY_COMPARISON.md](proof_audit/DEPENDENCY_COMPARISON.md).
+
+This is not a proof-independence result. Complete transitive import closures and theorem-level shared-library dependencies have not been established; neither pinned proof has been locally rebuilt or given a theorem-specific axiom audit in this repository.

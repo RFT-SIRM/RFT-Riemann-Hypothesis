@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-Run 51375727334 completed with success for commit d85c70f859e58cb04334401a4e8c33ddbc045dc8. Both the workflow job and the registry/link validation and project test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
+Run 51376819994 completed with success for commit 6ae0f2a45fa1622f64a284f0576a1e5669af84f6. The registry/source-pin/document-link validation and project-test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
 
 ## External source pins
 
@@ -53,6 +53,14 @@ The Alpöge/Sernau A/B/C route and the OpenAI finite-comparison route are distin
 - OpenAI: off-line Dedekind-zeta zero → Frobenius prime excess → digit primes → arithmetic upper bound and geometric unbounded-gain construction for the same functionals → finite-comparison contradiction → Dedekind ERH → RH over Q. Hecke and Artin strip statements follow from the critical-line theorem through the class-field-theory and transport modules.
 
 Neither proof line has been locally rebuilt in this repository. Their mathematical dependency independence remains unassessed; S8 must compare the actual import and theorem dependency graphs.
+
+## S8 dependency audit — current result
+
+The static comparison is in progress; read [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md) before continuing. The two proof architectures differ at source level. Their Lake manifests have nine common package names and none has an identical pinned revision. The Mathlib pins share an ancestor but have diverged histories.
+
+Do not describe the proofs as mathematically independent or as the same proof. The target transitive import closure, target-reachable third-party package roots, detailed Mathlib theorem overlap, and axiom/provenance reports remain to be established. The 59-entry OpenAI manifest is project-wide and is not a target dependency list.
+
+Finish S8 using the exact immutable source pins. Do not repeat the completed manifest comparison or rerun successful project-integrity CI without a new commit. Record incomplete import paths explicitly.
 
 ## Next engineering gate
 
