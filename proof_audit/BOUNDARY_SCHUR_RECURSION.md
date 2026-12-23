@@ -481,3 +481,25 @@ $$
 Therefore the density is not an even function under \(\theta\mapsto4\pi-\theta\). For each fixed \(\theta\) with \(\sin(\theta/2)\ne0\), the leading coefficient proves a nonzero reflected difference for all sufficiently large \(\mu\); its sign is the sign of \(\sin(\theta/2)\). This is an analytic consequence of the exact seventh moment, not an inference from the finite angle grid.
 
 The exact asymmetry is consistent with the source construction: the copy-order reversal always acts on the \(y\)-axis flux edge, while the \(x\)- and \(z\)-axis edges retain their original orientation. The continuum determinant density inherits that oriented axis-label structure.
+
+
+## 13. Small-angle massless diagnostic
+
+The same fixed-size series is evaluated at \(\mu=0\) for
+
+$$
+\theta\in\{0.2,\ 0.1,\ 0.05,\ 0.02,\ 0.01\}.
+$$
+
+These points approach the gap-closing angle \(\theta=0\) from the right. The local lower bound behaves as
+
+$$
+\lambda_{\mathrm{face}}(\theta)
+=2-2\cos(\theta/6)
+=\frac{\theta^2}{36}+O(\theta^4),
+\qquad \theta\downarrow0,
+$$
+
+so the determinant-series tail constant grows like \(2|\log\theta|\), but remains finite at every sampled nonzero angle. The script prints the non-commuting-minus-control density and the explicit 30-term analytic tail bound at each point.
+
+This scan is intended to distinguish two possible behaviours: \(\mathcal F(0,\theta)\to0\) or convergence to a nonzero boundary value as \(\theta\downarrow0\). It does not interchange the limits \(m\to\infty\) and \(\theta\downarrow0\) without proof. At \(\theta=0\) itself both finite operators have zero modes and the separate massless determinants are not defined.

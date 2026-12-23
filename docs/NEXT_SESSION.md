@@ -264,3 +264,10 @@ $$
 with \(|R_9|\leq\frac49(8/\mu)^9/(1-8/\mu)\) for \(\mu>8\). This proves non-evenness and the eventual sign of the reflected difference at each fixed nonexceptional angle. See §12 of the boundary Schur note.
 
 Next: investigate whether the positive massless values can be proved globally, perhaps by a determinant comparison or an operator inequality. Do not promote the finite grid to a theorem. No RH bridge or release claim is made.
+
+
+## Latest mathematical continuation — 23 December 2026 (small-angle massless limit)
+
+The massless fixed-size series is now sampled for \(\theta=0.2,0.1,0.05,0.02,0.01\). Since \(\lambda_{\rm face}(\theta)=\theta^2/36+O(\theta^4)\), the analytic tail constant grows only logarithmically as \(\theta\downarrow0\), but the limit at the exactly trivial connection is singular because of zero modes. The purpose is to determine numerically whether the limiting density difference tends to zero or to a nonzero boundary value; no exchange of limits is assumed.
+
+Next: inspect the small-angle trend, then use the finite-graph infinitesimal-connection expansion if the boundary value appears nonzero. Keep every limiting argument explicit.

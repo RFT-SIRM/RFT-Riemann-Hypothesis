@@ -516,9 +516,26 @@ def main() -> int:
         f"min={min_nonzero:.15g}, max={max_value:.15g}"
     )
 
+    print("Small-angle massless diagnostic:")
+    small_angle_values = []
+    for theta in (0.2, 0.1, 0.05, 0.02, 0.01):
+        nc, nc_tail = limiting_logdet_density(
+            theta, 0.0, False, args.series_terms
+        )
+        control, control_tail = limiting_logdet_density(
+            theta, 0.0, True, args.series_terms
+        )
+        difference = nc - control
+        tail = nc_tail + control_tail
+        small_angle_values.append((theta, difference, tail))
+        print(
+            f"  theta={theta:.8g}: F0={difference:.15g}, "
+            f"series tail<={tail:.3e}"
+        )
+
     print(
         "Boundary-response, Dirichlet-determinant, normalized logdet-density, "
-        f"and 4*pi angle sweep checked through level {args.max_level}."
+        f"4*pi angle sweep, and small-angle diagnostic checked through level {args.max_level}."
     )
     return 0
 

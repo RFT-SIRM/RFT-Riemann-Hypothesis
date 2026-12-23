@@ -274,3 +274,8 @@ $$
 $$
 
 with \\(|R_9|\\leq\\frac49(8/\\mu)^9/(1-8/\\mu)\\) for \\(\\mu>8\\). Thus the reflected asymmetry is rigorously nonzero for all sufficiently large masses whenever \\(\\sin(\\theta/2)\\ne0\\). It comes from the exact odd-in-\\(s\\) term in \\(I_7\\). This is not an RH criterion or a positivity theorem.
+
+
+## 26. Small-angle massless diagnostic
+
+The fixed-size determinant series is additionally evaluated at \\(\\mu=0\\) for \\(\\theta=0.2,0.1,0.05,0.02,0.01\\), approaching the gap-closing trivial connection at zero from the right. The exact local gap behaves as \\(\\theta^2/36+O(\\theta^4)\\); the analytic tail constant therefore grows logarithmically as the angle shrinks. These data are exploratory and do not justify interchanging the infinite-level and zero-angle limits. The script reports its analytic series tail at each sample.
