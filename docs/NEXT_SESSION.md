@@ -157,3 +157,17 @@ The RFT-SIRM portfolio bridge audit now has a new derivation: [FIXED_MASS_SPECTR
 Proof boundary: the all-order recurrence is a written argument in GFT, not yet a complete Lean theorem. The GFT CI run 50989296803 passed its exact finite-certificate and numerical-audit steps at the pinned commit. The relevant Python graph/operator source blobs were checked identical across the Lake and Python-workflow upstream revisions.
 
 Next mathematical target: obtain quantitative large-t bounds for G_theta(t), equivalently low-energy control of the limiting signed spectral measure near zero; only then investigate mu down to zero. Keep S14 open until an exact theorem-level map to one fixed RH criterion is proved. Do not start a release or claim an RH bridge from this result.
+
+
+## Latest mathematical continuation — 23 December 2026 (local spectral gap)
+
+The unscaled fixed-angle small-mass problem is now closed at written-proof level. The elementary faces partition the graph edges: every edge lies in a face, and 3|F_m|=|E_m|. Each decorated face has a 6-by-6 local connection-Laplacian matrix whose exact minimum eigenvalue is
+
+$$
+\lambda_{\mathrm{face}}(\theta)=
+2-2\cos\left(\frac{\arccos(\cos(\theta/2))}{3}\right).
+$$
+
+This is positive for theta outside 4πZ and independent of the Pauli axis. Summing face energies gives the same level-independent lower bound for both the non-commuting operator and its commuting control. At theta in 2πZ the two global operators coincide exactly. Consequently the normalized log-determinant difference has a finite mu-down-to-zero limit for every angle; the unshifted limiting zeta difference is entire (or zero). The proof and source boundaries are in [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §7.
+
+Next mathematical target: inspect a separately defined, level-rescaled operator and its normalization. Do not infer a Riemann-zeta connection from the unscaled entire transform. The all-order recurrence still lacks a complete Lean formalization; S14 remains open until a genuine map to an exact RH criterion is proved.

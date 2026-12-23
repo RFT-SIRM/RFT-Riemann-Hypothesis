@@ -268,8 +268,167 @@ $$
 F(\mu,\theta)=-\frac{\partial}{\partial z}Z_\theta(0;\mu).
 $$
 
-Thus the fixed-positive-mass limit does not itself produce the meromorphic Riemann zeta function or its pole. The small-mass problem is now sharply localized: it requires large-t asymptotics of G_theta(t), equivalently precise control of eta_theta near spectral value zero. Neither the existence of a finite limit as mu decreases to zero nor a canonical renormalization has been proved here.
+Thus the fixed-positive-mass limit does not itself produce the meromorphic Riemann zeta function or its pole. Section 7 proves a uniform local-face spectral gap for every fixed angle outside 4πℤ; at angles in 2πℤ the two operator families coincide exactly. Consequently the μ↓0 limit of their normalized log-determinant difference exists for every angle. The unshifted limiting spectral-zeta difference is entire, so the current bounded, unscaled operator family does not directly reproduce the pole of ζ(s).
 
 Known spectral-zeta formulae for the standard Sierpiński gasket do not supply the missing arithmetic bridge. Teplyaev's formula uses dynamical zeta functions associated with R(z)=z(5-4z); the Riemann zeta function appears separately in the interval-Laplacian case: https://arxiv.org/abs/math/0505546. Magnetic spectral-decimation results for U(1) connections likewise do not automatically apply to the non-commuting SU(2) connection used here; one example is https://arxiv.org/abs/1909.05662.
 
-**Conclusion:** the weak-limit step and the all-positive-mass heat/log-determinant representation are established at written-proof level from the pinned GFT recurrence. The full all-order recurrence is not yet Lean-checked. The large-t / mu-down-to-zero asymptotic and every theorem-level map to Li, Weil, Nyman–Beurling, Robin, Lagarias, or a prime-counting criterion remain open. S14 remains open; no RFT-SIRM result about RH is claimed.
+**Conclusion:** weak convergence, the all-positive-mass heat/log-determinant representation, and the μ↓0 extension are established at written-proof level from the pinned GFT recurrence and the local-face gap. The full all-order recurrence is not yet Lean-checked. The unshifted spectral-zeta difference is entire for this operator family. Any rescaled/renormalized spectral limit and every theorem-level map to Li, Weil, Nyman–Beurling, Robin, Lagarias, or a prime-counting criterion remain open. S14 remains open; no RFT-SIRM result about RH is claimed.
+
+
+## 7. Uniform spectral gap from the elementary-face decomposition
+
+This section closes the fixed-angle small-mass question for the unscaled operator pair.
+
+### 7.1 The elementary faces partition the graph edges
+
+At level m the pinned graph has
+
+$$
+|E_m|=3^{m+1},\qquad |F_m|=3^m.
+$$
+
+Every graph edge belongs to at least one elementary face: this is the inductive edge/face construction proved in [General-Field-Theory LOW_ORDER_DEFECTS.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/LOW_ORDER_DEFECTS.md), §5, Step 2. Each face has exactly three edge incidences, so the total number of face-edge incidences is
+
+$$
+3|F_m|=3^{m+1}=|E_m|.
+$$
+
+Since every edge occurs at least once and the total incidence count equals the number of edges, every edge occurs in exactly one elementary face. Thus the elementary faces partition E_m. Every vertex belongs to at least one face, since the base-level vertices do and every higher level is built as the union of three images of the previous vertex and face sets.
+
+The pinned operator assigns exactly one flux matrix to the first edge of each face; the other two edge matrices are the identity. The assigned matrix is
+
+$$
+U_a(\theta)=\cos(\theta/2)I
+-i\sin(\theta/2)\sigma_a,
+\qquad a\in\{x,y,z\}.
+$$
+
+This phase convention is checked independently in both the Python source and the Lean definition of su2Rotation. The commuting control uses a=z on every face; the non-commuting model uses the cyclic axes x,y,z. The lower bound below depends only on the eigenvalues of U_a, not on a.
+
+### 7.2 Exact spectrum of one decorated triangle
+
+For spinors \(\psi_a,\psi_b,\psi_c\in\mathbb C^2\), the contribution of one face to the quadratic form is
+
+$$
+E_T(\psi)=
+\|\psi_a-U\psi_b\|^2
++\|\psi_b-\psi_c\|^2
++\|\psi_c-\psi_a\|^2.
+$$
+
+A constant unitary change of spin basis diagonalizes U, because U is normal. Its two eigenvalues are \(e^{i\phi}\) and \(e^{-i\phi}\), where \(\phi=\theta/2\). The 6-by-6 local face matrix therefore splits into two scalar 3-by-3 Hermitian matrices, one for z=e^{i\phi} and one for z^{-1}:
+
+$$
+L_z=
+\begin{pmatrix}
+2&-z&-1\\
+-z^{-1}&2&-1\\
+-1&-1&2
+\end{pmatrix}.
+$$
+
+Its characteristic polynomial is
+
+$$
+\det(\lambda I-L_z)
+=\lambda^3-6\lambda^2+9\lambda+z+z^{-1}-2
+=\lambda^3-6\lambda^2+9\lambda+2\cos\phi-2.
+$$
+
+Putting \(\lambda=2-2\cos\alpha\) gives the identity
+
+$$
+\lambda^3-6\lambda^2+9\lambda+2\cos\phi-2
+=2(\cos\phi-\cos 3\alpha).
+$$
+
+Hence its three eigenvalues are exactly
+
+$$
+\lambda_k(\phi)=
+2-2\cos\left(\frac{\phi+2\pi k}{3}\right),
+\qquad k=0,1,2.
+$$
+
+The inverse-phase channel has the same spectrum. Let
+
+$$
+\delta(\theta)=\arccos(\cos(\theta/2))\in[0,\pi].
+$$
+
+Among the three cube-root phases, the one closest to zero modulo 2π has absolute value δ(θ)/3. Therefore the smallest eigenvalue of the full local 6-by-6 face matrix is
+
+$$
+\boxed{
+\lambda_{\mathrm{face}}(\theta)
+=2-2\cos\left(\frac{\delta(\theta)}{3}\right).
+}
+$$
+
+It is strictly positive exactly when \(\theta\notin4\pi\mathbb Z\). It is independent of which Pauli axis labels the face flux. As checks, the exact formula gives approximately 0.0135956795851 at θ=0.7, 0.0681483474219 at θ=π/2, 0.2679491924311 at θ=π, and 1 at θ=2π. Direct diagonalization of the 6-by-6 local matrix for all three Pauli axes agrees with these values.
+
+### 7.3 The level-independent global gap
+
+Because the elementary faces partition the graph edges, the global quadratic form is exactly the sum of their local contributions:
+
+$$
+\langle\psi,H_m(\theta)\psi\rangle
+=\sum_{T\in F_m}E_T(\psi|_T).
+$$
+
+The same decomposition holds for the commuting control. Applying the local bound to every face gives
+
+$$
+\begin{aligned}
+\langle\psi,H_m(\theta)\psi\rangle
+&\geq \lambda_{\mathrm{face}}(\theta)
+\sum_{T\in F_m}\sum_{v\in T}\|\psi_v\|^2\\
+&\geq \lambda_{\mathrm{face}}(\theta)\|\psi\|^2,
+\end{aligned}
+$$
+
+because every vertex belongs to at least one face. Thus, for every m≥1 and every θ outside 4πℤ,
+
+$$
+\boxed{
+H_m(\theta)\geq\lambda_{\mathrm{face}}(\theta)I,
+\qquad
+H_m^c(\theta)\geq\lambda_{\mathrm{face}}(\theta)I.
+}
+$$
+
+The lower bound is independent of refinement level. It also applies to the weak-limit measures ν_θ and ν_θ^c, so both are supported on [λ_face(θ),8].
+
+At θ in 2πℤ, every face rotation is either +I or −I, independently of the Pauli axis. Therefore the non-commuting operator and its commuting control are exactly equal at those angles, and η_m=η_θ=0. This handles the exceptional angles θ∈4πℤ, where the local gap vanishes, as well as odd multiples of 2π, where the gap is positive but the defect is still identically zero.
+
+### 7.4 The massless limit and the unshifted spectral-zeta transform
+
+For θ outside 4πℤ, the uniform gap gives
+
+$$
+|G_m(t)|\leq 2e^{-\lambda_{\mathrm{face}}(\theta)t},
+\qquad
+|G_\theta(t)|\leq 2e^{-\lambda_{\mathrm{face}}(\theta)t}.
+$$
+
+Together with the already proved \(O(t^4)\) bound at t=0, this makes \(G_\theta(t)/t\) integrable on (0,∞). Dominated convergence in μ therefore yields
+
+$$
+\boxed{
+F(0,\theta):=\lim_{\mu\downarrow0}F(\mu,\theta)
+=\int_{\lambda_{\mathrm{face}}(\theta)}^8
+\log x\,d\eta_\theta(x)
+=-\int_0^\infty G_\theta(t)\,\frac{dt}{t}.
+}
+$$
+
+For θ∈2πℤ the same limit is zero because F(μ,θ)=0 for every μ>0. Thus the normalized log-determinant difference has a finite massless limit for every real θ. For θ outside 4πℤ the individual limiting log-determinants are also finite; at θ∈4πℤ the two determinants may separately have zero modes, but their μ-regularized difference is identically zero.
+
+For θ outside 4πℤ the unshifted limiting spectral-zeta difference
+
+$$
+Z_\theta(z)=\int x^{-z}\,d\eta_\theta(x)
+$$
+
+is entire in z, since its measure is supported in the compact interval [λ_face(θ),8]. For θ∈2πℤ it is identically zero. Consequently this particular unscaled limiting spectral-zeta difference has no Riemann-zeta-type pole. This rules out a direct identification of this transform with ζ(s), but does not rule out a different rescaled operator, renormalization, or an independent arithmetic bridge.
+
