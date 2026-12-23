@@ -56,3 +56,25 @@ No proof claim may depend on an unpinned main or master branch. A future source 
 - a comparison against the old source;
 - a fresh reproduction report;
 - a claim-ledger update.
+
+
+## 6. OpenAI extended Dedekind-zeta formalization
+
+| Field | Pinned value |
+|---|---|
+| Repository | https://github.com/openai/math |
+| Commit | 0a7d702ba75db81ba09de7600adeefcd637588c1 |
+| Commit message | Merge PR #8: Add December 12 mathematics manuscripts and Lean formalizations |
+| Lean project | lean/ |
+| Lean toolchain | leanprover/lean4:v4.34.1 |
+| Mathlib repository | https://github.com/leanprover-community/mathlib4 |
+| Mathlib commit | d13f23b723b8a846827a245b89c10fc7d3f11612 |
+| Scope document | lean/docs/384.md |
+| Manuscript | preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf |
+| License | Apache-2.0 (verified from the pinned upstream LICENSE) |
+| Independent check record | https://mrubinst.github.io/openai-erh-lean-check/ |
+| Local reproduction status | NOT RUN |
+
+The pinned scope document includes RH, GRH for primitive Dirichlet characters, ERH for Dedekind zeta functions of number fields, and related Hecke and Artin L-function results. Exact theorem types and exceptional Euler-factor assumptions must be read directly from the pinned source. This project references the source read-only and copies no proof implementation.
+
+Keep this Lean project separate from the Alpöge/Sernau artifact: the Lean and Mathlib revisions differ. Do not merge their Lake manifests or run both full builds concurrently.

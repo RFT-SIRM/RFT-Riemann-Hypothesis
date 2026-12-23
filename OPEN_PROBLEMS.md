@@ -8,6 +8,18 @@ Build the compact project at the exact source revision, toolchain, and Mathlib m
 
 **Acceptance:** a clean, reproducible report tied to the exact pinned SHA. A build at an unpinned later revision does not satisfy this item.
 
+## RH-AUDIT-03 — Reproduce the OpenAI extended formalization
+
+Reproduce the OpenAI Math snapshot at commit `0a7d702ba75db81ba09de7600adeefcd637588c1` in its separate Lean v4.34.1 / Mathlib environment. Record the exact Dedekind-zeta, Dirichlet, Hecke, and Artin declarations and their dependencies.
+
+**Acceptance:** clean reproduction and a report of the exact theorem statements, assumptions, checker status, resource use, and all failures.
+
+## RH-AUDIT-04 — Compare the two external proof lines
+
+Compare the Alpöge/Sernau and OpenAI developments at the level of definitions, imported theorems, intermediate statements, and proof dependency graphs.
+
+**Acceptance:** an evidence-backed classification of shared components and genuinely distinct proof inputs. Different repositories and toolchain versions alone are not evidence of independent proofs.
+
 ## RH-AUDIT-02 — Map the five theorem statements
 
 Record the exact declaration types, their imported definitions, the modulus and character quantifiers, exceptional poles, and the relationship between the zeta-only and Dirichlet L-function statements.

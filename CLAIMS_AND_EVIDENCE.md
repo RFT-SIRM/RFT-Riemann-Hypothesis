@@ -25,6 +25,7 @@ The machine-readable registry is data/claims.json. This document explains the ev
 | RH-DEF-001 | The target RH statement is fixed in RH_STATEMENT.md. | ESTABLISHED_DEFINITION | Definition and conventions only. |
 | EXT-LEAN-001 | A formal Lean proof of RH was published and checked by the Lean/Mathlib communities. | EXTERNAL_FORMALIZATION | External Alpöge artifact; not an RFT-SIRM result. |
 | EXT-LEAN-002 | A shorter Lean artifact states five RH/GRH theorems at the pinned revision. | EXTERNAL_FORMALIZATION | lsernau/grh-lean at the immutable commit recorded in references/PINNED_SOURCES.md. |
+| EXT-LEAN-003 | A pinned OpenAI Math Lean development formalizes extended RH statements for Dedekind zeta functions and related L-functions. | EXTERNAL_FORMALIZATION | openai/math at the December 12 snapshot, with a separate Lean 4.34.1 / Mathlib environment. |
 | EXT-HUMAN-001 | A full human-readable reconstruction of all central proof obligations is complete. | OPEN | The public exposition remains a work in progress. |
 | RFT-RH-001 | The RFT-SIRM portfolio currently supplies a proved bridge to the nontrivial zeros of zeta. | NOT_ESTABLISHED | No such bridge is claimed in this repository. |
 | RFT-RH-002 | An independent RFT-SIRM proof of RH has been established. | NOT_ESTABLISHED | No proof is claimed. |

@@ -42,7 +42,7 @@ If the repository has advanced since this snapshot, use the live HEAD and latest
 - No numerical RH experiment has been claimed.
 - No GitHub Release, DOI, or Zenodo record has been created.
 
-## External proof source
+## External proof source A: Alpöge/Sernau
 
 The read-only external source is:
 
@@ -53,6 +53,22 @@ The read-only external source is:
 - Mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
 
 Do not copy or modify the upstream proof tree. Its README reports approximately 24 GB RAM for the compact build and approximately 64 GB for Comparator. Do not dispatch the full build to an ordinary GitHub-hosted runner. R1 requires a suitably provisioned environment and a report containing exact commands, logs, resource use, theorem statements, and axiom audit.
+
+## Second pinned external proof source
+
+The OpenAI Math extended formalization is also tracked, separately from Alpöge/Sernau:
+
+- Repository: openai/math
+- Commit: 0a7d702ba75db81ba09de7600adeefcd637588c1
+- Lean project: lean/
+- Lean: leanprover/lean4:v4.34.1
+- Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+- Scope: lean/docs/384.md
+- Independent checker record: https://mrubinst.github.io/openai-erh-lean-check/
+- Upstream license: Apache-2.0
+- Local reproduction status: NOT RUN
+
+Keep this workspace separate from the Alpöge/Sernau project. Compare declarations and dependency graphs before claiming the proof lines are mathematically independent. The detailed audit map is proof_audit/OPENAI_ERH.md.
 
 ## RFT-SIRM portfolio context
 

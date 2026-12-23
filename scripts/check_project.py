@@ -94,6 +94,36 @@ def validate_registry() -> list[str]:
         if not SHA_RE.fullmatch(str(external.get(field, ""))):
             errors.append(f"external_proof.{field} must be a full 40-character commit SHA")
 
+    additional = pins.get("additional_external_proofs", [])
+    if not isinstance(additional, list) or not additional:
+        errors.append("additional_external_proofs must contain the separately pinned OpenAI artifact")
+        additional = []
+    for index, item in enumerate(additional):
+        label = f"additional_external_proofs[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{label} must be an object")
+            continue
+        for field in ("repository", "subdirectory", "lean_toolchain", "mathlib_repository", "handling"):
+            if not item.get(field):
+                errors.append(f"{label}.{field} is required")
+        for field in ("commit", "mathlib_commit"):
+            if not SHA_RE.fullmatch(str(item.get(field, ""))):
+                errors.append(f"{label}.{field} must be a full 40-character commit SHA")
+        if item.get("handling") != "READ_ONLY_EXTERNAL_SOURCE":
+            errors.append(f"{label} must remain a read-only external source")
+        if item.get("local_reproduction_status") != "NOT_RUN":
+            errors.append(f"{label} local reproduction status must remain NOT_RUN until reported")
+    if additional:
+        openai = additional[0]
+        if openai.get("repository") != "openai/math":
+            errors.append("the second external proof pin must identify openai/math")
+        if openai.get("commit") != "0a7d702ba75db81ba09de7600adeefcd637588c1":
+            errors.append("the OpenAI proof source commit differs from the audited immutable pin")
+        if openai.get("lean_toolchain") != "leanprover/lean4:v4.34.1":
+            errors.append("the OpenAI proof source must retain Lean v4.34.1")
+        if openai.get("mathlib_commit") != "d13f23b723b8a846827a245b89c10fc7d3f11612":
+            errors.append("the OpenAI proof source must retain its pinned Mathlib commit")
+
     programme = pins.get("programme_context")
     if not isinstance(programme, list) or len(programme) < 5:
         errors.append("programme_context must contain at least five pinned RFT-SIRM repositories")
@@ -160,6 +190,7 @@ def validate_project() -> list[str]:
         "references/PINNED_SOURCES.md",
         "references/PROGRAMME_SOURCE_PINS.md",
         "proof_audit/FIVE_THEOREMS.md",
+        "proof_audit/OPENAI_ERH.md",
         "criteria/README.md",
     ]
     for relative in required_files:

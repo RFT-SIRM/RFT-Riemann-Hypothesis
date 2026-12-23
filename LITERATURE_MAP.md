@@ -16,6 +16,14 @@ This is a research map, not an exhaustive bibliography. Primary sources and immu
 4. Reproduce the build and axiom audit.
 5. Compare the output with the independent verification records.
 
+## B2. Extended RH formalization
+
+1. Inspect the December 12, 2026 OpenAI Math snapshot pinned in references/PINNED_SOURCES.md.
+2. Read `lean/docs/384.md` before interpreting the theorem scope.
+3. Read the accompanying Dedekind-zeta manuscript and map each stated result to its Lean declaration.
+4. Compare its proof dependencies with the Alpöge/Sernau line; do not infer independence from different source repositories.
+5. Inspect the independent checker report at https://mrubinst.github.io/openai-erh-lean-check/.
+
 ## C. Mathematical reconstruction
 
 1. Read Michael Rubinstein's outline of the shorter proof, version 1.5.15 (revised 11 December 2026).

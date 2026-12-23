@@ -1,10 +1,19 @@
 # External Lean proof audit
 
-This directory records the audit plan and the mapping of the published proof. The external proof source is a pinned, read-only artefact; it is not copied into this repository.
+This directory records the audit plan and the mapping of the published proof. The external proof sources are pinned, read-only artefacts; neither proof source is copied into this repository.
 
 ## Source and environment
 
 See references/PINNED_SOURCES.md. The exact source is lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, in grh-compact, with Lean v4.35.0 and Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679.
+
+## Two separate source environments
+
+This project tracks two external source lines, pinned in [references/PINNED_SOURCES.md](../references/PINNED_SOURCES.md):
+
+- Alpöge/Sernau compact artifact: `lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207`, Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+- OpenAI extended artifact: `openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1`, Lean 4.34.1, Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. Its scope is summarized in [OPENAI_ERH.md](OPENAI_ERH.md).
+
+Do not combine their Lake projects or manifests. Do not assume that different repositories or theorem names make the proof lines mathematically independent. Compare definitions, imported theorems, and dependency graphs before making that claim.
 
 ## Reproduction procedure
 

@@ -42,6 +42,22 @@
       ]
     },
     {
+      "id": "EXT-LEAN-003",
+      "title": "A pinned OpenAI Math Lean development formalizes extended RH statements for Dedekind zeta functions and related L-functions.",
+      "status": "EXTERNAL_FORMALIZATION",
+      "scope": "External OpenAI Math source at the exact December 12 snapshot; no proof source or theorem is imported into this repository.",
+      "sources": [
+        "https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1",
+        "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md",
+        "https://mrubinst.github.io/openai-erh-lean-check/"
+      ],
+      "source_revision": "openai/math@0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "open_obligations": [
+        "Independently reproduce the Lean build and checker record in the pinned Lean 4.34.1 and Mathlib environment.",
+        "Compare theorem statements and proof dependency graphs with the Alpöge/Sernau line; do not assume mathematical independence."
+      ]
+    },
+    {
       "id": "EXT-HUMAN-001",
       "title": "A complete human-readable reconstruction of all central proof obligations is available.",
       "status": "OPEN",

@@ -13,12 +13,55 @@
     "local_reproduction_status": "NOT_RUN"
   },
   "programme_context": [
-    {"repository": "RFT-SIRM/Evgeny-Theorem", "commit": "847d87934af049717a5c7e8796087f7ef41ae3e1", "purpose": "methodological_context_only"},
-    {"repository": "RFT-SIRM/Phi-Genesis", "commit": "917d29113462a162c7db4d243580bbecee68a589", "purpose": "methodological_context_only"},
-    {"repository": "RFT-SIRM/RFT-Cosmology-Genesis", "commit": "2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09", "purpose": "methodological_context_only"},
-    {"repository": "RFT-SIRM/General-Field-Theory", "commit": "cb553d701feac8cbeab3ddbe49dc77fb6f0be82b", "purpose": "methodological_context_only"},
-    {"repository": "RFT-SIRM/ARITHION", "commit": "2e835b2bcf941ed629d68df189263b55a77d8739", "purpose": "methodological_context_only"},
-    {"repository": "RFT-SIRM/Evgeny-s-Theory-of-Everything", "commit": "db6fcf66a6bc8c951a67d012e54357b19cafc4ae", "purpose": "methodological_context_only"},
-    {"repository": "RFT-SIRM/UltraCore-RFT", "commit": "e60ee92593b49a9a1cebc8f7701998b53e6f6393", "purpose": "methodological_context_only"}
+    {
+      "repository": "RFT-SIRM/Evgeny-Theorem",
+      "commit": "847d87934af049717a5c7e8796087f7ef41ae3e1",
+      "purpose": "methodological_context_only"
+    },
+    {
+      "repository": "RFT-SIRM/Phi-Genesis",
+      "commit": "917d29113462a162c7db4d243580bbecee68a589",
+      "purpose": "methodological_context_only"
+    },
+    {
+      "repository": "RFT-SIRM/RFT-Cosmology-Genesis",
+      "commit": "2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09",
+      "purpose": "methodological_context_only"
+    },
+    {
+      "repository": "RFT-SIRM/General-Field-Theory",
+      "commit": "cb553d701feac8cbeab3ddbe49dc77fb6f0be82b",
+      "purpose": "methodological_context_only"
+    },
+    {
+      "repository": "RFT-SIRM/ARITHION",
+      "commit": "2e835b2bcf941ed629d68df189263b55a77d8739",
+      "purpose": "methodological_context_only"
+    },
+    {
+      "repository": "RFT-SIRM/Evgeny-s-Theory-of-Everything",
+      "commit": "db6fcf66a6bc8c951a67d012e54357b19cafc4ae",
+      "purpose": "methodological_context_only"
+    },
+    {
+      "repository": "RFT-SIRM/UltraCore-RFT",
+      "commit": "e60ee92593b49a9a1cebc8f7701998b53e6f6393",
+      "purpose": "methodological_context_only"
+    }
+  ],
+  "additional_external_proofs": [
+    {
+      "repository": "openai/math",
+      "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "subdirectory": "lean",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "mathlib_repository": "leanprover-community/mathlib4",
+      "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "scope_document": "lean/docs/384.md",
+      "license": "Apache-2.0",
+      "handling": "READ_ONLY_EXTERNAL_SOURCE",
+      "independent_check_record": "https://mrubinst.github.io/openai-erh-lean-check/",
+      "local_reproduction_status": "NOT_RUN"
+    }
   ]
 }

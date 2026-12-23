@@ -35,6 +35,10 @@ The current short source is [lsernau/grh-lean](https://github.com/lsernau/grh-le
 
 The five declarations in that artifact are not five different RH conjectures. They are the RH statement, a zeta-zero formulation, and three Dirichlet (L)-function statements. Their exact types are mapped in [proof_audit/FIVE_THEOREMS.md](proof_audit/FIVE_THEOREMS.md).
 
+A second public formalization line is pinned separately: the [OpenAI Math December 12, 2026 snapshot](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1). Its scope includes RH, GRH for primitive Dirichlet characters, the extended RH for Dedekind zeta functions of number fields, and related Hecke and Artin L-function statements. It uses Lean v4.34.1 and Mathlib commit `d13f23b723b8a846827a245b89c10fc7d3f11612`, not the Alpöge/Sernau environment. An independent checking record is published [here](https://mrubinst.github.io/openai-erh-lean-check/). We do not assume that the two proof lines are mathematically independent; their dependency structures must be compared. See [proof_audit/OPENAI_ERH.md](proof_audit/OPENAI_ERH.md).
+
+The two public source trees are read-only references. Neither has been rebuilt by this repository at this checkpoint.
+
 The Clay Mathematics Institute's RH page still lists the problem as **Active**. Its update dated 23 December 2026 describes the formal-proof announcement as historically significant and says that establishing rigorous human understanding remains a substantial task. Accordingly, this project distinguishes machine-checked formal validity from a complete human-readable reconstruction and from any recognition under the Millennium Prize process. See [CURRENT_STATUS.md](CURRENT_STATUS.md).
 
 ## Research architecture

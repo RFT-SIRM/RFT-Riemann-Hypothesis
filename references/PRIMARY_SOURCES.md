@@ -13,6 +13,14 @@
 - Shortened-proof outline, version 1.5.15, revised 11 December 2026, linked from the Rubinstein page.
 - Andrew Sutherland (MIT), verification material linked from the Rubinstein page: https://math.mit.edu/~drew/grh/
 
+## Second formalization line: extended Dedekind-zeta results
+
+- OpenAI Math repository, December 12, 2026 snapshot: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1
+- Pinned formalization scope document: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md
+- Manuscript: *The extended Riemann hypothesis for Dedekind zeta functions* (December 11, 2026 edition), in the pinned repository snapshot.
+- Michael Rubinstein, independent OpenAI ERH checking record: https://mrubinst.github.io/openai-erh-lean-check/
+- Environment at the pinned commit: Lean v4.34.1, Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612.
+
 ## Institutional status
 
 - Clay Mathematics Institute, Riemann Hypothesis page: https://www.claymath.org/millennium/riemann-hypothesis/

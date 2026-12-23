@@ -27,7 +27,23 @@ The exact five statements are mapped in proof_audit/FIVE_THEOREMS.md. They are n
 
 The shortened proof's own README says that its code is written to be short rather than easy to read. It gives a build budget of roughly one to two hours on 12 cores and 24 GB RAM; the Comparator check is reported to need about 64 GB RAM. These are upstream-reported resource figures, not measurements performed by this repository.
 
-## 3. Human-readable reconstruction
+## 3. Second external formalization line: OpenAI extended RH
+
+The OpenAI Math repository snapshot committed on 12 December 2026 includes a Lean development and manuscript titled *The extended Riemann hypothesis for Dedekind zeta functions*.
+
+- Source repository: https://github.com/openai/math
+- Immutable snapshot: `0a7d702ba75db81ba09de7600adeefcd637588c1`
+- Lean project: `lean/`
+- Lean toolchain: `leanprover/lean4:v4.34.1`
+- Mathlib commit: `d13f23b723b8a846827a245b89c10fc7d3f11612`
+- Scope document: `lean/docs/384.md`
+- Independent checker record: https://mrubinst.github.io/openai-erh-lean-check/
+
+The pinned scope document describes RH, GRH for primitive Dirichlet characters, the extended statement for Dedekind zeta functions over number fields, and zero/pole statements for finite-order Hecke and Artin L-functions. Exact hypotheses and theorem types must be read from the pinned declarations. The upstream LICENSE is Apache-2.0; no source files are copied into this repository.
+
+**Local status:** not built or replayed by this repository. This source line is not assumed to be independent of the Alpöge/Sernau line until its proof dependencies have been compared.
+
+## 4. Human-readable reconstruction
 
 Michael Rubinstein's public study materials give a 15-step outline of the shortened proof. The outline explains the reduction to a one-sided bound for a sum over primes inert in a suitable imaginary quadratic field, and the subsequent use of three central theorems A, B, and C. The outline proves the reduction and deduction steps, but states and outlines A, B, and C rather than supplying complete classical proofs of those central results.
 
@@ -38,7 +54,7 @@ Source:
 
 The project's human-reconstruction status is tracked in proof_audit/RECONSTRUCTION_STATUS.md.
 
-## 4. Clay Mathematics Institute status
+## 5. Clay Mathematics Institute status
 
 The Clay RH page currently labels the problem **Active**:
 https://www.claymath.org/millennium/riemann-hypothesis/
@@ -56,7 +72,7 @@ The repository therefore reports three different facts separately:
 
 The project does not adjudicate the proof or the prize process on behalf of any institution.
 
-## 5. RFT-SIRM status
+## 6. RFT-SIRM status
 
 As of this snapshot:
 
@@ -64,11 +80,11 @@ As of this snapshot:
 - No theorem linking the existing Sierpiński/SU(2) operator families to the nontrivial zeros of zeta is established in this repository.
 - No RFT-SIRM invariant is yet identified with a zeta, Dirichlet L-function, explicit-formula, or prime-counting object by a proved map.
 - No local Lean formalization of RH or of one of the equivalent criteria has been added.
-- No independent full reproduction of the external compact proof has been run by this repository.
+- No independent full reproduction of either external Lean proof line has been run by this repository.
 
 The current project phase is R0: source and research-baseline setup. The acceptance criteria for later phases are in ROADMAP.md.
 
-## 6. Update procedure
+## 7. Update procedure
 
 On every status update:
 

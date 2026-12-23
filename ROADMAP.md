@@ -14,11 +14,13 @@ The roadmap is acceptance-gated. Work proceeds in order unless a documented depe
 
 **Acceptance:** all core documents, source pins, registry tests, and relative links are consistent. The CI badge reports only project-integrity checks.
 
-## R1 — Independent reproduction of the external Lean artifact
+## R1 — Audit and independent reproduction of the external Lean proof lines
 
 - Clone the pinned upstream repository into an external, non-committed working directory.
 - Check out the exact source SHA.
 - Build the compact edition with Lean v4.35.0 and the pinned Mathlib revision.
+- Build the OpenAI extended artifact separately with Lean v4.34.1 and its pinned Mathlib revision.
+- Compare the two proof dependency graphs without presuming mathematical independence.
 - Run the theorem axiom report.
 - Run Comparator and the available independent kernel checks.
 - Preserve commands, logs, checksums, resources, and any failures.
