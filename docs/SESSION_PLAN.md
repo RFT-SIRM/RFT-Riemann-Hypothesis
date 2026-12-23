@@ -28,7 +28,6 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 ## Remaining sessions
 
 ### S5 — Reproduce the Alpöge/Sernau compact build
-### S5 — Reproduce the Alpöge/Sernau compact build
 **BLOCKED UNTIL AN ADEQUATE RUNNER IS AVAILABLE.** Use the exact source and manifest. Preserve logs, resource use, checksums, warnings, and failures.
 
 **Acceptance:** clean build at pinned SHA or fully documented failure. Upstream reports roughly 24 GB RAM and 12 cores.

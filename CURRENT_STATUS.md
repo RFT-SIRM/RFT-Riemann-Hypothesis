@@ -88,4 +88,4 @@ This measurement describes only the temporary execution container, not the user'
 
 **OpenAI Math:** NO-GO for a Lean build on this container because Lean/Lake and dependency access are unavailable and the machine is resource-limited. Its own exact resource requirement has not been established; the Alpöge/Sernau estimate must not be reused for it.
 
-No build was launched. S4 is complete as a readiness decision, not as a reproduction. Full measurements and limitations are in [docs/RESOURCE_AUDIT.md](docs/RESOURCE_AUDIT.md). The next plan remains sequential and acceptance-gated in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md). S4 is next: measure the actual build environment and decide whether a scoped reproduction is feasible. The sequential plan is in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md).
+No build was launched. S4 is complete as a readiness decision, not as a reproduction. Full measurements and limitations are in [docs/RESOURCE_AUDIT.md](docs/RESOURCE_AUDIT.md). The next plan remains sequential and acceptance-gated in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md).
