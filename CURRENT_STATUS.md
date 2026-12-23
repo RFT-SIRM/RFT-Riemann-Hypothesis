@@ -117,3 +117,10 @@ The audit does not establish the complete OAI transitive import closure, all tar
 The pinned portfolio sources were inspected for theorem-level connections to the Riemann zeta function and standard RH criteria. No such bridge is established in the inspected revisions. Evgeny-Theorem supplies exact finite-graph SU(2) trace moments; Phi-Genesis proves convergence of a selected graph-Laplacian eigenvalue; General-Field-Theory studies finite-graph effective actions and explicitly leaves the small-mass spectral-zeta / heat-kernel problem open; RFT-Cosmology-Genesis proves a separate scalar invariant; ARITHION supplies exact arithmetic and certificate infrastructure. None identifies a zeta zero, a prime explicit formula, or an equivalent RH quadratic form.
 
 The closest testable substrate is General-Field-Theory FT-4. The finite-level spectral-zeta and heat-trace identities, plus the compact-spectrum obstruction at fixed positive mass, are set out in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). This is a candidate for further mathematical work, **not** an RH bridge or a selected proof route.
+
+
+## 11. Theorem A reconstruction
+
+The pinned Alpöge/Sernau short-forms declaration `Data.short_forms` has been reconstructed at source level. The exact assumptions on `Parameters` and `Data`, ramified/integral column spaces, Poincaré map, seesaw normalization, good-type projection, norm bound, and p-adic index bound are recorded in [proof_audit/THEOREM_A_RECONSTRUCTION.md](proof_audit/THEOREM_A_RECONSTRUCTION.md). Seven groups of classical obligations are itemized: admissible-data construction, spanning by short integral forms, Poincaré filling, seesaw identity, archimedean norm estimates, local p-adic index/divisibility, and global loss/height accounting.
+
+S9 is complete at the session plan's permitted itemized-obligation level. This is a source-level reconstruction of the external formal argument, not a self-contained classical proof and not a local Lean result. The claims ledger is unchanged; no RH claim has been promoted.

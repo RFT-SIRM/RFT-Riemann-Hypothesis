@@ -26,9 +26,16 @@ S3 is complete: the OpenAI target theorem, the prime-excess / finite-comparison 
 S4 is complete as a readiness assessment. The available execution container is insufficient for the Alpöge/Sernau build and lacks the Lean/Lake installation and dependency access required to reproduce OpenAI Math. The measured environment and source-specific decisions are in docs/RESOURCE_AUDIT.md. These are execution-environment blockers, not repository or mathematical counterexamples. S8 is now in progress as a source-level dependency comparison; preliminary findings and remaining checks are recorded in proof_audit/DEPENDENCY_COMPARISON.md.
 
 ## R2 — Classical reconstruction
-**OPEN**
+**IN PROGRESS**
 
-Reconstruct A, B, C, the main inequality, the one-sided prime-error bound, and the Landau non-vanishing deduction in S9–S12.
+| Session | Task | Status |
+|---|---|---|
+| S9 | Theorem A: short forms | COMPLETE — source-level statement/proof map; classical obligations itemized |
+| S10 | Theorem B: enough forms | OPEN |
+| S11 | Theorem C: integral forms are long | OPEN |
+| S12 | Main inequality and prime-error deduction | OPEN |
+
+Theorem A's exact statement, hypotheses, proof architecture, and outstanding classical inputs are recorded in [proof_audit/THEOREM_A_RECONSTRUCTION.md](proof_audit/THEOREM_A_RECONSTRUCTION.md). Its formal proof remains an external pinned source; no standalone classical proof or local Lean replay is claimed.
 
 ## R3 — Equivalent criteria and target selection
 **OPEN**

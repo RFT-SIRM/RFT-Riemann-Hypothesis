@@ -51,3 +51,8 @@ The exact Comparator invocation and independent checker sequence must be copied 
 ## Audit boundary
 
 A successful build confirms that Lean accepts the development in the pinned environment. It does not by itself supply a classical explanation of every imported theorem or a concise human-readable proof. Those are separate reconstruction tasks tracked in RECONSTRUCTION_STATUS.md.
+
+
+## Classical reconstruction
+
+- [Theorem A — short forms](THEOREM_A_RECONSTRUCTION.md): exact statement, admissible hypotheses, spanning/size/index proof architecture, and itemized classical obligations. S9 is complete at the itemized-obligation level; this is not a human-reconstructed proof.

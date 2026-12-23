@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-The latest verified default-branch baseline before this handoff update was `440f226f3ea1418f6b021967bf6e1c81e7625d1c`. Project-integrity run [51398845166](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51398845166) completed successfully for that exact SHA. This check covered repository validation and project tests, not Lean compilation, theorem-specific axiom reporting, or mathematical verification. At the next session, resolve the live HEAD and inspect its matching Actions run.
+The latest verified default-branch baseline before this documentation update was `2941182be42cb24004184a518f0680c71e119716`. Project-integrity run [51401027710](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51401027710) completed successfully for that exact SHA. It covered repository validation and project tests, not Lean compilation, theorem-specific axiom reporting, or mathematical verification. The documentation commit added after that baseline must be checked against its own Actions run.
 
 ## External source pins
 
@@ -99,3 +99,10 @@ Once an adequate runner is available, run one proof environment at a time, prese
 - No placeholders, fake Lean files, or artificial CI targets.
 - No DOI, Zenodo, or release metadata before a genuine result is ready.
 - Keep the mathematical claims and proof status no stronger than the available evidence.
+
+
+## S9 — Theorem A source reconstruction
+
+The latest research deliverable is [proof_audit/THEOREM_A_RECONSTRUCTION.md](../proof_audit/THEOREM_A_RECONSTRUCTION.md). It reconstructs the exact `Data.short_forms` statement and its two parts (uniform all-conjugates size and p-adic index), fixes the admissible-data assumptions, and maps the Poincaré/seesaw, spanning, archimedean, and local-divisibility inputs. Seven classical obligation groups are itemized. S9 is complete under the plan's itemized-obligation acceptance gate, but Theorem A is not labelled HUMAN_RECONSTRUCTED.
+
+**Next research gate:** S10 — reconstruct Theorem B (`Data.enough_forms`): recover its precise near-spanning/rank statement, finite-translate selection, and dimension estimates; distinguish the formal source proof from classical inputs it imports. Do not begin Theorem C until S10's acceptance gate is met.

@@ -62,9 +62,9 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 **Acceptance:** an evidence-backed comparison separating umbrella inventory, imported module source, actual theorem dependencies, proof provenance, and theorem-specific axiom evidence. Do not infer mathematical independence from source-level architecture or module counts.
 
 ### S9 — Reconstruct theorem A
-Recover the short-forms statement, all assumptions, and the arithmetic, automorphic, and analytic inputs.
+**COMPLETE — itemized source reconstruction.** The exact short-forms statement, admissible-data assumptions, source/target spaces, Poincaré and seesaw maps, simultaneous archimedean bound, p-adic index statement, rational normalization, and seven groups of outstanding classical inputs are mapped in [proof_audit/THEOREM_A_RECONSTRUCTION.md](../proof_audit/THEOREM_A_RECONSTRUCTION.md).
 
-**Acceptance:** self-contained proof or itemized missing lemmas.
+**Acceptance:** met at the expressly permitted itemized-missing-lemmas level. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. The seven classical obligation groups remain open.
 
 ### S10 — Reconstruct theorem B
 Recover the enough-forms statement and prove the rank / near-spanning estimates with parameters and exceptions explicit.

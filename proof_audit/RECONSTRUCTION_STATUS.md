@@ -28,7 +28,7 @@ This exposition is useful for identifying missing classical obligations; it is n
 | RH to inert-prime sum reduction | First steps proved in the 15-step outline. | Re-derive every implication with constants and hypotheses. |
 | Zero-density estimate | Outlined in the fourth step. | Recover the full statement, proof, exceptional cases, and exact dependency. |
 | Prime-sum mechanism | Deduction from A/B/C is proved in the outline. | Verify all weights, signs, ranges, and error terms. |
-| Theorem A | Stated and proof outlined. | Full classical proof and dependency map. |
+| Theorem A | Exact pinned statement, assumptions, proof architecture, and seven groups of classical obligations reconstructed in [THEOREM_A_RECONSTRUCTION.md](THEOREM_A_RECONSTRUCTION.md). | Classical inputs still need derivations/source checks; not HUMAN_RECONSTRUCTED. |
 | Theorem B | Stated and proof outlined. | Full classical proof and dependency map. |
 | Theorem C | Stated and proof outlined. | Full classical proof and dependency map, including its named tools. |
 | Main inequality M in the longer exposition | Reduced to thirteen hypotheses; not proved there. | Reconcile with the shorter proof and close every classical obligation. |
@@ -45,3 +45,8 @@ The next pass should add:
 - a record of every step that still relies on formal code rather than a classical proof.
 
 No step may be labelled HUMAN_RECONSTRUCTED until the complete proof and cited prerequisites have been read and checked.
+
+
+## 5. Theorem A: short forms
+
+The source-level reconstruction and itemized obligation inventory are recorded in [THEOREM_A_RECONSTRUCTION.md](THEOREM_A_RECONSTRUCTION.md). It fixes the exact `Data.short_forms` conclusion, the admissible data, ramified and integral source spaces, Poincaré/seesaw maps, and the two outputs: a uniform all-conjugates norm bound and a finite-family p-adic index bound. It separates the formal sublemmas from the classical arguments still to be written. S9 has met its itemized-obligation acceptance gate; a complete classical proof of A is not claimed.
