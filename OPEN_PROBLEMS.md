@@ -1,31 +1,70 @@
-# RFT–Riemann Hypothesis 0.1.0
+# Open problems
 
-**Release date:** 24 December 2026  
-**License:** Apache-2.0 for original repository material
+These problems are intentionally narrow enough to be testable. Their numbering is stable; completed items will be marked solved rather than removed.
 
-## Scope
+## RH-AUDIT-01 — Reproduce the pinned compact Lean proof
 
-This is the first citable research snapshot of the RFT–Riemann Hypothesis project. The repository audits public Lean formalizations, records the classical proof-reconstruction obligations, compares standard equivalent RH criteria, and develops a separate finite-graph spectral research line.
+Build the compact project at the exact source revision, toolchain, and Mathlib manifest. Record full build output, resource use, theorem statements, and axioms. Then repeat the source-reported Comparator and independent-kernel checks where the environment permits.
 
-## Principal finite-graph result
+**Acceptance:** a clean, reproducible report tied to the exact pinned SHA. A build at an unpinned later revision does not satisfy this item.
 
-For the pinned index-oriented Sierpiński graph family, the written all-level Green-pair induction proves
-$$
-\lambda_m^{NC}-\lambda_m^C
-=\frac{2\cdot3^{m-1}+1}{36},\qquad m\ge1,
-$$
-where the two terms are the scalar cycle-space Gram eigenvalues of the non-commuting rank-two SU(2) connection and its commuting control.
+## RH-AUDIT-02 — Map the five theorem statements
 
-The proof accounts for the unique colour-1 edge-orientation reversal in the third copy and the additional one-dimensional macro-cycle created by three-copy gluing. The full proof and immutable upstream source revisions are in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). The finite-angle determinant and DLSF normalization checks are documented in [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+Record the exact declaration types, their imported definitions, the modulus and character quantifiers, exceptional poles, and the relationship between the zeta-only and Dirichlet L-function statements.
 
-## Verification and evidence boundary
+**Acceptance:** a statement-by-statement table citing source paths and exact declarations, with no reliance on theorem names alone.
 
-The project CI runs the registry and link validator, unit tests, the pinned graph/operator checkout, the boundary Schur recursion, the high-precision small-angle diagnostics, the fixed-graph DLSF determinant check, and the Green-pair regression. The Green-pair script checks exact rational data through level 4 and independent floating-point data through level 6.
+## RH-AUDIT-03 — Reproduce the OpenAI extended formalization
 
-The all-level result is recorded as a **written classical proof**. It is not yet Lean-checked or independently peer-reviewed. The fixed-graph determinant theorem does not justify exchanging the infinite-refinement and zero-angle limits. No identity with the Riemann zeta function, an L-function, a prime-counting function, or an RH-equivalent criterion is established. This release does **not** claim to prove the Riemann Hypothesis.
+Reproduce the OpenAI Math snapshot at commit `0a7d702ba75db81ba09de7600adeefcd637588c1` in its separate Lean v4.34.1 / Mathlib environment. Record the exact Dedekind-zeta, Dirichlet, Hecke, and Artin declarations and their dependencies.
 
-## Sources and provenance
+**Acceptance:** clean reproduction and a report of the exact theorem statements, assumptions, checker status, resource use, and all failures.
 
-The graph and SU(2) edge conventions are frozen to RFT-SIRM/Evgeny-Theorem at commit f3f0442c2070d938d72a7487260d1a50784ab687. The three-copy gluing and copy-2 orientation lemma are pinned to RFT-SIRM/General-Field-Theory at commit cb553d701feac8cbeab3ddbe49dc77fb6f0be82b. The finite-graph determinant expansion cites Kassel and Lévy, [arXiv:2610.16963](https://arxiv.org/abs/2610.16963).
+## RH-AUDIT-04 — Compare the two external proof lines
 
-Author-reported development effort for this research snapshot: six hours and USD 0.00 in direct out-of-pocket spending. These figures have not been independently audited.
+Compare the Alpöge/Sernau and OpenAI developments at the level of definitions, imported theorems, intermediate statements, and proof dependency graphs.
+
+**Acceptance:** an evidence-backed classification of shared components and genuinely distinct proof inputs. Different repositories and toolchain versions alone are not evidence of independent proofs.
+
+## RH-RECON-01 — Reconstruct the shortened proof
+
+Rebuild the 15-step outline as a dependency graph. Identify the exact reduction to a one-sided bound for a prime sum, the imaginary quadratic field and inert-prime conditions, and the role of the main inequality.
+
+**Acceptance:** each edge in the dependency graph is either proved in a classical source, proved in the Lean source, or explicitly marked open.
+
+## RH-RECON-02 — Understand the central theorems A, B, and C
+
+The public outline states and sketches these three central theorems but does not supply their complete classical proofs.
+
+**Acceptance:** a complete human-readable derivation for each theorem, or a precise list of missing lemmas and dependencies.
+
+## RH-CRIT-01 — Freeze exact definitions for the classical criteria
+
+Audit the Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting formulations. Keep the Robin and Lagarias inequalities distinct, and fix the Weil test-function class and sign convention.
+
+**Acceptance:** every criterion has a complete statement, exact hypotheses, a primary reference, and a verified equivalence source.
+
+## RH-NEW-01 — Select one independent RFT-SIRM target
+
+Choose one precise lemma or positivity estimate only after RH-AUDIT-01, RH-RECON-01, and RH-CRIT-01 have enough evidence to make an informed choice.
+
+**Acceptance:** the target has a proved logical implication to a selected RH criterion and a credible novelty assessment.
+
+## RH-BRIDGE-01 — Establish a genuine arithmetic bridge
+
+Determine whether any RFT-SIRM invariant or operator admits a rigorous map to a zeta/L-function or prime-counting object. Candidate types include explicit formulae, trace identities, determinant identities, or proven transform relations.
+
+**Acceptance:** a theorem with domains, codomains, assumptions, normalization, and proof. Analogies or numerical similarities do not satisfy the item.
+
+## RH-FORMAL-01 — Formalize the first new theorem
+
+Formalize a new result only after a complete paper proof and exact source dependencies exist.
+
+**Acceptance:** pinned Lean/Mathlib build, no unapproved axioms or placeholders, successful theorem-specific axiom audit, and an independent verification report where feasible.
+
+
+## RFT-SG-GREEN-01 — Independently review the all-level finite-graph theorem
+
+Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pinned graph and operator sources. Check the base Green potentials, the induction proving that the copy-2 reversal occurs at every level and affects exactly the distinguished flux edge, invariance of the two local Green drops, and the one-dimensional macro-cycle decomposition.
+
+**Acceptance:** an independent line-by-line mathematical review or a Lean development at a pinned toolchain with theorem-specific axiom and dependency reports. This task does not close the separate RH bridge.
