@@ -319,3 +319,10 @@ This isolates a concrete sequence \(\log(\Gamma_m^{NC}/\Gamma_m^C)/N_m\). Its re
 The corrected DLSF leading coefficient includes the common factor \(|V_m|^2T_m^2\), which cancels in the NC/control ratio. The green run 51431143712 gives raw log-Gram ratios from 0.5753641 (level 1) down to 0.3310015 (level 6); after division by \(2|V_m|\), the sequence falls from 0.0479470 to 0.000151142. Direct finite-angle determinants at levels 1--3 converge toward the Gram prediction as the angle is halved. This does not yet prove convergence of the level sequence.
 
 Next: determine whether the cycle-space Gram pair has an exact recursion under the three-copy graph construction. This is the cleanest route to prove the observed level dependence without relying on large dense matrices.
+
+
+## Latest continuation — DLSF normalization calibration
+
+The finite-graph coefficient is now written in a consistent raw-column Gram convention. The orthonormal basis of the rank-two constant zero-mode space contributes \(1/\sqrt{|V_m|}\) to each column, cancelling the explicit \(|V_m|^2\) prefactor in the Schur formulation of the DLSF theorem. An independent one-flux-edge triangle calculation verifies \(T^2\Gamma=1/16\) against the direct determinant limit; the regression is run before the existing level-1--6 Gram calculation. The non-commuting/control ratio table is unchanged.
+
+Next: derive the level recursion of the three coloured divergence fields \(B_m q_{m,a}\), or obtain an equivalent finite-dimensional boundary-state recursion for their Green-energy Gram matrix. This is the route to convert the numerical \(\lambda_m^{NC}-\lambda_m^C\) pattern into a proof. Do not infer the infinite-level/zero-angle exchange from the fixed-level DLSF expansion.

@@ -144,3 +144,6 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **New finite-level bridge to established graph theory:** Kassel--Lévy's DLSF infinitesimal determinant theorem applies to the pinned rank-two SU(2) connection after the explicit identification \(A_e=i\sigma_{a(e)}/2\) in increasing-index orientation. The finite-graph leading determinant ratio is the ratio of two cycle-space Gram determinants; see §19 of [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). This theorem is not an RH bridge and does not settle the infinite-refinement/zero-angle limit.
+
+
+**DLSF normalization calibration:** the finite-level determinant coefficient is expressed using raw edge-column forms as \(T_m^2\Gamma_m(A)\). The explicit \(|V_m|^2\) in the Schur formula is cancelled by the normalization of the two constant zero modes. A three-cycle regression verifies this normalization directly.

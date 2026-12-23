@@ -126,8 +126,86 @@ def direct_logdet_difference(level: int, theta: float) -> float:
     return float(log_nc - log_c)
 
 
+def check_triangle_normalization() -> None:
+    """Calibrate the DLSF/cycle-Gram normalization on one twisted 3-cycle.
+
+    The graph has three vertices and three edges. Only edge 0--1 carries
+    exp(-i theta sigma_z/2). The direct determinant is
+    (2 - 2 cos(theta/2))^2, while the raw cycle-space Gram determinant is
+    1/144. Since the graph has T=3 spanning trees, T^2 * Gamma = 1/16.
+    """
+    edges = ((0, 1), (1, 2), (0, 2))
+    incidence = np.array(
+        [[-1.0, 0.0, -1.0], [1.0, -1.0, 0.0]], dtype=float
+    )
+    laplacian_reduced = incidence @ incidence.T
+    projection = (
+        np.eye(3)
+        - incidence.T @ np.linalg.solve(laplacian_reduced, incidence)
+    )
+
+    a = np.zeros((3, 2, 2), dtype=complex)
+    a[0] = 0.5j * PAULI[2]
+    columns = np.concatenate((a[:, :, 0], a[:, :, 1]), axis=1)
+    projected = projection @ columns
+    gram = np.array(
+        [
+            [
+                np.vdot(projected[:, :2], projected[:, :2]),
+                np.vdot(projected[:, :2], projected[:, 2:]),
+            ],
+            [
+                np.vdot(projected[:, 2:], projected[:, :2]),
+                np.vdot(projected[:, 2:], projected[:, 2:]),
+            ],
+        ],
+        dtype=complex,
+    )
+    sign, log_gram = np.linalg.slogdet((gram + gram.conj().T) / 2.0)
+    if sign <= 0:
+        raise AssertionError("The triangle cycle-space Gram must be positive.")
+    gamma = math.exp(float(log_gram))
+    tree_count = 3
+    coefficient = tree_count**2 * gamma
+    expected = 1.0 / 16.0
+    if abs(coefficient - expected) > 2.0e-14:
+        raise AssertionError(
+            f"Triangle normalization mismatch: T^2 Gamma={coefficient}, "
+            f"expected={expected}"
+        )
+
+    direct_errors = []
+    for theta in (0.1, 0.05, 0.025):
+        h = np.zeros((6, 6), dtype=complex)
+        for vertex in range(3):
+            h[2 * vertex : 2 * vertex + 2,
+              2 * vertex : 2 * vertex + 2] = 2.0 * np.eye(2)
+        for edge_id, (u, v) in enumerate(edges):
+            transport = (
+                su2_rotation(2, theta) if edge_id == 0 else np.eye(2)
+            )
+            h[2 * u : 2 * u + 2, 2 * v : 2 * v + 2] += -transport
+            h[2 * v : 2 * v + 2, 2 * u : 2 * u + 2] += -transport.conj().T
+        det_sign, log_det = np.linalg.slogdet(h)
+        if det_sign <= 0:
+            raise AssertionError("The twisted triangle determinant is not positive.")
+        observed = math.exp(float(log_det)) / theta**4
+        direct_errors.append(abs(observed - coefficient))
+    if not (direct_errors[2] < direct_errors[1] < direct_errors[0]):
+        raise AssertionError(
+            f"Triangle finite-angle ratios do not converge to T^2 Gamma: {direct_errors}"
+        )
+
+    print(
+        "Triangle normalization: Gamma=1/144, T=3, "
+        f"T^2*Gamma={coefficient:.15g}; "
+        f"finite-angle errors={direct_errors}"
+    )
+
+
 def main() -> int:
     print("Kassel--Levy DLSF infinitesimal coefficient: rank two (SU(2))")
+    check_triangle_normalization()
     log_gram = {}
     for level in GRAM_LEVELS:
         values = {}

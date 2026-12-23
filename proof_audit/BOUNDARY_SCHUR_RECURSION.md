@@ -631,12 +631,12 @@ $$
 
 The edge inner product is the unit-weight inner product in the paper, equivalently the sum over unoriented edges. The determinant expansion then implies, for each fixed \(m\),
 
-$$
+$
 \det H_m(\theta)
-=\theta^4\,|V_m|^2\,T_m^2\,\Gamma_m(A)+O_m(\theta^5),
-$$
+=\theta^4\,T_m^2\,\Gamma_m(A)+O_m(\theta^5),
+$
 
-where \(T_m\) is the ordinary spanning-tree count of the level-\(m\) graph. Therefore the spanning-tree factor cancels exactly between the two GFT connections:
+where \(T_m\) is the ordinary spanning-tree count of the level-\(m\) graph and \(\Gamma_m(A)\) is computed from the **raw edge columns** \(A_1,A_2\) with the ordinary edge inner product. Therefore the spanning-tree factor cancels exactly between the two GFT connections:
 
 $$
 \boxed{
@@ -648,7 +648,7 @@ $$
 }
 $$
 
-The factor \(|V_m|^2\) is part of the theorem's finite-graph prefactor; it, like \(T_m^2\), cancels in the ratio of the two configurations.
+**Normalization audit.** Proposition 7.2 in Kassel--Lévy writes the coefficient as \(|V_m|^N T_m^N\) times the squared norm of the projected wedge of an orthonormal basis of the flat zero-mode space. For the rank-two trivial connection, an orthonormal basis consists of the constant spin sections divided by \(\sqrt{|V_m|}\). Consequently the two columns entering that projected wedge are \(A_1/\sqrt{|V_m|}\) and \(A_2/\sqrt{|V_m|}\). Their wedge norm squared is \(|V_m|^{-2}\Gamma_m(A)\), so the vertex factor cancels and the coefficient in terms of the raw-column Gram determinant is \(T_m^2\Gamma_m(A)\). This is independently calibrated by the one-flux-edge three-cycle: \(\Gamma=1/144\), \(T=3\), and the direct determinant coefficient is \(1/16=T^2\Gamma\). The source-pinned script now runs this calibration before the level-1--6 SU(2) computation.
 
 The successful pinned CI run on 23 December 2026 gives:
 
@@ -668,3 +668,6 @@ The raw log-Gram ratio decreases toward approximately \(0.33\) across these six 
 The projection formula is computationally preferable to enumerating the subgraphs \(\underline K\): it needs only a reduced graph Laplacian solve and a \(2\times2\) Gram determinant. The new source-pinned script [check_dlsf_infinitesimal.py](check_dlsf_infinitesimal.py) evaluates this ratio through level 6 and compares it against direct finite-angle determinants at levels 1--3.
 
 This is a fixed-graph infinitesimal theorem applied to the actual SU(2) connection. It does **not** justify exchanging the limits \(\theta\downarrow0\) and \(m\to\infty\); the refinement asymptotics of \(\Gamma_m(A^{\rm NC})/\Gamma_m(A^{\rm C})\) are precisely what the new calculation is meant to investigate.
+
+
+The finite-level coefficient identity is therefore expressed in terms of the unnormalised edge-column Gram as \(T_m^2\Gamma_m(A)\). The common factor \(T_m^2\) cancels from the non-commuting/control ratio, exactly as used in the table. No vertex-count factor remains in this raw-Gram convention.

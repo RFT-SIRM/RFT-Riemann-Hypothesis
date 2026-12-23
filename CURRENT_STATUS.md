@@ -313,7 +313,7 @@ The 90-digit script now samples eight phases \\(p=0,1/8,\\ldots,7/8\\) within on
 
 ## 33. Finite-level infinitesimal determinant from DLSF
 
-Kassel--Lévy's 2026 DLSF theorem is now applied to the actual rank-two GFT connection. The infinitesimal edge field is \\(A_e=i\\sigma_{a(e)}/2\\) in increasing-index orientation, so \\(U_e(\\theta)=\\exp(-\\theta A_e)\\) matches the pinned edge matrices. For each finite level, the determinant's leading \\(\\theta^4\\) coefficient is \\( |V_m|^2T_m^2\\) times the two-column cycle-space Gram determinant \\(\\Gamma_m(A)\\). The common tree factor cancels between the non-commuting and commuting models, yielding the exact finite-level identity
+Kassel--Lévy's 2026 DLSF theorem is now applied to the actual rank-two GFT connection. The infinitesimal edge field is \\(A_e=i\\sigma_{a(e)}/2\\) in increasing-index orientation, so \\(U_e(\\theta)=\\exp(-\\theta A_e)\\) matches the pinned edge matrices. For each finite level, the determinant's leading \\(\\theta^4\\) coefficient is \\( T_m^2\\) times the two-column cycle-space Gram determinant \\(\\Gamma_m(A)\\). The common tree factor cancels between the non-commuting and commuting models, yielding the exact finite-level identity
 
 $$
 \\lim_{\\theta\\downarrow0}
@@ -325,3 +325,8 @@ The projection formula and independent finite-angle comparison are in [proof_aud
 
 
 The green CI run 51431143712 computed \\(\\log(\\Gamma_m^{NC}/\\Gamma_m^C)\\) at levels 1--6 as \\(0.5753641,0.3919473,0.3493746,0.3364819,0.3323505,0.3310015\\). After division by the spin dimension \\(2|V_m|\\), the values are \\(0.0479470,0.0130649,0.00415922,0.00136781,0.000454031,0.000151142\\). These support a decreasing normalized trend but do not establish either limit. The finite-angle check confirms convergence to the Gram ratio at levels 1--3, with error decreasing under angle halving.
+
+
+## 35. DLSF zero-mode normalization calibrated
+
+The raw-column Gram convention is now explicit: for rank two, the determinant coefficient is (T_m^2Gamma_m(A)), not (|V_m|^2T_m^2Gamma_m(A)). The (|V_m|^2) appearing in the orthonormal-zero-mode form of the Schur expansion cancels against the (1/sqrt{|V_m|}) normalization of each of the two constant spin sections. A direct three-cycle with one twisted edge independently gives (Gamma=1/144), (T=3), and (lim_{	heta	o0}det H(	heta)/	heta^4=1/16=T^2Gamma). This calibration is now part of the DLSF CI script. The NC/control Gram-ratio data are unaffected.
