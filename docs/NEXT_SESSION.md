@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-Run 51380721517 completed with success for commit 1392a6330acf7d10b59c7a3e6aafc3f9460d3077. The registry/source-pin/document-link validation and project-test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
+Run 51381624263 completed with success for commit 05afead0242f182cbd4a24995e0558802aa513e3. The registry/source-pin/document-link validation and project-test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
 
 ## External source pins
 
@@ -61,6 +61,14 @@ The static comparison is in progress; read [proof_audit/DEPENDENCY_COMPARISON.md
 Do not describe the proofs as mathematically independent or as the same proof. The target transitive import closure, target-reachable third-party package roots, detailed Mathlib theorem overlap, and axiom/provenance reports remain to be established. The 59-entry OpenAI manifest is project-wide and is not a target dependency list.
 
 Finish S8 using the exact immutable source pins. Do not repeat the completed manifest comparison or rerun successful project-integrity CI without a new commit. Record incomplete import paths explicitly.
+
+## Current continuation point
+
+- Last verified commit: \`05afead0242f182cbd4a24995e0558802aa513e3\`.
+- Its project-integrity Actions run \`51381624263\` completed successfully, including document-link validation and project tests.
+- The RH target in README.md and RH_STATEMENT.md is now displayed in Unicode notation with no visible TeX dollar delimiters.
+- The portfolio bridge review is recorded in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). General-Field-Theory FT-4 is a research candidate, not an RH proof route.
+- S8 remains open. The manifest comparison and source-level proof-architecture comparison are done; complete transitive import closures, theorem-level Mathlib overlap, and theorem-specific axiom/provenance audits remain open.
 
 ## RFT-SIRM portfolio bridge audit
 
