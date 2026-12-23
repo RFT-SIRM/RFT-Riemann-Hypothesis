@@ -191,7 +191,52 @@ The two prime inputs are proved in the pinned source, not postulated at the fini
 - `PrimeTarget` is proved in `Primes.Theorem`. A failure of the Dedekind critical-line statement gives a zero with real part to the right of (1/2) in the strip; the proof reflects the zero if necessary, passes to a normal closure, invokes `FrobAnalytic`, obtains a nonzero Frobenius Dirichlet-series residue from the zero, and uses the explicit formula, Gaussian smoothing, and band rounding to produce frequent prime excess. The qualitative Chebotarev input is derived in `Primes.ChebotarevProof` from the same `FrobAnalytic` data and a Wiener–Ikehara-style Tauberian boundary theorem.
 - `HasDigitPrimes` is proved in `Primes.Digit.Exists`. It constructs a `DigitPrime` from arbitrarily large principal degree-one prime ideals and balanced generators, together with reduction maps and bounded-width representatives. The principal-prime existence result uses finite Hecke-character orthogonality via `PrimeDensity.orthogonality`, which depends on the package `Thesis.LTheory`.
 
-The inspected Hecke support chain gives meromorphic continuation, Euler-product identities, nonvanishing in the half-plane (operatorname{Re}(s)>1), and the order at (s=1) (order (-1) for the trivial character and (0) for a nontrivial character). The latter is proved using a Landau positive-cone argument. These are boundary/absolute-convergence inputs for the density and principal-prime argument; they are not a zero-free theorem throughout the critical strip. The checked support modules (`Thesis.Positive`, `Thesis.Continuation`, `Thesis.Nonvanishing`, `Thesis.LTheory`, `Thesis.Standard`, `Thesis.Zeta`, `Thesis.Poisson`, `Thesis.Functional`, `Thesis.Mellin`, `Thesis.Fourier`, `Thesis.Spec`, and selected place/idele/Hecke modules) contain no direct reference to the RH target, `CriticalLine`, or `PrimeTarget`. No source-level circular dependency was found in this inspected support chain. This is a bounded source inspection, not a proof of acyclicity of the complete import graph or a theorem-term audit.
+The inspected Hecke support chain gives meromorphic continuation and Euler-product identities; it also proves nonvanishing on the full boundary half-plane Re(s) ≥ 1 except for the trivial pole at s=1. For Re(s)=1 this uses an explicit 3–4–1 residue inequality for the trivial Hecke character (PrimeIdeal.Analytic) and for finite-order characters (Frobenius.CharacterSums); for Re(s)>1 it follows from the Euler product. The order at s=1 is -1 for the trivial character and 0 for nontrivial characters, proved separately by a Landau positive-cone argument. This is boundary-line input, not a zero-free theorem in the open critical strip. The checked support modules (`Thesis.Positive`, `Thesis.Continuation`, `Thesis.Nonvanishing`, `Thesis.LTheory`, `Thesis.Standard`, `Thesis.Zeta`, `Thesis.Poisson`, `Thesis.Functional`, `Thesis.Mellin`, `Thesis.Fourier`, `Thesis.Spec`, and selected place/idele/Hecke modules) contain no direct reference to the RH target, `CriticalLine`, or `PrimeTarget`. No source-level circular dependency was found in this inspected support chain. This is a bounded source inspection, not a proof of acyclicity of the complete import graph or a theorem-term audit.
+
+### Analytic continuation, boundary nonvanishing, and the Chebotarev Tauberian input
+
+This pass follows the analytic support used by both `PrimeTarget` and `HasDigitPrimes` to explicit source lemmas. All files below are read at the OpenAI pin listed above; this is source inspection, not a Lean replay.
+
+#### Dedekind-zeta continuation and reflection
+
+The continuation is constructed, not supplied as an RH assumption:
+
+- `Zeta.Trivial.exists_of_trivialL` defines the pole-removed function from the trivial Hecke L-function, g(s) = (s − 1)L₁(s). The proof uses the proved order −1 of the trivial Hecke L-function at s = 1 to show that g is analytic there and g(1) ≠ 0. On Re(s) > 1, `trivialL_eq_dedekindZeta` identifies the Hecke L-function with Dedekind zeta by uniqueness of their Euler products.
+- `Zeta.Reflection.hecke_reflect` uses the Tate zeta functional equation to prove that a zero of a primitive Hecke L-function at s in the open strip gives a zero of the inverse character at 1 − s.
+- `Zeta.Continuation.existsContinuation` assembles the pole-removed Dedekind-zeta continuation and zero-reflection statement. It invokes `Thesis.assemblyStepLTheory`, `exists_of_trivialL`, and `hecke_reflect`; it does not invoke `CriticalLine` or assume RH.
+
+Checked source blobs: `Zeta.Trivial` `beb2d62ae7d1e53215d533131a55264bcca33b05`; `Zeta.Reflection` `8e2b441a9e94adf37ed6d84e383e66f3e590a853`; `Zeta.Continuation` `38d2ec12f07d7a31703a6b8e23204f201d5a601c`.
+
+#### Hecke nonvanishing on the boundary line
+
+The earlier summary of the Hecke support chain needed one refinement: the source proves more than nonvanishing for Re(s) > 1.
+
+- In `PrimeIdeal.Analytic`, `combo` proves the nonnegative 3–4–1 combination
+  3F(1+r) + 4F(s+r) + F(2s−1+r) ≥ 0
+  for Re(s) = 1 and r > 0. Passing to residues gives `edge`, and then `nonvanishing` proves the trivial Hecke L-function has no zero for Re(s) ≥ 1, except for its pole at s = 1.
+- In `Frobenius.CharacterSums`, `local_nonneg` proves the pointwise inequality
+  3 + 4 Re(w) + Re(w²) ≥ 0
+  for the relevant normalized Euler value w, using |w| ≤ 1. Its `combo` and `edge` repeat the 3–4–1 residue argument for a general finite-order Hecke character and its square. The resulting `nonvanishing` gives the same boundary-line conclusion for every nontrivial character.
+- For Re(s) > 1, nonvanishing follows directly from the Euler product. The order-at-one calculation is separate: `Thesis.L_order_proof` uses the Landau positive-cone argument to obtain order −1 for the trivial character and 0 for a nontrivial character.
+
+Thus the checked support gives zero-freeness on Re(s) ≥ 1, apart from the trivial pole at 1. It does **not** establish zero-freeness in the open critical strip; that is the theorem being reduced to a contradiction. This distinction prevents confusing the classical boundary-line input with the desired RH conclusion.
+
+Checked source blobs: `PrimeIdeal` `383a5329265a300c1fe6cbd9c55209501e12797f`; `CharacterSums` `397f478acd93eb61f6468e0da005e26239036f46`; `Thesis.Nonvanishing` `7ea8eeca511f0aa12541394c64f305726acba5ae`.
+
+#### Frobenius analytic continuation and the local Tauberian theorem
+
+The source route to qualitative Chebotarev is also explicit:
+
+1. `FrobExpansion.frobExpansion` expresses each Frobenius prime-weight function, up to finitely many exceptional primes, as a finite linear combination of Hecke-character prime weights over a cyclic subextension.
+2. `Primes.Hecke.hecke_hasResidues` gives each degree-one Hecke-character prime series a meromorphic continuation to Re(s) > 1/2, with residues determined by the orders of the corresponding Hecke L-functions. The correction from higher prime powers is represented by a shifted series and is analytic in that half-plane.
+3. `FrobHecke.frobAnalytic` combines those finite continuations and residue identities to prove `FrobAnalytic`: for each Frobenius element, the prime-weight Dirichlet series has the required continuation and its only pole on Re(s) ≥ 1 is at s = 1, with residue 1/[K:ℚ].
+4. `Tauberian` is a local Fourier-testing argument, not merely a call to an imported black-box theorem. It constructs a nonnegative integrable kernel with compactly supported Fourier transform, proves `tendsto_of_slowDecrease`, and derives `theta_tendsto` and `Boundary.hasMean`. `ChebotarevProof.ChebAux.densityOne` converts the analytic boundary data to natural-mean density; its interval and band lemmas then give the required positive weight in short logarithmic intervals. `ChebotarevProof.chebotarev` packages that conclusion as the qualitative Chebotarev input used by `PrimeTarget`.
+
+The prime-ideal correction is explicitly bounded by R(p) = 8/p^(3/2), and the proof establishes Σₚ R(p) < ∞, since 3/2 > 1. This is the convergence estimate used to extend the boundary function continuously after subtracting the pole.
+
+Checked source blobs: `FrobHecke` `ad289d22ade62cd54cfd44e884ca7a7929896cd0`; `Primes.Hecke` `a95e52d48932f01d2e1205c8d25eaa55d63ba58b`; `ChebotarevProof` `4fa87f735fd98ee64267123bc08f8939a3941e12`; `Tauberian` `1489547f5ad0f6a5bdcb14f0432be15a1cd6a007`.
+
+This extends the bounded circularity check: the continuation/reflection, Hecke boundary zero-free input, and Tauberian/Chebotarev chain are present in the inspected support modules without a direct source reference back to the RH target. It still does not prove acyclicity of every imported module or identify every declaration in the final kernel proof term.
 
 ## Evidence limits
 
