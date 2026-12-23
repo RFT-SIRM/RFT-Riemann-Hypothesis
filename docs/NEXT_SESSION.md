@@ -106,3 +106,10 @@ Once an adequate runner is available, run one proof environment at a time, prese
 The latest research deliverable is [proof_audit/THEOREM_A_RECONSTRUCTION.md](../proof_audit/THEOREM_A_RECONSTRUCTION.md). It reconstructs the exact `Data.short_forms` statement and its two parts (uniform all-conjugates size and p-adic index), fixes the admissible-data assumptions, and maps the Poincaré/seesaw, spanning, archimedean, and local-divisibility inputs. Seven classical obligation groups are itemized. S9 is complete under the plan's itemized-obligation acceptance gate, but Theorem A is not labelled HUMAN_RECONSTRUCTED.
 
 **Next research gate:** S10 — reconstruct Theorem B (`Data.enough_forms`): recover its precise near-spanning/rank statement, finite-translate selection, and dimension estimates; distinguish the formal source proof from classical inputs it imports. Do not begin Theorem C until S10's acceptance gate is met.
+
+
+## S10 — Theorem B source reconstruction
+
+The second research deliverable is [proof_audit/THEOREM_B_RECONSTRUCTION.md](../proof_audit/THEOREM_B_RECONSTRUCTION.md). It records the near-spanning inequality, finite translate bound, exact `IsSpread` interface, the Poincaré/Petersson moment input, ramifying-operator correction, and the greedy potential argument. Six classical obligation groups are itemized. S10 is complete under the itemized-obligation gate; B is not labelled HUMAN_RECONSTRUCTED.
+
+**Next research gate:** S11 — reconstruct Theorem C (`Data.integral_forms_long`): exact covolume lower bound, auxiliary basis completion, product-formula contribution, and the local-to-global height/index terms. Reuse the already reconstructed statements A and B without silently upgrading their classical proof status.

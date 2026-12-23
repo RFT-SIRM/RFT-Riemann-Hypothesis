@@ -56,3 +56,5 @@ A successful build confirms that Lean accepts the development in the pinned envi
 ## Classical reconstruction
 
 - [Theorem A — short forms](THEOREM_A_RECONSTRUCTION.md): exact statement, admissible hypotheses, spanning/size/index proof architecture, and itemized classical obligations. S9 is complete at the itemized-obligation level; this is not a human-reconstructed proof.
+
+- [Theorem B — enough forms](THEOREM_B_RECONSTRUCTION.md): exact near-spanning statement, spread/second-moment proof map, greedy selection, and itemized classical obligations. S10 is complete at the itemized-obligation level; this is not a human-reconstructed proof.

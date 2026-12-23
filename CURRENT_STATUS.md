@@ -124,3 +124,10 @@ The closest testable substrate is General-Field-Theory FT-4. The finite-level sp
 The pinned Alpöge/Sernau short-forms declaration `Data.short_forms` has been reconstructed at source level. The exact assumptions on `Parameters` and `Data`, ramified/integral column spaces, Poincaré map, seesaw normalization, good-type projection, norm bound, and p-adic index bound are recorded in [proof_audit/THEOREM_A_RECONSTRUCTION.md](proof_audit/THEOREM_A_RECONSTRUCTION.md). Seven groups of classical obligations are itemized: admissible-data construction, spanning by short integral forms, Poincaré filling, seesaw identity, archimedean norm estimates, local p-adic index/divisibility, and global loss/height accounting.
 
 S9 is complete at the session plan's permitted itemized-obligation level. This is a source-level reconstruction of the external formal argument, not a self-contained classical proof and not a local Lean result. The claims ledger is unchanged; no RH claim has been promoted.
+
+
+## 12. Theorem B reconstruction
+
+The pinned `Data.enough_forms` declaration has been reconstructed at source level in [proof_audit/THEOREM_B_RECONSTRUCTION.md](proof_audit/THEOREM_B_RECONSTRUCTION.md). It proves that a finite set of translates of the projected Poincaré map spans at least (1-4b^{-2}) of the row dimension with translate cost at most (5\,\mathrm{rowDim}\log(1+b^2)). Its proof is traced through the `IsSpread` estimate, the Poincaré/Petersson second-moment bound, the ramifying-operator correction, and the greedy `exists_few_translates` lemma. Six classical obligation groups are itemized.
+
+S10 is complete at the plan's itemized-obligation level. No self-contained classical proof or local Lean replay is claimed, and no RH claim has been promoted.

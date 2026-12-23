@@ -67,9 +67,9 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 **Acceptance:** met at the expressly permitted itemized-missing-lemmas level. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. The seven classical obligation groups remain open.
 
 ### S10 — Reconstruct theorem B
-Recover the enough-forms statement and prove the rank / near-spanning estimates with parameters and exceptions explicit.
+**COMPLETE — itemized source reconstruction.** The exact near-spanning theorem, `IsSpread` interface, Poincaré/Petersson second-moment input, ramifying dimension correction, greedy finite-translate argument, and six groups of outstanding classical obligations are recorded in [proof_audit/THEOREM_B_RECONSTRUCTION.md](../proof_audit/THEOREM_B_RECONSTRUCTION.md).
 
-**Acceptance:** complete proof or explicit open obligations.
+**Acceptance:** met at the expressly permitted itemized-obligation level. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. The six classical obligation groups remain open.
 
 ### S11 — Reconstruct theorem C
 Recover the integral-forms / covolume lower bound, height estimates, and product-formula step.
