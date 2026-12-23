@@ -189,3 +189,12 @@ A source-level audit has been added at [MAGNETIC_DECIMATION_COMPATIBILITY.md](..
 An exact SymPy finite check confirms that changing to a separately defined face-oriented Abelian reference changes the scalar fourth trace by \(-16n_m\sin^2(\theta/2)\) for levels 1–5. The existing operator has not been modified.
 
 Next mathematical task: derive a Schur-complement recursion for the actual index-oriented pattern, keeping the face sign and axis labels. The uniform-flux published decimation formula is not directly applicable. S14 remains open; no RH claim or release is made.
+
+
+## Latest mathematical continuation — 23 December 2026 (boundary Schur recursion)
+
+A matrix-valued recursion has been derived for the actual index-oriented SU(2) connection. It propagates the ordinary corner response \(S_m(z)\) (6-by-6) together with the augmented response \(\widehat S_m(z)\) (8-by-8), retaining the one flux-neighbour vertex needed to implement the exceptional copy-2 adjoint flip. The parent update is an exact three-copy Schur assembly with a \(+zI_2\) correction at each glue vertex. The derivation and all embedding maps are in [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+
+The regression script imports the pinned Evgeny-Theorem sources and compares recursive 6-by-6 / 8-by-8 responses with direct full-matrix Schur complements. The local independent calculation covered both operator configurations, three angles, three negative values of z, and transitions through level 4; all errors were below \(9\times10^{-16}\). The CI reruns this comparison.
+
+Next: analyze the rational matrix recursion (fixed points, poles, characteristic determinant, and any possible scalar reduction) before attempting asymptotics. Keep the result at written-proof / numerical-check status until the algebraic derivation is independently formalized. It is not an RH bridge; S14 remains open.

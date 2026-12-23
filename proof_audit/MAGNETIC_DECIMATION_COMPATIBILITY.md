@@ -6,16 +6,16 @@
 
 The graph and operator are taken from the exact GFT dependency at Evgeny-Theorem commit [f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/commit/f3f0442c2070d938d72a7487260d1a50784ab687):
 
-- \`src/graph/sg_graph.py\`, blob \`f0c19818bae4936a783edc0d01a7dd1b4745fa0f\`;
-- \`src/operators/operators.py\`, blob \`1375dadf9c5dc2473cd77d1ededde88888252447\`;
-- \`src/su2/su2_utils.py\`, which defines \`su2_rotation(axis, theta) = cos(theta/2) I - i sin(theta/2) sigma_axis\`.
+- `src/graph/sg_graph.py`, blob `f0c19818bae4936a783edc0d01a7dd1b4745fa0f`;
+- `src/operators/operators.py`, blob `1375dadf9c5dc2473cd77d1ededde88888252447`;
+- `src/su2/su2_utils.py`, which defines `su2_rotation(axis, theta) = cos(theta/2) I - i sin(theta/2) sigma_axis`.
 
 The relevant operator construction is precise:
 
-1. \`sg_tree_graph_with_faces\` returns each elementary upward face as an ordered triple \`(a,b,c)\`. The order is inherited from the base face under orientation-preserving contractions, so it is counterclockwise in the planar embedding.
-2. \`build_su2_bundle\` assigns the flux matrix to the **unordered** edge \`tuple(sorted((a,b)))\`.
-3. The matrix is then placed in the increasing-vertex-index direction: the block from the smaller index to the larger index is \`-U\), and the reverse block is \`-U.conj().T\`.
-4. The non-commuting model uses axis \`i mod 3\`; the commuting control fixes the axis to \(z\).
+1. `sg_tree_graph_with_faces` returns each elementary upward face as an ordered triple `(a,b,c)`. The order is inherited from the base face under orientation-preserving contractions, so it is counterclockwise in the planar embedding.
+2. `build_su2_bundle` assigns the flux matrix to the **unordered** edge `tuple(sorted((a,b)))`.
+3. The matrix is then placed in the increasing-vertex-index direction: the block from the smaller index to the larger index is `-U\), and the reverse block is `-U.conj().T`.
+4. The non-commuting model uses axis `i mod 3`; the commuting control fixes the axis to \(z\).
 
 This is a legitimate, definite connection convention. It is not silently replaced here by a face-oriented convention.
 
@@ -153,3 +153,5 @@ This audit does not identify a zeta function or an RH criterion. It prevents a f
 The next defensible task is to derive the Schur-complement recursion for the **actual** index-oriented flux pattern, retaining its deterministic sign and axis data. A second, separate task is to compare that recursion with the uniform-face Abelian reference. Neither connection is to be substituted for the other without an explicit definition and proof.
 
 The existing operator is left unchanged. Whether the index-oriented pattern was chosen deliberately or is to be superseded by a different model is a modelling decision; this audit classifies the current mathematical object without declaring its convention an implementation error.
+
+**Next operator-level result:** the actual index-oriented connection admits a closed 6-by-6 / 8-by-8 boundary Schur recursion, including its exceptional copy-2 edge flip. See [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). The recursion is written-proof level and checked numerically against the pinned source through level 4; it is not a scalar spectral-decimation formula.

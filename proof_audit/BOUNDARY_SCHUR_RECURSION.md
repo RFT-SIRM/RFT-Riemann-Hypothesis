@@ -1,0 +1,200 @@
+# Boundary Schur recursion for the actual index-oriented SU(2) connection
+
+**Status:** exact finite-dimensional block-algebra derivation, with a floating-point comparison against direct parent matrices through refinement level 4. The recursion is written for the actual pinned operator; it does not replace the source connection by a uniform-flux model. This is not yet a Lean theorem, a scalar spectral-decimation formula, or an RH bridge.
+
+## 1. Frozen operator and boundary data
+
+Use the source operator at Evgeny-Theorem revision [f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/commit/f3f0442c2070d938d72a7487260d1a50784ab687), with graph and operator blobs listed in [MAGNETIC_DECIMATION_COMPATIBILITY.md](MAGNETIC_DECIMATION_COMPATIBILITY.md). Write
+
+$$
+K_m(z)=H_m(\theta)-zI,\qquad z<0.
+$$
+
+Since \(H_m(\theta)\) is positive semidefinite, \(K_m(z)\) is positive definite for negative real \(z\). Every principal block used below is therefore invertible, and every Schur complement is well-defined.
+
+The ordered outer corners are
+
+$$
+c_0=(0,0),\qquad c_1=(1,0),\qquad c_2=(0,1).
+$$
+
+Let
+
+$$
+w_m=(1-2^{-m},0)
+$$
+
+be the other endpoint of the unique flux edge incident to the right corner \(c_1\). It is an interior vertex. Define the six-dimensional corner response and the eight-dimensional augmented response by
+
+$$
+S_m(z)=\operatorname{Schur}_{\{c_0,c_1,c_2\}}K_m(z),
+\qquad
+\widehat S_m(z)=\operatorname{Schur}_{\{c_0,c_1,c_2,w_m\}}K_m(z).
+$$
+
+Each vertex carries a two-dimensional spin space, so these responses are \(6\times6\) and \(8\times8\) matrices, respectively. Boundary coordinates are always ordered as displayed.
+
+## 2. The unique copy-2 edge flip
+
+The graph at level \(m+1\) is the union of the three affine copies
+
+$$
+\phi_0(x,y)=(x/2,y/2),\quad
+\phi_1(x,y)=(x/2+1/2,y/2),\quad
+\phi_2(x,y)=(x/2,y/2+1/2).
+$$
+
+The child face incident to \(c_1\) has index
+
+$$
+r_m=\frac{3^m-1}{2}\equiv1\pmod3.
+$$
+
+Its flux edge is \(\{w_m,c_1\}\). In the child, \(w_m\) precedes \(c_1\) in vertex-index order. In copy 2, \(\phi_2(c_1)\) is an old glue vertex while \(\phi_2(w_m)\) is new, so the order is reversed. This is exactly the exceptional edge in the copy-order lemma of GFT, LEVEL_RECURRENCE.md, Lemma 2. No other edge matrix changes.
+
+Let \(U_m\) be the SU(2) matrix on this edge. For the non-commuting connection its Pauli axis is \(y\), since \(r_m\equiv1\pmod3\); for the commuting control it is \(z\). In child coordinates the original edge blocks are
+
+$$
+K_m[w_m,c_1]=-U_m,\qquad K_m[c_1,w_m]=-U_m^\dagger.
+$$
+
+After the copy-2 order reversal they are exchanged. The resulting perturbation, in the augmented boundary order \([c_0,c_1,c_2,w_m]\), has only two nonzero \(2\times2\) blocks:
+
+$$
+\Delta_m[w_m,c_1]=U_m-U_m^\dagger,\qquad
+\Delta_m[c_1,w_m]=U_m^\dagger-U_m.
+$$
+
+Define the flipped corner response by
+
+$$
+S_m^{\mathrm{flip}}(z)=
+\operatorname{Schur}_{\{c_0,c_1,c_2\}}
+\bigl(\widehat S_m(z)+\Delta_m\bigr).
+$$
+
+This step is essential: \(S_m\) alone has already eliminated \(w_m\), so it does not retain enough information to implement the exceptional edge flip.
+
+## 3. Parent gluing skeleton
+
+Name the three parent outer corners \(p_0,p_1,p_2\), and the three glue vertices
+
+$$
+g_{01}=\phi_0(c_1)=\phi_1(c_0),\quad
+g_{12}=\phi_1(c_2)=\phi_2(c_1),\quad
+g_{20}=\phi_2(c_0)=\phi_0(c_2).
+$$
+
+In the six-node parent skeleton ordered as
+
+$$
+[p_0,p_1,p_2,g_{01},g_{12},g_{20}],
+$$
+
+the three child corner maps are
+
+$$
+\phi_0:\ [c_0,c_1,c_2]\mapsto[p_0,g_{01},g_{20}],
+$$
+$$
+\phi_1:\ [c_0,c_1,c_2]\mapsto[g_{01},p_1,g_{12}],
+$$
+$$
+\phi_2:\ [c_0,c_1,c_2]\mapsto[g_{20},g_{12},p_2].
+$$
+
+The children are edge-disjoint. At a glue vertex, the parent degree is the sum of the two child-corner degrees; hence the unshifted graph Laplacian blocks add without a correction. But \(K_m(z)=H_m-zI\) contains a shift \(-zI_2\) in each child. The two children therefore count \(-2zI_2\) at a glue vertex, whereas the parent contains \(-zI_2\). The parent skeleton is corrected by adding \(+zI_2\) at each of \(g_{01},g_{12},g_{20}\).
+
+For any ordered node map \(M\), let \(E_M(R)\) denote the matrix obtained by placing every \(2\times2\) block of a child response \(R\) into the corresponding pair of parent skeleton slots, with zeros elsewhere. Let \(J_G(z)\) denote the matrix supported on the three glue diagonal blocks, with \(zI_2\) at each glue and zero elsewhere.
+
+The exact six-corner recursion is
+
+$$
+\boxed{
+S_{m+1}(z)=
+\operatorname{Schur}_{\{p_0,p_1,p_2\}}
+\left(
+E_{[p_0,g_{01},g_{20}]}(S_m)
++E_{[g_{01},p_1,g_{12}]}(S_m)
++E_{[g_{20},g_{12},p_2]}(S_m^{\mathrm{flip}})
++J_G(z)
+\right).
+}
+$$
+
+Here the Schur complement eliminates the three glue spin spaces.
+
+## 4. Augmented recursion
+
+The right-corner flux neighbour is inherited through copy 1:
+
+$$
+\phi_1(w_m)=w_{m+1}.
+$$
+
+Therefore, to retain \(w_{m+1}\) in the parent boundary, the second child must contribute its augmented response \(\widehat S_m\). The seven-node skeleton is ordered as
+
+$$
+[p_0,p_1,p_2,g_{01},g_{12},g_{20},w_{m+1}].
+$$
+
+The child maps are now
+
+$$
+\phi_0:\ [c_0,c_1,c_2]\mapsto[p_0,g_{01},g_{20}],
+$$
+$$
+\phi_1:\ [c_0,c_1,c_2,w_m]\mapsto[g_{01},p_1,g_{12},w_{m+1}],
+$$
+$$
+\phi_2:\ [c_0,c_1,c_2]\mapsto[g_{20},g_{12},p_2].
+$$
+
+Eliminating only the three glue vertices gives
+
+$$
+\boxed{
+\widehat S_{m+1}(z)=
+\operatorname{Schur}_{\{p_0,p_1,p_2,w_{m+1}\}}
+\left(
+E_{[p_0,g_{01},g_{20}]}(S_m)
++E_{[g_{01},p_1,g_{12},w_{m+1}]}(\widehat S_m)
++E_{[g_{20},g_{12},p_2]}(S_m^{\mathrm{flip}})
++J_G(z)
+\right).
+}
+$$
+
+The two boxed formulas and the definition of \(S_m^{\mathrm{flip}}\) form a closed matrix-valued recursion on the pair \((S_m,\widehat S_m)\), initialized by the direct responses at level 1. The recursion is rational in \(z\) wherever the intermediate Schur blocks are invertible. It is not a one-variable scalar decimation polynomial.
+
+## 5. Why the block recursion is exact
+
+The full level-\(m+1\) matrix is assembled from three edge-disjoint copies of the level-\(m\) graph. By the copy-order lemma, copies 0 and 1 have the ordinary child connection, while copy 2 has exactly the single adjoint replacement described in Section 2. Summing the three embedded child matrices therefore gives the full parent matrix on the union of child vertices, except that the spectral shift is counted twice at each glue. The correction \(J_G(z)\) fixes precisely that discrepancy.
+
+Schur elimination can be performed in stages: first eliminate the interior vertices of each child, leaving its 3-corner or augmented response; then assemble the finite parent skeleton and eliminate the glue vertices. The associativity of block Gaussian elimination yields the two displayed recursions. Since \(z<0\), all full and principal matrices are positive definite, so the eliminations are legitimate at every level. No approximation enters these identities.
+
+The derivation uses only the exact graph gluing, the unique copy-2 edge flip, and the finite-dimensional Schur-complement identity. It does not require commutativity of the SU(2) matrices. Consequently it applies to both the non-commuting connection and its commuting control.
+
+## 6. Numerical source-to-source check
+
+The reproducible script [check_boundary_schur_recursion.py](check_boundary_schur_recursion.py) imports the exact pinned graph and operator builders, computes the direct parent responses, and compares them with the recursively assembled \(6\times6\) and \(8\times8\) responses. It checks both connection configurations, three nonzero angles, and three negative spectral parameters, through the transitions \(1\to2\), \(2\to3\), and \(3\to4\). The negative spectral parameters ensure positive-definite matrices and avoid Schur poles.
+
+The local independent calculation gave maximum absolute errors below \(9\times10^{-16}\) for both responses in all six angle/parameter/configuration combinations. The CI step reruns the same source-based comparison at the pinned upstream commit. This is floating-point evidence for the written recursion, not a proof of the identities; the proof is the block-assembly argument in Sections 2–5.
+
+## 7. What this result does and does not give
+
+Established at written-proof level:
+
+- a finite-dimensional state \((S_m,\widehat S_m)\) sufficient to propagate the actual nonuniform-flux SU(2) operator;
+- the precise rank-at-most-four edge perturbation that carries the orientation reversal;
+- exact parent gluing formulas for the corner and augmented responses;
+- invertibility of all Schur steps for real \(z<0\).
+
+Not established:
+
+- a closed scalar rational map for an eigenvalue or a characteristic function;
+- a description of poles and cancellations after meromorphic continuation in \(z\);
+- an asymptotic fixed point or a continuum limit of this matrix recursion;
+- an identity with any zeta/L-function, explicit formula, or equivalent RH criterion.
+
+This is a concrete spectral recursion for the existing model. It advances the operator analysis but does not close S14 or establish an RH bridge.

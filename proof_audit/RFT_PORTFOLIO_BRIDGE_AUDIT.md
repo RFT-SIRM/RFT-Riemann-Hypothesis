@@ -1,128 +1,157 @@
-# RFT-SIRM portfolio: audit of possible bridges to RH
+# Magnetic spectral-decimation compatibility audit
 
-**Snapshot:** 23 December 2026  
-**Status:** static source audit; no RFT-SIRM bridge to the Riemann zeta function has been established.
+**Status:** exact source audit plus finite exact symbolic checks. No existing operator definition is changed. This note determines which published magnetic spectral-decimation theorem can and cannot be applied to the pinned SU(2) connection family.
 
-## 1. Purpose and standard of evidence
+## 1. Frozen source definitions
 
-This note asks whether exact theorems already present in the RFT-SIRM portfolio imply, or provide a proved map to, a statement about the meromorphic Riemann zeta function, its nontrivial zeros, or a known equivalent RH criterion.
+The graph and operator are taken from the exact GFT dependency at Evgeny-Theorem commit [f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/commit/f3f0442c2070d938d72a7487260d1a50784ab687):
 
-A shared use of spectra, traces, determinants, SU(2), graph operators, or recursive structures is not such a map. A valid bridge needs an explicit identity or theorem with its domains, normalization, limiting process, hypotheses, and proof.
+- `src/graph/sg_graph.py`, blob `f0c19818bae4936a783edc0d01a7dd1b4745fa0f`;
+- `src/operators/operators.py`, blob `1375dadf9c5dc2473cd77d1ededde88888252447`;
+- `src/su2/su2_utils.py`, which defines `su2_rotation(axis, theta) = cos(theta/2) I - i sin(theta/2) sigma_axis`.
 
-The source repositories below are read-only references, pinned to the exact revisions listed in [PROGRAMME_SOURCE_PINS.md](../references/PROGRAMME_SOURCE_PINS.md).
+The relevant operator construction is precise:
 
-## 2. Source-by-source findings
+1. `sg_tree_graph_with_faces` returns each elementary upward face as an ordered triple `(a,b,c)`. The order is inherited from the base face under orientation-preserving contractions, so it is counterclockwise in the planar embedding.
+2. `build_su2_bundle` assigns the flux matrix to the **unordered** edge `tuple(sorted((a,b)))`.
+3. The matrix is then placed in the increasing-vertex-index direction: the block from the smaller index to the larger index is `-U\), and the reverse block is `-U.conj().T`.
+4. The non-commuting model uses axis `i mod 3`; the commuting control fixes the axis to \(z\).
 
-### Evgeny-Theorem
+This is a legitimate, definite connection convention. It is not silently replaced here by a face-oriented convention.
 
-**Pinned source:** [847d87934af049717a5c7e8796087f7ef41ae3e1](https://github.com/RFT-SIRM/Evgeny-Theorem/commit/847d87934af049717a5c7e8796087f7ef41ae3e1).
+## 2. The commuting control has a nonuniform upward flux profile
 
-The principal object is a finite-dimensional operator on the level-m Sierpiński graph, with Hilbert space ℂ<sup>|Vₘ|</sup> ⊗ ℂ² and SU(2) edge connections. The main result is an exact fourth-moment trace-defect identity for the specified non-commuting connection and commuting control, proved in Lean for every level and real angle.
+Put \(\phi=\theta/2\). In the \(z\)-eigenbasis, the commuting SU(2) operator splits into two conjugate scalar magnetic channels. In one channel, the edge transport in the increasing-index direction is
 
-The repository also contains higher-moment results with distinct proof boundaries: H⁶ and H⁸ recurrences plus exact finite transition certificates; H¹⁰ Lean transport and affine results from the stated levels; and H¹² Lean recurrence/affine results with exact finite polynomial certificates for its residual terms.
+$$
+u=e^{-i\phi}.
+$$
 
-**RH bridge found:** none in the inspected theorem statement, Lean proof map, or simplex arithmetic theorem. These are exact trace identities for a specified finite graph-operator family. They do not identify a spectral parameter with the imaginary part of a zeta zero, and they do not give a trace formula for the Riemann zeta function or a prime-counting function.
+For an ordered, counterclockwise upward face \(f_i=(a_i,b_i,c_i)\), its scalar holonomy is therefore
 
-Sources: [THEOREM.md](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/847d87934af049717a5c7e8796087f7ef41ae3e1/THEOREM.md), [formalization/README.md](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/847d87934af049717a5c7e8796087f7ef41ae3e1/formalization/README.md), [SimplexArithmetic.lean](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/847d87934af049717a5c7e8796087f7ef41ae3e1/formalization/EvgenyTheorem/SimplexArithmetic.lean).
+$$
+\operatorname{Hol}(f_i)=
+\begin{cases}
+e^{-i\phi},&a_i<b_i,\\
+e^{+i\phi},&a_i>b_i.
+\end{cases}
+$$
 
-### Phi-Genesis
+The sign is not an arbitrary choice of cycle orientation: the geometric face order is fixed by the graph builder, while the connection matrix is attached to the edge after sorting its vertex indices.
 
-**Pinned source:** [917d29113462a162c7db4d243580bbecee68a589](https://github.com/RFT-SIRM/Phi-Genesis/commit/917d29113462a162c7db4d243580bbecee68a589).
+Let \(n_m\) be the number of upward faces with \(a_i>b_i\) at level \(m\). The GFT copy-order argument in [LEVEL_RECURRENCE.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/LEVEL_RECURRENCE.md), Lemma 2, gives an exact induction once the corner-face index is made explicit.
 
-The main formal results concern the least eigenvalue of a recursively defined Sierpiński-gasket graph Laplacian. The selected Schur root is identified with the least eigenvalue, enclosed in an exact rational interval, and shown to converge. A separate theorem establishes a quadratic root-shift law for the selected root sequence.
+Let \(r_m\) be the index of the unique upward face whose flux edge is incident to the right-hand outer corner \(c_1=(1,0)\) in the level-\(m\) graph. At level 1, \(r_1=1\). In the next level, \(c_1\) lies in copy 1, whose face block begins at index \(3^m\), so
 
-**RH bridge found:** none in the inspected spectral-limit dossier and Lean proof map. The theorem concerns one selected eigenvalue sequence of a graph family; it does not identify the full spectrum with the nontrivial zeta zeros or provide an explicit formula.
+$$
+r_{m+1}=3^m+r_m,
+\qquad
+r_m=\frac{3^m-1}{2}.
+$$
 
-Sources: [spectral-limit.md](https://github.com/RFT-SIRM/Phi-Genesis/blob/917d29113462a162c7db4d243580bbecee68a589/docs/spectral-limit.md), [PROOF_MAP.md](https://github.com/RFT-SIRM/Phi-Genesis/blob/917d29113462a162c7db4d243580bbecee68a589/computational/spectral_gap_theta_2pi/PROOF_MAP.md).
+Now assemble level \(m+1\) from its three copies. Copies 0 and 1 preserve all vertex-pair orders. In copy 2, the only possible order reversal is for a pair containing the old corner \(c_1\). Its unique incident flux edge is precisely the corner edge indexed by \(r_m\). The face is counterclockwise and its horizontal flux edge runs from the newly introduced left endpoint to the old right-hand corner; because that corner was already created in copy 1, the increasing-index edge direction is the reverse of the face direction. Thus this one previously positive face becomes reversed in copy 2. No other flux edge changes orientation. Its global face index in the parent is
 
-### General-Field-Theory
+$$
+j_{m+1}=2\cdot3^m+r_m
+=\frac{5\cdot3^m-1}{2}.
+$$
 
-**Pinned source:** [cb553d701feac8cbeab3ddbe49dc77fb6f0be82b](https://github.com/RFT-SIRM/General-Field-Theory/commit/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b).
+All previously reversed faces are copied into each of the three blocks without further changes. Therefore
 
-The finite-graph model uses a positive-semidefinite connection Laplacian Hₘ, a Gaussian effective action Γₘ(μ) = log det(Hₘ + μI), and trace-moment expansions for large positive μ. The project separates local Lean identities, imported H⁴ results, written arguments, and exact finite certificates. Its open problem FT-4 explicitly asks what replaces the large-μ expansion at small μ, including a possible spectral-zeta or heat-kernel characterization.
+$$
+n_1=0,\qquad n_{m+1}=3n_m+1,
+\qquad
+\boxed{n_m=\frac{3^{m-1}-1}{2}}.
+$$
 
-**RH bridge found:** none. The spectral-zeta / heat-kernel question is an open problem for the finite-graph operator family, not an identification with the Riemann zeta function.
+Since \(r_m=(3^m-1)/2\equiv1\pmod3\) for every \(m\ge1\), and each parent copy-block offset is a multiple of three, every newly reversed face index \(j_{m+1}\) is also \(1\pmod3\). Hence all reversed faces have index \(1\pmod3\). In the non-commuting model the orientation reversals occur only among the \(y\)-axis faces; the \(x\)- and \(z\)-axis upward faces retain the positive sign.
 
-Sources: [README.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/README.md), [MATHEMATICAL_SETTING.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/MATHEMATICAL_SETTING.md), [OPEN_PROBLEMS.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/OPEN_PROBLEMS.md).
+A direct enumeration of the pinned graph builder for levels 1 through 6 independently gives:
 
-### RFT-Cosmology-Genesis
+| Level \(m\) | Upward faces | Positive sign | Reversed sign | Reversed fraction |
+|---:|---:|---:|---:|---:|
+| 1 | 3 | 3 | 0 | 0 |
+| 2 | 9 | 8 | 1 | 1/9 |
+| 3 | 27 | 23 | 4 | 4/27 |
+| 4 | 81 | 68 | 13 | 13/81 |
+| 5 | 243 | 203 | 40 | 40/243 |
+| 6 | 729 | 608 | 121 | 121/729 |
 
-**Pinned source:** [2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/commit/2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09).
+The reversed fraction tends to \(1/6\). For the commuting control and generic \(\theta\notin2\pi\mathbb Z\), the upward triangle holonomies therefore take two distinct values. They are not a constant upward flux.
 
-The inspected theorem proves an exact scalar invariant, a finite-level remainder identity, and convergence. The higher normalized trace-moment sequences use separately pinned upstream results and retain their own proof boundaries. The repository explicitly does not claim an operator-to-scalar bridge beyond its stated definitions, a physical derivation of the coupling, or a connection with zeta.
+## 3. Why Chen–Guo magnetic spectral decimation does not apply directly
 
-**RH bridge found:** none. This line inherits finite-graph spectral data and does not give an RH criterion or an analytic continuation identity.
+Chen and Guo define a magnetic Laplacian on the Sierpiński gasket by requiring **the same flux \(\alpha\) through every upward unit triangle and the same flux \(\beta\) through every downward unit triangle**. Their edge transports are unit complex numbers and their operator is the degree-normalized Laplacian
 
-Sources: [EXACT_INVARIANT_REMAINDER_THEOREM.md](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09/EXACT_INVARIANT_REMAINDER_THEOREM.md), [README.md](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09/README.md).
+$$
+(L_N^\omega f)(x)=\frac{1}{\deg(x)}
+\sum_{y\sim x}\bigl(f(x)-\omega_{xy}f(y)\bigr),
+$$
 
-### ARITHION
+self-adjoint in the weighted space \(L^2(V_N,\deg)\). Their spectral-decimation theorem uses the resulting uniform \((\alpha,\beta)\) data and a three-parameter map. See Chen–Guo, [arXiv:1909.05662](https://arxiv.org/abs/1909.05662), especially Definition 1.2, equations (1.4), (3.23)–(3.31), and Proposition 3.3; the paper's text is also available at [this full-text page](https://www.researchgate.net/publication/335788181_Spectral_decimation_of_the_magnetic_Laplacian_on_the_Sierpinski_gasket_Solving_the_Hofstadter-Sierpinski_butterfly).
 
-**Pinned source:** [2e835b2bcf941ed629d68df189263b55a77d8739](https://github.com/RFT-SIRM/ARITHION/commit/2e835b2bcf941ed629d68df189263b55a77d8739).
+There are **two independent mismatches** with the current GFT control:
 
-The inspected README describes exact rational and Gaussian-rational computation, proof-carrying certificates, independent certificate verification, and Lean reference models for selected semantic properties. It explicitly distinguishes theorem-level results from finite tests and records remaining source-to-core and Python-to-Lean refinement boundaries.
+1. Its upward face flux is nonuniform, as shown in Section 2. The Chen–Guo theorem assumes one \(\alpha\) for all upward triangles.
+2. GFT uses the combinatorial operator \(H=D-A_\omega\), whereas Chen–Guo use \(D^{-1}H\) (equivalently the similar symmetric normalized operator \(D^{-1/2}HD^{-1/2}\)). The degree matrix is not a scalar multiple of the identity on these gasket graphs, so the spectra are not related by a constant rescaling.
 
-**RH bridge found:** none. This is potentially useful verification infrastructure for exact finite arithmetic, but it is not a general analytic-number-theory library and does not establish properties of ζ(s).
+The flux-matching issue is present before the normalization issue. It is therefore incorrect to cite the Chen–Guo recursion as a theorem about the current commuting control.
 
-Source: [README.md](https://github.com/RFT-SIRM/ARITHION/blob/2e835b2bcf941ed629d68df189263b55a77d8739/README.md).
+### A separately defined uniform-face comparison
 
-## 3. The closest researchable substrate: finite spectral zeta and heat trace
+One can define a different scalar comparison connection by assigning the phase in the **oriented face direction**, rather than in the increasing-index direction. That makes every upward face holonomy \(e^{-i\phi}\). A finite enumeration through level 6 finds the downward unit triangles have the opposite holonomy \(e^{+i\phi}\), corresponding to the uniform pair
 
-General-Field-Theory's FT-4 is the closest inspected open problem to a spectral-analytic research programme. It asks for a small-μ characterization of the effective action using a spectral zeta function or heat kernel.
+$$
+\alpha=-\frac{\theta}{4\pi}\pmod1,\qquad
+\beta=+\frac{\theta}{4\pi}\pmod1
+$$
 
-For a fixed graph level m, let the eigenvalues of Hₘ, counted with multiplicity, be λₘ,₁, …, λₘ,ₙ. The source establishes Hₘ ≥ 0. For μ > 0, define the finite spectral zeta function
+under Chen–Guo's convention \(\operatorname{Hol}(\gamma)=e^{2\pi i\alpha}\). This is a **different connection**, not a gauge rewriting of the current one. Moreover, to use the published spectral-decimation formula one must still replace or separately analyze the combinatorial operator normalization.
 
-<p align="center">
-  <strong>Zₘ(s; μ) = Σⱼ (λₘ,ⱼ + μ)⁻ˢ.</strong>
-</p>
+The distinction is visible in an exact finite calculation. For one scalar channel, let \(H_m^{\mathrm{index}}\) be the current commuting control and \(H_m^{\mathrm{face}}\) the separately defined face-oriented comparison. Exact symbolic matrix arithmetic gives, for \(m=1,\ldots,5\),
 
-and the heat trace
+$$
+\operatorname{Tr}\bigl((H_m^{\mathrm{index}})^4\bigr)
+-\operatorname{Tr}\bigl((H_m^{\mathrm{face}})^4\bigr)
+=-16n_m\sin^2(\theta/2).
+$$
 
-<p align="center">
-  <strong>Kₘ(t) = Tr(exp(−t Hₘ)).</strong>
-</p>
+The values of \(n_m\) are \(0,1,4,13,40\). This is an **exact finite certificate for those five levels**, not an all-level theorem about the fourth trace. The reproducible calculation is [check_magnetic_flux_profile.py](check_magnetic_flux_profile.py).
 
-The finite-dimensional spectral theorem gives the Mellin representation
+## 4. The non-commuting connection is genuinely non-Abelian
 
-<p align="center">
-  <strong>
-    Zₘ(s; μ) = Γ(s)⁻¹
-    ∫<sub>0</sub><sup>∞</sup> t<sup>s−1</sup> e<sup>−μt</sup> Kₘ(t) dt,
-    &nbsp; Re(s) &gt; 0.
-  </strong>
-</p>
+At level 1 the first three ordered faces are
 
-Because the sum is finite and every λₘ,ⱼ + μ is positive, Zₘ(s; μ) is entire in s. Direct differentiation of the finite sum gives
+$$
+(0,1,2),\qquad(1,3,4),\qquad(2,4,5).
+$$
 
-<p align="center">
-  <strong>−Zₘ′(0; μ) = log det(Hₘ + μI) = Γₘ(μ).</strong>
-</p>
+Their flux edges carry \(U_x,U_y,U_z\), respectively. Based at vertex 0, the corresponding three fundamental cycle holonomies can be chosen to be exactly these matrices: the connecting paths for the second and third cycles use only identity edges. The first-level subgraph and these three assignments persist in the first copy at every higher level.
 
-These are finite-dimensional identities. They provide a precise starting point for FT-4, but they are not new Riemann-zeta theorems and do not prove RH.
+Set
 
-## 4. The first obstruction is already visible
+$$
+U_x=cI-is\sigma_x,\qquad U_y=cI-is\sigma_y,
+\qquad c=\cos(\theta/2),\quad s=\sin(\theta/2).
+$$
 
-The graph operators in the inspected setting are uniformly bounded and positive semidefinite; the stated norm bound is at most 8. For fixed μ > 0, their shifted eigenvalues therefore lie in the compact interval [μ, 8 + μ].
+A direct Pauli-matrix calculation gives the exact gauge-invariant commutator trace
 
-If the normalized empirical spectral measures
+$$
+\boxed{
+\operatorname{tr}(U_xU_yU_x^{-1}U_y^{-1})
+=2\bigl(1-2s^4\bigr).
+}
+$$
 
-<p align="center">
-  <strong>νₘ = Nₘ⁻¹ Σⱼ δ<sub>λₘ,ⱼ</sub></strong>
-</p>
+For \(\theta\notin2\pi\mathbb Z\), this differs from \(2\), so these based holonomies do not commute. A vertex gauge transformation conjugates all loops based at vertex 0 by the same matrix; it cannot change the trace of their commutator. Consequently the current non-commuting connection is not gauge-equivalent to a connection whose holonomies all lie in one \(U(1)\) subgroup. The scalar Chen–Guo theorem cannot be applied to it by diagonalizing each face separately.
 
-converge weakly to a measure supported on [0, 8], then for fixed μ > 0 the normalized transforms converge pointwise to an integral of (x + μ)⁻ˢ against that compactly supported measure. This limiting transform is entire in s. Consequently, this fixed-μ, bounded-spectrum construction does not directly reproduce the meromorphic Riemann zeta function, which has a pole at s = 1.
+## 5. Scope and next mathematical step
 
-A meaningful zeta connection would require additional mathematics: for example, a justified non-uniform μ ↓ 0 limit, a renormalization with proved analytic continuation, or a different unbounded limiting operator. It would then still require an exact identification with ζ, the completed ξ-function, a prime explicit formula, or a proved equivalent RH criterion. None of these bridges is present in the inspected sources.
+This audit does not identify a zeta function or an RH criterion. It prevents a false transfer of a known magnetic spectral-decimation theorem to a different operator.
 
-**Updated status (23 December 2026).** The weak convergence of both normalized empirical spectral measures νₘ and νₘ^c is now proved at written-proof level, using the all-order recurrence in the pinned GFT source, which explicitly says its argument applies separately to Tr(Hₘ^k) and Tr((Hₘ^c)^k). Compact support [0,8] and polynomial density give the weak limits. The fixed-positive-mass heat-trace, log-determinant, and resolvent limits are derived in [FIXED_MASS_SPECTRAL_LIMIT.md](FIXED_MASS_SPECTRAL_LIMIT.md). The all-order recurrence itself is not yet a Lean theorem: GFT formalizes key locality and copy-decomposition steps, not the complete stabilization argument. The fixed-angle μ↓0 limit is now closed at written-proof level by the level-independent local-face gap in [FIXED_MASS_SPECTRAL_LIMIT.md](FIXED_MASS_SPECTRAL_LIMIT.md), §7. The unshifted spectral-zeta difference for this bounded, unscaled family is entire (or identically zero at θ∈2πℤ), so this transform does not directly yield the Riemann-zeta pole. The standard continuum scale \((3/2)5^m\) sends the fixed-angle spectral bottom to infinity. A level-dependent face angle must approach trivial holonomy at least at scale \(O(5^{-m/2})\) to avoid the local-bound obstruction, but the source defines no gauge-curvature scaling on the resistance space. Moreover, the standard SG spectral-zeta polynomial \(z(5-4z)\) differs from the interval polynomial \(2z(2-z)\) whose polynomial zeta yields the Riemann zeta. Defining and proving a continuum gauge-field limit, and every theorem-level RH-criterion bridge, remain **OPEN**. No RH bridge is claimed.
+The next defensible task is to derive the Schur-complement recursion for the **actual** index-oriented flux pattern, retaining its deterministic sign and axis data. A second, separate task is to compare that recursion with the uniform-face Abelian reference. Neither connection is to be substituted for the other without an explicit definition and proof.
 
-## 5. Recommended order of work
+The existing operator is left unchanged. Whether the index-oriented pattern was chosen deliberately or is to be superseded by a different model is a modelling decision; this audit classifies the current mathematical object without declaring its convention an implementation error.
 
-1. Keep the finite operator, multiplicity convention, positivity, and the [0,8] spectral bound frozen at the pinned source.
-2. Formalize or independently reconstruct the all-order recurrence in Lean; the current weak-limit theorem relies on the written all-order recurrence, while only its key locality/decomposition components are Lean-formalized.
-3. Use the exact local-face spectrum to establish the level-independent gap for the unscaled connection Laplacians and close the fixed-angle mu-down-to-zero limit.
-4. Do not rescale the fixed-angle family mechanically: the standard \((3/2)5^m\) scaling makes its gap diverge. First define a level-dependent holonomy/curvature law on the resistance space and prove the connection-Laplacian convergence; a finite local lower bound requires \(\operatorname{dist}(\theta_m,4\pi\mathbb Z)=O(5^{-m/2})\), which is necessary but not sufficient.
-5. Compare the resulting unnormalized spectral zeta with the established gasket decimation formula, and seek an exact theorem-level identity with one fixed RH criterion only if a genuine arithmetic formula appears. Stop the route if it does not; shared spectral terminology is not evidence.
-
-This is a candidate research substrate, not a selected independent proof route. The formalization choice remains deferred until the external dependency audit and the criterion-by-criterion comparison are complete.
-
-**Additional model audit:** the exact compatibility check in [MAGNETIC_DECIMATION_COMPATIBILITY.md](MAGNETIC_DECIMATION_COMPATIBILITY.md) shows that the commuting control's upward flux signs are nonuniform because edge transports are assigned after sorting vertex indices. It also gives a gauge-invariant commutator certificate for the non-Abelian connection. Chen–Guo magnetic spectral decimation is therefore not a theorem about the current operator.
+**Next operator-level result:** the actual index-oriented connection admits a closed 6-by-6 / 8-by-8 boundary Schur recursion, including its exceptional copy-2 edge flip. See [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). The recursion is written-proof level and checked numerically against the pinned source through level 4; it is not a scalar spectral-decimation formula.

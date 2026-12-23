@@ -68,3 +68,6 @@ A successful build confirms that Lean accepts the development in the pinned envi
 
 
 - [Magnetic spectral-decimation compatibility audit](MAGNETIC_DECIMATION_COMPATIBILITY.md): exact orientation profile of the current Abelian control, a gauge-invariant non-Abelian obstruction, and exact finite symbolic fourth-trace comparisons. Includes a reproducible SymPy script.
+
+
+- [Boundary Schur recursion for the actual SU(2) connection](BOUNDARY_SCHUR_RECURSION.md): exact 6-by-6 / 8-by-8 response recursion with the copy-2 edge flip and glue spectral-shift correction; includes a source-pinned regression script.
