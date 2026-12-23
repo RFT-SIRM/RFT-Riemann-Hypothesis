@@ -169,6 +169,30 @@ The OpenAI Rational module explicitly calls Mathlib's riemannZeta_ne_zero_of_one
 
 This is only a source-level direct-reference comparison. Sernau's Statements imports the Mathlib umbrella, and tactic-generated proof terms can depend on imported declarations without spelling their names in the source. Therefore this finding does not establish that the Mathlib theorem is absent from the Sernau proof term.
 
+### Finite-comparison interface and quantifier alignment
+
+The inspected OpenAI source makes the finite comparison's shared parameters explicit. The main theorem calls `critical_line_of_comparison` with four proved inputs:
+
+| Input | Quantifiers and role in the contradiction |
+|---|---|
+| `PrimeTarget` | Assuming the critical-line statement fails, supplies one Galois number field (K), qualitative `Chebotarev K), and, for each rational prime (q), a Frobenius element (g), scale parameters (sa), and a frequently occurring set of scales (s in mathrm{Scale.large} q sa) with `s.Excess g`. |
+| `HasDigitPrimes` | For the same (K), supplies a `DigitPrime Q` with (1{,}000{,}000 < Q.q), meeting the threshold in `GainLowerBound`. |
+| `ArithmeticBound` | For the same (K), `Chebotarev K`, and (Q), chooses one pair (H,J) of cold prices. For every fixed (sa,g,C), it gives a bound (B) that eventually applies to every admissible configuration whenever `s.Excess g` holds. |
+| `GainLowerBound` | For the same (K,Q,sa,H,J), chooses (C) such that, for every real (R), eventually on the same `Scale.large Q.q sa` filter there is an admissible configuration with `R ≤ gain H J ...`. |
+
+The body of `critical_line_of_comparison` uses exactly this alignment: it obtains (K) and the frequent excess from `PrimeTarget), selects (Q) above the one-million threshold, obtains (sa,g) from the frequent-excess statement, chooses (H,J) from `ArithmeticBound`, and passes those same prices and parameters to `GainLowerBound`. It then takes the arithmetic cap (B), chooses (R>B), intersects the frequent-excess set with the two eventual sets from the lower construction and upper cap, and applies the upper bound to the very configuration whose gain is at least (R). The source implementation of `ArithmeticBound` obtains the stronger numerical cap (B=5).
+
+This is a coherent source-level quantifier match: the upper and lower estimates concern the same normalized gain, same price pair, same field, same digit prime, and same asymptotic filter. It removes a possible source-level concern about mismatched parameters. It is not a Lean build or independent replay of the theorem.
+
+### Provenance of the two prime inputs and circularity check
+
+The two prime inputs are proved in the pinned source, not postulated at the finite-comparison interface:
+
+- `PrimeTarget` is proved in `Primes.Theorem`. A failure of the Dedekind critical-line statement gives a zero with real part to the right of (1/2) in the strip; the proof reflects the zero if necessary, passes to a normal closure, invokes `FrobAnalytic`, obtains a nonzero Frobenius Dirichlet-series residue from the zero, and uses the explicit formula, Gaussian smoothing, and band rounding to produce frequent prime excess. The qualitative Chebotarev input is derived in `Primes.ChebotarevProof` from the same `FrobAnalytic` data and a Wiener–Ikehara-style Tauberian boundary theorem.
+- `HasDigitPrimes` is proved in `Primes.Digit.Exists`. It constructs a `DigitPrime` from arbitrarily large principal degree-one prime ideals and balanced generators, together with reduction maps and bounded-width representatives. The principal-prime existence result uses finite Hecke-character orthogonality via `PrimeDensity.orthogonality`, which depends on the package `Thesis.LTheory`.
+
+The inspected Hecke support chain gives meromorphic continuation, Euler-product identities, nonvanishing in the half-plane (operatorname{Re}(s)>1), and the order at (s=1) (order (-1) for the trivial character and (0) for a nontrivial character). The latter is proved using a Landau positive-cone argument. These are boundary/absolute-convergence inputs for the density and principal-prime argument; they are not a zero-free theorem throughout the critical strip. The checked support modules (`Thesis.Positive`, `Thesis.Continuation`, `Thesis.Nonvanishing`, `Thesis.LTheory`, `Thesis.Standard`, `Thesis.Zeta`, `Thesis.Poisson`, `Thesis.Functional`, `Thesis.Mellin`, `Thesis.Fourier`, `Thesis.Spec`, and selected place/idele/Hecke modules) contain no direct reference to the RH target, `CriticalLine`, or `PrimeTarget`. No source-level circular dependency was found in this inspected support chain. This is a bounded source inspection, not a proof of acyclicity of the complete import graph or a theorem-term audit.
+
 ## Evidence limits
 
 Established:
@@ -177,6 +201,9 @@ Established:
 - a comparison of 8,626 versus 8,531 Mathlib umbrella imports, with 8,502 common module names (inventory overlap only, not theorem-term dependency overlap);
 - five selected Mathlib modules on the inspected OpenAI RH source path, including one identical Git blob, one module with identical declaration code after comment/import normalization, identical source bodies for the two inspected non-vanishing theorems, and two version-drift cases;
 - a bounded import map through the seven OpenAI root modules and selected descendants, with the core RH comparison chain distinguished from the additional Hecke/Artin transport import;
+- a source-level quantifier audit of the finite-comparison contradiction, confirming that the arithmetic cap and geometric lower construction use the same field, digit prime, price pair, parameters, normalized gain, and asymptotic filter;
+- source traces for both inputs to the finite comparison: prime excess and qualitative Chebotarev from Frobenius analytic/Tauberian input, and digit primes from principal degree-one primes via Hecke-character density;
+- a bounded circularity check of the auxiliary Hecke/Tate support chain, finding no direct source references to the RH target or critical-line statement in the inspected support modules;
 - different top-level proof architectures;
 - exact root imports and a sample of intermediate imports; a limited textual scan of 17 core files found no explicit `sorry` or top-level `axiom` declarations;
 - nine common package names, zero identical revisions, and 50 additional OpenAI project-wide manifest entries;
@@ -186,6 +213,7 @@ Not established:
 - complete transitive-import closure for either RH theorem;
 - which third-party package roots are reachable from the target closures;
 - complete theorem-term overlap in the two Mathlib revisions or the entire OpenAI target import closure;
+- complete acyclicity of all OAI dependencies, or exact proof-term provenance for every auxiliary Hecke/Tate declaration;
 - the exact proof-term usage of shared non-vanishing results or all private helper declarations reachable through import all;
 - complete proof-term provenance, theorem-specific axiom reports, or independent kernel replay;
 - mathematical independence of the two proofs.

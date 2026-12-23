@@ -64,14 +64,18 @@ At the two Mathlib pins, the aggregate `Mathlib.lean` inventories contain 8,626 
 
 Six `import all` edges across five OpenAI RH-path modules expose private declarations from the named modules and their relevant private-import closure. They are not namespace-wide wildcard imports. The OpenAI Rational path directly uses Mathlib's zeta non-vanishing theorem; the Sernau Main path instead states its prime-error/Landau route without naming that theorem. Neither observation determines complete proof-term provenance.
 
+The finite-comparison theorem's source quantifiers have now been checked: both arithmetic and geometric bounds use the same (K,Q,sa,g,H,J,C), normalized gain, and `Scale.large Q.q sa` filter. The arithmetic implementation gives the cap (B=5); the proof chooses (R>B), intersects the two eventual sets with the frequent prime-excess set, and applies the upper estimate to the constructed configuration.
+
+The two prime inputs are proved through separate supporting chains. `PrimeTarget` uses the off-line zero, normal closure, Frobenius Dirichlet series, explicit formula, smoothing, and a Tauberian/Chebotarev argument. `HasDigitPrimes` uses principal degree-one primes and balanced generators, with Hecke-character density. The selected Hecke/Tate modules supply continuation, Euler-product facts, nonvanishing for `Re(s)>1`, and the Landau order-at-one result; no direct RH-target reference was found in the inspected support modules. This is a bounded source check, not proof of a complete acyclic import DAG or a Lean replay.
+
 The earlier selected-file text scan found no explicit `sorry` or top-level `axiom` declarations in 9 Sernau and 8 OpenAI files. It is not a transitive scan or a Lean axiom report. No local pinned Lean build has been performed. Full OpenAI import closure, package reachability, theorem-term provenance, theorem-specific axiom reports, and independent kernel replay remain open.
 ## Current continuation point
 
-- The pre-handoff live baseline was `fd04146c10741e60719a8910cde2eb9fafad9ed2`; its project-integrity run #16 / #51395148222 passed. The current branch head is the documentation handoff commit created after that baseline; resolve it from GitHub rather than hard-coding a SHA here.
+- The live baseline before this handoff refresh was `f4ab4a91d9180c5970be0fef64dc723cffc7f0dd`; project-integrity run `51397492568` completed successfully. This run covered repository checks, not Lean compilation. Inspect the live branch head and newest CI run at the start of the next session.
 - The last checked CI covers repository integrity only. It does not compile either external Lean project or establish theorem validity.
 - The RH target in README.md and RH_STATEMENT.md is displayed in Unicode notation with no visible TeX dollar delimiters.
 - The portfolio bridge review is recorded in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). General-Field-Theory FT-4 is a research candidate, not an RH proof route.
-- S8 remains open. The root import map and selected Mathlib source comparison are expanded; the complete OpenAI target import closure, reachable package roots, theorem-term provenance, and theorem-specific axiom checks remain open.
+- S8 remains open. In addition to the expanded import map, the source-level quantifiers of the finite comparison and the provenance of both prime inputs have been checked. The complete OpenAI target import closure, reachable package roots, theorem-term provenance, theorem-specific axiom checks, and pinned Lean replay remain open.
 ## RFT-SIRM portfolio bridge audit
 
 Read [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). The pinned portfolio sources were checked against theorem-level RH bridges. None is established. General-Field-Theory FT-4 is the nearest testable spectral-zeta / heat-kernel substrate, but its finite-level identities do not identify the Riemann zeta function and the required refinement / small-mass limit remains open. Do not call this an RH proof route.
