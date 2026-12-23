@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-The latest verified default-branch baseline before this documentation update was `2941182be42cb24004184a518f0680c71e119716`. Project-integrity run [51401027710](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51401027710) completed successfully for that exact SHA. It covered repository validation and project tests, not Lean compilation, theorem-specific axiom reporting, or mathematical verification. The documentation commit added after that baseline must be checked against its own Actions run.
+The latest verified baseline before the S12 documentation update was `03ce20a18180d159fe305ea851b1302b3d3db685`. Project-integrity run [51403107509](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51403107509) completed successfully for that exact SHA. It covered repository validation and project tests, not Lean compilation, theorem-specific axiom reporting, or mathematical verification. The S12 documentation commit added after that baseline must be checked against its own Actions run.
 
 ## External source pins
 
@@ -120,3 +120,14 @@ The second research deliverable is [proof_audit/THEOREM_B_RECONSTRUCTION.md](../
 The third research deliverable is [proof_audit/THEOREM_C_RECONSTRUCTION.md](../proof_audit/THEOREM_C_RECONSTRUCTION.md). It records the precise inequality (D_r(H-3L)\le V+2\delta), the upper and lower height estimates for the same normalized lift-volume ratio, the `IsFitFamily` and `crude_rows` inputs, the full-chain volume factorization, the one-determinant argument, and the product-formula closure. Six classical obligation groups are itemized. S11 is complete under the itemized-obligation gate; C is not labelled HUMAN_RECONSTRUCTED.
 
 **Next research gate:** S12 — close the prime-sum deduction. Reconstruct the exact `star_inequality`, error budget and cancellations from A/B/C; then follow `eventually_primeError_le_rpow`, `IsPolar.exists_window_sub_mul_le`, `entireL_ne_zero_of_primeError_le`, and the final `New.grh` implication, keeping constants and exceptional hypotheses explicit. Do not change the claim ledger or call this a complete classical proof until the analytic input and Landau step have been checked.
+
+
+## S12 — Prime-sum deduction source reconstruction
+
+The fourth classical-reconstruction deliverable is [proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md](../proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md). It records the exact primeError normalization, the A/B/C-to-star_inequality algebra, the remainder identity, the one-sided estimate and second-scale choice, the polar residue formula, the Jutila quadratic-twist zero-density input, Landau's positive-residue step, the modulus change, and the zeta functional-equation conclusion. Eight groups of classical obligations remain open; A–C retain their own obligations. S12 is complete only at the itemized source-reconstruction level.
+
+**Next research gate:** S13 — audit equivalent RH criteria. Complete primary-source passports for Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting formulations. State each exact equivalence, hypotheses, normalization, and missing bridge; then compare proof obligations and select no RFT route until the source statements and literature are checked.
+
+## Gate accounting
+
+S0–S4 and S9–S12 have met their recorded session acceptance gates. S5–S7 remain blocked by the measured execution environment; S8 remains open. S13–S15 remain ahead. The completed-gate count is a project-plan measure only: it is not a percentage of the Riemann Hypothesis proved, and no RFT-SIRM RH theorem is claimed.

@@ -138,3 +138,10 @@ S10 is complete at the plan's itemized-obligation level. No self-contained class
 The pinned `Data.integral_forms_long` declaration is reconstructed at source level in [proof_audit/THEOREM_C_RECONSTRUCTION.md](proof_audit/THEOREM_C_RECONSTRUCTION.md). It proves (D_r(H-3L)\le V+2\delta) for an almost-spanning independent row family with local index at most (delta) and all-conjugates squared covolume at most (e^V). The proof is traced through the Selmer-fit twist family, crude-row spanning and period bounds, factorization of the full lift volume into (m) single-lift volumes, compressed-Gram determinant bounds, and the height/product-formula closure. Six groups of classical inputs remain to be reconstructed and checked.
 
 S11 is complete at the plan's itemized-obligation level. This is not a self-contained classical proof and does not promote Theorem C to `HUMAN_RECONSTRUCTED`. The external Lean source was not rebuilt locally, and no theorem-specific axiom or independent kernel report is claimed.
+
+
+## 14. Prime-sum deduction and final RH implication
+
+The source-level chain from Theorems A–C to the Riemann zeta statement is reconstructed in [proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md](proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md). The record fixes the exact primeError weight and normalization, the remainder identity, the algebra and constants in star_inequality, the polar/Laplace window argument, the one-sided estimate (R_{N_0}(x)\le x^{8\varepsilon-1/2}), the quadratic-twist zero-free selection, the Landau criterion, the modulus (18480q), and the functional-equation conclusion. Eight classical obligation groups remain open; Theorems A–C retain their own outstanding classical inputs.
+
+S12 is complete at the session plan's itemized source-reconstruction level only. This does not constitute a self-contained classical proof or a local RFT-SIRM proof of RH. The external Lean source was not rebuilt locally, and no theorem-specific axiom or independent kernel report is claimed.

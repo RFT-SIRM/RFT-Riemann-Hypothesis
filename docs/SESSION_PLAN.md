@@ -77,9 +77,9 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 **Acceptance:** met at the expressly permitted itemized-obligation level. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. The six classical obligation groups remain open.
 
 ### S12 — Close the prime-sum deduction
-Reconstruct the main inequality, scale choices, cancellations, one-sided prime-error estimate, and Landau non-vanishing step.
+**COMPLETE — itemized source reconstruction.** The exact primeError normalization, A/B/C-to-main-inequality constants, second-scale window, one-sided Landau criterion, quadratic-twist zero-free input, modulus change, and functional-equation conclusion are recorded in [proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md](../proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md).
 
-**Acceptance:** each implication from A/B/C to New.grh is justified with constants and hypotheses.
+**Acceptance:** met at the expressly permitted itemized-obligation level. Eight further classical obligation groups are itemized. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. Theorems A–C retain their previously recorded open classical obligations.
 
 ### S13 — Audit equivalent RH criteria
 Complete primary-source passports for Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting forms.

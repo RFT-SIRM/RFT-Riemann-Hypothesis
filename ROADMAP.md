@@ -33,9 +33,9 @@ S4 is complete as a readiness assessment. The available execution container is i
 | S9 | Theorem A: short forms | COMPLETE — source-level statement/proof map; classical obligations itemized |
 | S10 | Theorem B: enough forms | COMPLETE — source-level statement/proof map; classical obligations itemized |
 | S11 | Theorem C: integral forms are long | COMPLETE — source-level statement/proof map; classical obligations itemized |
-| S12 | Main inequality and prime-error deduction | OPEN |
+| S12 | Main inequality and prime-error deduction | COMPLETE — source-level chain mapped; classical obligations itemized |
 
-Theorems A, B, and C now have source-level reconstruction records: [Theorem A](proof_audit/THEOREM_A_RECONSTRUCTION.md), [Theorem B](proof_audit/THEOREM_B_RECONSTRUCTION.md), and [Theorem C](proof_audit/THEOREM_C_RECONSTRUCTION.md). S9–S11 met the plan's itemized-obligation acceptance gates. Their outstanding classical dependencies remain open; none is labelled HUMAN_RECONSTRUCTED, and no local Lean replay is claimed.
+Theorems A, B, C, and the final prime-sum deduction now have source-level reconstruction records: [Theorem A](proof_audit/THEOREM_A_RECONSTRUCTION.md), [Theorem B](proof_audit/THEOREM_B_RECONSTRUCTION.md), [Theorem C](proof_audit/THEOREM_C_RECONSTRUCTION.md), and [the prime-sum/RH deduction](proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md). S9–S12 met the plan's itemized-obligation acceptance gates. Their outstanding classical dependencies remain open; none is labelled HUMAN_RECONSTRUCTED, and no local Lean replay is claimed.
 
 ## R3 — Equivalent criteria and target selection
 **OPEN**
