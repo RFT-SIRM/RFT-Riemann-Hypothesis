@@ -600,17 +600,17 @@ where $\mathcal C(G,N)$ consists of $N$-tuples of connected spanning subgraphs w
 
 For a flux edge with endpoints $u<v$, the pinned GFT builder sets
 
-$
+$$
 H_m[u,v]=-U_e(\theta),\qquad
 H_m[v,u]=-U_e(\theta)^\dagger,\qquad
 U_e(\theta)=\exp(-i\theta\sigma_{a(e)}/2).
-$
+$$
 
 Orient the DLSF edge as $e:u\to v$ and take the skew-Hermitian infinitesimal 1-form
 
-$
+$$
 A_e=\frac{i}{2}\sigma_{a(e)},\qquad A_{e^{-1}}=-A_e,
-$
+$$
 
 with $A_e=0$ on non-flux edges. In the paper's half-edge convention, the forward transport is $\exp(\theta A_e)=U_e(\theta)^\dagger$, and the reverse transport is $\exp(-\theta A_e)=U_e(\theta)$. Thus $d_h^*d_h$ reproduces exactly both GFT off-diagonal blocks, without changing the pinned edge orientation convention. The non-commuting model uses $a(e)=i\bmod3$ for face index $i$; the commuting control uses $a(e)=z$. This is a rank-two unitary local system, so the theorem applies with $N=2$.
 
@@ -631,10 +631,10 @@ $$
 
 The edge inner product is the unit-weight inner product in the paper, equivalently the sum over unoriented edges. The determinant expansion then implies, for each fixed $m$,
 
-$
+$$
 \det H_m(\theta)
 =\theta^4\,T_m^2\,\Gamma_m(A)+O_m(\theta^5),
-$
+$$
 
 where $T_m$ is the ordinary spanning-tree count of the level-$m$ graph and $\Gamma_m(A)$ is computed from the **raw edge columns** $A_1,A_2$ with the ordinary edge inner product. Therefore the spanning-tree factor cancels exactly between the two GFT connections:
 

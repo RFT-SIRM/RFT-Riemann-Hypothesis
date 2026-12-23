@@ -27,10 +27,10 @@ The structure `D : Data P` in `New/Data/AdmissibleData.lean` stores all assumpti
 Derived quantities include (x=e^{\log X}), (x_1=e^{\log X_1}), (b=e^{\log B}), (k=r+1-m), and (f), the number of infinite places of (E). The finite group (G) is the selected product of general-linear groups over residue fields. The column space consists of algebraic forms on a definite unitary group; the row space consists of automorphic forms on an indefinite unitary group. These are the pinned source spaces, not arbitrary Hilbert spaces.
 
 `New.Data.exists_data` in `New/Data/DataExist.lean` proves that for (0<\varepsilon/6) and (\varepsilon<1/100), all sufficiently large (x) admit (D) with
-$
+$$
 \log x_1=x^{\varepsilon/6},\quad
 \log\log b=\varepsilon\log x,
-$
+$$
 and the required lower bound on the number of thick places.
 
 ## 2. Source and target objects
@@ -40,18 +40,18 @@ and the required lower bound on the number of thick places.
 - **Poincaré map:** `Data.poincare` in `New/Filling/FillingTheorem.lean` is the chosen Poincaré-series map from columns to principal forms.
 - **Seesaw scalar:** `Data.seesaw` in `New/Seesaw/SeesawTheorem.lean` supplies a nonzero (c_{ss}\in\mathbb C^\times). Its identity equates the (m)-fold theta-lift chain of the Poincaré series of (c_{ss}\phi) with the definite-side chain (B_\mu^\Psi\phi), for a suitable good datum (Psi).
 - **Projection and translation:** `scaledInclusion` is (c_{ss}) times the inclusion of ramified columns. `goodProjTranslate(s)` applies the translate and the central idempotent (e_0) selecting the good representation type. Thus
-$
+$$
   B_s=\mathrm{goodProjTranslate}(s)\circ\mathrm{poincare}\circ\mathrm{scaledInclusion}.
-$
+$$
   The norm in A1 is measured after the theta-lift map (\Theta_1), restricted to rows.
 
 The arithmetic accounting is also fixed in the source:
-$
+$$
 \mathrm{budget}=f\,a\,(\log b)^3,\qquad
 h_{main}=m k\,\mathrm{dirCost},\qquad
 \mathrm{remainder}=\sum_{\tau\in\mathrm{tops}}
 (\mathrm{primeSum}(a,\tau)-\mathrm{mainAsk}).
-$
+$$
 `Data.remainder_eq` expresses this remainder in terms of the relevant prime-error sums at (x) and (x_1).
 
 ## 3. Exact theorem statement
@@ -61,24 +61,24 @@ The pinned declaration `Data.short_forms` proves existence of a positive rationa
 ### A1 — spanning family and simultaneous archimedean bound
 
 There is a set (S\subseteq\mathrm{integralRamified}) with
-$
+$$
 \operatorname{span}_{\mathbb C}(S)=\mathrm{ramifiedColumns},
-$
+$$
 such that for every (phi\in S), every (s\in G), and every (\sigma\in\operatorname{Aut}(\mathbb C)),
-$
+$$
 \operatorname{normSqAt}(\Theta_1(B_s\phi),\sigma)
 \le\exp\left(h_{main}-m\,\mathrm{remainder}
 +\log(b)\,\mathrm{budget}\right).
-$
+$$
 The quantifier over (\sigma) is simultaneous over all complex conjugates, not just the identity embedding.
 
 ### A2 — uniform p-adic index bound for finite translate families
 
 For every finite (t\subseteq G), every (n), and every family (y:\mathrm{Fin}(n)\to\mathrm{rows}), if each (y_i) lies in (B_s(\mathrm{integralRamified})) for some (s\in t), then
-$
+$$
 \mathrm{IndexLe}\left(y,\,
 |t|\cdot\dim_{\mathbb C}(\mathrm{Column})\cdot\mathrm{budget}\right).
-$
+$$
 
 `IndexLe` is stronger than ordinary integrality. It supplies local exponents (e_\ell) whose sum over every finite set of primes is bounded by the displayed global quantity. For every prime (\ell), (p)-adic embedding, and permitted twist, an (O_\iota)-matrix (u) exists with determinant norm at least (e^{-e_\ell}), such that the row combinations given by (u) acquire integral theta-lift images.
 
