@@ -141,3 +141,6 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **Angle dependence:** the pinned 23-point massless scan is in [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md), §11. Its reflection asymmetry has an exact high-mass expansion with an explicit tail, derived from (I_7,I_8) in §12. This proves non-evenness in angle but neither universal positivity nor an RH bridge.
+
+
+**New finite-level bridge to established graph theory:** Kassel--Lévy's DLSF infinitesimal determinant theorem applies to the pinned rank-two SU(2) connection after the explicit identification \(A_e=i\sigma_{a(e)}/2\) in increasing-index orientation. The finite-graph leading determinant ratio is the ratio of two cycle-space Gram determinants; see §19 of [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). This theorem is not an RH bridge and does not settle the infinite-refinement/zero-angle limit.

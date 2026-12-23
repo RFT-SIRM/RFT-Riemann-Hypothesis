@@ -581,3 +581,71 @@ $$
 $$
 
 and follows each for six further scale steps. It reports the fixed-\(3/5\) Richardson estimate, Aitken estimate, first correction coefficient, and observed increment ratio for every phase. The spread between the phase estimates is the key diagnostic. This is not a proof of log-periodicity: residual higher-order corrections must be separated from a true nonconstant periodic amplitude.
+
+
+## 19. Infinitesimal determinant coefficient from determinantal linear spanning forests
+
+Kassel and Lévy, *Determinantal linear spanning forests* (arXiv:2610.16963, 12 October 2026), prove a general expansion for the determinant of a rank-\(N\) covariant Laplacian near the trivial connection. Their Theorem 7.1 gives
+
+$$
+\det\Delta_{h_t}
+=t^{2N}\sum_{\underline K\in\mathcal C(G,N)}
+|\det M_A(\underline K)|^2\,x^{\underline K}
++O(t^{2N+1}),
+$$
+
+where \(\mathcal C(G,N)\) consists of \(N\)-tuples of connected spanning subgraphs whose total first Betti number is \(N\), and the columns of \(M_A\) are obtained from the cycle integrals of the infinitesimal connection. Their Proposition 7.2 and Proposition 7.3 give an equivalent cycle-space projection formula. This theorem is for finite connected graphs and a fixed rank; it does not itself take a refinement limit.
+
+### 19.1 Exact matching to the pinned SU(2) operator
+
+For a flux edge oriented from its smaller to its larger vertex index, the pinned GFT matrix stores
+
+$$
+U_e(\theta)=\exp(-i\theta\sigma_{a(e)}/2).
+$$
+
+In the half-edge convention of Kassel--Lévy, take the skew-Hermitian infinitesimal 1-form
+
+$$
+A_e=\frac{i}{2}\sigma_{a(e)},\qquad A_{e^{-1}}=-A_e,
+$$
+
+and \(A_e=0\) on non-flux edges. Then \(U_e(\theta)=\exp(-\theta A_e)\), which reproduces both off-diagonal blocks of the GFT connection Laplacian. The non-commuting model uses \(a(e)=i\bmod3\) for face index \(i\); the commuting control uses \(a(e)=z\). This is a rank-two unitary local system, so the theorem applies with \(N=2\).
+
+Let \(B_m\) be an oriented incidence matrix of the unweighted graph, with one vertex row deleted, and let
+
+$$
+P_m=I-B_m^\mathsf{T}(B_mB_m^\mathsf{T})^{-1}B_m
+$$
+
+be the orthogonal projection on the cycle space \(\ker B_m\). Let \(A_1,A_2\) denote the two columns of the matrix-valued 1-form \(A\), each viewed as a vector in the edge-space with its two-dimensional fibre. Define
+
+$$
+\Gamma_m(A)=
+\det\left[
+\left\langle P_mA_i,P_mA_j\right\rangle_{\Omega^1}
+\right]_{i,j=1}^{2}.
+$$
+
+The edge inner product is the unit-weight inner product in the paper, equivalently the sum over unoriented edges. The determinant expansion then implies, for each fixed \(m\),
+
+$$
+\det H_m(\theta)
+=\theta^4\,T_m^2\,\Gamma_m(A)+O_m(\theta^5),
+$$
+
+where \(T_m\) is the ordinary spanning-tree count of the level-\(m\) graph. Therefore the spanning-tree factor cancels exactly between the two GFT connections:
+
+$$
+\boxed{
+\lim_{\theta\downarrow0}
+\left[\log\det H_m^{\rm NC}(\theta)
+-\log\det H_m^{\rm C}(\theta)\right]
+=
+\log\frac{\Gamma_m(A^{\rm NC})}{\Gamma_m(A^{\rm C})}.
+}
+$$
+
+The projection formula is computationally preferable to enumerating the subgraphs \(\underline K\): it needs only a reduced graph Laplacian solve and a \(2\times2\) Gram determinant. The new source-pinned script [check_dlsf_infinitesimal.py](check_dlsf_infinitesimal.py) evaluates this ratio through level 6 and compares it against direct finite-angle determinants at levels 1--3.
+
+This is a fixed-graph infinitesimal theorem applied to the actual SU(2) connection. It does **not** justify exchanging the limits \(\theta\downarrow0\) and \(m\to\infty\); the refinement asymptotics of \(\Gamma_m(A^{\rm NC})/\Gamma_m(A^{\rm C})\) are precisely what the new calculation is meant to investigate.

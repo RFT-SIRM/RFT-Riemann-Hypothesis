@@ -47,3 +47,8 @@ jobs:
         env:
           ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
         run: python proof_audit/high_precision_small_angle.py
+
+      - name: Verify the DLSF infinitesimal determinant coefficient
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+        run: python proof_audit/check_dlsf_infinitesimal.py

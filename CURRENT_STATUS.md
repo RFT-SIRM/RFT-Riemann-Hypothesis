@@ -309,3 +309,16 @@ The high-precision scan now uses 90 decimal digits, 55 series terms, and 25 scal
 ## 32. Eight-phase test for log-periodic modulation
 
 The 90-digit script now samples eight phases \\(p=0,1/8,\\ldots,7/8\\) within one period of the scaling \\(\\theta\\mapsto\\theta/\\sqrt5\\). Each phase is followed for six additional refinement scales, with Richardson and Aitken extrapolation of the normalized amplitude. A nonzero phase spread that persists under further refinement would indicate log-periodic modulation; the current test is diagnostic only.
+
+
+## 33. Finite-level infinitesimal determinant from DLSF
+
+Kassel--Lévy's 2026 DLSF theorem is now applied to the actual rank-two GFT connection. The infinitesimal edge field is \\(A_e=i\\sigma_{a(e)}/2\\) in increasing-index orientation, so \\(U_e(\\theta)=\\exp(-\\theta A_e)\\) matches the pinned edge matrices. For each finite level, the determinant's leading \\(\\theta^4\\) coefficient is a common spanning-tree factor times a two-column cycle-space Gram determinant \\(\\Gamma_m(A)\\). The common tree factor cancels between the non-commuting and commuting models, yielding the exact finite-level identity
+
+$$
+\\lim_{\\theta\\downarrow0}
+\\left(\\log\\det H_m^{\\rm NC}(\\theta)-\\log\\det H_m^{\\rm C}(\\theta)\\right)
+=\\log\\frac{\\Gamma_m(A^{\\rm NC})}{\\Gamma_m(A^{\\rm C})}.
+$$
+
+The projection formula and independent finite-angle comparison are in [proof_audit/check_dlsf_infinitesimal.py](proof_audit/check_dlsf_infinitesimal.py), with the theoretical matching in §19 of [BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md). This controls the small-angle limit at each fixed graph only; the level dependence of the Gram ratio and the interchange of limits remain open.

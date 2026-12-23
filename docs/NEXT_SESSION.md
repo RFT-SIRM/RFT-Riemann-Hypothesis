@@ -305,3 +305,10 @@ The high-precision scan is now 90 digits, 55 terms, and 25 scales per phase. It 
 ## Latest continuation — eight-phase amplitude scan
 
 Two small-angle phases give limiting-amplitude estimates separated by about \(10^{-8}\), while their finite-scale values approach each other at the predicted \(3/5\) rate. The new eight-phase scan samples one full logarithmic period and extrapolates each phase independently. Its purpose is to distinguish a tiny log-periodic amplitude from residual finite-angle corrections. Do not claim a constant coefficient until the phase spread is resolved.
+
+
+## Latest continuation — finite-level infinitesimal determinant
+
+A general SU(2)-compatible theorem has now been matched exactly to the pinned graph. Kassel--Lévy's DLSF expansion reduces the leading \(\theta^4\) coefficient of each finite graph determinant to a cycle-space Gram determinant of the two columns of the infinitesimal connection. The spanning-tree factor is the same in both configurations and cancels in their determinant ratio. A new script computes this ratio through level 6 and checks its convergence against direct finite-\(\theta\) determinants through level 3.
+
+This isolates a concrete sequence \(\log(\Gamma_m^{NC}/\Gamma_m^C)/N_m\). Its refinement behaviour is the next task; the fixed-graph theorem does not justify interchanging \(m\to\infty\) and \(\theta\downarrow0\).
