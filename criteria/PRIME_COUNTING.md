@@ -10,7 +10,7 @@ $$
 0,&\text{otherwise},
 \end{cases}
 $$
-and define, for real \(x\geq2\),
+and define, for real $x\geq2$,
 $$
 \psi(x)=\sum_{n\leq x}\Lambda(n),
 \qquad
@@ -20,7 +20,7 @@ Fix the logarithmic-integral normalization
 $$
 \operatorname{Li}_2(x)=\int_2^x\frac{dt}{\log t}.
 $$
-It differs by an additive constant from the principal-value convention \(\operatorname{li}(x)\); this does not affect the asymptotic error term below.
+It differs by an additive constant from the principal-value convention $\operatorname{li}(x)$; this does not affect the asymptotic error term below.
 
 ## Equivalent RH statements
 
@@ -39,7 +39,7 @@ $$
 \quad(x\to\infty).
 }
 $$
-Both estimates are equivalent to RH. The equivalence uses the explicit formula and the standard relations between \(\pi(x)\), prime powers, and \(\psi(x)\); the two error expressions are not identical term by term.
+Both estimates are equivalent to RH. The equivalence uses the explicit formula and the standard relations between $\pi(x)$, prime powers, and $\psi(x)$; the two error expressions are not identical term by term.
 
 ## Sources
 
@@ -49,9 +49,9 @@ Both estimates are equivalent to RH. The equivalence uses the explicit formula a
 
 ## Research obligations
 
-- Fix endpoint conventions for \(\pi(x)\), \(\psi(x)\), and the logarithmic integral in any formal theorem.
+- Fix endpoint conventions for $\pi(x)$, $\psi(x)$, and the logarithmic integral in any formal theorem.
 - Derive the passage between the two summatory forms with the prime-power contribution and partial summation explicit.
-- Preserve whether a source states \(O(\sqrt{x}\log x)\), \(O(\sqrt{x}\log^2x)\), or \(O(x^{1/2+\varepsilon})\); these forms are related but not interchangeable without an argument.
+- Preserve whether a source states $O(\sqrt{x}\log x)$, $O(\sqrt{x}\log^2x)$, or $O(x^{1/2+\varepsilon})$; these forms are related but not interchangeable without an argument.
 - A finite numerical plot is not the asymptotic theorem.
 
 **Passport status:** definitions, both standard RH-equivalent error forms, original von Koch source, and integral convention recorded. No independent proof of the asymptotic equivalences is claimed.

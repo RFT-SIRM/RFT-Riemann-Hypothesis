@@ -48,9 +48,9 @@ Theorems A, B, C, and the final prime-sum deduction now have source-level recons
 The six source passports are cross-compared in [criteria/COMPARISON.md](criteria/COMPARISON.md). S13 does not reprove the classical equivalences and does not claim an existing RFT-SIRM invariant is already linked to zeta.
 
 **Finite-graph milestone (24 December 2026):** the pinned index-oriented SU(2) gasket has a written all-level theorem for its infinitesimal cycle-space Gram difference,
-\[
+$$
 \lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}\qquad(m\ge1).
-\]
+$$
 The proof is documented in [CYCLE_GREEN_PAIR_RECURSION.md](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). It does not establish a continuum limit or a theorem-level bridge to zeta/RH; S14 remains open.
 
 

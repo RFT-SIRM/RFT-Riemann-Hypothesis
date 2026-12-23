@@ -10,7 +10,7 @@ g\in C_0^\infty((0,\infty);\mathbb C),
 \qquad
 G(s)=\widetilde g(s):=\int_0^\infty g(x)x^{s-1}\,dx.
 $$
-Let \(\widetilde{\bar g}\) be the Mellin transform of the pointwise complex conjugate of \(g\). Define
+Let $\widetilde{\bar g}$ be the Mellin transform of the pointwise complex conjugate of $g$. Define
 $$
 Q_W(g):=
 \sum_{\rho}
@@ -19,15 +19,15 @@ Q_W(g):=
 \sum_{\rho}
 G(\rho)\overline{G(1-\overline{\rho})},
 $$
-where the sum is over all nontrivial zeros of \(\zeta(s)\), counted with multiplicity.
+where the sum is over all nontrivial zeros of $\zeta(s)$, counted with multiplicity.
 
 **Bombieri's strengthened Weil criterion:** RH is equivalent to
 $$
 Q_W(g)>0
 $$
-for every nonzero complex-valued \(g\in C_0^\infty((0,\infty))\).
+for every nonzero complex-valued $g\in C_0^\infty((0,\infty))$.
 
-On RH, \(1-\overline{\rho}=\rho\), and therefore
+On RH, $1-\overline{\rho}=\rho$, and therefore
 $$
 Q_W(g)=\sum_\rho |G(\rho)|^2.
 $$
