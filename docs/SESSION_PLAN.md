@@ -13,17 +13,17 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 ### S2 — Community maintenance-lineage audit
 **COMPLETE:** leanprover-community/riemann-hypothesis pinned at cd181234705059a5719c24808d66945e79a23cab. Its README identifies it as a cleanup based on the readable Sernau edition. It is not a third independent proof.
 
-## Remaining sessions
-
 ### S3 — Static audit of the OpenAI extended formalization
-Read the exact pinned scope document and target declarations. Record theorem types, Euler-factor exceptions, imports, and dependency entry points. Do not build yet.
+**COMPLETE:** inspected the immutable OpenAI Math snapshot, Lean v4.34.1 toolchain, 59-package manifest, and exact Mathlib pin. Mapped dedekindZeta_criticalLine → riemannHypothesis, the prime-excess reduction, digit-prime input, arithmetic upper bound, geometric unbounded-gain construction, and finite-comparison contradiction. Inspected Hecke and Artin declarations and their omitted finite Euler factors. Distinguished the actual OAI...Main proof modules from ComparatorChallenges templates. Full source map: [proof_audit/OPENAI_ERH.md](../proof_audit/OPENAI_ERH.md).
 
-**Acceptance:** complete theorem map tied to the immutable commit and Mathlib manifest.
+**Acceptance:** met for static inspection. A local build, axiom report, and external checker replay are explicitly not included in S3.
+
+## Remaining sessions
 
 ### S4 — Compute and environment readiness
 Record actual CPU, RAM, disk, OS, Lean/Lake availability, memory-map settings, and cache state. Compare with the requirements of the chosen source.
 
-**Acceptance:** resource report and explicit go/no-go decision.
+**Acceptance:** resource report and explicit go/no-go decision for each pinned Lean environment. No build begins before this gate is recorded.
 
 ### S5 — Reproduce the Alpöge/Sernau compact build
 Use the exact source and manifest. Preserve logs, resource use, checksums, warnings, and failures.

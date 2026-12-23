@@ -14,14 +14,16 @@ The target, charter, status snapshot, source pins, RFT-SIRM context, claim ledge
 |---|---|---|
 | S1 | Static audit of Alpöge/Sernau theorem statements and proof spine | COMPLETE |
 | S2 | Pin and classify the community maintenance lineage | COMPLETE |
-| S3 | Static theorem and dependency map for OpenAI Math | OPEN |
-| S4 | Machine/resource readiness and go/no-go | OPEN |
+| S3 | Static theorem and dependency map for OpenAI Math | COMPLETE |
+| S4 | Machine/resource readiness and go/no-go | NEXT |
 | S5 | Alpöge/Sernau compact build | NOT RUN |
 | S6 | Alpöge/Sernau axiom and independent checker sequence | NOT RUN |
 | S7 | OpenAI Math target build/check in its own environment | NOT RUN |
 | S8 | Dependency comparison between both formalization lines | OPEN |
 
-Alpöge/Sernau upstream reports around 24 GB RAM for the build and 64 GB for Comparator. Those estimates apply only to that source. OpenAI Math resource requirements must be measured separately.
+S3 is complete: the OpenAI target theorem, the prime-excess / finite-comparison proof spine, the Hecke and Artin extensions, the finite Euler-factor convention, and the pinned 59-package environment are mapped in proof_audit/OPENAI_ERH.md. This does not represent a local Lean build.
+
+The next gate is S4. Alpöge/Sernau upstream reports around 24 GB RAM for the build and 64 GB for Comparator. Those estimates apply only to that source. OpenAI Math resource requirements must be measured separately.
 
 ## R2 — Classical reconstruction
 **OPEN**

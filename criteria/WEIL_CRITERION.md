@@ -6,10 +6,10 @@ Weil's criterion expresses RH as non-negativity of a quadratic form obtained fro
 
 A common Mellin-transform presentation writes, for an admissible test function g and its Mellin transform G,
 
-$
+$$
 Q_W(g)=\sum_{\rho}G(\rho)\,
 \overline{G(1-\overline{\rho})},
-$
+$$
 
 where rho ranges over the nontrivial zeros with multiplicity. Under RH, the terms on the critical line take the corresponding squared-modulus form. Precise formula conventions can differ by normalization and by the placement of archimedean and prime terms.
 

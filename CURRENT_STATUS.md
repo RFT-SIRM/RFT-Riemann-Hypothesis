@@ -74,4 +74,6 @@ This project separates machine-checked formal validity, full human-readable reco
 - No local Lean formalization of RH or an equivalent criterion is claimed.
 - Neither external Lean proof line has been independently rebuilt by this repository.
 
-R0 (research foundation), S1 (static source map), and S2 (community lineage classification) are complete. The next session is S3: static theorem/dependency audit of the pinned OpenAI Math formalization. The sequential plan is in docs/SESSION_PLAN.md.
+R0 (research foundation), S1 (Alpöge/Sernau source map), S2 (community lineage classification), and S3 (static audit of the pinned OpenAI Math formalization) are complete. The S3 result is documented in [proof_audit/OPENAI_ERH.md](proof_audit/OPENAI_ERH.md): the Dedekind-zeta critical-line theorem is reduced to prime excess and then to a contradiction between an arithmetic upper bound and a geometric unbounded-gain construction. The Hecke and Artin extensions, including omitted finite Euler factors, are mapped there as well.
+
+No local Lean build or checker replay has been performed for the OpenAI snapshot. S4 is next: measure the actual build environment and decide whether a scoped reproduction is feasible. The sequential plan is in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md).

@@ -68,7 +68,8 @@ class ResearchProjectTests(unittest.TestCase):
         for relative in markdown_files:
             content = (ROOT / relative).read_text(encoding="utf-8")
             with self.subTest(file=relative):
-                self.assertEqual(content.count("$$") % 2, 0)
+                self.assertEqual(content.count("$") % 2, 0)
+                self.assertNotRegex(content, r"(?m)^[ \t]*\$(?!\$)[ \t]*$")
                 self.assertNotIn(r"\[", content)
                 self.assertNotIn(r"\]", content)
 

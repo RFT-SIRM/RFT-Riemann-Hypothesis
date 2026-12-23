@@ -4,27 +4,27 @@
 
 For complex $s$ with real part greater than $1$, the Riemann zeta function is initially defined by the absolutely convergent Dirichlet series
 
-$
+$$
 \zeta(s)=\sum_{n=1}^{\infty} n^{-s}.
-$
+$$
 
 The function has a meromorphic continuation to the complex plane with a simple pole at $s=1$. Its trivial zeros occur at the negative even integers. A **nontrivial zero** is a zero in the open critical strip
 
-$
+$$
 0<\Re(s)<1.
-$
+$$
 
 ## 2. Riemann Hypothesis
 
 The target statement is
 
-$
+$$
 \boxed{
 \forall \rho\in\mathbb C,\quad
 \bigl(\zeta(\rho)=0\ \land\ 0<\Re(\rho)<1\bigr)
 \Longrightarrow \Re(\rho)=\frac12.
 }
-$
+$$
 
 Equivalently, every nontrivial zero of the meromorphic continuation of $\zeta(s)$ lies on the critical line $\Re(s)=1/2$.
 

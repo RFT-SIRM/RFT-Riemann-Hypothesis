@@ -189,7 +189,9 @@ def validate_math_delimiters() -> list[str]:
         content = path.read_text(encoding="utf-8")
         if r"\[" in content or r"\]" in content:
             errors.append(f"{relative} must use GitHub display-math delimiters ($$...$$)")
-        if content.count("$$") % 2:
+        if re.search(r"(?m)^[ \t]*\$(?!\$)[ \t]*$", content):
+            errors.append(f"{relative} uses a standalone single-dollar delimiter; use $...$")
+        if content.count("$") % 2:
             errors.append(f"{relative} has an unmatched display-math delimiter")
     return errors
 

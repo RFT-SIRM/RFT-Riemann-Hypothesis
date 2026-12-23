@@ -10,59 +10,70 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 1. Inspect the live default branch, HEAD SHA, and latest CI.
 2. Read README.md, docs/SESSION_PLAN.md, CURRENT_STATUS.md, and ROADMAP.md.
-3. Open the pinned source files before making mathematical claims.
-4. Work only on the current acceptance gate. Do not create branches/PRs by default.
+3. Open the exact pinned source files before making mathematical claims.
+4. Work only on the current acceptance gate. Do not create branches or PRs by default.
 
-## Reviewed baseline
+## Current repository baseline
 
-- HEAD at the start of this maintenance pass: 68b50b444240a880cc6b839b6068bb4c25565310.
-- Latest CI on that HEAD: 51366746229, success.
-- CI validates repository integrity only; it does not compile Lean or prove RH.
+- HEAD: <NEW_HEAD>
+- Latest project-integrity CI: <NEW_RUN> — <NEW_CI_STATUS>.
+- The CI validates repository integrity and documentation. It does not compile Lean or prove RH.
+- The default branch remains Основной; do not assume other branches exist.
 
-## Completed
+## Completed research gates
 
-- R0: project foundation, mathematical target, charter, evidence ledger, source pins, criteria, author metadata, Apache-2.0 license, and integrity CI.
-- S1: exact five theorem statements in proof_audit/FIVE_THEOREMS.md; A/B/C proof spine in proof_audit/PROOF_SPINE.md.
-- S2: community cleanup source pinned as maintenance of the Alpöge/Sernau line, not an independent third proof.
+- **S0:** research foundation, exact RH target, claim ledger, source pins, criteria index, authorship and license boundaries.
+- **S1:** pinned Alpöge/Sernau theorem types and A/B/C → star_inequality → prime-error bound → Landau non-vanishing → New.grh proof spine.
+- **S2:** community cleanup classified as the same Alpöge/Sernau proof lineage, not a third independent proof.
+- **S3:** static audit of the OpenAI extended formalization. Full map: [proof_audit/OPENAI_ERH.md](../proof_audit/OPENAI_ERH.md).
 
 ## External source pins
 
-Alpöge/Sernau compact:
+**Alpöge/Sernau compact**
 - lsernau/grh-lean @ 72fead102f663d5c7a407964a13dc0cf9d977207
-- grh-compact/
-- Lean v4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
-- Local build/replay NOT RUN.
+- Project grh-compact/; Lean v4.35.0.
+- Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+- Local build/replay: **NOT RUN**.
 
-Community maintenance:
-- leanprover-community/riemann-hypothesis @ cd181234705059a5719c24808d66945e79a23cab
-- Lean v4.38.0-rc2
-- Based on readable Sernau edition at the pin above; same proof lineage.
-- Local build NOT RUN; read-only.
+**Community maintenance**
+- leanprover-community/riemann-hypothesis @ cd181234705059a5719c24808d66945e79a23cab.
+- Lean v4.38.0-rc2; based on the readable Sernau edition above.
+- Local build: **NOT RUN**; read-only reference.
 
-OpenAI Math extended formalization:
-- openai/math @ 0a7d702ba75db81ba09de7600adeefcd637588c1
-- Lean project lean/; Lean v4.34.1
-- Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
-- Scope lean/docs/384.md
-- Local build/replay NOT RUN; separate environment.
+**OpenAI Math**
+- openai/math @ 0a7d702ba75db81ba09de7600adeefcd637588c1.
+- Lean project lean/; Lean v4.34.1.
+- Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612; 59 packages in the manifest.
+- Static theorem and dependency map: [proof_audit/OPENAI_ERH.md](../proof_audit/OPENAI_ERH.md).
+- Local build/replay: **NOT RUN**.
 
-## Current static result
+## Mathematical map to preserve
 
-The compact source defines RiemannZetaZerosOnLine, DirichletLNonvanishingRightOfHalf, DirichletLZerosOnLine, and PrimitiveDirichletLZerosOnLine. Main.lean proves five declarations: riemannHypothesis, riemannZeta_eq_zero_re, LFunction_ne_zero_of_half_lt_re, LFunction_eq_zero_re, and LFunction_eq_zero_re_of_isPrimitive. Full types and the A/B/C → star_inequality → prime-error bound → New.grh chain are documented in proof_audit/.
+The Alpöge/Sernau A/B/C route and the OpenAI finite-comparison route are distinct proof architectures. Do not merge them into one chain:
 
-## Execution limits seen in the previous shell
+- Alpöge/Sernau: short forms, enough forms, integral forms/covolume → star_inequality → one-sided prime-error estimate → Landau non-vanishing → Dirichlet L-function nonvanishing → RH.
+- OpenAI: off-line Dedekind-zeta zero → Frobenius prime excess → digit primes → arithmetic upper bound and geometric unbounded-gain construction for the same functionals → finite-comparison contradiction → Dedekind ERH → RH over Q. Hecke and Artin strip statements follow from the critical-line theorem through the class-field-theory and transport modules.
 
-That shell had 3 CPU cores, approximately 5.8 GiB RAM, and no Lean/Lake installation. This is insufficient for the Alpöge/Sernau compact build (upstream reports about 24 GB RAM / 12 cores) and Comparator (about 64 GB). No heavy build was attempted. Do not use an ordinary hosted runner to manufacture green checks for it. Measure OpenAI Math separately.
+Neither proof line has been locally rebuilt in this repository. Their mathematical dependency independence remains unassessed; S8 must compare the actual import and theorem dependency graphs.
 
-## Rules
+## Next gate: S4 — compute and environment readiness
 
-- One acceptance gate per session; no concurrent heavy builds.
-- Do not claim a build/check ran without logs and pinned SHA.
-- Do not claim independence without comparing dependency graphs.
-- No placeholders, sorry, fake Lean files, or artificial CI.
-- No transfer of unrelated RFT-SIRM results to zeta without a proved map.
-- No DOI/Zenodo/release until an actual result is ready.
-- Keep Evgeny Zaprudnov, RFT-SIRM Research, and ORCID 0009-0007-8052-390X aligned.
-- No model/chat tooling references in research documents.
+Measure the actual runner before any build:
+- OS / architecture, logical CPUs, available RAM, free disk;
+- Lean and Lake availability and exact versions;
+- cache state and Linux vm.max_map_count, where applicable;
+- whether the runner can meet the pinned project's requirements.
 
-Next session: **S3 — static theorem and dependency audit of the pinned OpenAI Math formalization**. No large build before S3 is documented and S4 gives a resource go/no-go.
+Historical resource observation only: a previous shell had 3 CPU cores, approximately 5.8 GiB RAM, and no Lean/Lake installation. Treat this as stale until measured again. Do not infer that it describes the current runner or the user's computer.
+
+S4 must end with an explicit go/no-go decision for each external project. Never run the two full builds concurrently. If the environment is insufficient, record the blocker and select an adequate runner before building.
+
+## Operating rules
+
+- Keep external source trees read-only.
+- No claim of local reproduction without pinned logs and successful theorem-specific checks.
+- No claim of proof independence without the S8 dependency comparison.
+- No transfer of unrelated RFT-SIRM results to zeta without a proved mathematical map.
+- No placeholders, fake Lean files, or artificial CI targets.
+- No DOI, Zenodo, or release metadata before a genuine result is ready.
+- Keep the mathematical claims and proof status no stronger than the available evidence.
