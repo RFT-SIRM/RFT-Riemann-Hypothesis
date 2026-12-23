@@ -1,0 +1,90 @@
+# Research session plan
+
+One session has one deliverable and one acceptance gate. Expensive Lean builds are never run concurrently.
+
+## Completed
+
+### S0 — Repository foundation
+**COMPLETE:** project structure, charter, RH statement, status record, criteria directory, evidence ledger, source pins, Apache-2.0 license, author metadata, and integrity CI.
+
+### S1 — Static audit of the short Lean proof
+**COMPLETE:** pinned Statements.lean, Main.lean, New/Main.lean, ShortAndEnough.lean, LongForms.lean, and compact guide inspected. Exact theorem types and the A/B/C proof chain are documented in proof_audit/FIVE_THEOREMS.md and proof_audit/PROOF_SPINE.md.
+
+### S2 — Community maintenance-lineage audit
+**COMPLETE:** leanprover-community/riemann-hypothesis pinned at cd181234705059a5719c24808d66945e79a23cab. Its README identifies it as a cleanup based on the readable Sernau edition. It is not a third independent proof.
+
+## Remaining sessions
+
+### S3 — Static audit of the OpenAI extended formalization
+Read the exact pinned scope document and target declarations. Record theorem types, Euler-factor exceptions, imports, and dependency entry points. Do not build yet.
+
+**Acceptance:** complete theorem map tied to the immutable commit and Mathlib manifest.
+
+### S4 — Compute and environment readiness
+Record actual CPU, RAM, disk, OS, Lean/Lake availability, memory-map settings, and cache state. Compare with the requirements of the chosen source.
+
+**Acceptance:** resource report and explicit go/no-go decision.
+
+### S5 — Reproduce the Alpöge/Sernau compact build
+Use the exact source and manifest. Preserve logs, resource use, checksums, warnings, and failures.
+
+**Acceptance:** clean build at pinned SHA or fully documented failure. Upstream reports roughly 24 GB RAM and 12 cores.
+
+### S6 — Verify the Alpöge/Sernau proof artifact
+Only after S5 passes, run the pinned axiom report, Comparator, and the independent kernel checks documented upstream.
+
+**Acceptance:** theorem-specific results, axiom list, and reproducible logs. Upstream reports around 64 GB RAM for Comparator.
+
+### S7 — Reproduce the OpenAI Math formalization
+Use its separate Lean v4.34.1 / Mathlib environment. Build only supported target modules first; its README recommends compiling portions of the large library and notes potential mmap limits.
+
+**Acceptance:** reproducible build/check report. Measure this source's resources independently.
+
+### S8 — Compare the two formalization lines
+Compare definitions, theorem statements, imports, intermediate lemmas, shared Mathlib content, and dependencies. Different repositories or toolchains alone do not establish independence.
+
+**Acceptance:** evidence-backed dependency comparison.
+
+### S9 — Reconstruct theorem A
+Recover the short-forms statement, all assumptions, and the arithmetic, automorphic, and analytic inputs.
+
+**Acceptance:** self-contained proof or itemized missing lemmas.
+
+### S10 — Reconstruct theorem B
+Recover the enough-forms statement and prove the rank / near-spanning estimates with parameters and exceptions explicit.
+
+**Acceptance:** complete proof or explicit open obligations.
+
+### S11 — Reconstruct theorem C
+Recover the integral-forms / covolume lower bound, height estimates, and product-formula step.
+
+**Acceptance:** complete proof or explicit open obligations.
+
+### S12 — Close the prime-sum deduction
+Reconstruct the main inequality, scale choices, cancellations, one-sided prime-error estimate, and Landau non-vanishing step.
+
+**Acceptance:** each implication from A/B/C to New.grh is justified with constants and hypotheses.
+
+### S13 — Audit equivalent RH criteria
+Complete primary-source passports for Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting forms.
+
+**Acceptance:** exact statements, primary sources, verified equivalences, and remaining obligations.
+
+### S14 — Select one independent RFT-SIRM target
+Choose one exact target with a proved route to an RH criterion. Perform novelty and literature checks before calculations.
+
+**Acceptance:** precise theorem statement, legitimate bridge, assumptions, and proof plan.
+
+### S15 — Prove and formalize the first new result
+Write the classical proof first, use exact computation only for finite subclaims, then formalize with pinned dependencies and theorem-specific axiom audit.
+
+**Acceptance:** no open proof obligations, reproducible checks, and claim-ledger status no stronger than the evidence.
+
+## Operating limits
+
+- One active research gate at a time.
+- Never run both external proof environments concurrently.
+- Do not use a runner that cannot meet the pinned source's stated resources.
+- No placeholder Lean files, speculative theorems, or artificial CI targets.
+- No branches or PRs by default.
+- No DOI, Zenodo, or release metadata before a genuine result is ready.

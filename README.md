@@ -19,11 +19,11 @@ The project does **not** claim to have proved RH. A computational pattern, spect
 ## The mathematical target
 
 For the meromorphic continuation of the Riemann zeta function, RH states that every nontrivial zero lies on the critical line:
-\[
+$$
 \zeta(\rho)=0,\quad 0<\Re(\rho)<1
 \quad\Longrightarrow\quad
 \Re(\rho)=\tfrac12.
-\]
+$$
 
 The exact statement, conventions, and the separate scope of Dirichlet (L)-function results are recorded in [RH_STATEMENT.md](RH_STATEMENT.md).
 
@@ -31,7 +31,9 @@ The exact statement, conventions, and the separate scope of Dirichlet (L)-functi
 
 A formal Lean proof of RH was announced by Levent Alpöge on 20 November 2026. On 21 November, the Lean FRO and Mathlib Initiative published a joint statement saying that they had checked the theorem statement, compilation, correspondence with Mathlib's RH statement, and the validity of the exported proof using multiple checkers. A shorter rewrite of the same five theorem statements was published on 25 November.
 
-The current short source is [lsernau/grh-lean](https://github.com/lsernau/grh-lean), pinned in this project at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207). Its compact edition specifies Lean v4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. The upstream repository describes itself as a research artifact that is not maintained and does not accept contributions. We treat it as a read-only external source; we do not copy or modify its proof files.
+The short source is [lsernau/grh-lean](https://github.com/lsernau/grh-lean), pinned at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207). Its compact edition specifies Lean v4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. It is treated as a read-only research artifact; its source files are not copied or modified here.
+
+A community-maintained cleanup project, [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis), follows the same proof lineage. Its pinned December 21 snapshot is based on the readable edition at the exact Sernau commit above and uses Lean v4.38.0-rc2. This is maintenance of the Alpöge/Sernau proof, **not a third independent proof**.
 
 The five declarations in that artifact are not five different RH conjectures. They are the RH statement, a zeta-zero formulation, and three Dirichlet (L)-function statements. Their exact types are mapped in [proof_audit/FIVE_THEOREMS.md](proof_audit/FIVE_THEOREMS.md).
 
@@ -51,7 +53,8 @@ The Clay Mathematics Institute's RH page still lists the problem as **Active**. 
 | [RFT-SIRM methodology](METHODOLOGY.md) | Define objects first, derive exact invariants, prove bridges, then formalize and independently verify. |
 | [Claims and evidence](CLAIMS_AND_EVIDENCE.md) | Maintain a claim-by-claim record with evidence status, source revision, and open obligations. |
 | [Open problems](OPEN_PROBLEMS.md) | Keep unresolved mathematical and engineering questions explicit. |
-| [Roadmap](ROADMAP.md) | Work through acceptance-gated phases R0–R5. |
+| [Roadmap](ROADMAP.md) | Work through acceptance-gated research stages. |
+| [Session plan](docs/SESSION_PLAN.md) | Small, sequential sessions with one measurable deliverable per session. |
 
 ## Evidence rules
 
@@ -64,6 +67,8 @@ The Clay Mathematics Institute's RH page still lists the problem as **Active**. 
 The research rules are set out in [CHARTER.md](CHARTER.md) and the operating protocol in [METHODOLOGY.md](METHODOLOGY.md).
 
 ## RFT-SIRM research programme
+
+RFT means **Resonant Field Theory**; SIRM means **Synthetic Intelligence Reasoning Model**. These names identify the wider research programme. They are not assumptions in RH and do not create a mathematical connection to zeta by themselves.
 
 This project uses the wider RFT-SIRM portfolio as methodological context, not as a source of RH conclusions:
 
@@ -79,7 +84,7 @@ The exact contextual revisions inspected for this project are recorded in [refer
 
 ## Getting started
 
-Start each new work session with [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md), then:
+Start each new work session with [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md) and follow the [session plan](docs/SESSION_PLAN.md), then:
 
 1. Read [CURRENT_STATUS.md](CURRENT_STATUS.md) and [CHARTER.md](CHARTER.md).
 2. Read the precise target in [RH_STATEMENT.md](RH_STATEMENT.md).

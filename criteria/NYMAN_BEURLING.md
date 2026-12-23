@@ -4,21 +4,21 @@
 
 For 0 < theta ≤ 1 and 0 < x < 1, define
 
-\[
+$
 \rho_{\theta}(x)=\left\{\frac{\theta}{x}\right\},
-\]
+$
 
 where braces denote fractional part.
 
 Consider the finite linear combinations
 
-\[
+$
 f(x)=\sum_{j=1}^{N}c_j\rho_{\theta_j}(x),
 \qquad
 0<\theta_j\le1,
 \qquad
 \sum_{j=1}^{N}c_j\theta_j=0.
-\]
+$
 
 The Nyman–Beurling criterion states that RH is equivalent to density of this family in L2(0,1), with the exact function-space and closure conventions as specified by the source.
 

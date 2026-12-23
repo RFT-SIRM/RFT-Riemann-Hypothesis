@@ -4,35 +4,35 @@
 
 Let the von Mangoldt function be
 
-\[
+$
 \Lambda(n)=
 \begin{cases}
 \log p,& n=p^k\text{ for a prime }p\text{ and integer }k\ge1,\\
 0,&\text{otherwise},
 \end{cases}
-\]
+$
 
 and define
 
-\[
+$
 \psi(x)=\sum_{n\le x}\Lambda(n).
-\]
+$
 
 A classical equivalent form of RH is
 
-\[
+$
 \boxed{
 \psi(x)=x+O\!\left(x^{1/2}(\log x)^2\right)
 \quad (x\to\infty).
 }
-\]
+$
 
 A related prime-counting form is
 
-\[
+$
 \pi(x)=\operatorname{Li}(x)+O\!\left(x^{1/2}\log x\right)
 \quad (x\to\infty).
-\]
+$
 
 The exact theorem statement, treatment of real x, and logarithmic-integral convention must match the cited source.
 

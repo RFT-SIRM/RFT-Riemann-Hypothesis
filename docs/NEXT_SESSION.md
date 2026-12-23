@@ -1,122 +1,68 @@
 # RFT-Riemann-Hypothesis — continuation handoff
 
-**Snapshot date:** 23 December 2026  
-**Repository:** https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis  
-**Owner:** RFT-SIRM  
-**Research author:** Evgeny Zaprudnov  
-**ORCID:** https://orcid.org/0009-0007-8052-390X
+Snapshot: 23 December 2026  
+Repository: https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis  
+Default branch: Основной  
+Research author: Evgeny Zaprudnov · RFT-SIRM Research  
+ORCID: https://orcid.org/0009-0007-8052-390X
 
-## Start here
+## Start each session
 
-Before doing any work, inspect the live repository state:
+1. Inspect the live default branch, HEAD SHA, and latest CI.
+2. Read README.md, docs/SESSION_PLAN.md, CURRENT_STATUS.md, and ROADMAP.md.
+3. Open the pinned source files before making mathematical claims.
+4. Work only on the current acceptance gate. Do not create branches/PRs by default.
 
-1. Read the current default branch and HEAD SHA from GitHub.
-2. Check the latest Actions run against that exact HEAD.
-3. Read README.md, CURRENT_STATUS.md, ROADMAP.md, CLAIMS_AND_EVIDENCE.md, and OPEN_PROBLEMS.md.
-4. Check the exact pinned upstream source before making statements about its current contents.
-5. Change only what is justified by the current source and an identified open problem.
+## Reviewed baseline
 
-Do not assume that this snapshot remains the latest state after a future session.
+- HEAD at the start of this maintenance pass: 68b50b444240a880cc6b839b6068bb4c25565310.
+- Latest CI on that HEAD: 51366746229, success.
+- CI validates repository integrity only; it does not compile Lean or prove RH.
 
-## Bootstrap state
+## Completed
 
-The initial repository scaffold was committed on 23 December 2026.
+- R0: project foundation, mathematical target, charter, evidence ledger, source pins, criteria, author metadata, Apache-2.0 license, and integrity CI.
+- S1: exact five theorem statements in proof_audit/FIVE_THEOREMS.md; A/B/C proof spine in proof_audit/PROOF_SPINE.md.
+- S2: community cleanup source pinned as maintenance of the Alpöge/Sernau line, not an independent third proof.
 
-- Initial README commit: 3093fc00a87ac1a31d06e979d91e62b16121cd6b.
-- Main research-scaffold commit at handoff creation: cc61df735680126a795dc387f96697993f51a466.
-- GitHub's default branch at handoff creation: Основной.
-- Only one branch existed at handoff creation.
-- GitHub Actions run 51364929859 completed successfully on the scaffold commit.
-- That CI run checks repository integrity only: JSON registry, immutable SHA pins, required files, relative Markdown links, and five Python unit tests.
-- It does not compile Lean, reproduce RH, or certify a mathematical theorem.
+## External source pins
 
-If the repository has advanced since this snapshot, use the live HEAD and latest Actions result rather than treating the hashes above as current.
+Alpöge/Sernau compact:
+- lsernau/grh-lean @ 72fead102f663d5c7a407964a13dc0cf9d977207
+- grh-compact/
+- Lean v4.35.0; Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+- Local build/replay NOT RUN.
 
-## Research state
+Community maintenance:
+- leanprover-community/riemann-hypothesis @ cd181234705059a5719c24808d66945e79a23cab
+- Lean v4.38.0-rc2
+- Based on readable Sernau edition at the pin above; same proof lineage.
+- Local build NOT RUN; read-only.
 
-- Phase R0 in ROADMAP.md is complete: RH target, source status snapshot, external source pin, portfolio context pins, evidence ledger, criteria passports, and project integrity CI exist.
-- Phase R1 has not been run. The external compact Lean source has not been independently built by this repository.
-- No local Lean theorem about RH is claimed.
-- No RFT-SIRM proof of RH is claimed.
-- No theorem linking the current RFT-SIRM operator families to the nontrivial zeros of zeta is claimed.
-- No numerical RH experiment has been claimed.
-- No GitHub Release, DOI, or Zenodo record has been created.
+OpenAI Math extended formalization:
+- openai/math @ 0a7d702ba75db81ba09de7600adeefcd637588c1
+- Lean project lean/; Lean v4.34.1
+- Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+- Scope lean/docs/384.md
+- Local build/replay NOT RUN; separate environment.
 
-## External proof source A: Alpöge/Sernau
+## Current static result
 
-The read-only external source is:
+The compact source defines RiemannZetaZerosOnLine, DirichletLNonvanishingRightOfHalf, DirichletLZerosOnLine, and PrimitiveDirichletLZerosOnLine. Main.lean proves five declarations: riemannHypothesis, riemannZeta_eq_zero_re, LFunction_ne_zero_of_half_lt_re, LFunction_eq_zero_re, and LFunction_eq_zero_re_of_isPrimitive. Full types and the A/B/C → star_inequality → prime-error bound → New.grh chain are documented in proof_audit/.
 
-- Repository: lsernau/grh-lean
-- Commit: 72fead102f663d5c7a407964a13dc0cf9d977207
-- Directory: grh-compact
-- Lean: leanprover/lean4:v4.35.0
-- Mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+## Execution limits seen in the previous shell
 
-Do not copy or modify the upstream proof tree. Its README reports approximately 24 GB RAM for the compact build and approximately 64 GB for Comparator. Do not dispatch the full build to an ordinary GitHub-hosted runner. R1 requires a suitably provisioned environment and a report containing exact commands, logs, resource use, theorem statements, and axiom audit.
+That shell had 3 CPU cores, approximately 5.8 GiB RAM, and no Lean/Lake installation. This is insufficient for the Alpöge/Sernau compact build (upstream reports about 24 GB RAM / 12 cores) and Comparator (about 64 GB). No heavy build was attempted. Do not use an ordinary hosted runner to manufacture green checks for it. Measure OpenAI Math separately.
 
-## Second pinned external proof source
+## Rules
 
-The OpenAI Math extended formalization is also tracked, separately from Alpöge/Sernau:
+- One acceptance gate per session; no concurrent heavy builds.
+- Do not claim a build/check ran without logs and pinned SHA.
+- Do not claim independence without comparing dependency graphs.
+- No placeholders, sorry, fake Lean files, or artificial CI.
+- No transfer of unrelated RFT-SIRM results to zeta without a proved map.
+- No DOI/Zenodo/release until an actual result is ready.
+- Keep Evgeny Zaprudnov, RFT-SIRM Research, and ORCID 0009-0007-8052-390X aligned.
+- No model/chat tooling references in research documents.
 
-- Repository: openai/math
-- Commit: 0a7d702ba75db81ba09de7600adeefcd637588c1
-- Lean project: lean/
-- Lean: leanprover/lean4:v4.34.1
-- Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
-- Scope: lean/docs/384.md
-- Independent checker record: https://mrubinst.github.io/openai-erh-lean-check/
-- Upstream license: Apache-2.0
-- Local reproduction status: NOT RUN
-
-Keep this workspace separate from the Alpöge/Sernau project. Compare declarations and dependency graphs before claiming the proof lines are mathematically independent. The detailed audit map is proof_audit/OPENAI_ERH.md.
-
-## RFT-SIRM portfolio context
-
-The seven inspected repository revisions are recorded in references/PROGRAMME_SOURCE_PINS.md and data/source-pins.json. They are context-only pins, not mathematical dependencies.
-
-The core method is:
-
-- definitions before claims;
-- explicit domains, quantifiers, normalizations, and assumptions;
-- imported theorem plus exact SHA and declaration;
-- no result transfer between unlike operator families without a proved bridge;
-- exact finite certificate distinct from a universal theorem;
-- numerical reproduction distinct from proof;
-- negative results and open obligations remain recorded.
-
-## Project architecture
-
-- README.md — public overview and navigation.
-- CHARTER.md — scope and research rules.
-- RH_STATEMENT.md — mathematical target and conventions.
-- CURRENT_STATUS.md — dated external and RFT-SIRM status.
-- METHODOLOGY.md and RESEARCH_PROGRAM.md — research pipeline and two-track programme.
-- proof_audit/ — external theorem map and classical reconstruction status.
-- criteria/ — Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting criteria.
-- CLAIMS_AND_EVIDENCE.md and data/claims.json — human and machine-readable evidence ledger.
-- OPEN_PROBLEMS.md and ROADMAP.md — acceptance-gated work.
-- references/ — primary literature and immutable source pins.
-- formalization/ — deliberately uninitialized until the first valid local theorem is selected.
-- computational/ — reserved; no RH computations claimed.
-- scripts/ and tests/ — project integrity checks only.
-
-## Rules for the next session
-
-1. Do not start another workstream before the current acceptance gate is closed.
-2. Do not start multiple expensive CI jobs simultaneously.
-3. Do not create a PR or branch automatically. Work on the existing default branch unless a branch is justified and explicitly described.
-4. Do not add fake Lean files, placeholders, speculative theorem declarations, or an empty Lake project merely to create a green badge.
-5. Do not mark R1 complete unless the external source is built at the exact pinned SHA and the report is committed.
-6. Do not mark a human reconstruction complete from a proof outline or a list of Lean declarations.
-7. Do not turn the existing RFT-SIRM spectral results into zeta statements without a proved mathematical map.
-8. Do not add Zenodo or DOI metadata until an actual release is prepared.
-9. Keep the ORCID author record exactly as given in CITATION.cff.
-10. Update CURRENT_STATUS.md, the claim ledger, and this handoff when evidence changes.
-
-## Suggested GitHub About description
-
-The repository metadata Description was still empty at handoff creation. Suggested value:
-
-Evidence-first research programme for independent verification, mathematical reconstruction, and new research on the Riemann Hypothesis.
-
-The GitHub repository metadata field was not changed by the GitHub file-editing connection; this sentence is ready to paste into About → Description.
+Next session: **S3 — static theorem and dependency audit of the pinned OpenAI Math formalization**. No large build before S3 is documented and S4 gives a resource go/no-go.

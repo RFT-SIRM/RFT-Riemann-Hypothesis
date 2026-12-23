@@ -6,18 +6,18 @@ These are two different arithmetic equivalences. They must not be merged into on
 
 Let
 
-\[
+$
 \sigma(n)=\sum_{d\mid n}d
-\]
+$
 
 be the sum-of-divisors function and let gamma be Euler's constant.
 
 **Robin's criterion:** RH is equivalent to
 
-\[
+$
 \sigma(n)<e^{\gamma}n\log\log n
 \qquad\text{for every integer }n>5040.
-\]
+$
 
 The strict inequality and the lower cutoff are part of the statement.
 
@@ -28,16 +28,16 @@ https://www.numdam.org/item/JTNB_1984__63_187_0/
 
 Let
 
-\[
+$
 H_n=\sum_{j=1}^{n}\frac1j.
-\]
+$
 
 **Lagarias's criterion:** RH is equivalent to
 
-\[
+$
 \sigma(n)\le H_n+\exp(H_n)\log(H_n)
 \qquad\text{for every integer }n\ge1,
-\]
+$
 
 with equality only for n = 1.
 

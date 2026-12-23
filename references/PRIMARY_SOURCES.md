@@ -7,6 +7,12 @@
 - Short Lean rewrite by Luke Sernau and collaborators: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 - Compact source README: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/README.md
 
+## Community maintenance of the Alpöge proof
+
+- Lean community cleanup repository: https://github.com/leanprover-community/riemann-hypothesis
+- Pinned snapshot: https://github.com/leanprover-community/riemann-hypothesis/commit/cd181234705059a5719c24808d66945e79a23cab
+- Its README identifies the readable Sernau edition at 72fead102f663d5c7a407964a13dc0cf9d977207 as its code base. It is a maintenance lineage, not a third independent proof.
+
 ## Mathematical exposition and independent checks
 
 - Michael Rubinstein, “Alpöge/Claude proof of the Generalized Riemann Hypothesis”: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
@@ -30,10 +36,10 @@
 ## Classical equivalent criteria
 
 - Xian-Jin Li, “The positivity of a sequence of numbers and the Riemann hypothesis”, Journal of Number Theory 65 (1997), 325–333. DOI: https://doi.org/10.1006/jnth.1997.2141
-- A. Weil, positivity criterion from the explicit formula; a concise statement and bibliography are available at https://mathworld.wolfram.com/WeilsPositivityCriterion.html
+- A. Weil, positivity criterion from the explicit formula; concise statement and bibliography: https://mathworld.wolfram.com/WeilsPositivityCriterion.html
 - Nyman–Beurling criterion: https://mathworld.wolfram.com/Nyman-BeurlingCriterion.html
-- Guy Robin, “Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann”, Journal de théorie des nombres de Bordeaux 63 (1984), 187–213. Numdam record: https://www.numdam.org/item/JTNB_1984__63_187_0/
+- Guy Robin, “Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann”, Journal de théorie des nombres de Bordeaux 63 (1984), 187–213: https://www.numdam.org/item/JTNB_1984__63_187_0/
 - Jeffrey C. Lagarias, “An Elementary Problem Equivalent to the Riemann Hypothesis”, American Mathematical Monthly 109 (2002), 534–543. DOI: https://doi.org/10.1080/00029890.2002.11919883. Preprint: https://arxiv.org/abs/math/0008177
-- von Koch prime-counting equivalences: see the exposition and references in https://old.maa.org/press/maa-reviews/equivalents-of-the-riemann-hypothesis-volume-two-analytic-equivalents
+- von Koch prime-counting equivalences: https://old.maa.org/press/maa-reviews/equivalents-of-the-riemann-hypothesis-volume-two-analytic-equivalents
 
-Bibliographic records are also stored in bibliography.bib. Criterion pages under criteria/ contain the statement and the remaining normalization obligations.
+Bibliographic records are also stored in bibliography.bib. Criterion pages under criteria/ contain the statement and remaining normalization obligations.

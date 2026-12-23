@@ -25,7 +25,7 @@ class ResearchProjectTests(unittest.TestCase):
             with self.subTest(claim=claim["id"]):
                 self.assertIn(claim["status"], ALLOWED_STATUSES)
 
-    def test_external_proof_is_pinned_and_read_only(self) -> None:
+    def test_alpoge_proof_is_pinned_and_read_only(self) -> None:
         pins = read_json(ROOT / "data" / "source-pins.json")
         external = pins["external_proof"]
         self.assertEqual(external["commit"], "72fead102f663d5c7a407964a13dc0cf9d977207")
@@ -43,6 +43,34 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertEqual(external["mathlib_commit"], "d13f23b723b8a846827a245b89c10fc7d3f11612")
         self.assertEqual(external["handling"], "READ_ONLY_EXTERNAL_SOURCE")
         self.assertEqual(external["local_reproduction_status"], "NOT_RUN")
+
+    def test_community_cleanup_is_not_counted_as_a_new_proof(self) -> None:
+        pins = read_json(ROOT / "data" / "source-pins.json")
+        self.assertEqual(len(pins["upstream_maintenance_projects"]), 1)
+        source = pins["upstream_maintenance_projects"][0]
+        self.assertEqual(source["repository"], "leanprover-community/riemann-hypothesis")
+        self.assertEqual(source["commit"], "cd181234705059a5719c24808d66945e79a23cab")
+        self.assertEqual(source["based_on_repository"], "lsernau/grh-lean")
+        self.assertEqual(source["based_on_commit"], "72fead102f663d5c7a407964a13dc0cf9d977207")
+        self.assertEqual(source["purpose"], "COMMUNITY_MAINTENANCE_OF_ALPOGE_SERNAU_PROOF")
+        self.assertEqual(source["handling"], "READ_ONLY_EXTERNAL_SOURCE")
+
+    def test_github_math_display_delimiters_are_balanced(self) -> None:
+        markdown_files = [
+            "README.md",
+            "RH_STATEMENT.md",
+            "criteria/LI_CRITERION.md",
+            "criteria/WEIL_CRITERION.md",
+            "criteria/NYMAN_BEURLING.md",
+            "criteria/ROBIN_LAGARIAS.md",
+            "criteria/PRIME_COUNTING.md",
+        ]
+        for relative in markdown_files:
+            content = (ROOT / relative).read_text(encoding="utf-8")
+            with self.subTest(file=relative):
+                self.assertEqual(content.count("$$") % 2, 0)
+                self.assertNotIn(r"\[", content)
+                self.assertNotIn(r"\]", content)
 
     def test_portfolio_repositories_are_context_only(self) -> None:
         pins = read_json(ROOT / "data" / "source-pins.json")

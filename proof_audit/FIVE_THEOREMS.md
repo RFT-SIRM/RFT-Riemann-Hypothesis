@@ -1,26 +1,104 @@
-# The five theorem declarations in the compact Lean artifact
+# Five theorem declarations in the compact Lean artifact
 
-Source: lsernau/grh-lean, pinned commit 72fead102f663d5c7a407964a13dc0cf9d977207, compact edition.
+**Pinned source:** lsernau/grh-lean  
+**Commit:** 72fead102f663d5c7a407964a13dc0cf9d977207  
+**Directory:** grh-compact/
 
-The upstream compact README identifies five declarations in src/Main.lean and gives their types through src/Statements.lean. They are not five different versions of RH. One is RH, one is a zeta-zero restatement, and three concern Dirichlet L-functions.
+The five declarations are not five different Riemann Hypotheses. The source contains one Mathlib RH theorem, an explicit zeta-zero formulation, and three Dirichlet L-function statements.
 
-| Declaration | Statement described by upstream | Scope notes |
+## Exact local statement definitions
+
+Statements.lean imports only Mathlib and defines the aliases below.
+
+### Zeta zeros
+
+~~~lean
+def RiemannZetaZerosOnLine : Prop :=
+  ∀ s : ℂ, riemannZeta s = 0 →
+    (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) →
+    s ≠ 1 →
+    s.re = 1 / 2
+~~~
+
+This excludes the trivial zeros at negative even integers and the pole at s = 1; all remaining zeros in the statement must have real part 1/2.
+
+### Dirichlet L-function non-vanishing
+
+~~~lean
+def DirichletLNonvanishingRightOfHalf : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+    1 / 2 < s.re →
+    (χ ≠ 1 ∨ s ≠ 1) →
+    DirichletCharacter.LFunction χ s ≠ 0
+~~~
+
+The disjunction excludes exactly the case in which the character is principal and s = 1. The quantifier ranges over every positive modulus and every Dirichlet character, not only primitive characters.
+
+### Zeros of general Dirichlet L-functions
+
+~~~lean
+def DirichletLZerosOnLine : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+    0 < s.re →
+    s.re < 1 →
+    DirichletCharacter.LFunction χ s = 0 →
+    s.re = 1 / 2
+~~~
+
+### Primitive Dirichlet characters
+
+~~~lean
+def PrimitiveDirichletLZerosOnLine : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N),
+    χ.IsPrimitive →
+    ∀ s : ℂ,
+      0 < s.re →
+      s.re < 1 →
+      DirichletCharacter.LFunction χ s = 0 →
+      s.re = 1 / 2
+~~~
+
+The primitive-character result is a separately exposed specialization of the preceding general-character result.
+
+## Five declarations in src/Main.lean
+
+| Declaration | Exact return type | Role |
 |---|---|---|
-| riemannHypothesis | Mathlib's RiemannHypothesis. | The central zeta-only target. |
-| riemannZeta_eq_zero_re | Every zero of zeta other than the pole at s = 1 and the trivial zeros at negative even integers has real part 1/2. | The zeta-zero formulation. |
-| LFunction_ne_zero_of_half_lt_re | A Dirichlet L-function L(s, chi) is nonzero for Re(s) > 1/2, except at s = 1 for the principal character, where the pole occurs. | Quantifies over moduli and characters, including imprimitive characters. |
-| LFunction_eq_zero_re | Every zero of L(s, chi) in 0 < Re(s) < 1 has real part 1/2. | General Dirichlet-character statement in the stated critical strip. |
-| LFunction_eq_zero_re_of_isPrimitive | The corresponding zero statement for primitive characters. | A separately exposed primitive-character theorem. |
+| riemannHypothesis | RiemannHypothesis | Mathlib's RH proposition. |
+| riemannZeta_eq_zero_re | RiemannZetaZerosOnLine | Explicit zero-location formulation for zeta. |
+| LFunction_ne_zero_of_half_lt_re | DirichletLNonvanishingRightOfHalf | Non-vanishing to the right of the critical line. |
+| LFunction_eq_zero_re | DirichletLZerosOnLine | Zero-location statement in the open strip for all Dirichlet characters. |
+| LFunction_eq_zero_re_of_isPrimitive | PrimitiveDirichletLZerosOnLine | Primitive-character specialization. |
 
-## What must be checked directly in Lean
+The implementation connects them as follows:
 
-The table above is a reading guide, not a replacement for theorem types. During R1:
+~~~lean
+theorem riemannHypothesis : RiemannHypothesis :=
+  New.zeta_zeros_on_line New.grh
 
-1. Inspect src/Statements.lean at the pinned source.
-2. Inspect the declarations in src/Main.lean.
-3. Expand all aliases such as RiemannZetaZerosOnLine and DirichletLZerosOnLine.
-4. Record exact quantifiers, character conventions, nontrivial-zero conditions, and the pole exception.
-5. Run the axiom audit for each theorem.
-6. Compare the statement types with Mathlib and the upstream Challenge.lean file.
+theorem riemannZeta_eq_zero_re : RiemannZetaZerosOnLine :=
+  riemannHypothesis
 
-Do not refer to these as “five RH criteria”. The classical equivalence criteria are a separate collection and are documented under criteria/.
+theorem LFunction_ne_zero_of_half_lt_re :
+    DirichletLNonvanishingRightOfHalf :=
+  New.grh
+
+theorem LFunction_eq_zero_re : DirichletLZerosOnLine :=
+  New.zeros_on_line New.grh
+
+theorem LFunction_eq_zero_re_of_isPrimitive :
+    PrimitiveDirichletLZerosOnLine :=
+  fun N _ χ _ ↦ LFunction_eq_zero_re N χ
+~~~
+
+All five statements are consequences of the same central non-vanishing theorem New.grh; they are not five independent proof strategies.
+
+## Scope and verification boundary
+
+- The zeta statement explicitly excludes the pole and trivial zeros.
+- The general Dirichlet L-function statements quantify over all positive moduli and characters; the primitive result is a specialization.
+- Statements.lean states the target propositions. Main.lean supplies their proofs through the common argument.
+- The upstream project reports the axiom set propext, Classical.choice, and Quot.sound. This repository has not yet replayed the pinned build or run its axiom report locally.
+- The exact source is read-only. This file records a mathematical map; it does not copy the proof implementation.
+
+The classical RH equivalence criteria (Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting) are separate mathematical formulations and are catalogued under criteria/.

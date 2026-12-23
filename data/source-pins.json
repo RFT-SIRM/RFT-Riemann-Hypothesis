@@ -12,6 +12,34 @@
     "handling": "READ_ONLY_EXTERNAL_SOURCE",
     "local_reproduction_status": "NOT_RUN"
   },
+  "additional_external_proofs": [
+    {
+      "repository": "openai/math",
+      "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+      "subdirectory": "lean",
+      "lean_toolchain": "leanprover/lean4:v4.34.1",
+      "mathlib_repository": "leanprover-community/mathlib4",
+      "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+      "scope_document": "lean/docs/384.md",
+      "license": "Apache-2.0",
+      "handling": "READ_ONLY_EXTERNAL_SOURCE",
+      "independent_check_record": "https://mrubinst.github.io/openai-erh-lean-check/",
+      "local_reproduction_status": "NOT_RUN"
+    }
+  ],
+  "upstream_maintenance_projects": [
+    {
+      "repository": "leanprover-community/riemann-hypothesis",
+      "commit": "cd181234705059a5719c24808d66945e79a23cab",
+      "lean_toolchain": "leanprover/lean4:v4.38.0-rc2",
+      "license": "Apache-2.0",
+      "based_on_repository": "lsernau/grh-lean",
+      "based_on_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "based_on_directory": "grh",
+      "purpose": "COMMUNITY_MAINTENANCE_OF_ALPOGE_SERNAU_PROOF",
+      "handling": "READ_ONLY_EXTERNAL_SOURCE"
+    }
+  ],
   "programme_context": [
     {
       "repository": "RFT-SIRM/Evgeny-Theorem",
@@ -47,21 +75,6 @@
       "repository": "RFT-SIRM/UltraCore-RFT",
       "commit": "e60ee92593b49a9a1cebc8f7701998b53e6f6393",
       "purpose": "methodological_context_only"
-    }
-  ],
-  "additional_external_proofs": [
-    {
-      "repository": "openai/math",
-      "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
-      "subdirectory": "lean",
-      "lean_toolchain": "leanprover/lean4:v4.34.1",
-      "mathlib_repository": "leanprover-community/mathlib4",
-      "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
-      "scope_document": "lean/docs/384.md",
-      "license": "Apache-2.0",
-      "handling": "READ_ONLY_EXTERNAL_SOURCE",
-      "independent_check_record": "https://mrubinst.github.io/openai-erh-lean-check/",
-      "local_reproduction_status": "NOT_RUN"
     }
   ]
 }

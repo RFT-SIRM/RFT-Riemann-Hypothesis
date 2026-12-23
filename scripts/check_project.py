@@ -37,11 +37,8 @@ def read_json(path: Path) -> dict:
 
 def validate_registry() -> list[str]:
     errors: list[str] = []
-    claims_path = ROOT / "data" / "claims.json"
-    pins_path = ROOT / "data" / "source-pins.json"
-
     try:
-        registry = read_json(claims_path)
+        registry = read_json(ROOT / "data" / "claims.json")
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         return [f"Cannot read claims registry: {exc}"]
 
@@ -82,7 +79,7 @@ def validate_registry() -> list[str]:
                 errors.append(f"{label} external formalization must name a source revision")
 
     try:
-        pins = read_json(pins_path)
+        pins = read_json(ROOT / "data" / "source-pins.json")
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         return errors + [f"Cannot read source pins: {exc}"]
 
@@ -93,6 +90,10 @@ def validate_registry() -> list[str]:
     for field in ("commit", "mathlib_commit"):
         if not SHA_RE.fullmatch(str(external.get(field, ""))):
             errors.append(f"external_proof.{field} must be a full 40-character commit SHA")
+    if external.get("handling") != "READ_ONLY_EXTERNAL_SOURCE":
+        errors.append("Alpöge/Sernau source must remain explicitly read-only")
+    if external.get("local_reproduction_status") != "NOT_RUN":
+        errors.append("Alpöge/Sernau reproduction status must remain NOT_RUN until reported")
 
     additional = pins.get("additional_external_proofs", [])
     if not isinstance(additional, list) or not additional:
@@ -124,6 +125,36 @@ def validate_registry() -> list[str]:
         if openai.get("mathlib_commit") != "d13f23b723b8a846827a245b89c10fc7d3f11612":
             errors.append("the OpenAI proof source must retain its pinned Mathlib commit")
 
+    maintenance = pins.get("upstream_maintenance_projects")
+    if not isinstance(maintenance, list) or len(maintenance) != 1:
+        errors.append("upstream_maintenance_projects must contain the pinned Lean community cleanup")
+        maintenance = []
+    for index, item in enumerate(maintenance):
+        label = f"upstream_maintenance_projects[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{label} must be an object")
+            continue
+        for field in ("repository", "lean_toolchain", "license", "based_on_repository", "purpose", "handling"):
+            if not item.get(field):
+                errors.append(f"{label}.{field} is required")
+        for field in ("commit", "based_on_commit"):
+            if not SHA_RE.fullmatch(str(item.get(field, ""))):
+                errors.append(f"{label}.{field} must be a full 40-character commit SHA")
+        if item.get("repository") != "leanprover-community/riemann-hypothesis":
+            errors.append("the maintenance pin must identify the Lean community cleanup repository")
+        if item.get("commit") != "cd181234705059a5719c24808d66945e79a23cab":
+            errors.append("the Lean community maintenance commit differs from the audited pin")
+        if item.get("lean_toolchain") != "leanprover/lean4:v4.38.0-rc2":
+            errors.append("the Lean community maintenance toolchain differs from the audited pin")
+        if item.get("based_on_repository") != "lsernau/grh-lean":
+            errors.append("the maintenance lineage must identify the Sernau source repository")
+        if item.get("based_on_commit") != "72fead102f663d5c7a407964a13dc0cf9d977207":
+            errors.append("the maintenance lineage must point to the pinned Sernau source")
+        if item.get("purpose") != "COMMUNITY_MAINTENANCE_OF_ALPOGE_SERNAU_PROOF":
+            errors.append("the community cleanup must not be classified as an independent proof")
+        if item.get("handling") != "READ_ONLY_EXTERNAL_SOURCE":
+            errors.append("the community cleanup must remain a read-only reference")
+
     programme = pins.get("programme_context")
     if not isinstance(programme, list) or len(programme) < 5:
         errors.append("programme_context must contain at least five pinned RFT-SIRM repositories")
@@ -137,11 +168,29 @@ def validate_registry() -> list[str]:
             if item.get("purpose") != "methodological_context_only":
                 errors.append(f"programme_context[{index}] must remain contextual, not a proof dependency")
 
-    if external.get("handling") != "READ_ONLY_EXTERNAL_SOURCE":
-        errors.append("external proof must remain explicitly read-only")
-    if external.get("local_reproduction_status") != "NOT_RUN":
-        errors.append("local reproduction status must not be promoted without a report")
+    return errors
 
+
+def validate_math_delimiters() -> list[str]:
+    errors: list[str] = []
+    markdown_files = [
+        "README.md",
+        "RH_STATEMENT.md",
+        "criteria/LI_CRITERION.md",
+        "criteria/WEIL_CRITERION.md",
+        "criteria/NYMAN_BEURLING.md",
+        "criteria/ROBIN_LAGARIAS.md",
+        "criteria/PRIME_COUNTING.md",
+    ]
+    for relative in markdown_files:
+        path = ROOT / relative
+        if not path.is_file():
+            continue
+        content = path.read_text(encoding="utf-8")
+        if r"\[" in content or r"\]" in content:
+            errors.append(f"{relative} must use GitHub display-math delimiters ($$...$$)")
+        if content.count("$$") % 2:
+            errors.append(f"{relative} has an unmatched display-math delimiter")
     return errors
 
 
@@ -150,8 +199,8 @@ def validate_local_links() -> list[str]:
     for markdown in ROOT.rglob("*.md"):
         if any(part.startswith(".") for part in markdown.relative_to(ROOT).parts):
             continue
-        text = markdown.read_text(encoding="utf-8")
-        for target in LINK_RE.findall(text):
+        content = markdown.read_text(encoding="utf-8")
+        for target in LINK_RE.findall(content):
             target = target.strip().strip("<>")
             if not target or target.startswith("#"):
                 continue
@@ -173,10 +222,12 @@ def validate_local_links() -> list[str]:
 
 def validate_project() -> list[str]:
     errors = validate_registry()
+    errors.extend(validate_math_delimiters())
     errors.extend(validate_local_links())
     required_files = [
         "README.md",
         "docs/NEXT_SESSION.md",
+        "docs/SESSION_PLAN.md",
         "LICENSE",
         "NOTICE",
         "CITATION.cff",
@@ -190,6 +241,7 @@ def validate_project() -> list[str]:
         "references/PINNED_SOURCES.md",
         "references/PROGRAMME_SOURCE_PINS.md",
         "proof_audit/FIVE_THEOREMS.md",
+        "proof_audit/PROOF_SPINE.md",
         "proof_audit/OPENAI_ERH.md",
         "criteria/README.md",
     ]
@@ -205,7 +257,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print("Project registry, source pins, required documents, and local Markdown links: PASS")
+    print("Research registry, source pins, mathematics, required files, and local links: PASS")
     return 0
 
 

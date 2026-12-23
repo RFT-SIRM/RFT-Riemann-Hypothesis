@@ -1,70 +1,48 @@
 # Roadmap
 
-The roadmap is acceptance-gated. Work proceeds in order unless a documented dependency justifies a parallel task.
+Work proceeds through sequential sessions. Each has one deliverable and one acceptance gate. See docs/SESSION_PLAN.md.
 
-## R0 — Research baseline and project integrity
+## R0 — Research foundation
+**COMPLETE**
 
-**Status: completed at project bootstrap.**
+The target, charter, status snapshot, source pins, RFT-SIRM context, claim ledger, criteria directory, author metadata, Apache-2.0 licensing, and project-integrity CI are in place.
 
-- Fix the RH target and research charter.
-- Record the official status snapshot and the published proof context.
-- Pin the compact external Lean source and its toolchain/Mathlib revision.
-- Record the RFT-SIRM contextual source revisions.
-- Establish claim registry and lightweight project CI.
+## R1 — External proof audit
+**IN PROGRESS**
 
-**Acceptance:** all core documents, source pins, registry tests, and relative links are consistent. The CI badge reports only project-integrity checks.
+| Session | Task | Status |
+|---|---|---|
+| S1 | Static audit of Alpöge/Sernau theorem statements and proof spine | COMPLETE |
+| S2 | Pin and classify the community maintenance lineage | COMPLETE |
+| S3 | Static theorem and dependency map for OpenAI Math | OPEN |
+| S4 | Machine/resource readiness and go/no-go | OPEN |
+| S5 | Alpöge/Sernau compact build | NOT RUN |
+| S6 | Alpöge/Sernau axiom and independent checker sequence | NOT RUN |
+| S7 | OpenAI Math target build/check in its own environment | NOT RUN |
+| S8 | Dependency comparison between both formalization lines | OPEN |
 
-## R1 — Audit and independent reproduction of the external Lean proof lines
-
-- Clone the pinned upstream repository into an external, non-committed working directory.
-- Check out the exact source SHA.
-- Build the compact edition with Lean v4.35.0 and the pinned Mathlib revision.
-- Build the OpenAI extended artifact separately with Lean v4.34.1 and its pinned Mathlib revision.
-- Compare the two proof dependency graphs without presuming mathematical independence.
-- For Alpöge/Sernau, run PrintAxioms, Comparator, and the available independent kernel checks as documented by that upstream source.
-- For OpenAI, run its documented theorem-specific axiom inspection and independent checker sequence; do not assume Alpöge's Comparator commands apply.
-- Preserve commands, logs, checksums, resources, and any failures.
-
-**Resource constraint:** the Alpöge/Sernau upstream README reports 24 GB RAM for its compact build and around 64 GB for its Comparator run. These figures apply to that artifact only. Do not infer the OpenAI artifact's resource requirements from them; measure and record its environment separately. Do not start the Alpöge/Sernau build on a standard GitHub-hosted runner or claim success from a workflow that cannot satisfy its requirements.
-
-**Acceptance:** a reproducible report for the exact pinned source, with the status of every check explicit.
+Alpöge/Sernau upstream reports around 24 GB RAM for the build and 64 GB for Comparator. Those estimates apply only to that source. OpenAI Math resource requirements must be measured separately.
 
 ## R2 — Classical reconstruction
+**OPEN**
 
-- Read the 15-step guide to the shortened proof.
-- Reconstruct the reduction from RH to the one-sided inert-prime sum bound.
-- Map every auxiliary definition and cited theorem.
-- Reconstruct the main inequality and the central theorems A, B, and C.
-- Compare the shorter argument against the longer zeta-only exposition and the original source.
-- Maintain a dependency graph with all unresolved edges.
+Reconstruct A, B, C, the main inequality, the one-sided prime-error bound, and the Landau non-vanishing deduction in S9–S12.
 
-**Acceptance:** the full argument is navigable from RH to the central estimate and back. Any step still relying on a Lean proof is clearly identified.
+## R3 — Equivalent criteria and target selection
+**OPEN**
 
-## R3 — Equivalent-criterion comparison and target selection
-
-- Complete the passports for Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime counting.
-- Compare the exact proof obligations and relevant existing literature.
-- Identify one candidate target connected to an RFT-SIRM invariant by a plausible theorem-level bridge.
-- Perform a novelty and dependency audit before beginning a long proof attempt.
-
-**Acceptance:** one frozen target statement, a dependency map, a proof strategy, and explicit failure conditions.
+Audit Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting formulations; then select one target connected to an RFT-SIRM invariant by a proved bridge.
 
 ## R4 — New theorem and formalization
+**OPEN**
 
-- Write a complete classical proof first.
-- Use exact symbolic/rational arithmetic for finite subclaims.
-- Formalize the theorem with pinned Lean and Mathlib dependencies.
-- Audit the theorem's axioms and imported assumptions.
-- Add an independent certificate verifier if the proof includes generated finite data.
+Complete the paper proof first. Then use exact arithmetic for finite subclaims, pinned Lean/Mathlib, axiom audit, and independent verification.
 
-**Acceptance:** all proof obligations are closed; tests and formal checks pass; the claim ledger is updated with the exact theorem and revision.
+## R5 — Independent assessment
+**OPEN**
 
-## R5 — Independent mathematical assessment
+Prepare a self-contained exposition and obtain independent mathematical scrutiny. Do not overstate whether the result is a lemma, a partial equivalent, an alternative route, or a full RH proof.
 
-- Produce a self-contained exposition.
-- Compare the result with the published proof and relevant literature.
-- Obtain independent mathematical scrutiny.
-- Separate a new lemma, a partial RH-equivalent result, an alternative proof route, and a complete proof of RH.
-- Only then decide whether a public research release is warranted.
+## Global rule
 
-**Acceptance:** the final statement does not exceed the theorem actually proved and independently checked.
+Project-integrity CI is not a proof check. A numerical scan is not a universal theorem. An existing RFT-SIRM result is not an RH result without a proved mathematical bridge.
