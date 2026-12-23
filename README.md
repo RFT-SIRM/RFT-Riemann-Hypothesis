@@ -59,6 +59,7 @@ The Clay Mathematics Institute's RH page still lists the problem as **Active**. 
 | [Session plan](docs/SESSION_PLAN.md) | Small, sequential sessions with one measurable deliverable per session. |
 | [Build readiness](docs/RESOURCE_AUDIT.md) | Actual execution limits and go/no-go decisions for the pinned Lean projects. |
 | [Dependency comparison](proof_audit/DEPENDENCY_COMPARISON.md) | Static comparison of theorem targets, proof architectures, and pinned libraries; independence not yet established. |
+| [RFT portfolio bridge audit](proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md) | Exact portfolio results, missing RH bridges, and a cautious spectral-zeta research candidate. |
 
 ## Evidence rules
 

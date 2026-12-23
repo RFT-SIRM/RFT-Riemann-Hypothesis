@@ -1,0 +1,126 @@
+# RFT-SIRM portfolio: audit of possible bridges to RH
+
+**Snapshot:** 23 December 2026  
+**Status:** static source audit; no RFT-SIRM bridge to the Riemann zeta function has been established.
+
+## 1. Purpose and standard of evidence
+
+This note asks whether exact theorems already present in the RFT-SIRM portfolio imply, or provide a proved map to, a statement about the meromorphic Riemann zeta function, its nontrivial zeros, or a known equivalent RH criterion.
+
+A shared use of spectra, traces, determinants, SU(2), graph operators, or recursive structures is not such a map. A valid bridge needs an explicit identity or theorem with its domains, normalization, limiting process, hypotheses, and proof.
+
+The source repositories below are read-only references, pinned to the exact revisions listed in [PROGRAMME_SOURCE_PINS.md](../references/PROGRAMME_SOURCE_PINS.md).
+
+## 2. Source-by-source findings
+
+### Evgeny-Theorem
+
+**Pinned source:** [847d87934af049717a5c7e8796087f7ef41ae3e1](https://github.com/RFT-SIRM/Evgeny-Theorem/commit/847d87934af049717a5c7e8796087f7ef41ae3e1).
+
+The principal object is a finite-dimensional operator on the level-m Sierpiński graph, with Hilbert space ℂ<sup>|Vₘ|</sup> ⊗ ℂ² and SU(2) edge connections. The main result is an exact fourth-moment trace-defect identity for the specified non-commuting connection and commuting control, proved in Lean for every level and real angle.
+
+The repository also contains higher-moment results with distinct proof boundaries: H⁶ and H⁸ recurrences plus exact finite transition certificates; H¹⁰ Lean transport and affine results from the stated levels; and H¹² Lean recurrence/affine results with exact finite polynomial certificates for its residual terms.
+
+**RH bridge found:** none in the inspected theorem statement, Lean proof map, or simplex arithmetic theorem. These are exact trace identities for a specified finite graph-operator family. They do not identify a spectral parameter with the imaginary part of a zeta zero, and they do not give a trace formula for the Riemann zeta function or a prime-counting function.
+
+Sources: [THEOREM.md](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/847d87934af049717a5c7e8796087f7ef41ae3e1/THEOREM.md), [formalization/README.md](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/847d87934af049717a5c7e8796087f7ef41ae3e1/formalization/README.md), [SimplexArithmetic.lean](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/847d87934af049717a5c7e8796087f7ef41ae3e1/formalization/EvgenyTheorem/SimplexArithmetic.lean).
+
+### Phi-Genesis
+
+**Pinned source:** [917d29113462a162c7db4d243580bbecee68a589](https://github.com/RFT-SIRM/Phi-Genesis/commit/917d29113462a162c7db4d243580bbecee68a589).
+
+The main formal results concern the least eigenvalue of a recursively defined Sierpiński-gasket graph Laplacian. The selected Schur root is identified with the least eigenvalue, enclosed in an exact rational interval, and shown to converge. A separate theorem establishes a quadratic root-shift law for the selected root sequence.
+
+**RH bridge found:** none in the inspected spectral-limit dossier and Lean proof map. The theorem concerns one selected eigenvalue sequence of a graph family; it does not identify the full spectrum with the nontrivial zeta zeros or provide an explicit formula.
+
+Sources: [spectral-limit.md](https://github.com/RFT-SIRM/Phi-Genesis/blob/917d29113462a162c7db4d243580bbecee68a589/docs/spectral-limit.md), [PROOF_MAP.md](https://github.com/RFT-SIRM/Phi-Genesis/blob/917d29113462a162c7db4d243580bbecee68a589/computational/spectral_gap_theta_2pi/PROOF_MAP.md).
+
+### General-Field-Theory
+
+**Pinned source:** [cb553d701feac8cbeab3ddbe49dc77fb6f0be82b](https://github.com/RFT-SIRM/General-Field-Theory/commit/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b).
+
+The finite-graph model uses a positive-semidefinite connection Laplacian Hₘ, a Gaussian effective action Γₘ(μ) = log det(Hₘ + μI), and trace-moment expansions for large positive μ. The project separates local Lean identities, imported H⁴ results, written arguments, and exact finite certificates. Its open problem FT-4 explicitly asks what replaces the large-μ expansion at small μ, including a possible spectral-zeta or heat-kernel characterization.
+
+**RH bridge found:** none. The spectral-zeta / heat-kernel question is an open problem for the finite-graph operator family, not an identification with the Riemann zeta function.
+
+Sources: [README.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/README.md), [MATHEMATICAL_SETTING.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/MATHEMATICAL_SETTING.md), [OPEN_PROBLEMS.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/OPEN_PROBLEMS.md).
+
+### RFT-Cosmology-Genesis
+
+**Pinned source:** [2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/commit/2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09).
+
+The inspected theorem proves an exact scalar invariant, a finite-level remainder identity, and convergence. The higher normalized trace-moment sequences use separately pinned upstream results and retain their own proof boundaries. The repository explicitly does not claim an operator-to-scalar bridge beyond its stated definitions, a physical derivation of the coupling, or a connection with zeta.
+
+**RH bridge found:** none. This line inherits finite-graph spectral data and does not give an RH criterion or an analytic continuation identity.
+
+Sources: [EXACT_INVARIANT_REMAINDER_THEOREM.md](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09/EXACT_INVARIANT_REMAINDER_THEOREM.md), [README.md](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/2c56fd1dc17b2f9da62e8eb46bc3683eecd09f09/README.md).
+
+### ARITHION
+
+**Pinned source:** [2e835b2bcf941ed629d68df189263b55a77d8739](https://github.com/RFT-SIRM/ARITHION/commit/2e835b2bcf941ed629d68df189263b55a77d8739).
+
+The inspected README describes exact rational and Gaussian-rational computation, proof-carrying certificates, independent certificate verification, and Lean reference models for selected semantic properties. It explicitly distinguishes theorem-level results from finite tests and records remaining source-to-core and Python-to-Lean refinement boundaries.
+
+**RH bridge found:** none. This is potentially useful verification infrastructure for exact finite arithmetic, but it is not a general analytic-number-theory library and does not establish properties of ζ(s).
+
+Source: [README.md](https://github.com/RFT-SIRM/ARITHION/blob/2e835b2bcf941ed629d68df189263b55a77d8739/README.md).
+
+## 3. The closest researchable substrate: finite spectral zeta and heat trace
+
+General-Field-Theory's FT-4 is the closest inspected open problem to a spectral-analytic research programme. It asks for a small-μ characterization of the effective action using a spectral zeta function or heat kernel.
+
+For a fixed graph level m, let the eigenvalues of Hₘ, counted with multiplicity, be λₘ,₁, …, λₘ,ₙ. The source establishes Hₘ ≥ 0. For μ > 0, define the finite spectral zeta function
+
+<p align="center">
+  <strong>Zₘ(s; μ) = Σⱼ (λₘ,ⱼ + μ)⁻ˢ.</strong>
+</p>
+
+and the heat trace
+
+<p align="center">
+  <strong>Kₘ(t) = Tr(exp(−t Hₘ)).</strong>
+</p>
+
+The finite-dimensional spectral theorem gives the Mellin representation
+
+<p align="center">
+  <strong>
+    Zₘ(s; μ) = Γ(s)⁻¹
+    ∫<sub>0</sub><sup>∞</sup> t<sup>s−1</sup> e<sup>−μt</sup> Kₘ(t) dt,
+    &nbsp; Re(s) &gt; 0.
+  </strong>
+</p>
+
+Because the sum is finite and every λₘ,ⱼ + μ is positive, Zₘ(s; μ) is entire in s. Direct differentiation of the finite sum gives
+
+<p align="center">
+  <strong>−Zₘ′(0; μ) = log det(Hₘ + μI) = Γₘ(μ).</strong>
+</p>
+
+These are finite-dimensional identities. They provide a precise starting point for FT-4, but they are not new Riemann-zeta theorems and do not prove RH.
+
+## 4. The first obstruction is already visible
+
+The graph operators in the inspected setting are uniformly bounded and positive semidefinite; the stated norm bound is at most 8. For fixed μ > 0, their shifted eigenvalues therefore lie in the compact interval [μ, 8 + μ].
+
+If the normalized empirical spectral measures
+
+<p align="center">
+  <strong>νₘ = Nₘ⁻¹ Σⱼ δ<sub>λₘ,ⱼ</sub></strong>
+</p>
+
+converge weakly to a measure supported on [0, 8], then for fixed μ > 0 the normalized transforms converge pointwise to an integral of (x + μ)⁻ˢ against that compactly supported measure. This limiting transform is entire in s. Consequently, this fixed-μ, bounded-spectrum construction does not directly reproduce the meromorphic Riemann zeta function, which has a pole at s = 1.
+
+A meaningful zeta connection would require additional mathematics: for example, a justified non-uniform μ ↓ 0 limit, a renormalization with proved analytic continuation, or a different unbounded limiting operator. It would then still require an exact identification with ζ, the completed ξ-function, a prime explicit formula, or a proved equivalent RH criterion. None of these bridges is present in the inspected sources.
+
+The weak convergence of νₘ, the small-μ asymptotics, and any zeta/xi identification are all **OPEN**. The finite-dimensional identities above should not be promoted into an RH claim.
+
+## 5. Recommended order of work
+
+1. Freeze the exact operator Hₘ, its domain, multiplicities, zero modes, and the uniform spectral bound from the pinned General-Field-Theory source.
+2. Prove a weak-limit theorem for νₘ, or give an exact counterexample to convergence.
+3. Derive the heat-trace asymptotics in the joint refinement / small-μ regime, with all normalizations fixed.
+4. Determine whether the resulting limit has a canonical meromorphic continuation and whether it satisfies a proved identity with a known RH object.
+5. Stop the RH route if the required bridge fails; do not infer a connection from a shared spectral vocabulary.
+
+This is a candidate research substrate, not a selected independent proof route. The formalization choice remains deferred until the external dependency audit and the criterion-by-criterion comparison are complete.

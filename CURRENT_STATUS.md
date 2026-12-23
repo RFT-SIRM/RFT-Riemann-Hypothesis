@@ -97,3 +97,10 @@ S8 is in progress. The static audit compares the pinned theorem entry points and
 The Alpöge/Sernau route uses short, enough, and integral forms, a covolume/height estimate, and a one-sided prime-error argument. The OpenAI route derives recurring Frobenius-weighted prime excess from an off-line Dedekind-zeta zero and contradicts it with arithmetic and geometric gain bounds. The comparison is documented in [proof_audit/DEPENDENCY_COMPARISON.md](proof_audit/DEPENDENCY_COMPARISON.md).
 
 This is not a proof-independence result. Complete transitive import closures and theorem-level shared-library dependencies have not been established; neither pinned proof has been locally rebuilt or given a theorem-specific axiom audit in this repository.
+
+
+## 10. RFT-SIRM portfolio bridge audit
+
+The pinned portfolio sources were inspected for theorem-level connections to the Riemann zeta function and standard RH criteria. No such bridge is established in the inspected revisions. Evgeny-Theorem supplies exact finite-graph SU(2) trace moments; Phi-Genesis proves convergence of a selected graph-Laplacian eigenvalue; General-Field-Theory studies finite-graph effective actions and explicitly leaves the small-mass spectral-zeta / heat-kernel problem open; RFT-Cosmology-Genesis proves a separate scalar invariant; ARITHION supplies exact arithmetic and certificate infrastructure. None identifies a zeta zero, a prime explicit formula, or an equivalent RH quadratic form.
+
+The closest testable substrate is General-Field-Theory FT-4. The finite-level spectral-zeta and heat-trace identities, plus the compact-spectrum obstruction at fixed positive mass, are set out in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). This is a candidate for further mathematical work, **not** an RH bridge or a selected proof route.

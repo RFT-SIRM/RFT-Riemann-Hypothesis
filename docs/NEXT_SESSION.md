@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-Run 51376819994 completed with success for commit 6ae0f2a45fa1622f64a284f0576a1e5669af84f6. The registry/source-pin/document-link validation and project-test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
+Run 51380721517 completed with success for commit 1392a6330acf7d10b59c7a3e6aafc3f9460d3077. The registry/source-pin/document-link validation and project-test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
 
 ## External source pins
 
@@ -61,6 +61,12 @@ The static comparison is in progress; read [proof_audit/DEPENDENCY_COMPARISON.md
 Do not describe the proofs as mathematically independent or as the same proof. The target transitive import closure, target-reachable third-party package roots, detailed Mathlib theorem overlap, and axiom/provenance reports remain to be established. The 59-entry OpenAI manifest is project-wide and is not a target dependency list.
 
 Finish S8 using the exact immutable source pins. Do not repeat the completed manifest comparison or rerun successful project-integrity CI without a new commit. Record incomplete import paths explicitly.
+
+## RFT-SIRM portfolio bridge audit
+
+Read [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). The pinned portfolio sources were checked against theorem-level RH bridges. None is established. General-Field-Theory FT-4 is the nearest testable spectral-zeta / heat-kernel substrate, but its finite-level identities do not identify the Riemann zeta function and the required refinement / small-mass limit remains open. Do not call this an RH proof route.
+
+The README and RH_STATEMENT.md now present the central RH formula using Unicode mathematical notation rather than visible TeX delimiters.
 
 ## Next engineering gate
 

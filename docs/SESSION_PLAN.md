@@ -77,6 +77,8 @@ Complete primary-source passports for Li, Weil, Nyman–Beurling, Robin, Lagaria
 ### S14 — Select one independent RFT-SIRM target
 Choose one exact target with a proved route to an RH criterion. Perform novelty and literature checks before calculations.
 
+**Preliminary portfolio audit:** the closest inspectable substrate is General-Field-Theory FT-4 (small-mass spectral zeta / heat kernel). Its finite-dimensional identities are straightforward, but the refinement limit and any connection to the Riemann zeta function or an RH criterion are open. See [RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). This is not yet selected as an RH proof route.
+
 **Acceptance:** precise theorem statement, legitimate bridge, assumptions, and proof plan.
 
 ### S15 — Prove and formalize the first new result
