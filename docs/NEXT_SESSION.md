@@ -138,9 +138,9 @@ S0–S4 and S9–S12 have met their recorded session acceptance gates. S5–S7 r
 Six classical formulations now have exact source passports and a cross-criterion comparison:
 - Li: derivative coefficients, multiplicities, and symmetric limit over zero ordinates; corrected DOI 10.1006/jnth.1997.2137.
 - Weil/Bombieri: full complex test class, Mellin transform convention, strict positivity, and zero multiplicities.
-- Nyman–Beurling: complex fractional-part span, coefficient constraint, Lebesgue \(L^2(0,1)\), and indicator-closure formulation.
-- Robin: strict inequality for \(n\geq5041\); original journal attribution corrected to *Journal de Mathématiques Pures et Appliquées*.
-- Lagarias: all-\(n\) harmonic-number inequality with equality only at \(n=1\).
+- Nyman–Beurling: complex fractional-part span, coefficient constraint, Lebesgue $L^2(0,1)$, and indicator-closure formulation.
+- Robin: strict inequality for $n\geq5041$; original journal attribution corrected to *Journal de Mathématiques Pures et Appliquées*.
+- Lagarias: all-$n$ harmonic-number inequality with equality only at $n=1$.
 - von Koch: exact prime-counting and Chebyshev-function error forms, with the logarithmic-integral normalization fixed.
 
 The documents record the equivalences and sources; they do not independently reprove these theorems, do not supply an RH proof, and do not choose the independent RFT-SIRM target.
@@ -175,27 +175,27 @@ Next mathematical target: inspect a separately defined, level-rescaled operator 
 
 ## Latest mathematical continuation — 23 December 2026 (continuum scaling)
 
-The standard Sierpiński-gasket Laplacian scale is \((3/2)5^m\). The local gap proved in §7 implies that fixed nontrivial face holonomy makes the rescaled bottom diverge. A level-dependent face angle must approach trivial holonomy at least at the necessary scale \(O(5^{-m/2})\) to avoid that obstruction. This is not sufficient for operator convergence, and no connection curvature/holonomy scaling is specified in the current source.
+The standard Sierpiński-gasket Laplacian scale is $(3/2)5^m$. The local gap proved in §7 implies that fixed nontrivial face holonomy makes the rescaled bottom diverge. A level-dependent face angle must approach trivial holonomy at least at the necessary scale $O(5^{-m/2})$ to avoid that obstruction. This is not sufficient for operator convergence, and no connection curvature/holonomy scaling is specified in the current source.
 
-For the standard gasket, the spectral-zeta formula uses the polynomial \(R_{SG}(z)=z(5-4z)\); the Riemann zeta corresponds in Teplyaev's theorem to the distinct interval polynomial \(R_I(z)=2z(2-z)\). The standard gasket formula is not itself an RH bridge. See §8 of [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md).
+For the standard gasket, the spectral-zeta formula uses the polynomial $R_{SG}(z)=z(5-4z)$; the Riemann zeta corresponds in Teplyaev's theorem to the distinct interval polynomial $R_I(z)=2z(2-z)$. The standard gasket formula is not itself an RH bridge. See §8 of [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md).
 
 Next: formulate an admissible connection scaling on the resistance space and prove its discrete-to-continuum convergence before any further spectral-zeta calculation. Do not run CI or open a release until there is an actual source change; S14 remains open.
 
 
 ## Latest mathematical continuation — 23 December 2026 (magnetic flux orientation)
 
-A source-level audit has been added at [MAGNETIC_DECIMATION_COMPATIBILITY.md](../proof_audit/MAGNETIC_DECIMATION_COMPATIBILITY.md). The commuting control is not the uniform-flux \((\alpha,\beta)\) magnetic gasket used by Chen–Guo: the edge phase is assigned after sorting vertex indices, so exactly \((3^{m-1}-1)/2\) upward-face fluxes are reversed. The non-commuting connection has a gauge-invariant based-loop commutator trace \(2(1-2\sin^4(\theta/2))\), excluding an Abelian gauge reduction for \(\theta\notin2\pi\mathbb Z\).
+A source-level audit has been added at [MAGNETIC_DECIMATION_COMPATIBILITY.md](../proof_audit/MAGNETIC_DECIMATION_COMPATIBILITY.md). The commuting control is not the uniform-flux $(\alpha,\beta)$ magnetic gasket used by Chen–Guo: the edge phase is assigned after sorting vertex indices, so exactly $(3^{m-1}-1)/2$ upward-face fluxes are reversed. The non-commuting connection has a gauge-invariant based-loop commutator trace $2(1-2\sin^4(\theta/2))$, excluding an Abelian gauge reduction for $\theta\notin2\pi\mathbb Z$.
 
-An exact SymPy finite check confirms that changing to a separately defined face-oriented Abelian reference changes the scalar fourth trace by \(-16n_m\sin^2(\theta/2)\) for levels 1–5. The existing operator has not been modified.
+An exact SymPy finite check confirms that changing to a separately defined face-oriented Abelian reference changes the scalar fourth trace by $-16n_m\sin^2(\theta/2)$ for levels 1–5. The existing operator has not been modified.
 
 Next mathematical task: derive a Schur-complement recursion for the actual index-oriented pattern, keeping the face sign and axis labels. The uniform-flux published decimation formula is not directly applicable. S14 remains open; no RH claim or release is made.
 
 
 ## Latest mathematical continuation — 23 December 2026 (boundary Schur recursion)
 
-A matrix-valued recursion has been derived for the actual index-oriented SU(2) connection. It propagates the ordinary corner response \(S_m(z)\) (6-by-6) together with the augmented response \(\widehat S_m(z)\) (8-by-8), retaining the one flux-neighbour vertex needed to implement the exceptional copy-2 adjoint flip. The parent update is an exact three-copy Schur assembly with a \(+zI_2\) correction at each glue vertex. The derivation and all embedding maps are in [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+A matrix-valued recursion has been derived for the actual index-oriented SU(2) connection. It propagates the ordinary corner response $S_m(z)$ (6-by-6) together with the augmented response $\widehat S_m(z)$ (8-by-8), retaining the one flux-neighbour vertex needed to implement the exceptional copy-2 adjoint flip. The parent update is an exact three-copy Schur assembly with a $+zI_2$ correction at each glue vertex. The derivation and all embedding maps are in [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
-The regression script imports the pinned Evgeny-Theorem sources and compares recursive 6-by-6 / 8-by-8 responses with direct full-matrix Schur complements. The local independent calculation covered both operator configurations, three angles, three negative values of z, and transitions through level 4; all errors were below \(9\times10^{-16}\). The CI reruns this comparison.
+The regression script imports the pinned Evgeny-Theorem sources and compares recursive 6-by-6 / 8-by-8 responses with direct full-matrix Schur complements. The local independent calculation covered both operator configurations, three angles, three negative values of z, and transitions through level 4; all errors were below $9\times10^{-16}$. The CI reruns this comparison.
 
 Next: analyze the rational matrix recursion (fixed points, poles, characteristic determinant, and any possible scalar reduction) before attempting asymptotics. Keep the result at written-proof / numerical-check status until the algebraic derivation is independently formalized. It is not an RH bridge; S14 remains open.
 
@@ -209,7 +209,7 @@ D_{m+1}=D_m^3\det G_m,\qquad
 \widehat D_{m+1}=D_m^2\widehat D_m\det\widehat G_m,
 $$
 
-and the full graph determinant is reconstructed by \(\det(H_m-zI)=D_m\det S_m(z)\). The edge flip leaves the child interior principal block unchanged because it only changes an edge from retained \(c_1\) to interior \(w_m\). See §8 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+and the full graph determinant is reconstructed by $\det(H_m-zI)=D_m\det S_m(z)$. The edge flip leaves the child interior principal block unchanged because it only changes an edge from retained $c_1$ to interior $w_m$. See §8 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
 The same source-pinned CI check compares the two response recursions, the two Dirichlet determinant recursions, and the full determinant against direct matrices. Next: run the constant-size state at high levels, compare normalized log-determinants against the moment expansion, and investigate the matrix recursion's fixed point. This is not an RH bridge; S14 remains open.
 
@@ -224,35 +224,35 @@ $$
 \\sum_{j=1}^{\\infty}\\frac{\\log\\det G_j(-\\mu)}{3^{j+2}}.
 $$
 
-The 6-by-6 glue blocks have spectrum in \\([\\mu,8+\\mu]\\), giving the explicit tail bound \\(C_\\mu/3^{M+1}\\) after M terms, with \\(C_\\mu=\\max(|\\log\\mu|,\\log(8+\\mu))\\). The NC-minus-control difference has twice this bound. This representation is independent of the large-mass moment expansion and can be evaluated at small positive mass using only fixed-size matrices. Full proof: §9 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+The 6-by-6 glue blocks have spectrum in \$[\\mu,8+\\mu]\$, giving the explicit tail bound \$C_\\mu/3^{M+1}\$ after M terms, with \$C_\\mu=\\max(|\\log\\mu|,\\log(8+\\mu))\$. The NC-minus-control difference has twice this bound. This representation is independent of the large-mass moment expansion and can be evaluated at small positive mass using only fixed-size matrices. Full proof: §9 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
-Next: compare its finite-term values with the independent heat-kernel/moment representation at overlapping masses, then map how the fixed-size recursion behaves as \\(\\mu\\downarrow0\\). The massless extension follows from the fixed-angle gap except at angles where the two operators coincide; separate individual determinants at zero modes are not claimed. No RH bridge is established.
+Next: compare its finite-term values with the independent heat-kernel/moment representation at overlapping masses, then map how the fixed-size recursion behaves as \$\\mu\\downarrow0\$. The massless extension follows from the fixed-angle gap except at angles where the two operators coincide; separate individual determinants at zero modes are not claimed. No RH bridge is established.
 
 
 ## Latest mathematical continuation — 23 December 2026 (independent high-mass check)
 
-The Schur determinant series is now compared directly with the separate GFT moment expansion at \(\theta=\pi/2,\ \mu=100\). The regression uses exact normalized moment formulas \(I_4,\ldots,I_8\), the rigorous tail \(2(8/\mu)^9/[9(1-8/\mu)]\), the determinant-series remainder, and a stated roundoff allowance. It tests the two representations against one another rather than only testing each recursion against its own finite matrices. See §10 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+The Schur determinant series is now compared directly with the separate GFT moment expansion at $\theta=\pi/2,\ \mu=100$. The regression uses exact normalized moment formulas $I_4,\ldots,I_8$, the rigorous tail $2(8/\mu)^9/[9(1-8/\mu)]$, the determinant-series remainder, and a stated roundoff allowance. It tests the two representations against one another rather than only testing each recursion against its own finite matrices. See §10 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
-Next: use the fixed-size recursion at much smaller positive masses, study the \(\mu\downarrow0\) regime with the established face gap, and derive a numerical/analytic fixed-point description. Do not claim a zeta/RH bridge from agreement of two determinant representations.
+Next: use the fixed-size recursion at much smaller positive masses, study the $\mu\downarrow0$ regime with the established face gap, and derive a numerical/analytic fixed-point description. Do not claim a zeta/RH bridge from agreement of two determinant representations.
 
 
 ## Latest mathematical continuation — 23 December 2026 (direct massless determinant evaluation)
 
-For fixed \(\theta\notin4\pi\mathbb Z\), the local-face gap gives the lower spectral bound \(\mu+\lambda_{\mathrm{face}}(\theta)\). Therefore the determinant-series tail estimate remains valid at \(\mu=0\) after replacing \(|\log\mu|\) by \(|\log(\mu+\lambda_{\mathrm{face}}(\theta))|\). The source-pinned CI script now evaluates \(\theta=\pi/2\) at \(\mu=0.1,\ 0.001,\ 0\), alongside the high-mass moment comparison. At angles in \(2\pi\mathbb Z\) the difference is identically zero; separate individual massless determinants at \(4\pi\mathbb Z\) are not asserted.
+For fixed $\theta\notin4\pi\mathbb Z$, the local-face gap gives the lower spectral bound $\mu+\lambda_{\mathrm{face}}(\theta)$. Therefore the determinant-series tail estimate remains valid at $\mu=0$ after replacing $|\log\mu|$ by $|\log(\mu+\lambda_{\mathrm{face}}(\theta))|$. The source-pinned CI script now evaluates $\theta=\pi/2$ at $\mu=0.1,\ 0.001,\ 0$, alongside the high-mass moment comparison. At angles in $2\pi\mathbb Z$ the difference is identically zero; separate individual massless determinants at $4\pi\mathbb Z$ are not asserted.
 
-Next: use the fixed-size series and its analytic tail to map the full \(\mu\in[0,100]\) profile at fixed angles, then inspect whether the matrix recursion has a limiting fixed point. This still does not produce a zeta or RH identity.
+Next: use the fixed-size series and its analytic tail to map the full $\mu\in[0,100]$ profile at fixed angles, then inspect whether the matrix recursion has a limiting fixed point. This still does not produce a zeta or RH identity.
 
 
 ## Latest mathematical continuation — 23 December 2026 (full-period massless angle scan)
 
-The fixed-size determinant series is now evaluated at \(\mu=0\) on the grid \(\theta=k\pi/6\), \(k=1,\ldots,23\), spanning one \(4\pi\) SU(2) period except for the two gap-closing endpoints. The exact equality of both connections at \(\theta=2\pi\) is checked numerically, and the scan reports the range of the density difference and its \(\theta\leftrightarrow4\pi-\theta\) reflection diagnostic. The grid is not a universal positivity or symmetry proof.
+The fixed-size determinant series is now evaluated at $\mu=0$ on the grid $\theta=k\pi/6$, $k=1,\ldots,23$, spanning one $4\pi$ SU(2) period except for the two gap-closing endpoints. The exact equality of both connections at $\theta=2\pi$ is checked numerically, and the scan reports the range of the density difference and its $\theta\leftrightarrow4\pi-\theta$ reflection diagnostic. The grid is not a universal positivity or symmetry proof.
 
 Next: inspect those data, formulate only conjectures supported by the scan, and then seek an analytic inequality or exact symmetry from the operator recursion. Do not label a sampled pattern as a theorem.
 
 
 ## Latest mathematical continuation — 23 December 2026 (angle dependence and asymmetry)
 
-The \(\mu=0\) grid \(\theta=k\pi/6,\ k=1,\ldots,23\), is recorded in §11 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md). All sampled values except the exact zero at \(2\pi\) are positive; the grid does not prove universal positivity. The function is not symmetric under \(\theta\mapsto4\pi-\theta\).
+The $\mu=0$ grid $\theta=k\pi/6,\ k=1,\ldots,23$, is recorded in §11 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md). All sampled values except the exact zero at $2\pi$ are positive; the grid does not prove universal positivity. The function is not symmetric under $\theta\mapsto4\pi-\theta$.
 
 That asymmetry is now derived analytically for large mass from the pinned exact moments:
 $$
@@ -261,71 +261,71 @@ $$
 -\frac{(3584-384\cos(\theta/2))\sin^3(\theta/2)}{216\mu^8}
 +R_9,
 $$
-with \(|R_9|\leq\frac49(8/\mu)^9/(1-8/\mu)\) for \(\mu>8\). This proves non-evenness and the eventual sign of the reflected difference at each fixed nonexceptional angle. See §12 of the boundary Schur note.
+with $|R_9|\leq\frac49(8/\mu)^9/(1-8/\mu)$ for $\mu>8$. This proves non-evenness and the eventual sign of the reflected difference at each fixed nonexceptional angle. See §12 of the boundary Schur note.
 
 Next: investigate whether the positive massless values can be proved globally, perhaps by a determinant comparison or an operator inequality. Do not promote the finite grid to a theorem. No RH bridge or release claim is made.
 
 
 ## Latest mathematical continuation — 23 December 2026 (small-angle massless limit)
 
-The massless fixed-size series is now sampled for \(\theta=0.2,0.1,0.05,0.02,0.01\). Since \(\lambda_{\rm face}(\theta)=\theta^2/36+O(\theta^4)\), the analytic tail constant grows only logarithmically as \(\theta\downarrow0\), but the limit at the exactly trivial connection is singular because of zero modes. The purpose is to determine numerically whether the limiting density difference tends to zero or to a nonzero boundary value; no exchange of limits is assumed.
+The massless fixed-size series is now sampled for $\theta=0.2,0.1,0.05,0.02,0.01$. Since $\lambda_{\rm face}(\theta)=\theta^2/36+O(\theta^4)$, the analytic tail constant grows only logarithmically as $\theta\downarrow0$, but the limit at the exactly trivial connection is singular because of zero modes. The purpose is to determine numerically whether the limiting density difference tends to zero or to a nonzero boundary value; no exchange of limits is assumed.
 
 Next: inspect the small-angle trend, then use the finite-graph infinitesimal-connection expansion if the boundary value appears nonzero. Keep every limiting argument explicit.
 
 
 ## Latest mathematical continuation — 23 December 2026 (spectral-dimension scaling test)
 
-The small-angle density difference decreases with an empirical local exponent moving from about 1.267 to 1.346 on the current \(0.2,\ldots,0.01\) sample. This approaches the Sierpiński-gasket spectral dimension \(d_s=\log9/\log5\approx1.36521\). A targeted scan now uses the self-similar sequence \(\theta_j=0.2\,5^{-j/2}\) and reports \(\mathcal F(0,\theta_j)/\theta_j^{d_s}\). This tests, but does not establish, a possible \(\theta^{d_s}\) law. Log-periodic modulation and nonuniform limit issues remain open.
+The small-angle density difference decreases with an empirical local exponent moving from about 1.267 to 1.346 on the current $0.2,\ldots,0.01$ sample. This approaches the Sierpiński-gasket spectral dimension $d_s=\log9/\log5\approx1.36521$. A targeted scan now uses the self-similar sequence $\theta_j=0.2\,5^{-j/2}$ and reports $\mathcal F(0,\theta_j)/\theta_j^{d_s}$. This tests, but does not establish, a possible $\theta^{d_s}$ law. Log-periodic modulation and nonuniform limit issues remain open.
 
 Next: interpret the self-similar scan, then attempt to derive the small-angle exponent from the fixed-point structure of the boundary Schur recursion or a spectral-measure scaling theorem.
 
 
 ## Additional small-angle phase test
 
-The self-similar scan now uses two initial angles, \(0.2\) and \(0.1\), with the same geometric ratio \(5^{-1/2}\) and seven points each. The scaled ratios \(\mathcal F(0,\theta)/\theta^{d_s}\) can now be compared at two phases of the possible log-periodic modulation. This should clarify whether the apparent approach to \(d_s\) carries a periodic amplitude. No exponent or amplitude is yet proved.
+The self-similar scan now uses two initial angles, $0.2$ and $0.1$, with the same geometric ratio $5^{-1/2}$ and seven points each. The scaled ratios $\mathcal F(0,\theta)/\theta^{d_s}$ can now be compared at two phases of the possible log-periodic modulation. This should clarify whether the apparent approach to $d_s$ carries a periodic amplitude. No exponent or amplitude is yet proved.
 
 
 ## Latest mathematical continuation — 23 December 2026 (50-digit small-angle scan)
 
-The new [high-precision small-angle script](../proof_audit/high_precision_small_angle.py) evaluates nine points in each of the two self-similar phases using 50 decimal digits. It cross-checks the large-angle edge of each phase against the numpy implementation and reports the scaled ratio \(\mathcal F(0,\theta)/\theta^{d_s}\), local exponents, and analytic tail bounds. This is intended to settle whether the drift toward \(d_s\) is a floating-point artefact and whether the scaled amplitude depends on the phase.
+The new [high-precision small-angle script](../proof_audit/high_precision_small_angle.py) evaluates nine points in each of the two self-similar phases using 50 decimal digits. It cross-checks the large-angle edge of each phase against the numpy implementation and reports the scaled ratio $\mathcal F(0,\theta)/\theta^{d_s}$, local exponents, and analytic tail bounds. This is intended to settle whether the drift toward $d_s$ is a floating-point artefact and whether the scaled amplitude depends on the phase.
 
-Next: read the high-precision output before deciding whether to pursue a \(\theta^{d_s}\) theorem, a log-periodic amplitude, or another low-angle scaling.
+Next: read the high-precision output before deciding whether to pursue a $\theta^{d_s}$ theorem, a log-periodic amplitude, or another low-angle scaling.
 
 
 ## Latest continuation — extended small-angle precision
 
-The high-precision scan is extended to 80 digits, 45 terms, and 16 scales in each phase. The smallest angles are below \(10^{-7}\). Next: inspect the two scaled-amplitude sequences, estimate their common limit and first correction with an explicit fit residual, and then derive or disprove that correction from the linearization of the boundary recursion.
+The high-precision scan is extended to 80 digits, 45 terms, and 16 scales in each phase. The smallest angles are below $10^{-7}$. Next: inspect the two scaled-amplitude sequences, estimate their common limit and first correction with an explicit fit residual, and then derive or disprove that correction from the linearization of the boundary recursion.
 
 
 ## Latest continuation — two-term asymptotic test
 
-The high-precision scan is now 90 digits, 55 terms, and 25 scales per phase. It tests the candidate expansion \(\mathcal F(0,\theta)=C\theta^{d_s}+A\theta^2+o(\theta^2)\). The exact ratio \(5^{-(2-d_s)/2}=3/5\) is checked in the script, and the output includes observed increment ratios, Richardson/Aitken estimates of \(C\), and estimates of \(A\). These are numerical diagnostics to guide a later renormalization proof.
+The high-precision scan is now 90 digits, 55 terms, and 25 scales per phase. It tests the candidate expansion $\mathcal F(0,\theta)=C\theta^{d_s}+A\theta^2+o(\theta^2)$. The exact ratio $5^{-(2-d_s)/2}=3/5$ is checked in the script, and the output includes observed increment ratios, Richardson/Aitken estimates of $C$, and estimates of $A$. These are numerical diagnostics to guide a later renormalization proof.
 
 
 ## Latest continuation — eight-phase amplitude scan
 
-Two small-angle phases give limiting-amplitude estimates separated by about \(10^{-8}\), while their finite-scale values approach each other at the predicted \(3/5\) rate. The new eight-phase scan samples one full logarithmic period and extrapolates each phase independently. Its purpose is to distinguish a tiny log-periodic amplitude from residual finite-angle corrections. Do not claim a constant coefficient until the phase spread is resolved.
+Two small-angle phases give limiting-amplitude estimates separated by about $10^{-8}$, while their finite-scale values approach each other at the predicted $3/5$ rate. The new eight-phase scan samples one full logarithmic period and extrapolates each phase independently. Its purpose is to distinguish a tiny log-periodic amplitude from residual finite-angle corrections. Do not claim a constant coefficient until the phase spread is resolved.
 
 
 ## Latest continuation — finite-level infinitesimal determinant
 
-A general SU(2)-compatible theorem has now been matched exactly to the pinned graph. Kassel--Lévy's DLSF expansion reduces the leading \(\theta^4\) coefficient of each finite graph determinant to a cycle-space Gram determinant of the two columns of the infinitesimal connection. The spanning-tree factor is the same in both configurations and cancels in their determinant ratio. A new script computes this ratio through level 6 and checks its convergence against direct finite-\(\theta\) determinants through level 3.
+A general SU(2)-compatible theorem has now been matched exactly to the pinned graph. Kassel--Lévy's DLSF expansion reduces the leading $\theta^4$ coefficient of each finite graph determinant to a cycle-space Gram determinant of the two columns of the infinitesimal connection. The spanning-tree factor is the same in both configurations and cancels in their determinant ratio. A new script computes this ratio through level 6 and checks its convergence against direct finite-$\theta$ determinants through level 3.
 
-This isolates a concrete sequence \(\log(\Gamma_m^{NC}/\Gamma_m^C)/N_m\). Its refinement behaviour is the next task; the fixed-graph theorem does not justify interchanging \(m\to\infty\) and \(\theta\downarrow0\).
+This isolates a concrete sequence $\log(\Gamma_m^{NC}/\Gamma_m^C)/N_m$. Its refinement behaviour is the next task; the fixed-graph theorem does not justify interchanging $m\to\infty$ and $\theta\downarrow0$.
 
 
 ## Latest continuation — 24 December 2026: all-level finite-graph theorem
 
 The Green-pair recursion is now proved for every level in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). It establishes
-\[
+$$
 E_{m,01}=-\frac1{18},\qquad
 E_{m,02}=3^{m-3},\qquad
 E_{m,12}=\frac19,
 \qquad
 \lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}.
-\]
+$$
 The proof uses the unique colour-1 edge reversal in copy 2, two invariant local Green drops, and the one-dimensional macro-cycle created by three-copy gluing. Exact rational regressions cover levels 1--4; independent floating-point regressions cover levels 5--6 and the local edge-transfer constants.
 
-The DLSF normalization is calibrated against both its fixed-graph expansion and a direct one-flux triangle determinant. In the raw-column Gram convention used by the source-pinned script, the leading coefficient is \(T_m^2\Gamma_m(A)\). The finite-angle determinant checks converge to the fixed-level Gram prediction as the angle is halved.
+The DLSF normalization is calibrated against both its fixed-graph expansion and a direct one-flux triangle determinant. In the raw-column Gram convention used by the source-pinned script, the leading coefficient is $T_m^2\Gamma_m(A)$. The finite-angle determinant checks converge to the fixed-level Gram prediction as the angle is halved.
 
-**Next mathematical gate:** determine the refinement behaviour of the commuting control scalar \(\lambda_m^C\) and prove a remainder estimate uniform in \(m\) for the finite-angle determinant. The fixed-level DLSF theorem and the all-level infinitesimal coefficient difference do not justify exchanging \(m\to\infty\) and \(\theta\downarrow0\). S14 remains open: no map to a zeta function, an \(L\)-function, or an RH-equivalent criterion has been established.
+**Next mathematical gate:** determine the refinement behaviour of the commuting control scalar $\lambda_m^C$ and prove a remainder estimate uniform in $m$ for the finite-angle determinant. The fixed-level DLSF theorem and the all-level infinitesimal coefficient difference do not justify exchanging $m\to\infty$ and $\theta\downarrow0$. S14 remains open: no map to a zeta function, an $L$-function, or an RH-equivalent criterion has been established.

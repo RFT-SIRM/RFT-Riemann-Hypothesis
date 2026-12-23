@@ -24,7 +24,7 @@ $$
 $$
 
 the quadratic form is at most
-\(2\sum_v \deg(v)\|\psi_v\|^2\leq8\|\psi\|^2\). Thus both spectra, including multiplicities, are contained in [0,8].
+$2\sum_v \deg(v)\|\psi_v\|^2\leq8\|\psi\|^2$. Thus both spectra, including multiplicities, are contained in [0,8].
 
 The source dependency details were cross-checked rather than silently conflated:
 
@@ -307,7 +307,7 @@ This phase convention is checked independently in both the Python source and the
 
 ### 7.2 Exact spectrum of one decorated triangle
 
-For spinors \(\psi_a,\psi_b,\psi_c\in\mathbb C^2\), the contribution of one face to the quadratic form is
+For spinors $\psi_a,\psi_b,\psi_c\in\mathbb C^2$, the contribution of one face to the quadratic form is
 
 $$
 E_T(\psi)=
@@ -316,7 +316,7 @@ E_T(\psi)=
 +\|\psi_c-\psi_a\|^2.
 $$
 
-A constant unitary change of spin basis diagonalizes U, because U is normal. Its two eigenvalues are \(e^{i\phi}\) and \(e^{-i\phi}\), where \(\phi=\theta/2\). The 6-by-6 local face matrix therefore splits into two scalar 3-by-3 Hermitian matrices, one for z=e^{i\phi} and one for z^{-1}:
+A constant unitary change of spin basis diagonalizes U, because U is normal. Its two eigenvalues are $e^{i\phi}$ and $e^{-i\phi}$, where $\phi=\theta/2$. The 6-by-6 local face matrix therefore splits into two scalar 3-by-3 Hermitian matrices, one for z=e^{i\phi} and one for z^{-1}:
 
 $$
 L_z=
@@ -335,7 +335,7 @@ $$
 =\lambda^3-6\lambda^2+9\lambda+2\cos\phi-2.
 $$
 
-Putting \(\lambda=2-2\cos\alpha\) gives the identity
+Putting $\lambda=2-2\cos\alpha$ gives the identity
 
 $$
 \lambda^3-6\lambda^2+9\lambda+2\cos\phi-2
@@ -365,7 +365,7 @@ $$
 }
 $$
 
-It is strictly positive exactly when \(\theta\notin4\pi\mathbb Z\). It is independent of which Pauli axis labels the face flux. As checks, the exact formula gives approximately 0.0135956795851 at θ=0.7, 0.0681483474219 at θ=π/2, 0.2679491924311 at θ=π, and 1 at θ=2π. Direct diagonalization of the 6-by-6 local matrix for all three Pauli axes agrees with these values.
+It is strictly positive exactly when $\theta\notin4\pi\mathbb Z$. It is independent of which Pauli axis labels the face flux. As checks, the exact formula gives approximately 0.0135956795851 at θ=0.7, 0.0681483474219 at θ=π/2, 0.2679491924311 at θ=π, and 1 at θ=2π. Direct diagonalization of the 6-by-6 local matrix for all three Pauli axes agrees with these values.
 
 ### 7.3 The level-independent global gap
 
@@ -411,7 +411,7 @@ $$
 |G_\theta(t)|\leq 2e^{-\lambda_{\mathrm{face}}(\theta)t}.
 $$
 
-Together with the already proved \(O(t^4)\) bound at t=0, this makes \(G_\theta(t)/t\) integrable on (0,∞). Dominated convergence in μ therefore yields
+Together with the already proved $O(t^4)$ bound at t=0, this makes $G_\theta(t)/t$ integrable on (0,∞). Dominated convergence in μ therefore yields
 
 $$
 \boxed{
@@ -490,7 +490,7 @@ $$
 
 This is only a necessary condition from the local lower bound; it is not a construction of a limiting connection or a proof of convergence of the full operators.
 
-Three candidate scalings illustrate the distinction. For θ₀=π/2, the table records the rescaled **local lower bound** \((3/2)5^m\lambda_{\mathrm{face}}(\theta_m)\), not a computed global eigenvalue:
+Three candidate scalings illustrate the distinction. For θ₀=π/2, the table records the rescaled **local lower bound** $(3/2)5^m\lambda_{\mathrm{face}}(\theta_m)$, not a computed global eigenvalue:
 
 | Level m | Fixed θ₀ | θ₀·4⁻ᵐ | θ₀·3⁻ᵐ | θ₀·5⁻ᵐᐟ² |
 |---:|---:|---:|---:|---:|
