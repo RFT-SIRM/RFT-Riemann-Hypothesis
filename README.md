@@ -16,7 +16,7 @@ This repository is an evidence-first research programme for the Riemann Hypothes
 
 The project does **not** claim to have proved RH. A computational pattern, spectral analogy, finite certificate, or result about a different operator family is not an RH proof.
 
-**Development note:** the author reports approximately **six hours of work** and **USD 0.00 in direct out-of-pocket spending** for this research snapshot. These are author-reported figures, not an independent time or infrastructure-cost audit.
+**Development note:** the author reports that this research snapshot was developed in **six hours**, with **USD 0.00 in direct out-of-pocket spending**. These are author-reported figures, not an independent time or infrastructure-cost audit.
 
 ## Exact finite-graph result — 24 December 2026
 
@@ -26,7 +26,7 @@ $$
 \boxed{\lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}\qquad(m\ge1).}
 $$
 
-The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md). The release-specific summary is in [Release notes 0.1.0](docs/RELEASE_NOTES_0.1.0.md).
 
 This is a theorem about the infinitesimal coefficient on each finite graph in the specified family. The proof is written but not Lean-checked or independently peer-reviewed. It does **not** establish a continuum limit, an identity with the Riemann zeta function, or the Riemann Hypothesis.
 

@@ -8,6 +8,8 @@ authors:
     given-names: Evgeny
     affiliation: RFT-SIRM Research
     orcid: "https://orcid.org/0009-0007-8052-390X"
+version: "0.1.0"
+date-released: 2026-12-24
 keywords:
   - Riemann Hypothesis
   - Sierpinski gasket

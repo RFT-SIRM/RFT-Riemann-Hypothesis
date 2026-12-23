@@ -61,3 +61,10 @@ Determine whether any RFT-SIRM invariant or operator admits a rigorous map to a 
 Formalize a new result only after a complete paper proof and exact source dependencies exist.
 
 **Acceptance:** pinned Lean/Mathlib build, no unapproved axioms or placeholders, successful theorem-specific axiom audit, and an independent verification report where feasible.
+
+
+## RFT-SG-GREEN-01 — Independently review the all-level finite-graph theorem
+
+Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pinned graph and operator sources. Check the base Green potentials, the exceptional copy-2 orientation change, invariance of the two local Green drops, and the one-dimensional macro-cycle decomposition.
+
+**Acceptance:** an independent line-by-line mathematical review or a Lean development at a pinned toolchain with theorem-specific axiom and dependency reports. This task does not close the separate RH bridge.
