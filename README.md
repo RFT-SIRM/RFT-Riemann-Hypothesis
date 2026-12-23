@@ -1,0 +1,90 @@
+# RFT–Riemann Hypothesis
+
+**Independent verification, mathematical reconstruction, and new research around the Riemann Hypothesis.**
+
+[![Project checks](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/workflows/ci.yml/badge.svg)](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Research status](https://img.shields.io/badge/Research-evidence--first-315b7d.svg)](CURRENT_STATUS.md)
+
+**RFT-SIRM Research**
+
+This repository is an evidence-first research programme for the Riemann Hypothesis (RH). It has three connected objectives:
+
+1. Independently reproduce and audit the published Lean formalization.
+2. Reconstruct its mathematical argument in a transparent, classical form, with every dependency and proof obligation exposed.
+3. Develop an independent RFT-SIRM line of research through exact invariants, equivalent RH criteria, and formally justified bridges to the zeta function or prime-counting functions.
+
+The project does **not** claim to have proved RH. A computational pattern, spectral analogy, finite certificate, or result about a different operator family is not an RH proof.
+
+## The mathematical target
+
+For the meromorphic continuation of the Riemann zeta function, RH states that every nontrivial zero lies on the critical line:
+\[
+\zeta(\rho)=0,\quad 0<\Re(\rho)<1
+\quad\Longrightarrow\quad
+\Re(\rho)=\tfrac12.
+\]
+
+The exact statement, conventions, and the separate scope of Dirichlet (L)-function results are recorded in [RH_STATEMENT.md](RH_STATEMENT.md).
+
+## Current mathematical context — 23 December 2026
+
+A formal Lean proof of RH was announced by Levent Alpöge on 20 November 2026. On 21 November, the Lean FRO and Mathlib Initiative published a joint statement saying that they had checked the theorem statement, compilation, correspondence with Mathlib's RH statement, and the validity of the exported proof using multiple checkers. A shorter rewrite of the same five theorem statements was published on 25 November.
+
+The current short source is [lsernau/grh-lean](https://github.com/lsernau/grh-lean), pinned in this project at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207). Its compact edition specifies Lean v4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. The upstream repository describes itself as a research artifact that is not maintained and does not accept contributions. We treat it as a read-only external source; we do not copy or modify its proof files.
+
+The five declarations in that artifact are not five different RH conjectures. They are the RH statement, a zeta-zero formulation, and three Dirichlet (L)-function statements. Their exact types are mapped in [proof_audit/FIVE_THEOREMS.md](proof_audit/FIVE_THEOREMS.md).
+
+The Clay Mathematics Institute's RH page still lists the problem as **Active**. Its update dated 23 December 2026 describes the formal-proof announcement as historically significant and says that establishing rigorous human understanding remains a substantial task. Accordingly, this project distinguishes machine-checked formal validity from a complete human-readable reconstruction and from any recognition under the Millennium Prize process. See [CURRENT_STATUS.md](CURRENT_STATUS.md).
+
+## Research architecture
+
+| Area | Purpose |
+|---|---|
+| [Proof audit](proof_audit/README.md) | Reproduce the pinned source, map the five theorem declarations, audit axioms and dependencies. |
+| [Classical reconstruction](proof_audit/RECONSTRUCTION_STATUS.md) | Rebuild the argument step by step, including the reduction to prime sums and the central theorems A, B and C. |
+| [Equivalent criteria](criteria/README.md) | Compare Li, Weil, Nyman–Beurling, Robin/Lagarias, and prime-counting formulations with exact hypotheses. |
+| [RFT-SIRM methodology](METHODOLOGY.md) | Define objects first, derive exact invariants, prove bridges, then formalize and independently verify. |
+| [Claims and evidence](CLAIMS_AND_EVIDENCE.md) | Maintain a claim-by-claim record with evidence status, source revision, and open obligations. |
+| [Open problems](OPEN_PROBLEMS.md) | Keep unresolved mathematical and engineering questions explicit. |
+| [Roadmap](ROADMAP.md) | Work through acceptance-gated phases R0–R5. |
+
+## Evidence rules
+
+- A theorem about one graph, operator, or model does not transfer to another without a proved map.
+- Imported results retain their source repository, exact commit, declaration name, and assumptions.
+- Exact finite computations are certificates for finite claims only; numerical experiments are not universal proofs.
+- Every conjecture, failed approach, and negative result remains traceable in the claim ledger.
+- No new result is called a proof until its complete logical chain is stated, checked, and reproducible.
+
+The research rules are set out in [CHARTER.md](CHARTER.md) and the operating protocol in [METHODOLOGY.md](METHODOLOGY.md).
+
+## RFT-SIRM research programme
+
+This project uses the wider RFT-SIRM portfolio as methodological context, not as a source of RH conclusions:
+
+- [Evgeny-Theorem](https://github.com/RFT-SIRM/Evgeny-Theorem) — exact trace-moment identities for specified SU(2)-connected Sierpiński operators, including Lean-checked results.
+- [Phi-Genesis](https://github.com/RFT-SIRM/Phi-Genesis) — Schur recursion and formal spectral convergence results for a distinct signed-graph operator family.
+- [RFT-Cosmology-Genesis](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis) — exact scalar spectral invariant and separately scoped phenomenological research.
+- [General-Field-Theory](https://github.com/RFT-SIRM/General-Field-Theory) — graph field models and effective-action trace defects, with distinct local Lean, written-proof, and exact-certificate boundaries.
+- [ARITHION](https://github.com/RFT-SIRM/ARITHION) — typed source language and exact mathematical computing with selected Lean formalizations.
+- [Evgeny's Theory of Everything](https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything) — synthesis and claim/evidence ledger.
+- [UltraCore-RFT](https://github.com/RFT-SIRM/UltraCore-RFT) — portfolio navigation and research evidence hub.
+
+The exact contextual revisions inspected for this project are recorded in [references/PROGRAMME_SOURCE_PINS.md](references/PROGRAMME_SOURCE_PINS.md). None of these projects is treated as proving RH.
+
+## Getting started
+
+1. Read [CURRENT_STATUS.md](CURRENT_STATUS.md) and [CHARTER.md](CHARTER.md).
+2. Read the precise target in [RH_STATEMENT.md](RH_STATEMENT.md).
+3. Follow the pinned source and reproduction plan in [references/PINNED_SOURCES.md](references/PINNED_SOURCES.md) and [proof_audit/README.md](proof_audit/README.md).
+4. Consult [ROADMAP.md](ROADMAP.md) before starting a new proof or computation.
+
+The first external reproduction is deliberately not part of ordinary CI: the upstream compact build reports a requirement of roughly 24 GB RAM, and its Comparator run requires substantially more. Standard hosted runners must not be used to imply that a full reproduction passed. The lightweight CI in this repository validates the research registry and project structure only; it does not certify RH.
+
+## Authorship and license
+
+**Evgeny Zaprudnov** · RFT-SIRM Research  
+ORCID: [0009-0007-8052-390X](https://orcid.org/0009-0007-8052-390X)
+
+Original material in this repository is licensed under the [Apache License 2.0](LICENSE). This license does not relicense external repositories, cited papers, Mathlib, or the pinned Lean proof artifact. See [NOTICE](NOTICE) for provenance boundaries.
