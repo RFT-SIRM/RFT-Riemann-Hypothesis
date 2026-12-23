@@ -290,3 +290,8 @@ The self-similar scan now uses two initial angles, \(0.2\) and \(0.1\), with the
 The new [high-precision small-angle script](../proof_audit/high_precision_small_angle.py) evaluates nine points in each of the two self-similar phases using 50 decimal digits. It cross-checks the large-angle edge of each phase against the numpy implementation and reports the scaled ratio \(\mathcal F(0,\theta)/\theta^{d_s}\), local exponents, and analytic tail bounds. This is intended to settle whether the drift toward \(d_s\) is a floating-point artefact and whether the scaled amplitude depends on the phase.
 
 Next: read the high-precision output before deciding whether to pursue a \(\theta^{d_s}\) theorem, a log-periodic amplitude, or another low-angle scaling.
+
+
+## Latest continuation — extended small-angle precision
+
+The high-precision scan is extended to 80 digits, 45 terms, and 16 scales in each phase. The smallest angles are below \(10^{-7}\). Next: inspect the two scaled-amplitude sequences, estimate their common limit and first correction with an explicit fit residual, and then derive or disprove that correction from the linearization of the boundary recursion.

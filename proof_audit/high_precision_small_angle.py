@@ -19,8 +19,8 @@ UPSTREAM = Path(os.environ.get("ET_PATH", ROOT / "external" / "Evgeny-Theorem"))
 sys.path.insert(0, str(UPSTREAM / "src"))
 from graph.sg_graph import sg_tree_graph_with_faces  # noqa: E402
 
-mp.mp.dps = 50
-TERMS = 30
+mp.mp.dps = 80
+TERMS = 45
 I = mp.j
 I2 = mp.eye(2)
 PAULI = (
@@ -209,7 +209,7 @@ def determinant_density(theta: mp.mpf, commuting: bool):
 def main():
     ds = mp.log(9) / mp.log(5)
     print("High-precision massless small-angle scaling")
-    print(f"precision={mp.mp.dps} decimal digits, terms={TERMS}, d_s={mp.nstr(ds, 16)}")
+    print(f"precision={mp.mp.dps} decimal digits, terms={TERMS}, d_s={mp.nstr(ds, 20)}")
 
     reference = {
         mp.mpf("0.2"): mp.mpf("0.000866171144241701"),
@@ -219,7 +219,7 @@ def main():
     for start in (mp.mpf("0.2"), mp.mpf("0.1")):
         print(f"phase start={mp.nstr(start, 8)}")
         values = []
-        for j in range(9):
+        for j in range(16):
             theta = start / mp.sqrt(5) ** j
             nc, nc_tail = determinant_density(theta, False)
             control, control_tail = determinant_density(theta, True)

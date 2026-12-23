@@ -294,3 +294,8 @@ The self-similar scan now runs two starting phases, \\(\\theta_0=0.2\\) and \\(\
 ## 29. High-precision small-angle computation
 
 A separate mpmath implementation at 50 decimal digits now evaluates nine points for each of the two self-similar phases \\(\\theta_j=\\theta_0 5^{-j/2}\\), \\(\\theta_0=0.2,0.1\\). It cross-checks the first point of each phase against the double-precision script, then reports \\(\\mathcal F(0,\\theta)/\\theta^{d_s}\\), local exponents, and the analytic series-tail bounds. This reduces numerical-conditioning concerns but remains numerical evidence; the candidate \\(\\theta^{d_s}\\) asymptotic is unproved.
+
+
+## 30. Extended 80-digit small-angle scan
+
+The mpmath calculation now uses \\(80\\) decimal digits, \\(45\\) determinant-series terms, and \\(16\\) self-similar scales for each of \\(\\theta_0=0.2,0.1\\). The smaller angles test convergence of the normalized amplitude and the subleading correction beyond the earlier 50-digit range. Numerical fitting does not itself prove an asymptotic coefficient.

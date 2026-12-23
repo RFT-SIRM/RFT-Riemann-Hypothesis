@@ -543,3 +543,8 @@ $$
 A high-precision companion script now repeats the two self-similar sequences with 50 decimal digits and nine points per phase. It checks its first two points against the established NumPy calculations, reports the scaled ratios and local exponents, and retains the same rigorous analytic series-tail bound. The purpose is to separate the small-angle scaling trend from ill-conditioning and cancellation in double precision.
 
 No asymptotic theorem is claimed. A constant limiting ratio, a phase-dependent log-periodic amplitude, or a different exponent must be distinguished from the finite scan before a proof is attempted.
+
+
+## 16. Extended 80-digit small-angle scan
+
+The high-precision calculation has been extended to 80 decimal digits, 45 determinant-series terms, and 16 scales in each of the two starting phases. This moves the smallest sampled angle below \(10^{-7}\). The analytic series-tail bound remains explicit at every scale. The extended run is intended to resolve the limiting coefficient and the decay rate of the normalized-amplitude correction; any fitted subleading exponent remains conjectural unless derived from the matrix renormalization recursion.
