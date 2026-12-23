@@ -248,3 +248,19 @@ Next: use the fixed-size series and its analytic tail to map the full \(\mu\in[0
 The fixed-size determinant series is now evaluated at \(\mu=0\) on the grid \(\theta=k\pi/6\), \(k=1,\ldots,23\), spanning one \(4\pi\) SU(2) period except for the two gap-closing endpoints. The exact equality of both connections at \(\theta=2\pi\) is checked numerically, and the scan reports the range of the density difference and its \(\theta\leftrightarrow4\pi-\theta\) reflection diagnostic. The grid is not a universal positivity or symmetry proof.
 
 Next: inspect those data, formulate only conjectures supported by the scan, and then seek an analytic inequality or exact symmetry from the operator recursion. Do not label a sampled pattern as a theorem.
+
+
+## Latest mathematical continuation — 23 December 2026 (angle dependence and asymmetry)
+
+The \(\mu=0\) grid \(\theta=k\pi/6,\ k=1,\ldots,23\), is recorded in §11 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md). All sampled values except the exact zero at \(2\pi\) are positive; the grid does not prove universal positivity. The function is not symmetric under \(\theta\mapsto4\pi-\theta\).
+
+That asymmetry is now derived analytically for large mass from the pinned exact moments:
+\[
+\mathcal F(\mu,\theta)-\mathcal F(\mu,4\pi-\theta)
+=\frac{16\sin^3(\theta/2)}{27\mu^7}
+-\frac{(3584-384\cos(\theta/2))\sin^3(\theta/2)}{216\mu^8}
++R_9,
+\]
+with \(|R_9|\leq\frac49(8/\mu)^9/(1-8/\mu)\) for \(\mu>8\). This proves non-evenness and the eventual sign of the reflected difference at each fixed nonexceptional angle. See §12 of the boundary Schur note.
+
+Next: investigate whether the positive massless values can be proved globally, perhaps by a determinant comparison or an operator inequality. Do not promote the finite grid to a theorem. No RH bridge or release claim is made.

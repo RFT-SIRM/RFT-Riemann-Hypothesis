@@ -138,3 +138,6 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **Massless fixed-angle evaluation:** the determinant series can be evaluated at \(\mu=0\) whenever \(\theta\notin4\pi\mathbb Z\), since the local-face gap supplies a positive lower spectral bound. The CI calculation includes this case at \(\theta=\pi/2\) and also samples \(\mu=10^{-1},10^{-3}\). This is consistent with the earlier massless-limit proof and is not a separate RH bridge.
+
+
+**Angle dependence:** the pinned 23-point massless scan is in [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md), §11. Its reflection asymmetry has an exact high-mass expansion with an explicit tail, derived from (I_7,I_8) in §12. This proves non-evenness in angle but neither universal positivity nor an RH bridge.

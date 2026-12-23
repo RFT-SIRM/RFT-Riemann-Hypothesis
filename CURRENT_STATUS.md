@@ -258,3 +258,19 @@ The source-pinned Schur script now checks a fourth parameter case at \(\theta=\p
 ## 24. One-period massless angle sweep
 
 The CI script now evaluates the normalized effective-action density difference at \(\mu=0\) for \(\theta=k\pi/6,\ k=1,\ldots,23\), covering one \(4\pi\)-period without the gap-closing endpoints. It checks the exact zero at \(\theta=2\pi\), reports the sampled sign/range away from that angle, and compares the pairs \(\theta\) and \(4\pi-\theta\). This is an exploratory finite grid, not a proof of positivity or reflection symmetry. The fixed-size determinant-series tail is printed at each point.
+
+
+## 25. Massless angle scan and exact high-mass asymmetry
+
+The 23-point massless scan for \\(\\theta=k\\pi/6\\), \\(k=1,\\ldots,23\\), is recorded in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §11. All 22 non-\\(2\\pi\\) samples are positive; the value at \\(2\\pi\\) is exactly zero. The sampled function is not symmetric under \\(\\theta\\mapsto4\\pi-\\theta\\): its largest reflected discrepancy is \\(5.1563\\times10^{-4}\\), compared with combined analytic tails below \\(3.2\\times10^{-14}\\). Positivity away from \\(2\\pi\\) remains unproved.
+
+A stronger analytic statement is available at high mass. From the exact pinned seventh and eighth normalized moments,
+
+$$
+\\mathcal F(\\mu,\\theta)-\\mathcal F(\\mu,4\\pi-\\theta)
+=\\frac{16\\sin^3(\\theta/2)}{27\\mu^7}
+-\\frac{(3584-384\\cos(\\theta/2))\\sin^3(\\theta/2)}{216\\mu^8}
++R_9,
+$$
+
+with \\(|R_9|\\leq\\frac49(8/\\mu)^9/(1-8/\\mu)\\) for \\(\\mu>8\\). Thus the reflected asymmetry is rigorously nonzero for all sufficiently large masses whenever \\(\\sin(\\theta/2)\\ne0\\). It comes from the exact odd-in-\\(s\\) term in \\(I_7\\). This is not an RH criterion or a positivity theorem.

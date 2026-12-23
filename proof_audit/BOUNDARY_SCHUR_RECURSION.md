@@ -384,3 +384,100 @@ $$
 which covers one \(4\pi\)-period of the SU(2) connection while omitting the two endpoints where the local-face gap closes. The point \(k=12\), i.e. \(\theta=2\pi\), is included: there the flux matrices are all \(-I\), so the non-commuting and commuting operators coincide and \(\mathcal F(0,2\pi)=0\).
 
 The script reports the sampled range of \(\mathcal F(0,\theta)\) away from \(2\pi\) and compares pairs \(\theta\) and \(4\pi-\theta\). These are numerical diagnostics only. In particular, a positive value at every sampled point would not prove strict positivity for every angle, and a small reflection discrepancy must be assessed against the separately reported analytic truncation tails and floating-point error. No reflection identity or sign theorem is claimed by this grid.
+
+
+The pinned CI run on 23 December 2026 returned the following values (30 glue terms; the final column is the sum of the two analytic series-tail bounds):
+
+| \(k\) | \(\theta=k\pi/6\) | \(\mathcal F(0,\theta)\) | Tail bound |
+|---:|---:|---:|---:|
+| 1 | \(\pi/6\) | 0.00266341094111677 | \(1.580\cdot10^{-14}\) |
+| 2 | \(\pi/3\) | 0.00509153454278310 | \(1.131\cdot10^{-14}\) |
+| 3 | \(\pi/2\) | 0.00645469797563125 | \(8.697\cdot10^{-15}\) |
+| 4 | \(2\pi/3\) | 0.00676497951937627 | \(6.849\cdot10^{-15}\) |
+| 5 | \(5\pi/6\) | 0.00625518751018217 | \(6.733\cdot10^{-15}\) |
+| 6 | \(\pi\) | 0.00521764151531467 | \(6.733\cdot10^{-15}\) |
+| 7 | \(7\pi/6\) | 0.00393494148480711 | \(6.733\cdot10^{-15}\) |
+| 8 | \(4\pi/3\) | 0.00264630829390589 | \(6.733\cdot10^{-15}\) |
+| 9 | \(3\pi/2\) | 0.00152761185504802 | \(6.733\cdot10^{-15}\) |
+| 10 | \(5\pi/3\) | 0.000686132821672070 | \(6.733\cdot10^{-15}\) |
+| 11 | \(11\pi/6\) | 0.000171916545007367 | \(6.733\cdot10^{-15}\) |
+| 12 | \(2\pi\) | 0 | \(6.733\cdot10^{-15}\) |
+| 13 | \(13\pi/6\) | 0.000171031314278203 | \(6.733\cdot10^{-15}\) |
+| 14 | \(7\pi/3\) | 0.000678048035354539 | \(6.733\cdot10^{-15}\) |
+| 15 | \(5\pi/2\) | 0.00149565343299485 | \(6.733\cdot10^{-15}\) |
+| 16 | \(8\pi/3\) | 0.00255965877159192 | \(6.733\cdot10^{-15}\) |
+| 17 | \(17\pi/6\) | 0.00375226620546343 | \(6.733\cdot10^{-15}\) |
+| 18 | \(3\pi\) | 0.00490402150432701 | \(6.733\cdot10^{-15}\) |
+| 19 | \(19\pi/6\) | 0.00581060557067659 | \(6.733\cdot10^{-15}\) |
+| 20 | \(10\pi/3\) | 0.00624935195585774 | \(6.849\cdot10^{-15}\) |
+| 21 | \(7\pi/2\) | 0.00598260203997203 | \(8.697\cdot10^{-15}\) |
+| 22 | \(11\pi/3\) | 0.00477900335800796 | \(1.131\cdot10^{-14}\) |
+| 23 | \(23\pi/6\) | 0.00255452027766356 | \(1.580\cdot10^{-14}\) |
+
+Every one of the 22 non-\(2\pi\) sample values is positive. This is a numerical grid, not a proof of positivity for every angle. The largest discrepancy between reflected pairs \(\theta\) and \(4\pi-\theta\) is \(5.1562756351853\cdot10^{-4}\), far above the combined analytic series-tail bound \(3.159\cdot10^{-14}\). Thus the sampled function is not reflection-symmetric; Section 12 identifies the exact moment responsible for this asymmetry.
+
+
+## 12. Exact high-mass asymmetry under \(\theta\mapsto4\pi-\theta\)
+
+Let \(\theta^\sharp=4\pi-\theta\), \(s=\sin(\theta/2)\), and \(c=\cos(\theta/2)\). Then \(s^\sharp=-s\) and \(c^\sharp=c\). The pinned exact normalized moments \(I_4,I_5,I_6\) are even under this transformation, but the seventh moment is
+
+$$
+I_7(\theta)=\frac{s^2(-130368+22260c+56s)}{27},
+$$
+
+so that
+
+$$
+I_7(\theta)-I_7(\theta^\sharp)=\frac{112s^3}{27}.
+$$
+
+The eighth moment gives
+
+$$
+I_8(\theta)-I_8(\theta^\sharp)
+=\frac{(3584-384c)s^3}{27}.
+$$
+
+For \(\mu>8\), the normalized determinant density has the absolutely convergent moment expansion
+
+$$
+\mathcal F(\mu,\theta)
+=\sum_{k=4}^{\infty}
+\frac{(-1)^{k+1}I_k(\theta)}{k\mu^k}.
+$$
+
+Subtracting the reflected expansion and using the exact \(I_7,I_8\) formulas yields
+
+$$
+\boxed{
+\mathcal F(\mu,\theta)-\mathcal F(\mu,\theta^\sharp)
+=
+\frac{16s^3}{27\mu^7}
+-\frac{(3584-384c)s^3}{216\mu^8}
++R_9(\mu,\theta).
+}
+$$
+
+The all-order moment bound \(|I_k|\leq2\cdot8^k\) implies the explicit remainder estimate
+
+$$
+\boxed{
+|R_9(\mu,\theta)|
+\leq
+\frac{4}{9}\,
+\frac{(8/\mu)^9}{1-8/\mu},
+\qquad \mu>8.
+}
+$$
+
+In particular,
+
+$$
+\mathcal F(\mu,\theta)-\mathcal F(\mu,4\pi-\theta)
+=\frac{16}{27}\sin^3(\theta/2)\,\mu^{-7}
++O(\mu^{-8}).
+$$
+
+Therefore the density is not an even function under \(\theta\mapsto4\pi-\theta\). For each fixed \(\theta\) with \(\sin(\theta/2)\ne0\), the leading coefficient proves a nonzero reflected difference for all sufficiently large \(\mu\); its sign is the sign of \(\sin(\theta/2)\). This is an analytic consequence of the exact seventh moment, not an inference from the finite angle grid.
+
+The exact asymmetry is consistent with the source construction: the copy-order reversal always acts on the \(y\)-axis flux edge, while the \(x\)- and \(z\)-axis edges retain their original orientation. The continuum determinant density inherits that oriented axis-label structure.
