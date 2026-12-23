@@ -1,8 +1,8 @@
 # RFT-Riemann-Hypothesis — continuation handoff
 
-Snapshot: 23 December 2026  
+Snapshot: 24 December 2026  
 Repository: https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis  
-Default branch: Основной  
+Default branch: main  
 Research author: Evgeny Zaprudnov · RFT-SIRM Research  
 ORCID: https://orcid.org/0009-0007-8052-390X
 
@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-The S12 documentation commit `da86549f7b82774a26ce36c0eef40dbd5bc12344` is verified by project-integrity run [51404012954](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51404012954), which completed successfully for that exact SHA. The workflow runs repository validation and project tests only; it does not compile either external Lean project or provide theorem-specific axiom reports.
+The current release-candidate snapshot `295f952f598c8c9aafaff29e17a5a02829db1695` on `main` passed project-integrity run [51461795348](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51461795348). The single integrity job completed all 11 workflow steps successfully, including repository validation, Python unit tests, the pinned SU(2) source checkout, boundary Schur recursion, 90-digit small-angle diagnostics, DLSF determinant verification, and Green-pair recurrence regressions. The workflow validates this repository's local checks; it does not compile either external Lean project or provide theorem-specific axiom reports.
 
 ## External source pins
 
@@ -73,7 +73,7 @@ The analytic support was expanded further. Dedekind-zeta continuation is constru
 The earlier selected-file text scan found no explicit `sorry` or top-level `axiom` declarations in 9 Sernau and 8 OpenAI files. It is not a transitive scan or a Lean axiom report. No local pinned Lean build has been performed. Full OpenAI import closure, package reachability, theorem-term provenance, theorem-specific axiom reports, and independent kernel replay remain open.
 ## Current continuation point
 
-- The live baseline before this handoff refresh was `f4ab4a91d9180c5970be0fef64dc723cffc7f0dd`; project-integrity run `51397492568` completed successfully. This run covered repository checks, not Lean compilation. Inspect the live branch head and newest CI run at the start of the next session.
+- The release-candidate baseline is `main` at `295f952f598c8c9aafaff29e17a5a02829db1695`; project-integrity run `51461795348` completed successfully for this exact commit. Inspect the live branch head and newest CI run at the start of the next session.
 - The last checked CI covers repository integrity only. It does not compile either external Lean project or establish theorem validity.
 - The RH target in README.md and RH_STATEMENT.md is displayed in Unicode notation with no visible TeX dollar delimiters.
 - The portfolio bridge review is recorded in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). General-Field-Theory FT-4 is a research candidate, not an RH proof route.
