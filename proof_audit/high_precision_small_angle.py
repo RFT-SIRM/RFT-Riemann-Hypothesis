@@ -268,6 +268,55 @@ def main():
                 f"C_Aitken={mp.nstr(c_aitken, 24)}"
             )
 
+    print("Eight-phase log-periodic amplitude scan:")
+    phase_base = mp.mpf("0.2") * mp.mpf(5) ** (-5)
+    phase_estimates = []
+    for phase_index in range(8):
+        phase = mp.mpf(phase_index) / 8
+        theta_start = phase_base * mp.mpf(5) ** (-phase / 2)
+        phase_values = []
+        for j in range(7):
+            theta = theta_start / mp.sqrt(5) ** j
+            nc, nc_tail = determinant_density(theta, False)
+            control, control_tail = determinant_density(theta, True)
+            difference = nc - control
+            tail = nc_tail + control_tail
+            ratio = difference / theta**ds
+            phase_values.append((theta, difference, ratio, tail))
+        q = mp.mpf(3) / 5
+        c_r_4 = (
+            phase_values[5][2] - q * phase_values[4][2]
+        ) / (1 - q)
+        c_r_5 = (
+            phase_values[6][2] - q * phase_values[5][2]
+        ) / (1 - q)
+        a_r_5 = (
+            phase_values[5][2] - c_r_5
+        ) / phase_values[5][0] ** (2 - ds)
+        r4, r5, r6 = (
+            phase_values[4][2],
+            phase_values[5][2],
+            phase_values[6][2],
+        )
+        c_aitken = r4 - (r5 - r4) ** 2 / (r6 - 2 * r5 + r4)
+        q_obs = (r6 - r5) / (r5 - r4)
+        phase_estimates.append((phase, c_r_5, c_aitken, a_r_5, q_obs))
+        print(
+            f"  phase={mp.nstr(phase, 5)} theta0={mp.nstr(theta_start, 12)} "
+            f"C_R={mp.nstr(c_r_5, 24)} "
+            f"C_Aitken={mp.nstr(c_aitken, 24)} "
+            f"A_R={mp.nstr(a_r_5, 18)} q_obs={mp.nstr(q_obs, 16)} "
+            f"tail<={mp.nstr(phase_values[6][3], 5)}"
+        )
+
+    c_values = [item[1] for item in phase_estimates]
+    spread = max(c_values) - min(c_values)
+    print(
+        f"  phase Richardson spread={mp.nstr(spread, 18)} "
+        f"min={mp.nstr(min(c_values), 24)} "
+        f"max={mp.nstr(max(c_values), 24)}"
+    )
+
     print("High-precision small-angle calculation passed.")
 
 

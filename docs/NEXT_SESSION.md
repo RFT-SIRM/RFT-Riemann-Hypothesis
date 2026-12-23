@@ -300,3 +300,8 @@ The high-precision scan is extended to 80 digits, 45 terms, and 16 scales in eac
 ## Latest continuation — two-term asymptotic test
 
 The high-precision scan is now 90 digits, 55 terms, and 25 scales per phase. It tests the candidate expansion \(\mathcal F(0,\theta)=C\theta^{d_s}+A\theta^2+o(\theta^2)\). The exact ratio \(5^{-(2-d_s)/2}=3/5\) is checked in the script, and the output includes observed increment ratios, Richardson/Aitken estimates of \(C\), and estimates of \(A\). These are numerical diagnostics to guide a later renormalization proof.
+
+
+## Latest continuation — eight-phase amplitude scan
+
+Two small-angle phases give limiting-amplitude estimates separated by about \(10^{-8}\), while their finite-scale values approach each other at the predicted \(3/5\) rate. The new eight-phase scan samples one full logarithmic period and extrapolates each phase independently. Its purpose is to distinguish a tiny log-periodic amplitude from residual finite-angle corrections. Do not claim a constant coefficient until the phase spread is resolved.

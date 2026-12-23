@@ -567,3 +567,17 @@ $$
 predicts that the normalized amplitude \(R(\theta)=\mathcal F(0,\theta)/\theta^{d_s}\) has first correction \(A\theta^{2-d_s}\), contracting by exactly \(3/5\) under \(\theta\mapsto\theta/\sqrt5\).
 
 The high-precision script is extended to 90 digits, 55 determinant-series terms, and 25 scales in each phase. It now prints the local exponents, the observed ratio of consecutive increments, and two extrapolations of \(C\): a fixed-\(3/5\) Richardson estimate and an Aitken \(\Delta^2\) estimate. It also reports the corresponding estimate of \(A\). These are numerical diagnostics for the proposed two-term asymptotic, not a proof of it.
+
+
+## 18. Eight-phase scan for a log-periodic leading amplitude
+
+The two long high-precision sequences give slightly different fixed-\(3/5\) Richardson limits, even though the normalized amplitudes themselves continue to move by the predicted factor. This difference is much larger than the analytic truncation tails. It may indicate a small log-periodic modulation of the leading coefficient, which is natural for a discretely self-similar spectrum.
+
+To test this, the script now samples eight starting phases
+
+$$
+\theta_{0,p}=0.2\,5^{-5}\,5^{-p/2},
+\qquad p=0,\frac18,\ldots,\frac78,
+$$
+
+and follows each for six further scale steps. It reports the fixed-\(3/5\) Richardson estimate, Aitken estimate, first correction coefficient, and observed increment ratio for every phase. The spread between the phase estimates is the key diagnostic. This is not a proof of log-periodicity: residual higher-order corrections must be separated from a true nonconstant periodic amplitude.

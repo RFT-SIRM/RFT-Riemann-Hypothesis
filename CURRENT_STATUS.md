@@ -304,3 +304,8 @@ The mpmath calculation now uses \\(80\\) decimal digits, \\(45\\) determinant-se
 ## 31. Two-term small-angle asymptotic diagnostic
 
 The high-precision scan now uses 90 decimal digits, 55 series terms, and 25 scales per phase. In addition to the local exponent, it tests the exact contraction \\(5^{-(2-d_s)/2}=3/5\\), implied by \\(d_s=\\log9/\\log5\\). Under the conjectural expansion \\(\\mathcal F(0,\\theta)=C\\theta^{d_s}+A\\theta^2+o(\\theta^2)\\), the script computes fixed-ratio Richardson and Aitken extrapolations for \\(C\\), plus the corresponding \\(A\\) estimates. These diagnostics do not establish the expansion.
+
+
+## 32. Eight-phase test for log-periodic modulation
+
+The 90-digit script now samples eight phases \\(p=0,1/8,\\ldots,7/8\\) within one period of the scaling \\(\\theta\\mapsto\\theta/\\sqrt5\\). Each phase is followed for six additional refinement scales, with Richardson and Aitken extrapolation of the normalized amplitude. A nonzero phase spread that persists under further refinement would indicate log-periodic modulation; the current test is diagnostic only.
