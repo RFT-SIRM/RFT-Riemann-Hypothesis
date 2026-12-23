@@ -49,7 +49,9 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 
 **Additional static check:** a textual scan of 9 Alpöge/Sernau and 8 OpenAI root/proof-spine modules found no explicit sorry or top-level axiom declarations. This does not inspect their full transitive closures and is not a Lean axiom report.
 
-**Still required:** complete target import closures (especially the OAI closure), external package roots reachable from those closures, theorem-term dependency/provenance overlap, theorem-specific axiom reports, and pinned builds/checker replay. Full builds remain blocked by the measured execution environment.
+**Private-scope observation:** six import all edges were found across five OAI RH-path modules; source comments identify private helper use in the analytic, Frobenius/Chebotarev, and Hecke layers. Lean's import all exposes private scope of the named module and its private-import closure; it is not a namespace-wide file wildcard. The OpenAI Rational source directly calls Mathlib's zeta non-vanishing lemma, while the inspected Sernau New.Main source follows a prime-error/Landau route without naming that lemma explicitly. This is not proof-term provenance.
+
+**Still required:** complete target import closures (especially the OAI closure), reachable external package roots, all private-helper declarations used in final proof terms, theorem-term dependency/provenance overlap, theorem-specific axiom reports, and pinned builds/checker replay. Full builds remain blocked by the measured execution environment.
 
 **Acceptance:** an evidence-backed comparison separating umbrella inventory, imported module source, actual theorem dependencies, proof provenance, and theorem-specific axiom evidence. Do not infer mathematical independence from source-level architecture or module counts.
 

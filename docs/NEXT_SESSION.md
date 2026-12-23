@@ -60,6 +60,8 @@ The source-level comparison is still in progress; read [proof_audit/DEPENDENCY_C
 
 The pinned Mathlib umbrella inventories contain 8,626 and 8,531 public imports, with 8,502 common module names. This is broad library-inventory overlap, not proof-term overlap. Five Mathlib modules on the inspected OpenAI path were compared at both pins: CStarAlgebra.Classes is blob-identical; NumberField.DedekindZeta has identical non-import content; the inspected central non-vanishing proofs are identical, although three auxiliary tactics differ; Meromorphic.NormalForm and RamificationInertia.Valuation show version drift. These facts establish common source at selected module level, not the complete target dependency graph.
 
+Six import all edges across five OpenAI RH-path modules expose private helper declarations; source comments identify their use in the prime analytic, Frobenius/Chebotarev, and Hecke layers. This is private-scope visibility, not wildcard import of a namespace. OpenAI Rational directly calls Mathlib's riemannZeta_ne_zero_of_one_le_re; inspected Sernau New.Main uses a prime-error/Landau route without naming it explicitly. The exact proof-term dependency remains unverified.
+
 The earlier text scan of nine Sernau and eight OpenAI core modules found no explicit sorry or top-level axiom declarations, but is not a transitive or kernel axiom audit. No pinned Lean build has been performed here. Full OAI import closure, reachable package roots, theorem-term provenance, and theorem-specific axiom reports remain open. Do not describe the proofs as mathematically independent or as the same proof.
 
 ## Current continuation point

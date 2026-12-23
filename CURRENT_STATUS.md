@@ -100,6 +100,8 @@ At the two pinned Mathlib snapshots, Mathlib.lean contains 8,626 and 8,531 publi
 
 A limited textual scan of nine Sernau and eight OpenAI root/proof-spine modules found no explicit sorry token or top-level axiom declaration. This is not a transitive scan, a Lean #print axioms report, or a kernel replay. Neither source has been locally rebuilt here.
 
+A further source inspection found six private-scope import edges across five OpenAI RH-path modules. The comments identify private proof helpers used in the prime analytic, Frobenius/Chebotarev, and Hecke layers. Lean's import all grants access to private declarations in the named module and its private-import closure; it is not a namespace-wide source wildcard. The OpenAI Rational source explicitly uses Mathlib's zeta non-vanishing lemma to obtain the open strip; the inspected Sernau New.Main source instead uses its prime-error/Landau route and does not name that lemma directly. These are source-level facts only; the exact declarations present in final proof terms remain unverified.
+
 The audit does not establish the complete OAI transitive import closure, all target-reachable external package roots, complete theorem-term provenance, theorem-specific axiom sets, or mathematical independence of the two proof lines. S8 remains open; no stronger conclusion is justified.
 
 

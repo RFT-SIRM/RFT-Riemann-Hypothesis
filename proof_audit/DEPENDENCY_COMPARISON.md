@@ -131,6 +131,27 @@ The five inspected Mathlib modules listed above are present in both pinned Mathl
 
 This comparison establishes actual common source at the selected module level, including identical Dedekind-zeta source and identical central non-vanishing proofs in the inspected ranges. It also records limited version drift. It does **not** establish complete theorem-term overlap: imported source modules may contain declarations not used by the final proof term, and the OpenAI OAI import closure remains incomplete.
 
+### Private-scope imports and direct shared-theorem references
+
+A source scan of the inspected OpenAI RH branch found six explicit private-scope import edges in five modules:
+
+| Importing module | Target imported with private scope | Source comment / stated purpose |
+|---|---|---|
+| Primes.ChebotarevProof | Transcendence.Arith.Prime.Tauberian | Uses the internal Wiener–Ikehara-style theorem for the prime-weight asymptotic. |
+| Primes.FrobExpansion | Transcendence.PeriodRelations.Frobenius.Chebotarev.CyclicPreimages | Reuses the internal finite-level Frobenius argument. |
+| Primes.Hecke | Transcendence.PeriodRelations.Frobenius.CharacterSums | Needs the internal explicit difference with the logarithmic derivative. |
+| Primes.Hecke | Transcendence.Arith.Prime.PrimeIdeal | Private-scope import; source comment identifies internal data needed in this Hecke proof layer. |
+| Transcendence.PeriodRelations.Frobenius.CharacterSums | Transcendence.Arith.Prime.PrimeIdeal | Explicitly says it uses private lemmas while extending PIT.Analytic. |
+| Transcendence.PeriodRelations.Frobenius.Chebotarev.CyclicPreimages | Transcendence.Arith.Prime.CyclicDensity | Explicitly says it uses private lemmas about HasMean. |
+
+These are **not** wildcard imports of every file below a namespace. In Lean's module system, import all adds the named module's private scope to the importing module; private scopes of private imports and nested import all edges are also propagated transitively. Thus these edges matter to proof-source provenance and private-helper visibility, while the module names remain the explicitly named imports. See the [Lean reference on source files and modules](https://lean-lang.org/doc/reference/latest/Source-Files-and-Modules/).
+
+### Direct source use of the shared zeta non-vanishing result
+
+The OpenAI Rational module explicitly calls Mathlib's riemannZeta_ne_zero_of_one_le_re result when establishing that a nontrivial zeta zero lies in the open critical strip. The inspected Sernau New.Main source instead derives its Dirichlet-L non-vanishing statement through entireL_ne_zero_of_primeError_le, with eventually_primeError_le_rpow supplying the prime-error bound; the zeta-zero conclusion then uses the functional equation and Gamma-zero facts. The exact theorem name riemannZeta_ne_zero_of_one_le_re does not occur as an explicit reference in that inspected Sernau root module.
+
+This is only a source-level direct-reference comparison. Sernau's Statements imports the Mathlib umbrella, and tactic-generated proof terms can depend on imported declarations without spelling their names in the source. Therefore this finding does not establish that the Mathlib theorem is absent from the Sernau proof term.
+
 ## Evidence limits
 
 Established:
@@ -147,6 +168,7 @@ Not established:
 - complete transitive-import closure for either RH theorem;
 - which third-party package roots are reachable from the target closures;
 - complete theorem-term overlap in the two Mathlib revisions or the entire OpenAI target import closure;
+- the exact proof-term usage of shared non-vanishing results or all private helper declarations reachable through import all;
 - complete proof-term provenance, theorem-specific axiom reports, or independent kernel replay;
 - mathematical independence of the two proofs.
 
