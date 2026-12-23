@@ -95,7 +95,25 @@ g_{01}=\phi_0(c_1)=\phi_1(c_0),\quad
 g_{12}=\phi_1(c_2)=\phi_2(c_1),\quad
 g_{20}=\phi_2(c_0)=\phi_0(c_2).
 $$
-The traversal-index block offsets $0,3^m,2\cdot3^m$ preserve colours. The copy-order lemma for the pinned vertex numbering says that copies 0 and 1 preserve every edge orientation, while copy 2 reverses exactly $e_m$, a colour-1 edge. The distinguished edge at the next level is inherited through copy 1:
+The traversal-index block offsets are \(0,3^m,2\cdot3^m\), so copied face colours are unchanged. We now prove that the exceptional copy-2 orientation reversal occurs at every level, rather than relying on the finite numerical checks.
+
+At level 1, the source vertex order gives \(w_1=(1/2,0)\) index \(1\) and \(c_1=(1,0)\) index \(3\), hence \(w_1<c_1\). Suppose \(w_m<c_1\). Since
+\[
+w_{m+1}=\phi_1(w_m),\qquad c_1=\phi_1(c_1),
+\]
+and the pinned copy-order lemma proves that \(\phi_1\) preserves the order of all child vertex indices, it follows that \(w_{m+1}<c_1\). Thus \(w_m<c_1\) for every \(m\ge1\).
+
+In copy 2, \(\phi_2(c_1)\) is an old glue vertex: it is the same point as \(\phi_1(c_2)\), already created in copy 1. In contrast, \(w_m\) is not a corner of the child graph, so \(\phi_2(w_m)\) is not a glue vertex and is first created among the new vertices of copy 2. The numbering-by-first-appearance rule therefore gives
+\[
+\operatorname{index}(\phi_2(c_1))
+<
+\operatorname{index}(\phi_2(w_m)).
+\]
+This is the reverse of the child edge orientation \(w_m\to c_1\) just proved. Hence the edge \(e_m=\{w_m,c_1\}\) is reversed in copy 2 at every level.
+
+The same copy-order lemma says that copy 2 preserves the order of every pair not containing \(\phi_2(c_1)\). The corner \(c_1\) has degree two: one incident edge is the diagonal identity edge of its corner face, and the other is the horizontal flux edge \(e_m\). Therefore \(e_m\) is the **only flux edge** whose orientation is reversed. No other flux source changes sign.
+
+The distinguished edge at the next level is inherited through copy 1:
 $$
 \phi_1(w_m)=w_{m+1},\qquad \phi_1(c_1)=c_1.
 $$
