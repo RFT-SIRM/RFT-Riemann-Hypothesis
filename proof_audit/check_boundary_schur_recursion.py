@@ -533,9 +533,31 @@ def main() -> int:
             f"series tail<={tail:.3e}"
         )
 
+    spectral_dimension = math.log(9.0) / math.log(5.0)
+    print(
+        f"Self-similar small-angle scaling diagnostic, d_s={spectral_dimension:.12g}:"
+    )
+    scaling_values = []
+    for j in range(6):
+        theta = 0.2 * 5.0 ** (-0.5 * j)
+        nc, nc_tail = limiting_logdet_density(
+            theta, 0.0, False, args.series_terms
+        )
+        control, control_tail = limiting_logdet_density(
+            theta, 0.0, True, args.series_terms
+        )
+        difference = nc - control
+        tail = nc_tail + control_tail
+        scaled = difference / (theta ** spectral_dimension)
+        scaling_values.append((theta, difference, scaled, tail))
+        print(
+            f"  j={j}, theta={theta:.12g}: F0={difference:.15g}, "
+            f"F0/theta^d_s={scaled:.15g}, tail<={tail:.3e}"
+        )
+
     print(
         "Boundary-response, Dirichlet-determinant, normalized logdet-density, "
-        f"4*pi angle sweep, and small-angle diagnostic checked through level {args.max_level}."
+        f"4*pi angle sweep, and small-angle diagnostics checked through level {args.max_level}."
     )
     return 0
 

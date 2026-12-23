@@ -279,3 +279,8 @@ with \\(|R_9|\\leq\\frac49(8/\\mu)^9/(1-8/\\mu)\\) for \\(\\mu>8\\). Thus the re
 ## 26. Small-angle massless diagnostic
 
 The fixed-size determinant series is additionally evaluated at \\(\\mu=0\\) for \\(\\theta=0.2,0.1,0.05,0.02,0.01\\), approaching the gap-closing trivial connection at zero from the right. The exact local gap behaves as \\(\\theta^2/36+O(\\theta^4)\\); the analytic tail constant therefore grows logarithmically as the angle shrinks. These data are exploratory and do not justify interchanging the infinite-level and zero-angle limits. The script reports its analytic series tail at each sample.
+
+
+## 27. Self-similar small-angle scaling diagnostic
+
+The massless determinant series is evaluated on \\(\\theta_j=0.2\\,5^{-j/2}\\), \\(j=0,\\ldots,5\\), and the scaled ratio \\(\\mathcal F(0,\\theta_j)/\\theta_j^{d_s}\\) is reported for \\(d_s=\\log9/\\log5\\). This tests a candidate spectral-dimension exponent motivated by the gasket's eigenvalue and volume renormalization factors. The scaling is a conjectural diagnostic; neither convergence to a constant nor absence of log-periodic oscillation is assumed.

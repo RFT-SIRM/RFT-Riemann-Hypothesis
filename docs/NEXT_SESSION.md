@@ -271,3 +271,10 @@ Next: investigate whether the positive massless values can be proved globally, p
 The massless fixed-size series is now sampled for \(\theta=0.2,0.1,0.05,0.02,0.01\). Since \(\lambda_{\rm face}(\theta)=\theta^2/36+O(\theta^4)\), the analytic tail constant grows only logarithmically as \(\theta\downarrow0\), but the limit at the exactly trivial connection is singular because of zero modes. The purpose is to determine numerically whether the limiting density difference tends to zero or to a nonzero boundary value; no exchange of limits is assumed.
 
 Next: inspect the small-angle trend, then use the finite-graph infinitesimal-connection expansion if the boundary value appears nonzero. Keep every limiting argument explicit.
+
+
+## Latest mathematical continuation — 23 December 2026 (spectral-dimension scaling test)
+
+The small-angle density difference decreases with an empirical local exponent moving from about 1.267 to 1.346 on the current \(0.2,\ldots,0.01\) sample. This approaches the Sierpiński-gasket spectral dimension \(d_s=\log9/\log5\approx1.36521\). A targeted scan now uses the self-similar sequence \(\theta_j=0.2\,5^{-j/2}\) and reports \(\mathcal F(0,\theta_j)/\theta_j^{d_s}\). This tests, but does not establish, a possible \(\theta^{d_s}\) law. Log-periodic modulation and nonuniform limit issues remain open.
+
+Next: interpret the self-similar scan, then attempt to derive the small-angle exponent from the fixed-point structure of the boundary Schur recursion or a spectral-measure scaling theorem.

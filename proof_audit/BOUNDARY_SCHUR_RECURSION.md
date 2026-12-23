@@ -503,3 +503,26 @@ $$
 so the determinant-series tail constant grows like \(2|\log\theta|\), but remains finite at every sampled nonzero angle. The script prints the non-commuting-minus-control density and the explicit 30-term analytic tail bound at each point.
 
 This scan is intended to distinguish two possible behaviours: \(\mathcal F(0,\theta)\to0\) or convergence to a nonzero boundary value as \(\theta\downarrow0\). It does not interchange the limits \(m\to\infty\) and \(\theta\downarrow0\) without proof. At \(\theta=0\) itself both finite operators have zero modes and the separate massless determinants are not defined.
+
+
+## 14. Self-similar small-angle scaling diagnostic
+
+For the standard Sierpiński gasket, the spectral dimension is
+
+$$
+d_s=\frac{\log 9}{\log5}\approx1.36521238897.
+$$
+
+The continuum eigenvalue scale grows by \(5\) per refinement while the number of degrees of freedom grows by \(3\), so a low-energy contribution controlled by a gap of order \(\theta^2\) suggests the candidate nonanalytic scale
+
+$$
+\mathcal F(0,\theta)\asymp\theta^{d_s}.
+$$
+
+To test this without selecting arbitrary angle spacings, the script evaluates the massless determinant density on the self-similar sequence
+
+$$
+\theta_j=0.2\,5^{-j/2},\qquad j=0,\ldots,5,
+$$
+
+and reports both \(\mathcal F(0,\theta_j)\) and \(\mathcal F(0,\theta_j)/\theta_j^{d_s}\), together with the analytic series-tail estimate. Constancy or convergence of the scaled values would support the exponent but would not prove it: log-periodic modulation and the nonuniformity of the \(\theta\downarrow0\) limit remain possible. The exact spectral dimension by itself does not force this determinant asymptotic.
