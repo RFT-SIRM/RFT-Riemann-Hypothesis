@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "RH-DEF-001",
+      "title": "The target Riemann Hypothesis is fixed in RH_STATEMENT.md.",
+      "status": "ESTABLISHED_DEFINITION",
+      "scope": "Definition and conventions only; this record is not a proof.",
+      "sources": [
+        "https://www.claymath.org/millennium/riemann-hypothesis/"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Keep the local formal statement aligned with the exact pinned Mathlib definition when formalization begins."
+      ]
+    },
+    {
+      "id": "EXT-LEAN-001",
+      "title": "A formal Lean proof of RH was published and checked by the Lean and Mathlib communities.",
+      "status": "EXTERNAL_FORMALIZATION",
+      "scope": "The published external Alpoge artifact; no result is imported into this repository.",
+      "sources": [
+        "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "https://math.mit.edu/~drew/grh/"
+      ],
+      "source_revision": "external:alpoge-original-artifact",
+      "open_obligations": [
+        "Independently reproduce the proof under a pinned source and environment."
+      ]
+    },
+    {
+      "id": "EXT-LEAN-002",
+      "title": "The shorter Lean artifact states five RH and Dirichlet L-function theorems.",
+      "status": "EXTERNAL_FORMALIZATION",
+      "scope": "lsernau/grh-lean compact edition at the exact pinned commit.",
+      "sources": [
+        "https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact"
+      ],
+      "source_revision": "lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207",
+      "open_obligations": [
+        "Reproduce the pinned build, theorem statements, axiom report, and independent checks."
+      ]
+    },
+    {
+      "id": "EXT-HUMAN-001",
+      "title": "A complete human-readable reconstruction of all central proof obligations is available.",
+      "status": "OPEN",
+      "scope": "The public expositions outline central theorems A, B, and C but do not provide complete classical proofs of them.",
+      "sources": [
+        "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Reconstruct the exact dependency graph and prove or source each central obligation."
+      ]
+    },
+    {
+      "id": "RFT-RH-001",
+      "title": "An existing RFT-SIRM invariant has a proved map to nontrivial zeta zeros or an RH-equivalent criterion.",
+      "status": "NOT_ESTABLISHED",
+      "scope": "No such bridge is claimed in the current project snapshot.",
+      "sources": [
+        "references/PROGRAMME_SOURCE_PINS.md"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Define a candidate map and prove it before transferring any theorem."
+      ]
+    },
+    {
+      "id": "RFT-RH-002",
+      "title": "An independent RFT-SIRM proof of RH has been established.",
+      "status": "NOT_ESTABLISHED",
+      "scope": "No independent proof is claimed.",
+      "sources": [
+        "CHARTER.md",
+        "CURRENT_STATUS.md"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Identify, prove, formalize, and independently verify an exact RH-relevant theorem."
+      ]
+    },
+    {
+      "id": "CRIT-001",
+      "title": "The first independent RH-equivalent criterion and research target have been selected.",
+      "status": "OPEN",
+      "scope": "Selection is deferred until the published proof audit and criterion comparison are complete.",
+      "sources": [
+        "criteria/README.md",
+        "ROADMAP.md"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Complete exact criterion passports and perform a proof-obligation comparison."
+      ]
+    }
+  ]
+}

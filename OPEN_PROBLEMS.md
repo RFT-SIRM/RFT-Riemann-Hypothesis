@@ -1,0 +1,51 @@
+# Open problems
+
+These problems are intentionally narrow enough to be testable. Their numbering is stable; completed items will be marked solved rather than removed.
+
+## RH-AUDIT-01 — Reproduce the pinned compact Lean proof
+
+Build the compact project at the exact source revision, toolchain, and Mathlib manifest. Record full build output, resource use, theorem statements, and axioms. Then repeat the source-reported Comparator and independent-kernel checks where the environment permits.
+
+**Acceptance:** a clean, reproducible report tied to the exact pinned SHA. A build at an unpinned later revision does not satisfy this item.
+
+## RH-AUDIT-02 — Map the five theorem statements
+
+Record the exact declaration types, their imported definitions, the modulus and character quantifiers, exceptional poles, and the relationship between the zeta-only and Dirichlet L-function statements.
+
+**Acceptance:** a statement-by-statement table citing source paths and exact declarations, with no reliance on theorem names alone.
+
+## RH-RECON-01 — Reconstruct the shortened proof
+
+Rebuild the 15-step outline as a dependency graph. Identify the exact reduction to a one-sided bound for a prime sum, the imaginary quadratic field and inert-prime conditions, and the role of the main inequality.
+
+**Acceptance:** each edge in the dependency graph is either proved in a classical source, proved in the Lean source, or explicitly marked open.
+
+## RH-RECON-02 — Understand the central theorems A, B, and C
+
+The public outline states and sketches these three central theorems but does not supply their complete classical proofs.
+
+**Acceptance:** a complete human-readable derivation for each theorem, or a precise list of missing lemmas and dependencies.
+
+## RH-CRIT-01 — Freeze exact definitions for the classical criteria
+
+Audit the Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting formulations. Keep the Robin and Lagarias inequalities distinct, and fix the Weil test-function class and sign convention.
+
+**Acceptance:** every criterion has a complete statement, exact hypotheses, a primary reference, and a verified equivalence source.
+
+## RH-NEW-01 — Select one independent RFT-SIRM target
+
+Choose one precise lemma or positivity estimate only after RH-AUDIT-01, RH-RECON-01, and RH-CRIT-01 have enough evidence to make an informed choice.
+
+**Acceptance:** the target has a proved logical implication to a selected RH criterion and a credible novelty assessment.
+
+## RH-BRIDGE-01 — Establish a genuine arithmetic bridge
+
+Determine whether any RFT-SIRM invariant or operator admits a rigorous map to a zeta/L-function or prime-counting object. Candidate types include explicit formulae, trace identities, determinant identities, or proven transform relations.
+
+**Acceptance:** a theorem with domains, codomains, assumptions, normalization, and proof. Analogies or numerical similarities do not satisfy the item.
+
+## RH-FORMAL-01 — Formalize the first new theorem
+
+Formalize a new result only after a complete paper proof and exact source dependencies exist.
+
+**Acceptance:** pinned Lean/Mathlib build, no unapproved axioms or placeholders, successful theorem-specific axiom audit, and an independent verification report where feasible.

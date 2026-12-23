@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this research repository, please cite it as a software and research project."
+type: software
+title: "RFT-Riemann-Hypothesis: Independent Verification and Mathematical Reconstruction"
+authors:
+  - family-names: Zaprudnov
+    given-names: Evgeny
+    affiliation: RFT-SIRM Research
+    orcid: "https://orcid.org/0009-0007-8052-390X"
+license: Apache-2.0
+repository-code: "https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis"

@@ -1,0 +1,29 @@
+name: Project integrity
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    name: Registry, source pins, and document links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate project registry and local links
+        run: python scripts/check_project.py
+
+      - name: Run project tests
+        run: python -m unittest discover -s tests -v

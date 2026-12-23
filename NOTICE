@@ -1,0 +1,15 @@
+Copyright 2026 Evgeny Zaprudnov.
+
+This repository contains original research documentation, registry data, validation scripts, and project configuration prepared for the RFT-SIRM Riemann Hypothesis research programme. The original material in this repository is made available under the Apache License, Version 2.0.
+
+External works are cited and pinned for reference; they are not copied into this repository and are not relicensed by this NOTICE. In particular:
+
+- The Lean proof artifact at https://github.com/lsernau/grh-lean is an external work. Its own README and LICENSE identify its proof provenance, maintainers, and Apache-2.0 licensing, including an upstream copyright notice for Anthropic, PBC. Those notices remain with the upstream source.
+- Mathlib is a separate dependency with its own repository, revision, and licensing notices.
+- All papers, expositions, and other repositories cited here retain their respective authorship, copyright, and license terms.
+
+This NOTICE is informational. It does not grant rights to third-party works, change their licenses, or claim that their authors contributed to this repository.
+
+Author: Evgeny Zaprudnov
+Affiliation: RFT-SIRM Research
+ORCID: https://orcid.org/0009-0007-8052-390X

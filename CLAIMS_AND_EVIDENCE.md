@@ -1,0 +1,45 @@
+# Claims and evidence ledger
+
+The machine-readable registry is data/claims.json. This document explains the evidence vocabulary and gives the current human-readable snapshot.
+
+## Status vocabulary
+
+| Status | Meaning |
+|---|---|
+| ESTABLISHED_DEFINITION | A mathematical target or definition is fixed. This is not a theorem proving that target. |
+| EXTERNAL_FORMALIZATION | A theorem is formally proved in a named external source. The status does not transfer to this repository. |
+| LEAN_CHECKED_LOCAL | A theorem is built by the Lean kernel in this repository at the recorded revision. |
+| LEAN_CHECKED_IMPORTED | A local theorem uses a theorem proved upstream at an exact pinned revision. |
+| HUMAN_RECONSTRUCTED | A complete classical proof has been written and independently checked against its dependencies. |
+| EXACT_CERTIFICATE | An exact finite computation proves the stated finite claim. |
+| NUMERICALLY_REPRODUCED | A finite numerical experiment is repeatable under stated settings. |
+| PROPOSED | A precisely described candidate, not yet proved. |
+| OPEN | The proof or decisive verification remains incomplete. |
+| NOT_ESTABLISHED | Available evidence does not establish the stronger claim. |
+| REFUTED | A stated claim has a verified counterexample or contradiction. |
+
+## Current ledger
+
+| ID | Claim | Status | Scope |
+|---|---|---|---|
+| RH-DEF-001 | The target RH statement is fixed in RH_STATEMENT.md. | ESTABLISHED_DEFINITION | Definition and conventions only. |
+| EXT-LEAN-001 | A formal Lean proof of RH was published and checked by the Lean/Mathlib communities. | EXTERNAL_FORMALIZATION | External Alpöge artifact; not an RFT-SIRM result. |
+| EXT-LEAN-002 | A shorter Lean artifact states five RH/GRH theorems at the pinned revision. | EXTERNAL_FORMALIZATION | lsernau/grh-lean at the immutable commit recorded in references/PINNED_SOURCES.md. |
+| EXT-HUMAN-001 | A full human-readable reconstruction of all central proof obligations is complete. | OPEN | The public exposition remains a work in progress. |
+| RFT-RH-001 | The RFT-SIRM portfolio currently supplies a proved bridge to the nontrivial zeros of zeta. | NOT_ESTABLISHED | No such bridge is claimed in this repository. |
+| RFT-RH-002 | An independent RFT-SIRM proof of RH has been established. | NOT_ESTABLISHED | No proof is claimed. |
+| CRIT-001 | A criterion-by-criterion comparison has selected the first independent research target. | OPEN | Selection follows proof audit and reconstruction. |
+
+## Required fields for every new claim
+
+Every entry in data/claims.json must include:
+
+- unique identifier;
+- exact title;
+- status from the vocabulary above;
+- mathematical scope and assumptions;
+- at least one source or a reason why no external source applies;
+- immutable source revision for an external formalization;
+- remaining obligations and next verification step.
+
+Changing a status requires changing the source record and the evidence. A passing test of the registry is not a proof of a mathematical statement.
