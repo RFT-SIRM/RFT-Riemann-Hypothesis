@@ -650,6 +650,21 @@ $$
 
 **Normalization audit.** Proposition 7.2 in Kassel--Lévy writes the coefficient as \(|V_m|^N T_m^N\) times the squared norm of the projected wedge of an orthonormal basis of the flat zero-mode space. For the rank-two trivial connection, an orthonormal basis consists of the constant spin sections divided by \(\sqrt{|V_m|}\). Consequently the two columns entering that projected wedge are \(A_1/\sqrt{|V_m|}\) and \(A_2/\sqrt{|V_m|}\). Their wedge norm squared is \(|V_m|^{-2}\Gamma_m(A)\), so the vertex factor cancels and the coefficient in terms of the raw-column Gram determinant is \(T_m^2\Gamma_m(A)\). This is independently calibrated by the one-flux-edge three-cycle: \(\Gamma=1/144\), \(T=3\), and the direct determinant coefficient is \(1/16=T^2\Gamma\). The source-pinned script now runs this calibration before the level-1--6 SU(2) computation.
 
+### 19.2 Quaternionic scalarity of the rank-two Gram matrix
+
+Let \(\mathcal J=i\sigma_yK\) on the fundamental spin space, where \(K\) is complex conjugation. Then \(\mathcal J^2=-I\), and for every \(A_e\in\mathfrak{su}(2)\),
+\[
+\mathcal J A_e\mathcal J^{-1}=A_e.
+\]
+Writing \(a_1,a_2\) for the two columns of the edge-valued one-form, this gives \(a_2=-\mathcal J a_1\) edgewise. The projection \(P_m\) is real and acts only on the edge coordinate, so the same relation holds for the projected columns. An antiunitary with square \(-I\) maps each vector to an orthogonal vector of equal norm. Hence the projected column Gram matrix is exactly scalar:
+\[
+\operatorname{Gram}_m(A)=\lambda_m(A)I_2,\qquad
+\Gamma_m(A)=\lambda_m(A)^2.
+\]
+This proves the equality of its two eigenvalues for every level, rather than treating the observed degeneracy as a numerical pattern.
+
+### 19.3 Refinement data for the finite-level Gram coefficients
+
 The successful pinned CI run on 23 December 2026 gives:
 
 | Level \(m\) | \(\log\Gamma_m^{NC}\) | \(\log\Gamma_m^{C}\) | \(\log(\Gamma_m^{NC}/\Gamma_m^{C})\) | Ratio divided by \(2|V_m|\) |
@@ -661,7 +676,7 @@ The successful pinned CI run on 23 December 2026 gives:
 | 5 | 6.77376199071265 | 6.44141153083484 | 0.332350459877810 | 0.000454030682893182 |
 | 6 | 8.97026838090831 | 8.63926691285483 | 0.331001468053481 | 0.000151142222855471 |
 
-For levels 1--3, the direct finite-\(\theta\) determinant ratios converge toward the cycle-space prediction as \(\theta\) is halved from \(0.02\) to \(0.005\); the worst observed absolute error is \(1.129\\times10^{-3}\) at level 1 and \(\theta=0.02\). The first two finite-level Gram eigenvalues are exactly equal up to numerical precision in both models, but no all-level symmetry proof has yet been supplied.
+For levels 1--3, the direct finite-\(\theta\) determinant ratios converge toward the cycle-space prediction as \(\theta\) is halved from \(0.02\) to \(0.005\); the worst observed absolute error is \(1.129\\times10^{-3}\) at level 1 and \(\theta=0.02\). The two Gram eigenvalues coincide exactly by the quaternionic antiunitary symmetry proved in §19.2.
 
 The raw log-Gram ratio decreases toward approximately \(0.33\) across these six levels, while its per-spin-degree normalization decreases by approximately a factor of three per refinement. This is a finite-level numerical trend only: the data do not prove convergence of the raw sequence, identify its limiting constant, or justify exchanging the graph-level limit with the infinitesimal-angle limit.
 
@@ -675,46 +690,37 @@ The finite-level coefficient identity is therefore expressed in terms of the unn
 
 ## 19.4 Green-pair reduction of the scalar Gram difference
 
-Let \(q_{m,a}\in\mathbb R^{E_m}\), \(a=0,1,2\), be the indicator of the flux edges whose face index is congruent to \(a\pmod3\), with each edge oriented in increasing vertex-index order. The three supports are disjoint and
+Let \(q_{m,a}\in\mathbb R^{E_m}\), \(a=0,1,2\), be the indicator of the flux edges whose face index is congruent to \(a\pmod3\), with each edge oriented in increasing vertex-index order. These three vectors have disjoint supports. The matrix-valued infinitesimal connections are
 \[
-q_m^{NC}=q_{m,0}+q_{m,1}+q_{m,2},\qquad q_m^C=q_{m,0}+q_{m,1}+q_{m,2}
+A_m^{NC}=\frac{i}{2}\left(q_{m,0}\sigma_x+q_{m,1}\sigma_y+q_{m,2}\sigma_z\right),
+\qquad
+A_m^C=\frac{i}{2}(q_{m,0}+q_{m,1}+q_{m,2})\sigma_z.
 \]
-as edge supports; the distinction is that the non-commuting rank-two connection assigns the three Pauli axes to the three colour classes, while the commuting control assigns one axis to their union.
-
-Let \(B_m\) be the reduced incidence matrix, \(L_m=B_mB_m^{\mathsf T}\), and \(b_{m,a}=B_mq_{m,a}\). Define the scalar Green-pairing matrix
+Let \(B_m\) be the reduced incidence matrix, \(L_m=B_mB_m^{\mathsf T}\), and \(b_{m,a}=B_mq_{m,a}\). Define
 \[
 E_{m,ab}=b_{m,a}^{\mathsf T}L_m^{-1}b_{m,b}.
 \]
-Since \(P_m=I-B_m^{\mathsf T}L_m^{-1}B_m\) and the supports of distinct \(q_{m,a}\) are disjoint,
+Since \(P_m=I-B_m^{\mathsf T}L_m^{-1}B_m\) and the colour supports are disjoint,
 \[
 q_{m,a}^{\mathsf T}P_mq_{m,b}=-E_{m,ab}\quad(a\ne b).
 \]
-The quaternionic Gram scalar is one quarter of the projected Frobenius norm of the corresponding matrix-valued one-form. Expanding the square of the sum of the three colour fields therefore gives
+The quaternionic Gram scalar therefore satisfies
 \[
 \boxed{\lambda_m^{NC}-\lambda_m^C
 =\frac12(E_{m,01}+E_{m,02}+E_{m,12}).}
 \]
 
-The new script [check_cycle_green_pairings.py](check_cycle_green_pairings.py) computes these three Green pairings independently of the SU(2) Gram assembly. Fraction-free Bareiss elimination gives exact rational values for levels 1--4; a double-precision reduced-Laplacian solve extends the check through level 6. The off-diagonal data are:
-
-| \(m\) | \(E_{01}\) | \(E_{02}\) | \(E_{12}\) | \(\frac12(E_{01}+E_{02}+E_{12})\) |
-|---:|---:|---:|---:|---:|
-| 1 | \(-1/18\) | \(1/9\) | \(1/9\) | \(1/12\) |
-| 2 | \(-1/18\) | \(1/3\) | \(1/9\) | \(7/36\) |
-| 3 | \(-1/18\) | \(1\) | \(1/9\) | \(19/36\) |
-| 4 | \(-1/18\) | \(3\) | \(1/9\) | \(55/36\) |
-| 5 | \(-1/18\) | \(9\) | \(1/9\) | \(163/36\) |
-| 6 | \(-1/18\) | \(27\) | \(1/9\) | \(487/36\) |
-
-These data are consistent with the simple all-level identities
+The exact Green-pair recurrences are proved for every level in [CYCLE_GREEN_PAIR_RECURSION.md](CYCLE_GREEN_PAIR_RECURSION.md), using the three-copy gluing and the unique copy-2 orientation reversal. In particular,
 \[
+\boxed{
 E_{m,01}=-\frac1{18},\qquad
 E_{m,02}=3^{m-3},\qquad
-E_{m,12}=\frac19,
+E_{m,12}=\frac19,\qquad
+\lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}
+}
+\quad(m\ge1).
 \]
-which would imply
-\[
-\boxed{\lambda_m^{NC}-\lambda_m^C
-=\frac{2\cdot3^{m-1}+1}{36}.}
-\]
-The first three Green-pair identities are exact certificates only for \(m=1,\ldots,4\); levels 5 and 6 are floating-point checks. No all-level induction has yet been supplied. The proof target has been reduced to showing that, under the three-copy graph construction with its single copy-2 edge reversal, \(E_{01}\) and \(E_{12}\) remain fixed while \(E_{02}\) is multiplied by three. The correction is a Green-function problem at the three glue vertices and the distinguished flipped edge; the finite-level table is not a substitute for that induction.
+This is an all-level theorem for the infinitesimal finite-graph Gram coefficient, not merely a numerical fit.
+
+The source-pinned regression script [check_cycle_green_pairings.py](check_cycle_green_pairings.py) independently checks the three colour pairings and the two local edge-transfer constants. Fraction-free Bareiss elimination gives exact rational values through level 4; a floating-point reduced-Laplacian solve extends the regression through level 6. These finite checks audit the base data and local transfer constants used by the induction; they are not the proof of the all-level statement.
+
