@@ -15,15 +15,15 @@ The target, charter, status snapshot, source pins, RFT-SIRM context, claim ledge
 | S1 | Static audit of Alpöge/Sernau theorem statements and proof spine | COMPLETE |
 | S2 | Pin and classify the community maintenance lineage | COMPLETE |
 | S3 | Static theorem and dependency map for OpenAI Math | COMPLETE |
-| S4 | Machine/resource readiness and go/no-go | NEXT |
-| S5 | Alpöge/Sernau compact build | NOT RUN |
-| S6 | Alpöge/Sernau axiom and independent checker sequence | NOT RUN |
-| S7 | OpenAI Math target build/check in its own environment | NOT RUN |
+| S4 | Machine/resource readiness and go/no-go | COMPLETE |
+| S5 | Alpöge/Sernau compact build | BLOCKED — runner below published requirements |
+| S6 | Alpöge/Sernau axiom and independent checker sequence | BLOCKED — depends on S5; Comparator needs more RAM |
+| S7 | OpenAI Math target build/check in its own environment | BLOCKED — Lean/Lake and dependency access unavailable |
 | S8 | Dependency comparison between both formalization lines | OPEN |
 
 S3 is complete: the OpenAI target theorem, the prime-excess / finite-comparison proof spine, the Hecke and Artin extensions, the finite Euler-factor convention, and the pinned 59-package environment are mapped in proof_audit/OPENAI_ERH.md. This does not represent a local Lean build.
 
-The next gate is S4. Alpöge/Sernau upstream reports around 24 GB RAM for the build and 64 GB for Comparator. Those estimates apply only to that source. OpenAI Math resource requirements must be measured separately.
+S4 is complete as a readiness assessment. The available execution container is insufficient for the Alpöge/Sernau build and lacks the Lean/Lake installation and dependency access required to reproduce OpenAI Math. The measured environment and source-specific decisions are in docs/RESOURCE_AUDIT.md. These are execution-environment blockers, not repository or mathematical counterexamples.
 
 ## R2 — Classical reconstruction
 **OPEN**

@@ -13,19 +13,17 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 3. Open the exact pinned source files before making mathematical claims.
 4. Work only on the current acceptance gate. Do not create branches or PRs by default.
 
-## Current repository baseline
-
-- HEAD: <NEW_HEAD>
-- Latest project-integrity CI: <NEW_RUN> — <NEW_CI_STATUS>.
-- The CI validates repository integrity and documentation. It does not compile Lean or prove RH.
-- The default branch remains Основной; do not assume other branches exist.
-
 ## Completed research gates
 
 - **S0:** research foundation, exact RH target, claim ledger, source pins, criteria index, authorship and license boundaries.
 - **S1:** pinned Alpöge/Sernau theorem types and A/B/C → star_inequality → prime-error bound → Landau non-vanishing → New.grh proof spine.
 - **S2:** community cleanup classified as the same Alpöge/Sernau proof lineage, not a third independent proof.
 - **S3:** static audit of the OpenAI extended formalization. Full map: [proof_audit/OPENAI_ERH.md](../proof_audit/OPENAI_ERH.md).
+- **S4:** measured the available execution container and recorded a source-specific NO-GO decision for both Lean builds. Details: [docs/RESOURCE_AUDIT.md](RESOURCE_AUDIT.md).
+
+## Last verified project-integrity CI
+
+Run 51375727334 completed with success for commit d85c70f859e58cb04334401a4e8c33ddbc045dc8. Both the workflow job and the registry/link validation and project test steps completed successfully. This CI validates repository integrity; it does not compile either Lean project or prove RH. Inspect the live Actions status again at the beginning of the next session.
 
 ## External source pins
 
@@ -56,17 +54,11 @@ The Alpöge/Sernau A/B/C route and the OpenAI finite-comparison route are distin
 
 Neither proof line has been locally rebuilt in this repository. Their mathematical dependency independence remains unassessed; S8 must compare the actual import and theorem dependency graphs.
 
-## Next gate: S4 — compute and environment readiness
+## Next engineering gate
 
-Measure the actual runner before any build:
-- OS / architecture, logical CPUs, available RAM, free disk;
-- Lean and Lake availability and exact versions;
-- cache state and Linux vm.max_map_count, where applicable;
-- whether the runner can meet the pinned project's requirements.
+S5/S6 require a dedicated runner with resources meeting the pinned Alpöge/Sernau source requirements. S7 requires a separate Lean v4.34.1 environment and dependency access. The current container is not suitable; see [docs/RESOURCE_AUDIT.md](RESOURCE_AUDIT.md). Do not launch a partial or misleading build merely to obtain a CI result.
 
-Historical resource observation only: a previous shell had 3 CPU cores, approximately 5.8 GiB RAM, and no Lean/Lake installation. Treat this as stale until measured again. Do not infer that it describes the current runner or the user's computer.
-
-S4 must end with an explicit go/no-go decision for each external project. Never run the two full builds concurrently. If the environment is insufficient, record the blocker and select an adequate runner before building.
+Once an adequate runner is available, run one proof environment at a time, preserve full logs, and continue to S8 only with the exact source pins.
 
 ## Operating rules
 

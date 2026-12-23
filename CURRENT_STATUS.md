@@ -76,4 +76,16 @@ This project separates machine-checked formal validity, full human-readable reco
 
 R0 (research foundation), S1 (Alpöge/Sernau source map), S2 (community lineage classification), and S3 (static audit of the pinned OpenAI Math formalization) are complete. The S3 result is documented in [proof_audit/OPENAI_ERH.md](proof_audit/OPENAI_ERH.md): the Dedekind-zeta critical-line theorem is reduced to prime excess and then to a contradiction between an arithmetic upper bound and a geometric unbounded-gain construction. The Hecke and Artin extensions, including omitted finite Euler factors, are mapped there as well.
 
-No local Lean build or checker replay has been performed for the OpenAI snapshot. S4 is next: measure the actual build environment and decide whether a scoped reproduction is feasible. The sequential plan is in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md).
+No local Lean build or checker replay has been performed for the OpenAI snapshot.
+
+## 8. Build environment readiness
+
+On 23 December 2026, the available execution container was measured as Debian 13 x86_64, 3 logical CPUs, 5.8 GiB RAM, no swap, and a 32 GiB root filesystem with about 30 GiB available. Lean and Lake were not installed. The Linux vm.max_map_count setting was 65530. A direct Git clone failed because the container could not resolve github.com; GitHub API inspection remained available through the connected repository integration.
+
+This measurement describes only the temporary execution container, not the user's computer or GitHub Actions runner.
+
+**Alpöge/Sernau:** NO-GO for the full compact build on this container. The pinned source reports approximately 24 GiB RAM and 12 cores for the build, and approximately 64 GiB for Comparator. The available environment is below those reported figures.
+
+**OpenAI Math:** NO-GO for a Lean build on this container because Lean/Lake and dependency access are unavailable and the machine is resource-limited. Its own exact resource requirement has not been established; the Alpöge/Sernau estimate must not be reused for it.
+
+No build was launched. S4 is complete as a readiness decision, not as a reproduction. Full measurements and limitations are in [docs/RESOURCE_AUDIT.md](docs/RESOURCE_AUDIT.md). The next plan remains sequential and acceptance-gated in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md). S4 is next: measure the actual build environment and decide whether a scoped reproduction is feasible. The sequential plan is in [docs/SESSION_PLAN.md](docs/SESSION_PLAN.md).

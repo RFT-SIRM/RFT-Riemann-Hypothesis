@@ -57,6 +57,7 @@ The Clay Mathematics Institute's RH page still lists the problem as **Active**. 
 | [Open problems](OPEN_PROBLEMS.md) | Keep unresolved mathematical and engineering questions explicit. |
 | [Roadmap](ROADMAP.md) | Work through acceptance-gated research stages. |
 | [Session plan](docs/SESSION_PLAN.md) | Small, sequential sessions with one measurable deliverable per session. |
+| [Build readiness](docs/RESOURCE_AUDIT.md) | Actual execution limits and go/no-go decisions for the pinned Lean projects. |
 
 ## Evidence rules
 

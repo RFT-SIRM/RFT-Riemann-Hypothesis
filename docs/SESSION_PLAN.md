@@ -18,25 +18,28 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 
 **Acceptance:** met for static inspection. A local build, axiom report, and external checker replay are explicitly not included in S3.
 
+### S4 — Compute and environment readiness
+**COMPLETE:** measured the available execution container on 23 December 2026: Debian 13 x86_64; 3 logical CPUs; 5.8 GiB RAM; no swap; 32 GiB root filesystem with approximately 30 GiB available; Lean and Lake absent; Linux vm.max_map_count = 65530. The container could not resolve github.com for a direct Git clone. This is the current session container, not the user's computer or the GitHub Actions runner.
+
+**Decision:** NO-GO for the Alpöge/Sernau compact build and Comparator on this container: the source reports approximately 24 GiB RAM / 12 cores for the build and approximately 64 GiB for Comparator. NO-GO for the OpenAI Lean build on this container as well: Lean/Lake and dependency access are unavailable, and its own requirements must not be inferred from the Alpöge/Sernau figures. Full details: [docs/RESOURCE_AUDIT.md](RESOURCE_AUDIT.md).
+
+**Acceptance:** resource report and separate source-specific go/no-go decisions recorded. No expensive build was launched.
+
 ## Remaining sessions
 
-### S4 — Compute and environment readiness
-Record actual CPU, RAM, disk, OS, Lean/Lake availability, memory-map settings, and cache state. Compare with the requirements of the chosen source.
-
-**Acceptance:** resource report and explicit go/no-go decision for each pinned Lean environment. No build begins before this gate is recorded.
-
 ### S5 — Reproduce the Alpöge/Sernau compact build
-Use the exact source and manifest. Preserve logs, resource use, checksums, warnings, and failures.
+### S5 — Reproduce the Alpöge/Sernau compact build
+**BLOCKED UNTIL AN ADEQUATE RUNNER IS AVAILABLE.** Use the exact source and manifest. Preserve logs, resource use, checksums, warnings, and failures.
 
 **Acceptance:** clean build at pinned SHA or fully documented failure. Upstream reports roughly 24 GB RAM and 12 cores.
 
 ### S6 — Verify the Alpöge/Sernau proof artifact
-Only after S5 passes, run the pinned axiom report, Comparator, and the independent kernel checks documented upstream.
+**BLOCKED BY S5 AND THE COMPARATOR RESOURCE REQUIREMENT.** Only after S5 passes, run the pinned axiom report, Comparator, and the independent kernel checks documented upstream.
 
 **Acceptance:** theorem-specific results, axiom list, and reproducible logs. Upstream reports around 64 GB RAM for Comparator.
 
 ### S7 — Reproduce the OpenAI Math formalization
-Use its separate Lean v4.34.1 / Mathlib environment. Build only supported target modules first; its README recommends compiling portions of the large library and notes potential mmap limits.
+**BLOCKED UNTIL A LEAN v4.34.1 ENVIRONMENT WITH DEPENDENCY ACCESS IS AVAILABLE.** Use its separate Lean v4.34.1 / Mathlib environment. Build only supported target modules first; its README recommends compiling portions of the large library and notes potential mmap limits.
 
 **Acceptance:** reproducible build/check report. Measure this source's resources independently.
 
