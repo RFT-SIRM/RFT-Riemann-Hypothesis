@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-Immediately before this handoff update, run 51382639345 completed with success for commit 13443f3de0bc9620cc40a82c673a25232aeeb901. The source-pin/document-link validation and project-test steps completed successfully. This was not a Lean build. Inspect the live Actions status again at the beginning of the next session.
+Before this source-audit handoff update, the live default-branch HEAD was `fd04146c10741e60719a8910cde2eb9fafad9ed2`. Project-integrity run [51395148222](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51395148222) completed successfully for that exact SHA. It is a repository-integrity check only, not a Lean build, theorem-specific axiom audit, or mathematical verification. This handoff adds documentation commits after that baseline; at the next session, resolve the live HEAD and inspect the matching Actions run rather than relying on an old SHA or run number.
 
 ## External source pins
 
@@ -56,22 +56,22 @@ Neither proof line has been locally rebuilt in this repository. Their mathematic
 
 ## S8 dependency audit — expanded current result
 
-The source-level comparison is still in progress; read [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md). The Sernau target path is Main.lean → New.Main → Statements → Mathlib; its compact Lake project also sets the full local Lib and New globs as default targets. The OpenAI RH root imports selected OAI modules and selected Mathlib modules; the 59-entry manifest and multiple declared libraries are project-wide scope.
+The detailed source map is in [proof_audit/DEPENDENCY_COMPARISON.md](../proof_audit/DEPENDENCY_COMPARISON.md). Sernau's target path is `Main.lean → New.Main → Statements → Mathlib`; `Statements.lean` imports the Mathlib umbrella, and the compact Lake project also sets the local `Lib`, `New`, and `Main` targets. OpenAI's root imports seven modules. Six form the RH comparison route; `LFunction.CriticalStrip` is an additional import for Hecke/Artin and related L-function results.
 
-The pinned Mathlib umbrella inventories contain 8,626 and 8,531 public imports, with 8,502 common module names. This is broad library-inventory overlap, not proof-term overlap. Five Mathlib modules on the inspected OpenAI path were compared at both pins: CStarAlgebra.Classes is blob-identical; NumberField.DedekindZeta has identical non-import content; the inspected central non-vanishing proofs are identical, although three auxiliary tactics differ; Meromorphic.NormalForm and RamificationInertia.Valuation show version drift. These facts establish common source at selected module level, not the complete target dependency graph.
+The OpenAI root branches were expanded through the prime-excess/Frobenius/Chebotarev chain, digit-prime construction, activation/pressure/price chain, and comparison/digit-circuit/unbounded-gain chain. This is a bounded source-level map, not a complete transitive closure. A module import is not automatically a dependency of the final RH proof term.
 
-Six import all edges across five OpenAI RH-path modules expose private helper declarations; source comments identify their use in the prime analytic, Frobenius/Chebotarev, and Hecke layers. This is private-scope visibility, not wildcard import of a namespace. OpenAI Rational directly calls Mathlib's riemannZeta_ne_zero_of_one_le_re; inspected Sernau New.Main uses a prime-error/Landau route without naming it explicitly. The exact proof-term dependency remains unverified.
+At the two Mathlib pins, the aggregate `Mathlib.lean` inventories contain 8,626 and 8,531 public imports, with 8,502 common module names. That is library-inventory overlap only. In the five selected module comparisons: CStarAlgebra.Classes has the same Git blob; DedekindZeta declaration code is identical after comment/import normalization (the complete blobs differ); both inspected non-vanishing theorem bodies are identical; Nonvanishing also has three extra imports and three auxiliary `convert!` edits in the OpenAI snapshot; NormalForm and Valuation show version drift.
 
-The earlier text scan of nine Sernau and eight OpenAI core modules found no explicit sorry or top-level axiom declarations, but is not a transitive or kernel axiom audit. No pinned Lean build has been performed here. Full OAI import closure, reachable package roots, theorem-term provenance, and theorem-specific axiom reports remain open. Do not describe the proofs as mathematically independent or as the same proof.
+Six `import all` edges across five OpenAI RH-path modules expose private declarations from the named modules and their relevant private-import closure. They are not namespace-wide wildcard imports. The OpenAI Rational path directly uses Mathlib's zeta non-vanishing theorem; the Sernau Main path instead states its prime-error/Landau route without naming that theorem. Neither observation determines complete proof-term provenance.
 
+The earlier selected-file text scan found no explicit `sorry` or top-level `axiom` declarations in 9 Sernau and 8 OpenAI files. It is not a transitive scan or a Lean axiom report. No local pinned Lean build has been performed. Full OpenAI import closure, package reachability, theorem-term provenance, theorem-specific axiom reports, and independent kernel replay remain open.
 ## Current continuation point
 
-- Last verified baseline before this documentation update: \`13443f3de0bc9620cc40a82c673a25232aeeb901\`.
-- Its project-integrity Actions run \`51382639345\` completed successfully, including source-pin/document-link validation and project tests. This was not a Lean build.
-- The RH target in README.md and RH_STATEMENT.md is now displayed in Unicode notation with no visible TeX dollar delimiters.
+- The pre-handoff live baseline was `fd04146c10741e60719a8910cde2eb9fafad9ed2`; its project-integrity run #16 / #51395148222 passed. The current branch head is the documentation handoff commit created after that baseline; resolve it from GitHub rather than hard-coding a SHA here.
+- The last checked CI covers repository integrity only. It does not compile either external Lean project or establish theorem validity.
+- The RH target in README.md and RH_STATEMENT.md is displayed in Unicode notation with no visible TeX dollar delimiters.
 - The portfolio bridge review is recorded in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). General-Field-Theory FT-4 is a research candidate, not an RH proof route.
-- S8 remains open. The expanded Mathlib inventory and five-module comparison are recorded; the complete OAI target import closure, reachable package roots, theorem-term provenance, and theorem-specific axiom checks remain open.
-
+- S8 remains open. The root import map and selected Mathlib source comparison are expanded; the complete OpenAI target import closure, reachable package roots, theorem-term provenance, and theorem-specific axiom checks remain open.
 ## RFT-SIRM portfolio bridge audit
 
 Read [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). The pinned portfolio sources were checked against theorem-level RH bridges. None is established. General-Field-Theory FT-4 is the nearest testable spectral-zeta / heat-kernel substrate, but its finite-level identities do not identify the Riemann zeta function and the required refinement / small-mass limit remains open. Do not call this an RH proof route.

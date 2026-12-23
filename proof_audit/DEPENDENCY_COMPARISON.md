@@ -105,6 +105,23 @@ For Alpöge/Sernau, the compact root grh-compact/src/Main.lean imports New.Main;
 
 For OpenAI, the pinned RH root imports the OAI proof modules Rational, Comparison.CriticalLine, Primes.Theorem, Primes.Digit.Exists, Activation.Theorem, Comparison.UnboundedGain, and LFunction.CriticalStrip. The inspected branch through Rational imports DedekindZeta and Mathlib.NumberTheory.LSeries.Nonvanishing; DedekindZeta imports Mathlib.Analysis.CStarAlgebra.Classes, Mathlib.Analysis.Meromorphic.NormalForm, and Mathlib.NumberTheory.NumberField.DedekindZeta. Primes.Digit.Exists imports Mathlib.NumberTheory.RamificationInertia.Valuation. The OpenAI Lake project declares many separate libraries, including OAI.NumberTheory; its 59-entry manifest is project-wide and must not be read as the RH target's dependency closure.
 
+### Expanded OpenAI root import map (bounded source pass)
+
+The seven root imports were followed into their direct child modules and selected subsequent layers at the exact OpenAI commit above. This table records the source-level structure observed; it is not a completed transitive closure.
+
+| Root import | Direct child imports inspected | Role in the source architecture |
+|---|---|---|
+| `Rational` | `DedekindZeta`; `Mathlib.NumberTheory.LSeries.Nonvanishing` | Defines the rational specialization and imports the non-vanishing result used to place zeta zeros in the open critical strip. |
+| `Comparison.CriticalLine` | `Primes.Target`; `Activation.Statement` | Connects the prime target and activation statement to the final critical-line comparison. |
+| `Primes.Theorem` | `Primes.Target`, `Primes.ChebotarevProof`, `Primes.DirichletAPI`, `Primes.FrobHecke`, `Primes.FrobZeta`, `Primes.Gaussian.Proof`, `Primes.Round.Proof`, `Primes.Select.Proof`, `Primes.Zeta`, `Zeta.Continuation`, `Zeta.RiemannReal` | Arithmetic prime-excess and Frobenius/Chebotarev branch, with analytic and selection estimates. |
+| `Primes.Digit.Exists` | `Primes.Digit.Defs`, `Primes.Digit.Coord`, `Primes.Digit.Balance`, `Zeta.Principal`, `Mathlib.NumberTheory.RamificationInertia.Valuation` | Number-field digit-prime existence and norm/embedding constraints. |
+| `Activation.Theorem` | `Activation.Statement`, `Pressure.Theorem`, `Activation.Sensor.ProductFormula`, `Activation.Gain.Final`, `Activation.Transfer.Main`, `Activation.Low.Final`, `Activation.High.Bridge`, `Activation.Extraction.Final`, `Price.Residue`, `Price.Global`, `Primes.Digit.Basic`, `Primes.FrobAPI`, `Label.Restriction` | The activation/price/pressure chain used for the arithmetic upper-bound side. |
+| `Comparison.UnboundedGain` | `Comparison.DigitCircuit`, `Comparison.Gain`, `DigitSum.UnboundedGain`, `Read.FreeCost`, `Clock.Digit`, `Resonance.Pulse`, `Reflection.Fan.Theorem` | Digit-circuit, finite-read, clock, resonance, and reflection chain for the geometric unbounded-gain side. |
+| `LFunction.CriticalStrip` | `Rational`, `LFunction.Uniqueness`, `LFunction.Orders`, `LFunction.ClassFieldTheory`, `LFunction.Hecke`, `LFunction.Artin`, `Zeta.Trivial`, `Transcendence.Arith.Thesis.LTheory`, `Transcendence.Arith.Artin.AnalyticContinuation` | Additional Hecke/Artin and related L-function transport results exported alongside the Dedekind-zeta result. |
+
+The root's six core imports belong to the RH comparison route; `LFunction.CriticalStrip` is an additional root import for the broader L-function results. The fact that a module is imported by the common root does not, by itself, establish that every declaration in it is a dependency of the RH theorem's proof term. The source inspection was expanded beyond the root files through these branches, but descendants remain unclosed and package reachability is not yet established.
+
+
 ### Mathlib aggregate inventory
 
 At the two pinned Mathlib revisions, the aggregate Mathlib.lean files contain the following numbers of public import entries:
@@ -125,11 +142,11 @@ The five inspected Mathlib modules listed above are present in both pinned Mathl
 |---|---|
 | Mathlib.Analysis.CStarAlgebra.Classes | Identical Git blob at both revisions. |
 | Mathlib.Analysis.Meromorphic.NormalForm | Different source revisions. Sernau has one additional lemma, MeromorphicNFAt.isTheta_pow_sub; the inspected OpenAI DedekindZeta module uses the normal-form API but does not use this additional lemma. |
-| Mathlib.NumberTheory.NumberField.DedekindZeta | Non-import source content is identical; the import lines/order differ. |
-| Mathlib.NumberTheory.LSeries.Nonvanishing | Both snapshots expose the same 27 declaration names. Three tactic tokens in auxiliary proofs differ (convert / convert!); the inspected proofs of LFunction_ne_zero_of_one_le_re and riemannZeta_ne_zero_of_one_le_re are identical. The OpenAI rational specialization calls the latter result directly when locating nontrivial zeros in the open strip. |
+| Mathlib.NumberTheory.NumberField.DedekindZeta | Git blobs differ; after removing Lean comments, whitespace, and import lines, the remaining declaration code is identical. The same three imports occur in a different order, and module documentation differs. |
+| Mathlib.NumberTheory.LSeries.Nonvanishing | Both snapshots expose the same 27 declaration names. The OpenAI snapshot adds three imports (`Mathlib.Analysis.SpecialFunctions.Complex.LogBounds`, `Mathlib.NumberTheory.LSeries.Dirichlet`, and `Mathlib.NumberTheory.LSeries.Positivity`). Three auxiliary tactic tokens change from `convert` to `convert!`. The declaration bodies of `LFunction_ne_zero_of_one_le_re` and `riemannZeta_ne_zero_of_one_le_re` are identical at the two pins. The OpenAI rational specialization calls the latter result directly when locating nontrivial zeros in the open strip. |
 | Mathlib.NumberTheory.RamificationInertia.Valuation | Both snapshots expose the same three declaration names, but the ramification-index API is expressed differently: Sernau uses w.asIdeal.ramificationIdx A, while OpenAI uses v.asIdeal.ramificationIdx' w.asIdeal. The Sernau proof explicitly rewrites between the primed and unprimed forms. This is evidence of an API-level presentation change, not a demonstrated mathematical discrepancy; a separate cross-version theorem replay has not been run. |
 
-This comparison establishes actual common source at the selected module level, including identical Dedekind-zeta source and identical central non-vanishing proofs in the inspected ranges. It also records limited version drift. It does **not** establish complete theorem-term overlap: imported source modules may contain declarations not used by the final proof term, and the OpenAI OAI import closure remains incomplete.
+This comparison establishes actual common source at the selected module level, including identical comment-free Dedekind-zeta declaration code and identical source bodies for the two inspected non-vanishing theorems. It also records limited version drift. It does **not** establish complete theorem-term overlap: imported source modules may contain declarations not used by the final proof term, and the OpenAI OAI import closure remains incomplete.
 
 ### Private-scope imports and direct shared-theorem references
 
@@ -158,7 +175,8 @@ Established:
 - the pinned theorem targets and their overlap at Riemann zeta;
 - the Sernau target path through Statements.lean to the Mathlib umbrella and the distinct project-wide default build scope;
 - a comparison of 8,626 versus 8,531 Mathlib umbrella imports, with 8,502 common module names (inventory overlap only, not theorem-term dependency overlap);
-- five selected Mathlib modules on the inspected OpenAI RH source path, including one identical blob, one module with identical non-import contents, identical inspected central non-vanishing proofs, and two version-drift cases;
+- five selected Mathlib modules on the inspected OpenAI RH source path, including one identical Git blob, one module with identical declaration code after comment/import normalization, identical source bodies for the two inspected non-vanishing theorems, and two version-drift cases;
+- a bounded import map through the seven OpenAI root modules and selected descendants, with the core RH comparison chain distinguished from the additional Hecke/Artin transport import;
 - different top-level proof architectures;
 - exact root imports and a sample of intermediate imports; a limited textual scan of 17 core files found no explicit `sorry` or top-level `axiom` declarations;
 - nine common package names, zero identical revisions, and 50 additional OpenAI project-wide manifest entries;
