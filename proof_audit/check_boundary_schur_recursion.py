@@ -214,9 +214,11 @@ def check_case(theta: float, z: float, commuting: bool, max_level: int):
 
     for level in range(1, max_level):
         maps = copy_maps(level)
+        child_vertices, _ce, _cf = sg_tree_graph_with_faces(level)
+        _child_corners, child_w = boundary_data(child_vertices, level)
         parent_vertices, _pe, _pf = sg_tree_graph_with_faces(level + 1)
         _parent_corners, parent_w = boundary_data(parent_vertices, level + 1)
-        assert maps[1][w] == parent_w
+        assert maps[1][child_w] == parent_w
 
         flipped = flipped_child_response(
             augmented, level, theta, z, commuting, maps

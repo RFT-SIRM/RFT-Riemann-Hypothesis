@@ -153,5 +153,3 @@ This audit does not identify a zeta function or an RH criterion. It prevents a f
 The next defensible task is to derive the Schur-complement recursion for the **actual** index-oriented flux pattern, retaining its deterministic sign and axis data. A second, separate task is to compare that recursion with the uniform-face Abelian reference. Neither connection is to be substituted for the other without an explicit definition and proof.
 
 The existing operator is left unchanged. Whether the index-oriented pattern was chosen deliberately or is to be superseded by a different model is a modelling decision; this audit classifies the current mathematical object without declaring its convention an implementation error.
-
-**Next operator-level result:** the actual index-oriented connection admits a closed 6-by-6 / 8-by-8 boundary Schur recursion, including its exceptional copy-2 edge flip. See [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). The recursion is written-proof level and checked numerically against the pinned source through level 4; it is not a scalar spectral-decimation formula.
