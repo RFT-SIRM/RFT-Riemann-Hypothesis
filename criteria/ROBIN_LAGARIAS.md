@@ -1,57 +1,47 @@
 # Robin and Lagarias criteria
 
-These are two different arithmetic equivalences. They must not be merged into one inequality.
+These are two distinct arithmetic equivalences. Their inequalities, quantifiers, and exceptional cases must not be merged.
 
 ## Robin criterion
 
 Let
-
-$$
+\[
 \sigma(n)=\sum_{d\mid n}d
-$$
-
-be the sum-of-divisors function and let gamma be Euler's constant.
+\]
+be the sum-of-divisors function and let \(\gamma\) be Euler's constant.
 
 **Robin's criterion:** RH is equivalent to
+\[
+\sigma(n)<e^\gamma n\log\log n
+\qquad\text{for every integer }n\geq5041.
+\]
+The strict inequality and cutoff \(n>5040\) are part of the theorem.
 
-$$
-\sigma(n)<e^{\gamma}n\log\log n
-\qquad\text{for every integer }n>5040.
-$$
-
-The strict inequality and the lower cutoff are part of the statement.
-
-Source: Guy Robin, “Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann”, Journal de théorie des nombres de Bordeaux 63 (1984), 187–213:
-https://www.numdam.org/item/JTNB_1984__63_187_0/
+**Original source:** Guy Robin, “Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann,” *Journal de Mathématiques Pures et Appliquées* 63 (1984), fascicle 2, 187–213. A scan of the original paper is available [here](https://zakuski.utsa.edu/~jagy/Robin_1984.pdf). The previous journal attribution to *Journal de théorie des nombres de Bordeaux* was incorrect.
 
 ## Lagarias criterion
 
 Let
-
-$$
+\[
 H_n=\sum_{j=1}^{n}\frac1j.
-$$
+\]
 
 **Lagarias's criterion:** RH is equivalent to
+\[
+\sigma(n)\leq H_n+\exp(H_n)\log(H_n)
+\qquad\text{for every integer }n\geq1,
+\]
+with equality only for \(n=1\).
 
-$$
-\sigma(n)\le H_n+\exp(H_n)\log(H_n)
-\qquad\text{for every integer }n\ge1,
-$$
+The all-\(n\) quantifier and equality exception are part of the formulation. This is not Robin's inequality with only a changed constant; it is a separate equivalent statement.
 
-with equality only for n = 1.
+**Original source:** Jeffrey C. Lagarias, “An Elementary Problem Equivalent to the Riemann Hypothesis,” *The American Mathematical Monthly* 109 (2002), no. 6, 534–543. DOI: [10.1080/00029890.2002.11919883](https://doi.org/10.1080/00029890.2002.11919883). Author preprint: [arXiv:math/0008177](https://arxiv.org/abs/math/0008177).
 
-The all-n quantifier and equality exception are part of the formulation.
+## Research obligations
 
-Source: Jeffrey C. Lagarias, “An Elementary Problem Equivalent to the Riemann Hypothesis”, American Mathematical Monthly 109 (2002), 534–543:
-https://doi.org/10.1080/00029890.2002.11919883
-Preprint: https://arxiv.org/abs/math/0008177
+- Reconstruct Robin's extremal-integer implications with the exact cutoff and strictness.
+- Reconstruct Lagarias's conversion to Robin's inequality, including the harmonic-number estimates.
+- Exact certificates for small \(n\) check finite cases only; they do not prove either universal inequality.
+- Any new divisor inequality must be compared with both criteria before it is presented as novel.
 
-## Research questions
-
-- Which arithmetic subclaims admit exact certificates for small n?
-- What estimates for large n carry the actual equivalence proof?
-- Can one identify a genuinely new inequality that is not already a reformulation of a known criterion?
-- What is the formal status of sigma, harmonic numbers, logarithm, and Euler's constant in the pinned environment?
-
-Checking all n up to a large cutoff is finite evidence only. It cannot establish either universal inequality.
+**Passport status:** both exact statements and exceptional cases recorded; Robin's journal attribution corrected. Neither equivalence is independently reproved here.

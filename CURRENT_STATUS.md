@@ -145,3 +145,17 @@ S11 is complete at the plan's itemized-obligation level. This is not a self-cont
 The source-level chain from Theorems A–C to the Riemann zeta statement is reconstructed in [proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md](proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md). The record fixes the exact primeError weight and normalization, the remainder identity, the algebra and constants in star_inequality, the polar/Laplace window argument, the one-sided estimate (R_{N_0}(x)\le x^{8\varepsilon-1/2}), the quadratic-twist zero-free selection, the Landau criterion, the modulus (18480q), and the functional-equation conclusion. Eight classical obligation groups remain open; Theorems A–C retain their own outstanding classical inputs.
 
 S12 is complete at the session plan's itemized source-reconstruction level only. This does not constitute a self-contained classical proof or a local RFT-SIRM proof of RH. The external Lean source was not rebuilt locally, and no theorem-specific axiom or independent kernel report is claimed.
+
+
+## 15. Equivalent RH criteria audit
+
+The six classical criterion passports and their cross-comparison are recorded in [criteria/](criteria/README.md) and [criteria/COMPARISON.md](criteria/COMPARISON.md). The statements and conventions were fixed against the cited sources:
+
+- Li coefficients use the derivative criterion for all \(n\geq1\), with nontrivial zeros counted with multiplicity and the symmetric ordinate limit retained. The DOI was corrected to 10.1006/jnth.1997.2137.
+- The Weil passport fixes Bombieri's strengthened formulation: \(g\) is complex-valued, nonzero, and in \(C_0^\infty((0,\infty))\); \(\widetilde g(s)=\int_0^\infty g(x)x^{s-1}\,dx\); the zero-side functional is strictly positive.
+- Nyman–Beurling uses the complex fractional-part span, the constraint \(\sum c_k\theta_k=0\), and density in Lebesgue \(L^2(0,1)\), equivalently approximation of the indicator.
+- Robin's original journal attribution was corrected to *Journal de Mathématiques Pures et Appliquées* 63 (1984), fascicle 2, 187–213; the strict cutoff \(n\geq5041\) is preserved.
+- Lagarias's all-\(n\) harmonic-number inequality retains equality only at \(n=1\).
+- von Koch's prime-counting estimate and the equivalent Chebyshev \(\psi\)-estimate are stated with fixed definitions and the logarithmic-integral convention.
+
+S13 is complete at the exact-statement and source-passport level. This does not independently reprove the classical equivalences, select an RFT-SIRM route, or establish an RFT-SIRM result about RH. S14 remains open: a candidate needs a precise invariant and a theorem-level bridge to one exact criterion before calculations or formalization.

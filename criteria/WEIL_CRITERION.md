@@ -1,40 +1,52 @@
 # Weil positivity criterion
 
-## Statement at the structural level
+## Exact Mellin-functional formulation
 
-Weil's criterion expresses RH as non-negativity of a quadratic form obtained from Weil's explicit formula, for every test function in the appropriate admissible class.
+This passport fixes the strengthened zero-side formulation of Weil's quadratic-functional criterion given by Bombieri.
 
-A common Mellin-transform presentation writes, for an admissible test function g and its Mellin transform G,
+Let
+\[
+g\in C_0^\infty((0,\infty);\mathbb C),
+\qquad
+G(s)=\widetilde g(s):=\int_0^\infty g(x)x^{s-1}\,dx.
+\]
+Let \(\widetilde{\bar g}\) be the Mellin transform of the pointwise complex conjugate of \(g\). Define
+\[
+Q_W(g):=
+\sum_{\rho}
+\widetilde g(\rho)\widetilde{\bar g}(1-\rho)
+=
+\sum_{\rho}
+G(\rho)\overline{G(1-\overline{\rho})},
+\]
+where the sum is over all nontrivial zeros of \(\zeta(s)\), counted with multiplicity.
 
-$$
-Q_W(g)=\sum_{\rho}G(\rho)\,
-\overline{G(1-\overline{\rho})},
-$$
+**Bombieri's strengthened Weil criterion:** RH is equivalent to
+\[
+Q_W(g)>0
+\]
+for every nonzero complex-valued \(g\in C_0^\infty((0,\infty))\).
 
-where rho ranges over the nontrivial zeros with multiplicity. Under RH, the terms on the critical line take the corresponding squared-modulus form. Precise formula conventions can differ by normalization and by the placement of archimedean and prime terms.
+On RH, \(1-\overline{\rho}=\rho\), and therefore
+\[
+Q_W(g)=\sum_\rho |G(\rho)|^2.
+\]
+The strict sign in this formulation is part of the cited theorem. It must not be silently replaced with a different quadratic-functional normalization or a different test-function class.
 
-## Critical proof obligation
+## Relation to the explicit formula
 
-The phrase “admissible test function” is part of the theorem, not a detail. A formalization must freeze:
-
-- the smoothness and support conditions;
-- Mellin-transform normalization;
-- decay and symmetry conditions;
-- convergence or limiting prescription for the zero sum;
-- the exact quadratic form and sign convention;
-- the equivalence theorem being used.
-
-This project will not silently replace Weil's admissible class by an arbitrary set of smooth compactly supported functions. The exact class must be transcribed from a chosen primary source and checked before a Lean statement is written.
+Weil's criterion is rooted in positivity of the explicit formula on an admissible space of test functions. The displayed Bombieri formulation fixes the Mellin transform and test class on the zero side. A finite or otherwise restricted subfamily of test functions is not the full criterion.
 
 ## Sources
 
-- Weil's explicit-formula positivity criterion; concise statement and bibliography: https://mathworld.wolfram.com/WeilsPositivityCriterion.html
+- André Weil, “Sur les ‘formules explicites’ de la théorie des nombres premiers,” *Comm. Lund* (volume dedicated to Marcel Riesz), 1952, 252–265.
+- Enrico Bombieri, “Remarks on Weil's quadratic functional in the theory of prime numbers, I,” *Rendiconti di Matematica e delle sue Applicazioni*, series 9, 11 (2000), no. 3, 183–233. [Article and PDF](https://www.bdim.eu/item?fmt=pdf&id=RLIN_2000_9_11_3_183_0).
 
-## Research questions
+## Research obligations
 
-- Which formulation minimizes convention ambiguity?
-- Can the prime and archimedean terms be separated into an explicitly positive or negative form?
-- What is the exact test-function space available in the pinned Mathlib environment?
-- Can a useful subfamily of tests be handled exactly without mistaking a subfamily for the full criterion?
+- Reconstruct the explicit-formula identity with the exact Mellin transform, involution, prime sum, and archimedean term.
+- Establish convergence of the zero sum in the chosen test class and preserve multiplicities.
+- Verify the converse implication in the exact Bombieri formulation; positivity on finitely many tests is not sufficient.
+- Compare any proposed local quadratic-form or spectral model with this exact normalization before transferring a theorem.
 
-**Status:** OPEN — source-level admissibility and sign conventions still need a primary-text audit.
+**Passport status:** test class, Mellin convention, strict sign, zero multiplicities, and primary theorem source recorded. The equivalence is not independently reproved here.

@@ -23,7 +23,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 
 ## Last verified project-integrity CI
 
-The latest verified baseline before the S12 documentation update was `03ce20a18180d159fe305ea851b1302b3d3db685`. Project-integrity run [51403107509](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51403107509) completed successfully for that exact SHA. It covered repository validation and project tests, not Lean compilation, theorem-specific axiom reporting, or mathematical verification. The S12 documentation commit added after that baseline must be checked against its own Actions run.
+The S12 documentation commit `da86549f7b82774a26ce36c0eef40dbd5bc12344` is verified by project-integrity run [51404012954](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51404012954), which completed successfully for that exact SHA. The workflow runs repository validation and project tests only; it does not compile either external Lean project or provide theorem-specific axiom reports.
 
 ## External source pins
 
@@ -126,8 +126,25 @@ The third research deliverable is [proof_audit/THEOREM_C_RECONSTRUCTION.md](../p
 
 The fourth classical-reconstruction deliverable is [proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md](../proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md). It records the exact primeError normalization, the A/B/C-to-star_inequality algebra, the remainder identity, the one-sided estimate and second-scale choice, the polar residue formula, the Jutila quadratic-twist zero-density input, Landau's positive-residue step, the modulus change, and the zeta functional-equation conclusion. Eight groups of classical obligations remain open; A–C retain their own obligations. S12 is complete only at the itemized source-reconstruction level.
 
-**Next research gate:** S13 — audit equivalent RH criteria. Complete primary-source passports for Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting formulations. State each exact equivalence, hypotheses, normalization, and missing bridge; then compare proof obligations and select no RFT route until the source statements and literature are checked.
+**Next research gate:** S14 — select one exact independent RFT-SIRM target. Reinspect the portfolio bridge audit, state a candidate invariant and its exact domain/normalization, and prove or identify a credible theorem-level bridge to one of the criteria. Reject spectral analogies without an explicit formula, determinant identity, or other proved map. Compare novelty and literature before calculations.
 
 ## Gate accounting
 
 S0–S4 and S9–S12 have met their recorded session acceptance gates. S5–S7 remain blocked by the measured execution environment; S8 remains open. S13–S15 remain ahead. The completed-gate count is a project-plan measure only: it is not a percentage of the Riemann Hypothesis proved, and no RFT-SIRM RH theorem is claimed.
+
+
+## S13 — Equivalent RH criteria audit
+
+Six classical formulations now have exact source passports and a cross-criterion comparison:
+- Li: derivative coefficients, multiplicities, and symmetric limit over zero ordinates; corrected DOI 10.1006/jnth.1997.2137.
+- Weil/Bombieri: full complex test class, Mellin transform convention, strict positivity, and zero multiplicities.
+- Nyman–Beurling: complex fractional-part span, coefficient constraint, Lebesgue \(L^2(0,1)\), and indicator-closure formulation.
+- Robin: strict inequality for \(n\geq5041\); original journal attribution corrected to *Journal de Mathématiques Pures et Appliquées*.
+- Lagarias: all-\(n\) harmonic-number inequality with equality only at \(n=1\).
+- von Koch: exact prime-counting and Chebyshev-function error forms, with the logarithmic-integral normalization fixed.
+
+The documents record the equivalences and sources; they do not independently reprove these theorems, do not supply an RH proof, and do not choose the independent RFT-SIRM target.
+
+## Gate accounting
+
+S0–S4 and S9–S13 have met their recorded session acceptance gates. S5–S7 remain blocked by the measured execution environment; S8 remains open; S14–S15 remain ahead. The count is a project-plan measure only, not a percentage of RH proved. No RFT-SIRM proof of RH is claimed.

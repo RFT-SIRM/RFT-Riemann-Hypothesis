@@ -35,11 +35,11 @@
 
 ## Classical equivalent criteria
 
-- Xian-Jin Li, “The positivity of a sequence of numbers and the Riemann hypothesis”, Journal of Number Theory 65 (1997), 325–333. DOI: https://doi.org/10.1006/jnth.1997.2141
-- A. Weil, positivity criterion from the explicit formula; concise statement and bibliography: https://mathworld.wolfram.com/WeilsPositivityCriterion.html
-- Nyman–Beurling criterion: https://mathworld.wolfram.com/Nyman-BeurlingCriterion.html
-- Guy Robin, “Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann”, Journal de théorie des nombres de Bordeaux 63 (1984), 187–213: https://www.numdam.org/item/JTNB_1984__63_187_0/
-- Jeffrey C. Lagarias, “An Elementary Problem Equivalent to the Riemann Hypothesis”, American Mathematical Monthly 109 (2002), 534–543. DOI: https://doi.org/10.1080/00029890.2002.11919883. Preprint: https://arxiv.org/abs/math/0008177
-- von Koch prime-counting equivalences: https://old.maa.org/press/maa-reviews/equivalents-of-the-riemann-hypothesis-volume-two-analytic-equivalents
+- Xian-Jin Li, “The Positivity of a Sequence of Numbers and the Riemann Hypothesis,” *Journal of Number Theory* 65 (1997), no. 2, 325–333. Correct DOI: https://doi.org/10.1006/jnth.1997.2137. The symmetric zero-sum convention is discussed in Lagarias's exposition: https://arxiv.org/abs/math/0404394.
+- André Weil, “Sur les ‘formules explicites’ de la théorie des nombres premiers,” *Comm. Lund* (volume dedicated to Marcel Riesz), 1952, 252–265. A precise modern formulation of the strengthened quadratic-functional criterion is in Enrico Bombieri, “Remarks on Weil's quadratic functional in the theory of prime numbers, I,” *Rendiconti di Matematica e delle sue Applicazioni*, series 9, 11 (2000), no. 3, 183–233: https://www.bdim.eu/item?fmt=pdf&id=RLIN_2000_9_11_3_183_0.
+- Bertil Nyman, *On the One-Dimensional Translation Group and Semi-Group in Certain Function Spaces*, Ph.D. thesis, Uppsala University (1950); Arne Beurling, “A Closure Problem Related to the Riemann Zeta-Function,” *Proceedings of the National Academy of Sciences* 41 (1955), no. 5, 312–314, DOI: https://doi.org/10.1073/pnas.41.5.312; Anne de Roton, “Généralisation du critère de Beurling et Nyman pour l'hypothèse de Riemann,” *Comptes Rendus Mathématique* 340 (2005), 191–194, DOI: https://doi.org/10.1016/j.crma.2004.11.023.
+- Guy Robin, “Grandes valeurs de la fonction somme des diviseurs et hypothèse de Riemann,” *Journal de Mathématiques Pures et Appliquées* 63 (1984), fascicle 2, 187–213. Original-paper scan: https://zakuski.utsa.edu/~jagy/Robin_1984.pdf.
+- Jeffrey C. Lagarias, “An Elementary Problem Equivalent to the Riemann Hypothesis,” *The American Mathematical Monthly* 109 (2002), no. 6, 534–543. DOI: https://doi.org/10.1080/00029890.2002.11919883. Author preprint: https://arxiv.org/abs/math/0008177.
+- Helge von Koch, “Sur la distribution des nombres premiers,” *Acta Mathematica* 24 (1901), no. 1, 159–182. DOI: https://doi.org/10.1007/BF02403071. Original article: https://projecteuclid.org/journals/acta-mathematica/volume-24/issue-none/Sur-la-distribution-des-nombres-premiers/10.1007/BF02403071.pdf. For the von Koch and Chebyshev-function error-term equivalences, see the American Institute of Mathematics RH notes, sections C.1.b and C.2.a.i: https://www.aimath.org/WWN/rh/rh.pdf.
 
-Bibliographic records are also stored in bibliography.bib. Criterion pages under criteria/ contain the statement and remaining normalization obligations.
+Bibliographic records are maintained in bibliography.bib. Exact statements, conventions, and remaining obligations are summarized in criteria/; the cross-criterion comparison is criteria/COMPARISON.md.

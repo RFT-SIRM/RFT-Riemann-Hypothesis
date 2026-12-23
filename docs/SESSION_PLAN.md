@@ -82,9 +82,9 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 **Acceptance:** met at the expressly permitted itemized-obligation level. Eight further classical obligation groups are itemized. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. Theorems A–C retain their previously recorded open classical obligations.
 
 ### S13 — Audit equivalent RH criteria
-Complete primary-source passports for Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting forms.
+**COMPLETE — source-passport audit.** Exact Li, Weil/Bombieri, Nyman–Beurling, Robin, Lagarias, and von Koch/prime-counting formulations are recorded in the criterion passports. Primary and stable references were checked; the Li DOI and Robin journal attribution were corrected. Quantifiers, conventions, exceptional cases, and the remaining classical reconstruction obligations are compared in [criteria/COMPARISON.md](../criteria/COMPARISON.md).
 
-**Acceptance:** exact statements, primary sources, verified equivalences, and remaining obligations.
+**Acceptance:** met at the exact-statement, source, and comparison level. This does not reprove the classical equivalences, claim formalization coverage, or select an independent RFT-SIRM route. That selection is S14.
 
 ### S14 — Select one independent RFT-SIRM target
 Choose one exact target with a proved route to an RH criterion. Perform novelty and literature checks before calculations.

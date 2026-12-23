@@ -38,9 +38,14 @@ S4 is complete as a readiness assessment. The available execution container is i
 Theorems A, B, C, and the final prime-sum deduction now have source-level reconstruction records: [Theorem A](proof_audit/THEOREM_A_RECONSTRUCTION.md), [Theorem B](proof_audit/THEOREM_B_RECONSTRUCTION.md), [Theorem C](proof_audit/THEOREM_C_RECONSTRUCTION.md), and [the prime-sum/RH deduction](proof_audit/PRIME_SUM_DEDUCTION_RECONSTRUCTION.md). S9–S12 met the plan's itemized-obligation acceptance gates. Their outstanding classical dependencies remain open; none is labelled HUMAN_RECONSTRUCTED, and no local Lean replay is claimed.
 
 ## R3 — Equivalent criteria and target selection
-**OPEN**
+**IN PROGRESS**
 
-Audit Li, Weil, Nyman–Beurling, Robin, Lagarias, and prime-counting formulations; then select one target connected to an RFT-SIRM invariant by a proved bridge.
+| Session | Task | Status |
+|---|---|---|
+| S13 | Exact passports for Li, Weil/Bombieri, Nyman–Beurling, Robin, Lagarias, and von Koch | COMPLETE — statements, conventions, sources, and obligations recorded |
+| S14 | Select one independent RFT-SIRM target | OPEN — requires a theorem-level bridge to an exact RH criterion |
+
+The six source passports are cross-compared in [criteria/COMPARISON.md](criteria/COMPARISON.md). S13 does not reprove the classical equivalences and does not claim an existing RFT-SIRM invariant is already linked to zeta.
 
 ## R4 — New theorem and formalization
 **OPEN**
