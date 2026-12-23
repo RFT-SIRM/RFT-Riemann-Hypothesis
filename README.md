@@ -16,7 +16,7 @@ This repository is an evidence-first research programme for the Riemann Hypothes
 
 The project does **not** claim to have proved RH. A computational pattern, spectral analogy, finite certificate, or result about a different operator family is not an RH proof.
 
-**Development note:** the author reports approximately **six hours of work** and **$0.00 in direct out-of-pocket spending** for this research snapshot. These are author-reported figures, not an independent time or infrastructure-cost audit.
+**Development note:** the author reports approximately **six hours of work** and **USD 0.00 in direct out-of-pocket spending** for this research snapshot. These are author-reported figures, not an independent time or infrastructure-cost audit.
 
 ## Exact finite-graph result — 24 December 2026
 
