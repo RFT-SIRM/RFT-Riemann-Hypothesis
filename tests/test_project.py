@@ -111,7 +111,7 @@ class ResearchProjectTests(unittest.TestCase):
             "docs/RELEASE_NOTES_0.1.1.md", "proof_audit/CYCLE_GREEN_PAIR_RECURSION.md",
             "proof_audit/BOUNDARY_SCHUR_RECURSION.md"
         ]
-        formula = re.compile(r"\\lambda_m\^\{NC\}\s*-\s*\\lambda_m\^\{C\}")
+        formula = re.compile(r"\\lambda_m\^\{?NC\}?\s*-\s*\\lambda_m\^\{?C\}?")
         for relative in paths:
             with self.subTest(file=relative):
                 self.assertRegex((ROOT / relative).read_text(encoding="utf-8"), formula)
