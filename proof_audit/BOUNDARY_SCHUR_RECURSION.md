@@ -198,3 +198,55 @@ Not established:
 - an identity with any zeta/L-function, explicit formula, or equivalent RH criterion.
 
 This is a concrete spectral recursion for the existing model. It advances the operator analysis but does not close S14 or establish an RH bridge.
+
+
+## 8. Dirichlet determinant recursion
+
+The same skeleton assembly gives a scalar recursion for the determinants of the interior Dirichlet blocks. Let
+
+$$
+I_m=V_m\setminus\{c_0,c_1,c_2\},\qquad
+J_m=V_m\setminus\{c_0,c_1,c_2,w_m\},
+$$
+
+and define, for real \(z<0\),
+
+$$
+D_m(z)=\det K_m(z)[I_m,I_m],\qquad
+\widehat D_m(z)=\det K_m(z)[J_m,J_m].
+$$
+
+Here \(K[I,I]\) denotes the principal submatrix on the indicated vertex-spin coordinates.
+
+Let \(Q_m(z)\) be the six-node skeleton before eliminating the glue vertices in the ordinary response update of Section 3, and let \(\widehat Q_m(z)\) be the seven-node skeleton before eliminating the glue vertices in Section 4. Denote their principal blocks on the three glue spin spaces by \(G_m(z)\) and \(\widehat G_m(z)\), respectively. Both are \(6\times6\) positive-definite matrices.
+
+The exceptional edge flip does **not** change the child Dirichlet block \(K_m[I_m,I_m]\): the flipped edge joins \(c_1\), which is in the retained child boundary, to \(w_m\), which is interior. Thus all three children contribute the same factor \(D_m\) when the parent outer corners are retained. When the parent auxiliary vertex \(w_{m+1}\) is also retained, copy 1 contributes \(\widehat D_m\), while copies 0 and 2 each contribute \(D_m\). The remaining parent interior consists exactly of the three glue vertices. Block determinant factorization therefore gives
+
+$$
+\boxed{
+D_{m+1}(z)=D_m(z)^3\det G_m(z),
+\qquad
+\widehat D_{m+1}(z)=D_m(z)^2\widehat D_m(z)\det\widehat G_m(z).
+}
+$$
+
+Equivalently, with \(d_m=\log D_m\) and \(\widehat d_m=\log\widehat D_m\),
+
+$$
+d_{m+1}=3d_m+\log\det G_m,\qquad
+\widehat d_{m+1}=2d_m+\widehat d_m+\log\det\widehat G_m.
+$$
+
+Finally, eliminating the child interiors and then the three outer-boundary blocks gives the full determinant identity
+
+$$
+\boxed{
+\log\det(H_m-zI)=d_m(z)+\log\det S_m(z).
+}
+$$
+
+The boundary state \((S_m,\widehat S_m)\) together with two scalar Dirichlet log-determinants is therefore sufficient to compute the full finite-graph determinant without constructing the exponentially larger matrix at every level. For the effective action, set \(z=-\mu\) with \(\mu>0\).
+
+The source-based script also checks these two scalar recurrences and the reconstructed full determinant against direct matrices. Across the same six angle/parameter/configuration cases and levels 1–4, the independent local calculation gave log-determinant errors below \(1.2\times10^{-13}\). The exact identities follow from the same staged block determinant factorization as the Schur responses; the numerical checks are regression evidence only.
+
+This gives a constant-size recursion for the finite-graph log-determinant. It does not by itself establish an analytic continuation, a zeta identity, or an RH criterion.

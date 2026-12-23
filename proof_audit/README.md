@@ -71,3 +71,5 @@ A successful build confirms that Lean accepts the development in the pinned envi
 
 
 - [Boundary Schur recursion for the actual SU(2) connection](BOUNDARY_SCHUR_RECURSION.md): exact 6-by-6 / 8-by-8 response recursion with the copy-2 edge flip and glue spectral-shift correction; includes a source-pinned regression script.
+
+- §8 now derives scalar interior Dirichlet-determinant recurrences and reconstructs the full finite-graph determinant from the 6-by-6 boundary response.

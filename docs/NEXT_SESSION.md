@@ -198,3 +198,17 @@ A matrix-valued recursion has been derived for the actual index-oriented SU(2) c
 The regression script imports the pinned Evgeny-Theorem sources and compares recursive 6-by-6 / 8-by-8 responses with direct full-matrix Schur complements. The local independent calculation covered both operator configurations, three angles, three negative values of z, and transitions through level 4; all errors were below \(9\times10^{-16}\). The CI reruns this comparison.
 
 Next: analyze the rational matrix recursion (fixed points, poles, characteristic determinant, and any possible scalar reduction) before attempting asymptotics. Keep the result at written-proof / numerical-check status until the algebraic derivation is independently formalized. It is not an RH bridge; S14 remains open.
+
+
+## Latest mathematical continuation — 23 December 2026 (Dirichlet determinant recursion)
+
+The boundary Schur state now carries two scalar Dirichlet log-determinants as well. Its exact updates are
+
+$$
+D_{m+1}=D_m^3\det G_m,\qquad
+\widehat D_{m+1}=D_m^2\widehat D_m\det\widehat G_m,
+$$
+
+and the full graph determinant is reconstructed by \(\det(H_m-zI)=D_m\det S_m(z)\). The edge flip leaves the child interior principal block unchanged because it only changes an edge from retained \(c_1\) to interior \(w_m\). See §8 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+
+The same source-pinned CI check compares the two response recursions, the two Dirichlet determinant recursions, and the full determinant against direct matrices. Next: run the constant-size state at high levels, compare normalized log-determinants against the moment expansion, and investigate the matrix recursion's fixed point. This is not an RH bridge; S14 remains open.

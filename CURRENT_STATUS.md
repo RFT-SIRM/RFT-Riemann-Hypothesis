@@ -209,3 +209,21 @@ This is a model-compatibility result, not an RH bridge. The next candidate calcu
 A closed finite-dimensional matrix-valued recursion has been derived for the actual index-oriented connection at the pinned Evgeny-Theorem source. The state consists of the 6-by-6 response on the three outer corners and the 8-by-8 response that additionally retains the unique flux neighbour of the right corner. The exceptional copy-2 orientation reversal is implemented as a rank-at-most-four edge-block perturbation before eliminating that auxiliary vertex. The three child responses are then embedded into the six- or seven-node parent skeleton; adding \(zI_2\) at each glue vertex corrects the twice-counted spectral shift, and a final Schur complement gives the parent response.
 
 For every real \(z<0\), positivity of the connection Laplacian makes all Schur eliminations valid. The block-assembly derivation is in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md). The source-based regression script checks both the non-commuting and commuting configurations at three angles and three negative spectral parameters through level 4. This is a written matrix-recursion result with floating-point verification, not a Lean theorem or a scalar decimation formula. It establishes no connection to the Riemann zeta function; S14 remains open.
+
+
+## 21. Dirichlet determinant recursion for the boundary Schur state
+
+The same boundary skeleton yields exact scalar recurrences for the interior Dirichlet determinants. If \(D_m(z)\) is the determinant of \(H_m-zI\) with its three outer corners removed, and \(\widehat D_m(z)\) is the determinant with the three corners and \(w_m\) removed, then for real \(z<0\):
+
+$$
+D_{m+1}=D_m^3\det G_m,\qquad
+\widehat D_{m+1}=D_m^2\widehat D_m\det\widehat G_m.
+$$
+
+Here \(G_m,\widehat G_m\) are the \(6\times6\) principal blocks on the glue spin spaces of the ordinary and augmented parent skeletons before glue elimination. The edge flip does not alter the child's interior Dirichlet block because it joins the retained corner \(c_1\) to the auxiliary vertex \(w_m\). The full determinant is recovered as
+
+$$
+\log\det(H_m-zI)=\log D_m(z)+\log\det S_m(z).
+$$
+
+The formulas and source-pinned checks are in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §8. Together these updates permit fixed-size computation of the finite-graph log-determinant. They are written-proof level and not yet Lean-checked; no RH bridge is claimed.
