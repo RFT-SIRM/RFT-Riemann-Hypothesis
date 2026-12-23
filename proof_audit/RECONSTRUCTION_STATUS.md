@@ -30,7 +30,7 @@ This exposition is useful for identifying missing classical obligations; it is n
 | Prime-sum mechanism | Deduction from A/B/C is proved in the outline. | Verify all weights, signs, ranges, and error terms. |
 | Theorem A | Exact pinned statement, assumptions, proof architecture, and seven groups of classical obligations reconstructed in [THEOREM_A_RECONSTRUCTION.md](THEOREM_A_RECONSTRUCTION.md). | Classical inputs still need derivations/source checks; not HUMAN_RECONSTRUCTED. |
 | Theorem B | Exact near-spanning statement, spread interface, proof chain, and six classical obligation groups reconstructed in [THEOREM_B_RECONSTRUCTION.md](THEOREM_B_RECONSTRUCTION.md). | Classical inputs still need derivations/source checks; not HUMAN_RECONSTRUCTED. |
-| Theorem C | Stated and proof outlined. | Full classical proof and dependency map, including its named tools. |
+| Theorem C | Exact covolume lower bound, opposing height estimates, proof chain, and six classical obligation groups reconstructed in [THEOREM_C_RECONSTRUCTION.md](THEOREM_C_RECONSTRUCTION.md). | Classical automorphic/Selmer/product-formula inputs still need derivations/source checks; not HUMAN_RECONSTRUCTED. |
 | Main inequality M in the longer exposition | Reduced to thirteen hypotheses; not proved there. | Reconcile with the shorter proof and close every classical obligation. |
 
 ## 4. Required reconstruction artefacts
@@ -55,3 +55,8 @@ The source-level reconstruction and itemized obligation inventory are recorded i
 ## 6. Theorem B: enough forms
 
 The source-level reconstruction and itemized obligation inventory are recorded in [THEOREM_B_RECONSTRUCTION.md](THEOREM_B_RECONSTRUCTION.md). The exact theorem chooses a finite set of group translates whose projected Poincaré images span at least (1-4b^{-2}) of the row dimension, with total translate cost at most (5\,\mathrm{rowDim}\log(1+b^2)). The proof is split into the automorphic Poincaré/Petersson second-moment estimate, the ramifying-operator dimension correction, and the finite-dimensional greedy lemma `exists_few_translates`. S10 has met its itemized-obligation acceptance gate; a complete classical proof of B is not claimed.
+
+
+## 7. Theorem C: integral forms are long
+
+The source-level reconstruction and obligation inventory are recorded in [THEOREM_C_RECONSTRUCTION.md](THEOREM_C_RECONSTRUCTION.md). The exact `Data.integral_forms_long` conclusion is a lower bound for the covolume-height of an almost-spanning family with bounded local index. Its proof pairs two heights of the same normalized (m)-fold theta-lift volume ratio: one from the index/determinant and auxiliary-row construction, the other from factorization into single-lift volumes and their Selmer-controlled gains. The rational product formula forces the two bounds to meet and yields the coefficient (3) in the final loss term. Six classical obligation groups are itemized. S11 has met its itemized-obligation acceptance gate; a complete classical proof of C is not claimed.

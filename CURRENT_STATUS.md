@@ -131,3 +131,10 @@ S9 is complete at the session plan's permitted itemized-obligation level. This i
 The pinned `Data.enough_forms` declaration has been reconstructed at source level in [proof_audit/THEOREM_B_RECONSTRUCTION.md](proof_audit/THEOREM_B_RECONSTRUCTION.md). It proves that a finite set of translates of the projected Poincaré map spans at least (1-4b^{-2}) of the row dimension with translate cost at most (5\,\mathrm{rowDim}\log(1+b^2)). Its proof is traced through the `IsSpread` estimate, the Poincaré/Petersson second-moment bound, the ramifying-operator correction, and the greedy `exists_few_translates` lemma. Six classical obligation groups are itemized.
 
 S10 is complete at the plan's itemized-obligation level. No self-contained classical proof or local Lean replay is claimed, and no RH claim has been promoted.
+
+
+## 13. Theorem C reconstruction
+
+The pinned `Data.integral_forms_long` declaration is reconstructed at source level in [proof_audit/THEOREM_C_RECONSTRUCTION.md](proof_audit/THEOREM_C_RECONSTRUCTION.md). It proves (D_r(H-3L)\le V+2\delta) for an almost-spanning independent row family with local index at most (delta) and all-conjugates squared covolume at most (e^V). The proof is traced through the Selmer-fit twist family, crude-row spanning and period bounds, factorization of the full lift volume into (m) single-lift volumes, compressed-Gram determinant bounds, and the height/product-formula closure. Six groups of classical inputs remain to be reconstructed and checked.
+
+S11 is complete at the plan's itemized-obligation level. This is not a self-contained classical proof and does not promote Theorem C to `HUMAN_RECONSTRUCTED`. The external Lean source was not rebuilt locally, and no theorem-specific axiom or independent kernel report is claimed.

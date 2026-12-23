@@ -72,9 +72,9 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 **Acceptance:** met at the expressly permitted itemized-obligation level. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. The six classical obligation groups remain open.
 
 ### S11 — Reconstruct theorem C
-Recover the integral-forms / covolume lower bound, height estimates, and product-formula step.
+**COMPLETE — itemized source reconstruction.** The exact covolume lower bound, opposing height estimates, Selmer-fit twist family, crude-row spanning input, factorization of the full lift volume, determinant/index mechanism, product-formula closure, and six groups of outstanding classical inputs are recorded in [proof_audit/THEOREM_C_RECONSTRUCTION.md](../proof_audit/THEOREM_C_RECONSTRUCTION.md).
 
-**Acceptance:** complete proof or explicit open obligations.
+**Acceptance:** met at the expressly permitted itemized-obligation level. This is not a self-contained classical proof and does not set the evidence status to HUMAN_RECONSTRUCTED. The six classical obligation groups remain open.
 
 ### S12 — Close the prime-sum deduction
 Reconstruct the main inequality, scale choices, cancellations, one-sided prime-error estimate, and Landau non-vanishing step.

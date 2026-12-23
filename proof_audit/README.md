@@ -58,3 +58,5 @@ A successful build confirms that Lean accepts the development in the pinned envi
 - [Theorem A — short forms](THEOREM_A_RECONSTRUCTION.md): exact statement, admissible hypotheses, spanning/size/index proof architecture, and itemized classical obligations. S9 is complete at the itemized-obligation level; this is not a human-reconstructed proof.
 
 - [Theorem B — enough forms](THEOREM_B_RECONSTRUCTION.md): exact near-spanning statement, spread/second-moment proof map, greedy selection, and itemized classical obligations. S10 is complete at the itemized-obligation level; this is not a human-reconstructed proof.
+
+- [Theorem C — integral forms are long](THEOREM_C_RECONSTRUCTION.md): exact covolume inequality, opposing height bounds, Selmer/crude-row inputs, volume factorization, and itemized classical obligations. S11 is complete at the itemized-obligation level; this is not a human-reconstructed proof.
