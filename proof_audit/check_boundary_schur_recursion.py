@@ -27,9 +27,20 @@ from su2.su2_utils import su2_rotation  # noqa: E402
 
 IDENTITY_2 = np.eye(2, dtype=complex)
 OFFSETS = ((0.0, 0.0), (0.5, 0.0), (0.0, 0.5))
-CASES = ((0.7, -1.37), (2.0, -0.7), (math.pi, -4.0), (math.pi / 2, -100.0))
+CASES = ((0.7, -1.37), (2.0, -0.7), (math.pi, -4.0), (math.pi / 2, -100.0), (math.pi / 2, -0.1), (math.pi / 2, -0.001), (math.pi / 2, -0.0))
 RESPONSE_TOLERANCE = 2.0e-10
 LOGDET_TOLERANCE = 2.0e-9
+
+
+def face_gap(theta: float) -> float:
+    """Exact local-face lower bound for the connection Laplacian."""
+    delta = math.acos(math.cos(theta / 2.0))
+    return 2.0 - 2.0 * math.cos(delta / 3.0)
+
+
+def spectral_lower_bound(theta: float, mu: float) -> float:
+    """Uniform lower spectral bound for H(theta)+mu I at the fixed angle."""
+    return mu + face_gap(theta)
 
 
 def boundary_data(vertices: list[tuple[float, float]], level: int):
@@ -236,8 +247,14 @@ def limiting_logdet_density(
     theta: float, mu: float, commuting: bool, terms: int
 ) -> tuple[float, float]:
     """Evaluate the constant-size series for the normalized log determinant."""
-    if mu <= 0:
-        raise ValueError("The explicit tail bound in this routine assumes mu>0.")
+    if mu < 0:
+        raise ValueError("The mass parameter must be nonnegative.")
+    lower = spectral_lower_bound(theta, mu)
+    if lower <= 0:
+        raise ValueError(
+            "At zero mass this angle has no proved uniform gap; "
+            "use a nonzero angle or positive mass."
+        )
     vertices, _edges, _faces = sg_tree_graph_with_faces(1)
     corners, w = boundary_data(vertices, 1)
     response = direct_response(1, theta, -mu, commuting, corners)
@@ -258,7 +275,7 @@ def limiting_logdet_density(
         total += glue_logdet / (3.0 ** (level + 2))
         response, augmented = response_next, augmented_next
 
-    c_mu = max(abs(math.log(mu)), math.log(8.0 + mu))
+    c_mu = max(abs(math.log(lower)), math.log(8.0 + mu))
     tail_bound = c_mu / (3.0 ** (terms + 1))
     return total, tail_bound
 
@@ -291,8 +308,10 @@ def moment_truncation_k4_k8(theta: float, mu: float) -> tuple[float, float]:
 
 
 def check_case(theta: float, z: float, commuting: bool, max_level: int):
-    if z >= 0:
-        raise ValueError("The spectral parameter z must be negative.")
+    if z > 0:
+        raise ValueError("The spectral parameter z must be nonpositive.")
+    if spectral_lower_bound(theta, -z) <= 0:
+        raise ValueError("The selected angle and mass do not give a positive operator.")
 
     vertices, _edges, _faces = sg_tree_graph_with_faces(1)
     corners, w = boundary_data(vertices, 1)

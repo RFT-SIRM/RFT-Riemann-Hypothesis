@@ -135,3 +135,6 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **Independent representation check:** a pinned-source test at \(\theta=\pi/2,\mu=100\) now compares the constant-size determinant series with the exact GFT moment expansion through \(k=8\), including separate analytic tail bounds. This cross-check supports the determinant recursion independently of its finite-level Schur regression, but it is not an RH bridge.
+
+
+**Massless fixed-angle evaluation:** the determinant series can be evaluated at \(\mu=0\) whenever \(\theta\notin4\pi\mathbb Z\), since the local-face gap supplies a positive lower spectral bound. The CI calculation includes this case at \(\theta=\pi/2\) and also samples \(\mu=10^{-1},10^{-3}\). This is consistent with the earlier massless-limit proof and is not a separate RH bridge.

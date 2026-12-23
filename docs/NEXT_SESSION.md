@@ -234,3 +234,10 @@ Next: compare its finite-term values with the independent heat-kernel/moment rep
 The Schur determinant series is now compared directly with the separate GFT moment expansion at \(\theta=\pi/2,\ \mu=100\). The regression uses exact normalized moment formulas \(I_4,\ldots,I_8\), the rigorous tail \(2(8/\mu)^9/[9(1-8/\mu)]\), the determinant-series remainder, and a stated roundoff allowance. It tests the two representations against one another rather than only testing each recursion against its own finite matrices. See §10 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
 Next: use the fixed-size recursion at much smaller positive masses, study the \(\mu\downarrow0\) regime with the established face gap, and derive a numerical/analytic fixed-point description. Do not claim a zeta/RH bridge from agreement of two determinant representations.
+
+
+## Latest mathematical continuation — 23 December 2026 (direct massless determinant evaluation)
+
+For fixed \(\theta\notin4\pi\mathbb Z\), the local-face gap gives the lower spectral bound \(\mu+\lambda_{\mathrm{face}}(\theta)\). Therefore the determinant-series tail estimate remains valid at \(\mu=0\) after replacing \(|\log\mu|\) by \(|\log(\mu+\lambda_{\mathrm{face}}(\theta))|\). The source-pinned CI script now evaluates \(\theta=\pi/2\) at \(\mu=0.1,\ 0.001,\ 0\), alongside the high-mass moment comparison. At angles in \(2\pi\mathbb Z\) the difference is identically zero; separate individual massless determinants at \(4\pi\mathbb Z\) are not asserted.
+
+Next: use the fixed-size series and its analytic tail to map the full \(\mu\in[0,100]\) profile at fixed angles, then inspect whether the matrix recursion has a limiting fixed point. This still does not produce a zeta or RH identity.

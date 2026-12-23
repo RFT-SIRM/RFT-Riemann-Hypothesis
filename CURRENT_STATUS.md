@@ -247,7 +247,7 @@ $$
 C_\\mu=\\max\\{|\\log\\mu|,\\log(8+\\mu)\\}.
 $$
 
-Subtracting the two connection configurations gives the effective-action density difference with tail at most \\(2C_\\mu/3^{M+1}\\). This formula holds for all positive masses, not merely \\(\\mu>8\\). It is derived in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §9. The current numerical script evaluates 30 terms and reports the analytic truncation bound separately from floating-point roundoff.
+Subtracting the two connection configurations gives the effective-action density difference with tail at most \\(2C_\\mu/3^{M+1}\\). This formula holds for all positive masses, not merely \\(\\mu>8\\). It is derived in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §9. The current numerical script evaluates 30 terms and reports the analytic truncation bound separately from floating-point roundoff. It now also evaluates the series at \(\theta=\pi/2\) for \(\mu=10^{-1},10^{-3},0\), using the local-face spectral gap to keep the same tail estimate valid at zero mass.
 
 
 ## 23. Independent determinant/moment cross-check
