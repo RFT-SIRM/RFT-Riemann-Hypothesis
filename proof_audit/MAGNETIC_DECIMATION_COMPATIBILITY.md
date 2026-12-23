@@ -39,13 +39,24 @@ $$
 
 The sign is not an arbitrary choice of cycle orientation: the geometric face order is fixed by the graph builder, while the connection matrix is attached to the edge after sorting its vertex indices.
 
-Let \(n_m\) be the number of upward faces with \(a_i>b_i\) at level \(m\). The GFT copy-order argument in [LEVEL_RECURRENCE.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/LEVEL_RECURRENCE.md), Lemma 2, gives the recurrence:
+Let \(n_m\) be the number of upward faces with \(a_i>b_i\) at level \(m\). The GFT copy-order argument in [LEVEL_RECURRENCE.md](https://github.com/RFT-SIRM/General-Field-Theory/blob/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b/LEVEL_RECURRENCE.md), Lemma 2, gives an exact induction once the corner-face index is made explicit.
 
-- copies 0 and 1 preserve the vertex order;
-- copy 2 preserves it except for pairs containing its old corner \(c_1\);
-- at that corner there is exactly one flux edge, so the copy-2 map creates one additional reversed upward flux edge.
+Let \(r_m\) be the index of the unique upward face whose flux edge is incident to the right-hand outer corner \(c_1=(1,0)\) in the level-\(m\) graph. At level 1, \(r_1=1\). In the next level, \(c_1\) lies in copy 1, whose face block begins at index \(3^m\), so
 
-Every old reversed face is inherited in each of the three copies. Hence
+$$
+r_{m+1}=3^m+r_m,
+\qquad
+r_m=\frac{3^m-1}{2}.
+$$
+
+Now assemble level \(m+1\) from its three copies. Copies 0 and 1 preserve all vertex-pair orders. In copy 2, the only possible order reversal is for a pair containing the old corner \(c_1\). Its unique incident flux edge is precisely the corner edge indexed by \(r_m\). The face is counterclockwise and its horizontal flux edge runs from the newly introduced left endpoint to the old right-hand corner; because that corner was already created in copy 1, the increasing-index edge direction is the reverse of the face direction. Thus this one previously positive face becomes reversed in copy 2. No other flux edge changes orientation. Its global face index in the parent is
+
+$$
+j_{m+1}=2\cdot3^m+r_m
+=\frac{5\cdot3^m-1}{2}.
+$$
+
+All previously reversed faces are copied into each of the three blocks without further changes. Therefore
 
 $$
 n_1=0,\qquad n_{m+1}=3n_m+1,
@@ -53,7 +64,7 @@ n_1=0,\qquad n_{m+1}=3n_m+1,
 \boxed{n_m=\frac{3^{m-1}-1}{2}}.
 $$
 
-The new reversed face at each stage has index \((3^m-1)/2\), which is \(1\pmod 3\). Since each copy block has length divisible by three, all reversed faces have index \(1\pmod 3\). Thus in the non-commuting model the orientation reversals occur only among the \(y\)-axis faces; the \(x\)- and \(z\)-axis upward faces retain the positive sign.
+Since \(r_m=(3^m-1)/2\equiv1\pmod3\) for every \(m\ge1\), and each parent copy-block offset is a multiple of three, every newly reversed face index \(j_{m+1}\) is also \(1\pmod3\). Hence all reversed faces have index \(1\pmod3\). In the non-commuting model the orientation reversals occur only among the \(y\)-axis faces; the \(x\)- and \(z\)-axis upward faces retain the positive sign.
 
 A direct enumeration of the pinned graph builder for levels 1 through 6 independently gives:
 
