@@ -250,3 +250,80 @@ The boundary state \((S_m,\widehat S_m)\) together with two scalar Dirichlet log
 The source-based script also checks these two scalar recurrences and the reconstructed full determinant against direct matrices. Across the same six angle/parameter/configuration cases and levels 1–4, the independent local calculation gave log-determinant errors below \(1.2\times10^{-13}\). The exact identities follow from the same staged block determinant factorization as the Schur responses; the numerical checks are regression evidence only.
 
 This gives a constant-size recursion for the finite-graph log-determinant. It does not by itself establish an analytic continuation, a zeta identity, or an RH criterion.
+
+
+## 9. A convergent series for the normalized log-determinant density
+
+Fix \(\mu>0\) and set \(z=-\mu\). Write
+
+$$
+d_m=\log D_m(-\mu),\qquad
+g_m=\log\det G_m(-\mu).
+$$
+
+The determinant recursion of Section 8 gives
+
+$$
+d_{m+1}=3d_m+g_m.
+$$
+
+Solving this affine recurrence,
+
+$$
+d_m=3^{m-1}d_1+
+\sum_{j=1}^{m-1}3^{m-1-j}g_j.
+$$
+
+The full determinant identity is
+
+$$
+\log\det(H_m+\mu I)=d_m+\log\det S_m(-\mu).
+$$
+
+The matrix \(S_m(-\mu)\) is a Schur complement of \(H_m+\mu I\) onto six spin degrees of freedom. Since \(0\leq H_m\leq8I\), its six eigenvalues lie in \([\mu,8+\mu]\). Consequently \(\log\det S_m(-\mu)\) is uniformly bounded in \(m\), and its contribution divided by \(N_m=3^{m+1}+3\) tends to zero.
+
+There is also a uniform bound on \(g_m\). The six-node skeleton \(Q_m(-\mu)\) is the Schur complement of the full parent matrix \(H_{m+1}+\mu I\) onto its six skeleton vertices. For any positive-definite matrix with spectrum in \([a,b]\), its Schur complement onto a coordinate subspace also has spectrum in \([a,b]\): the inverse Schur complement is the corresponding principal submatrix of the inverse, and principal compressions preserve these Rayleigh bounds. Hence the glue principal block \(G_m(-\mu)\), which is \(6\times6\), has spectrum in \([\mu,8+\mu]\). Put
+
+$$
+C_\mu=\max\{|\log\mu|,\log(8+\mu)\}.
+$$
+
+Then \(|g_m|\leq6C_\mu\) for every level. The series below therefore converges absolutely, and division of the solved recurrence by \(N_m\) gives the exact limit
+
+$$
+\boxed{
+\mathcal L(\mu,\theta):=
+\lim_{m\to\infty}\frac{\log\det(H_m(\theta)+\mu I)}{N_m}
+=
+\frac{\log D_1(-\mu)}{9}
++\sum_{j=1}^{\infty}\frac{\log\det G_j(-\mu)}{3^{j+2}}.
+}
+$$
+
+Truncating after \(M\) glue updates has the rigorous analytic remainder estimate
+
+$$
+\boxed{
+\left|
+\mathcal L(\mu,\theta)
+-\frac{\log D_1(-\mu)}9
+-\sum_{j=1}^{M}\frac{\log\det G_j(-\mu)}{3^{j+2}}
+\right|
+\leq\frac{C_\mu}{3^{M+1}}.
+}
+$$
+
+For the difference between the non-commuting connection and its commuting control, the two series have the same bound, so the normalized effective-action difference has the representation
+
+$$
+\mathcal F(\mu,\theta)=
+\frac{\log D_1^{\mathrm{NC}}-\log D_1^{\mathrm C}}9
++\sum_{j=1}^{\infty}
+\frac{\log\det G_j^{\mathrm{NC}}-\log\det G_j^{\mathrm C}}{3^{j+2}},
+$$
+
+with truncation error at most \(2C_\mu/3^{M+1}\). Here every \(G_j\) is obtained from the constant-size boundary state, without constructing the full level-\(j\) graph.
+
+The regression script evaluates this series for 30 terms at each tested angle and mass and prints both the analytic truncation bound and the distinction that floating-point roundoff is additional. This is a new fixed-size representation of the normalized log-determinant density for all \(\mu>0\). It is independent of the large-\(\mu\) trace-moment expansion and gives a practical route to evaluating the density at small positive mass.
+
+For the massless limit, at any fixed \(\theta\notin2\pi\mathbb Z\), Section 7 supplies a level-independent gap \(\lambda_{\mathrm{face}}(\theta)>0\). The same proof then applies with the lower spectral bound \(\mu+\lambda_{\mathrm{face}}(\theta)\), and remains valid at \(\mu=0\). At \(\theta\in2\pi\mathbb Z\) the two connections coincide exactly, so their normalized log-determinant difference is zero. The separate individual log-determinant densities at angles with zero modes are not asserted by this massless extension.

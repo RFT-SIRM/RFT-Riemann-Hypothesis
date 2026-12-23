@@ -212,3 +212,18 @@ $$
 and the full graph determinant is reconstructed by \(\det(H_m-zI)=D_m\det S_m(z)\). The edge flip leaves the child interior principal block unchanged because it only changes an edge from retained \(c_1\) to interior \(w_m\). See §8 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
 The same source-pinned CI check compares the two response recursions, the two Dirichlet determinant recursions, and the full determinant against direct matrices. Next: run the constant-size state at high levels, compare normalized log-determinants against the moment expansion, and investigate the matrix recursion's fixed point. This is not an RH bridge; S14 remains open.
+
+
+## Latest mathematical continuation — 23 December 2026 (fixed-size determinant series)
+
+The boundary recursion now yields an exact series for the normalized log-determinant density at every positive mass:
+
+$$
+\\mathcal L(\\mu,\\theta)=
+\\frac{\\log D_1(-\\mu)}9+
+\\sum_{j=1}^{\\infty}\\frac{\\log\\det G_j(-\\mu)}{3^{j+2}}.
+$$
+
+The 6-by-6 glue blocks have spectrum in \\([\\mu,8+\\mu]\\), giving the explicit tail bound \\(C_\\mu/3^{M+1}\\) after M terms, with \\(C_\\mu=\\max(|\\log\\mu|,\\log(8+\\mu))\\). The NC-minus-control difference has twice this bound. This representation is independent of the large-mass moment expansion and can be evaluated at small positive mass using only fixed-size matrices. Full proof: §9 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+
+Next: compare its finite-term values with the independent heat-kernel/moment representation at overlapping masses, then map how the fixed-size recursion behaves as \\(\\mu\\downarrow0\\). The massless extension follows from the fixed-angle gap except at angles where the two operators coincide; separate individual determinants at zero modes are not claimed. No RH bridge is established.

@@ -129,3 +129,6 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **Boundary Schur recursion:** the actual index-oriented connection admits a closed 6-by-6 / 8-by-8 boundary Schur recursion, including its exceptional copy-2 edge flip. See [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). The recursion is written-proof level and checked numerically against the pinned source through level 4; it is not a scalar spectral-decimation formula. The same skeleton gives exact scalar Dirichlet determinant recurrences and a full log-determinant reconstruction from a 6-by-6 boundary response.
+
+
+**Normalized determinant density:** the boundary/Dirichlet recursion also yields a convergent series for the per-degree-of-freedom log-determinant at every positive mass, with a rigorous geometric tail bound; see §9 of [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md). This supplies a fixed-size evaluation method, not an arithmetic RH identity.

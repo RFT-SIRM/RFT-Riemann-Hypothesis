@@ -221,6 +221,48 @@ def assemble_augmented_response(
     return schur_reduce(skeleton, [0, 1, 2, 6], 7), glue_logdet
 
 
+def flip_from_boundary_state(
+    augmented: np.ndarray, theta: float, commuting: bool
+) -> np.ndarray:
+    """Apply the same copy-2 edge adjoint using the all-level axis rule."""
+    u = su2_rotation(2 if commuting else 1, theta)
+    result = augmented.copy()
+    result[6:8, 2:4] += u - u.conj().T
+    result[2:4, 6:8] += u.conj().T - u
+    return schur_reduce(result, [0, 1, 2], 4)
+
+
+def limiting_logdet_density(
+    theta: float, mu: float, commuting: bool, terms: int
+) -> tuple[float, float]:
+    """Evaluate the constant-size series for the normalized log determinant."""
+    if mu <= 0:
+        raise ValueError("The explicit tail bound in this routine assumes mu>0.")
+    vertices, _edges, _faces = sg_tree_graph_with_faces(1)
+    corners, w = boundary_data(vertices, 1)
+    response = direct_response(1, theta, -mu, commuting, corners)
+    augmented = direct_response(1, theta, -mu, commuting, corners + [w])
+    log_dirichlet = direct_interior_logdet(
+        1, theta, -mu, commuting, corners
+    )
+    total = log_dirichlet / 9.0
+
+    for level in range(1, terms + 1):
+        flipped = flip_from_boundary_state(augmented, theta, commuting)
+        response_next, glue_logdet = assemble_corner_response(
+            response, flipped, -mu
+        )
+        augmented_next, _ = assemble_augmented_response(
+            response, augmented, flipped, -mu
+        )
+        total += glue_logdet / (3.0 ** (level + 2))
+        response, augmented = response_next, augmented_next
+
+    c_mu = max(abs(math.log(mu)), math.log(8.0 + mu))
+    tail_bound = c_mu / (3.0 ** (terms + 1))
+    return total, tail_bound
+
+
 def check_case(theta: float, z: float, commuting: bool, max_level: int):
     if z >= 0:
         raise ValueError("The spectral parameter z must be negative.")
@@ -335,24 +377,40 @@ def check_case(theta: float, z: float, commuting: bool, max_level: int):
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-level", type=int, default=4)
+    parser.add_argument("--series-terms", type=int, default=30)
     args = parser.parse_args()
     if not 2 <= args.max_level <= 4:
         raise SystemExit("--max-level must be between 2 and 4")
+    if not 1 <= args.series_terms <= 100:
+        raise SystemExit("--series-terms must be between 1 and 100")
 
     for theta, z in CASES:
+        values = {}
         for commuting in (False, True):
             errors = check_case(theta, z, commuting, args.max_level)
+            density, tail = limiting_logdet_density(
+                theta, -z, commuting, args.series_terms
+            )
+            values[commuting] = (density, tail)
             model = "commuting control" if commuting else "non-commuting SU(2)"
             print(
                 f"theta={theta:.12g}, z={z:.12g}, {model}: "
                 f"S={errors[0]:.3e}, Shat={errors[1]:.3e}, "
                 f"logD={errors[2]:.3e}, logDhat={errors[3]:.3e}, "
-                f"logdet={errors[4]:.3e}"
+                f"logdet={errors[4]:.3e}, density={density:.15g}, "
+                f"tail<={tail:.3e}"
             )
+        difference = values[False][0] - values[True][0]
+        difference_tail = values[False][1] + values[True][1]
+        print(
+            f"  normalized logdet difference: {difference:.15g} "
+            f"(analytic series tail <= {difference_tail:.3e}; "
+            "floating-point roundoff is additional)"
+        )
 
     print(
-        "Boundary-response and Dirichlet-determinant recursions agree with "
-        f"direct parent matrices through level {args.max_level}."
+        "Boundary-response, Dirichlet-determinant, and normalized "
+        f"logdet-density recursions checked through level {args.max_level}."
     )
     return 0
 

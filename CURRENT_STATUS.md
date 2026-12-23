@@ -227,3 +227,24 @@ $$
 $$
 
 The formulas and source-pinned checks are in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §8. Together these updates permit fixed-size computation of the finite-graph log-determinant. They are written-proof level and not yet Lean-checked; no RH bridge is claimed.
+
+
+## 22. Explicit series and error bound for the normalized log-determinant density
+
+For every \\(\\mu>0\\), the boundary Schur and Dirichlet determinant recurrences give
+
+$$
+\\mathcal L(\\mu,\\theta)
+=\\lim_{m\\to\\infty}\\frac{\\log\\det(H_m(\\theta)+\\mu I)}{N_m}
+=\\frac{\\log D_1(-\\mu)}9+
+\\sum_{j=1}^{\\infty}\\frac{\\log\\det G_j(-\\mu)}{3^{j+2}}.
+$$
+
+The glue block \\(G_j\\) is only 6-by-6. Positivity and the spectral bound \\(0\\leq H_m\\leq8I\\) imply that its eigenvalues lie in \\([\\mu,8+\\mu]\\). Therefore the series tail after \\(M\\) terms is at most
+
+$$
+\\frac{C_\\mu}{3^{M+1}},\\qquad
+C_\\mu=\\max\\{|\\log\\mu|,\\log(8+\\mu)\\}.
+$$
+
+Subtracting the two connection configurations gives the effective-action density difference with tail at most \\(2C_\\mu/3^{M+1}\\). This formula holds for all positive masses, not merely \\(\\mu>8\\). It is derived in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §9. The current numerical script evaluates 30 terms and reports the analytic truncation bound separately from floating-point roundoff.
