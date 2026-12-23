@@ -113,14 +113,14 @@ converge weakly to a measure supported on [0, 8], then for fixed μ > 0 the norm
 
 A meaningful zeta connection would require additional mathematics: for example, a justified non-uniform μ ↓ 0 limit, a renormalization with proved analytic continuation, or a different unbounded limiting operator. It would then still require an exact identification with ζ, the completed ξ-function, a prime explicit formula, or a proved equivalent RH criterion. None of these bridges is present in the inspected sources.
 
-The weak convergence of νₘ, the small-μ asymptotics, and any zeta/xi identification are all **OPEN**. The finite-dimensional identities above should not be promoted into an RH claim.
+**Updated status (23 December 2026).** The weak convergence of both normalized empirical spectral measures νₘ and νₘ^c is now proved at written-proof level, using the all-order recurrence in the pinned GFT source, which explicitly says its argument applies separately to Tr(Hₘ^k) and Tr((Hₘ^c)^k). Compact support [0,8] and polynomial density give the weak limits. The fixed-positive-mass heat-trace, log-determinant, and resolvent limits are derived in [FIXED_MASS_SPECTRAL_LIMIT.md](FIXED_MASS_SPECTRAL_LIMIT.md). The all-order recurrence itself is not yet a Lean theorem: GFT formalizes key locality and copy-decomposition steps, not the complete stabilization argument. The large-t / small-μ asymptotics and every zeta/xi or RH-criterion identification remain **OPEN**. No RH bridge is claimed.
 
 ## 5. Recommended order of work
 
-1. Freeze the exact operator Hₘ, its domain, multiplicities, zero modes, and the uniform spectral bound from the pinned General-Field-Theory source.
-2. Prove a weak-limit theorem for νₘ, or give an exact counterexample to convergence.
-3. Derive the heat-trace asymptotics in the joint refinement / small-μ regime, with all normalizations fixed.
-4. Determine whether the resulting limit has a canonical meromorphic continuation and whether it satisfies a proved identity with a known RH object.
-5. Stop the RH route if the required bridge fails; do not infer a connection from a shared spectral vocabulary.
+1. Keep the finite operator, multiplicity convention, positivity, and the [0,8] spectral bound frozen at the pinned source.
+2. Formalize or independently reconstruct the all-order recurrence in Lean; the current weak-limit theorem relies on the written all-order recurrence, while only its key locality/decomposition components are Lean-formalized.
+3. Derive large-t asymptotics of the limiting heat-trace difference G_theta(t), with quantitative control of the limiting signed spectral measure near zero.
+4. Establish or refute the mu-down-to-zero limit, including any required renormalization; do not infer convergence from the fixed-mass result.
+5. Only then test for an exact theorem-level identity with one of the RH criteria. Stop this RH route if the bridge fails; shared spectral terminology is not evidence.
 
 This is a candidate research substrate, not a selected independent proof route. The formalization choice remains deferred until the external dependency audit and the criterion-by-criterion comparison are complete.

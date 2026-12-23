@@ -159,3 +159,19 @@ The six classical criterion passports and their cross-comparison are recorded in
 - von Koch's prime-counting estimate and the equivalent Chebyshev \(\psi\)-estimate are stated with fixed definitions and the logarithmic-integral convention.
 
 S13 is complete at the exact-statement and source-passport level. This does not independently reprove the classical equivalences, select an RFT-SIRM route, or establish an RFT-SIRM result about RH. S14 remains open: a candidate needs a precise invariant and a theorem-level bridge to one exact criterion before calculations or formalization.
+
+
+## 16. Fixed-mass spectral limit of the GFT family
+
+At the pinned General-Field-Theory revision cb553d701feac8cbeab3ddbe49dc77fb6f0be82b, the all-order level-recurrence argument yields weak convergence of both normalized empirical spectral measures for the non-commuting SU(2) operator and its commuting control. The measures are probability measures supported on [0,8]; their signed difference has total variation at most two. This is a written-proof consequence of GFT LEVEL_RECURRENCE.md, not yet a complete Lean theorem.
+
+The resulting limiting heat-trace difference G_theta(t) is entire, vanishes to order at least four at t=0, and satisfies the exact positive-mass representation
+
+$$
+F(\mu,\theta)=-\int_0^\infty e^{-\mu t}G_\theta(t)\,\frac{dt}{t},
+\qquad \mu>0.
+$$
+
+The normalized log-determinant difference and the normalized resolvent-trace difference therefore have limits for every strictly positive mass. A centered-moment expansion with an explicit tail bound is also derived. Full derivation, assumptions, dependency hashes, and limitations are in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md).
+
+This advances the weak-limit and fixed-positive-mass parts of the FT-4 candidate, but it does not close the small-mass problem. The large-t heat-trace asymptotic, the mu-down-to-zero limit, canonical meromorphic continuation after any renormalization, and a theorem-level bridge to an RH criterion all remain open. S14 remains open and no RFT-SIRM RH proof is claimed.

@@ -148,3 +148,12 @@ The documents record the equivalences and sources; they do not independently rep
 ## Gate accounting
 
 S0–S4 and S9–S13 have met their recorded session acceptance gates. S5–S7 remain blocked by the measured execution environment; S8 remains open; S14–S15 remain ahead. The count is a project-plan measure only, not a percentage of RH proved. No RFT-SIRM proof of RH is claimed.
+
+
+## Latest mathematical continuation — 23 December 2026
+
+The RFT-SIRM portfolio bridge audit now has a new derivation: [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md). At the pinned GFT source, the all-order level recurrence applies to each operator trace separately. Compact spectral support then gives weak convergence of both empirical spectral measures. The limiting heat-trace difference is entire and starts at order t^4, and the normalized log-determinant difference has an exact heat-kernel representation for every mu>0, with a resolvent limit and an explicit centered-moment remainder bound.
+
+Proof boundary: the all-order recurrence is a written argument in GFT, not yet a complete Lean theorem. The GFT CI run 50989296803 passed its exact finite-certificate and numerical-audit steps at the pinned commit. The relevant Python graph/operator source blobs were checked identical across the Lake and Python-workflow upstream revisions.
+
+Next mathematical target: obtain quantitative large-t bounds for G_theta(t), equivalently low-energy control of the limiting signed spectral measure near zero; only then investigate mu down to zero. Keep S14 open until an exact theorem-level map to one fixed RH criterion is proved. Do not start a release or claim an RH bridge from this result.

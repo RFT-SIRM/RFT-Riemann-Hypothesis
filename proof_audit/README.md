@@ -62,3 +62,6 @@ A successful build confirms that Lean accepts the development in the pinned envi
 - [Theorem C — integral forms are long](THEOREM_C_RECONSTRUCTION.md): exact covolume inequality, opposing height bounds, Selmer/crude-row inputs, volume factorization, and itemized classical obligations. S11 is complete at the itemized-obligation level; this is not a human-reconstructed proof.
 
 - [Prime-sum deduction and final RH implication](PRIME_SUM_DEDUCTION_RECONSTRUCTION.md): exact primeError normalization, main inequality, one-sided bound, Landau criterion, quadratic-twist input, and final zeta reduction. S12 is complete at the itemized-obligation level; classical inputs remain open.
+
+
+- [Fixed-positive-mass spectral limit and heat-kernel representation](FIXED_MASS_SPECTRAL_LIMIT.md): weak convergence of the two empirical spectral measures and an all-mu-positive heat/log-determinant/resolvent limit derived from the pinned GFT all-order recurrence. Written-proof boundary and the still-open small-mass/RH bridge are explicit.
