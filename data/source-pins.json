@@ -115,7 +115,7 @@
     "repository": "RFT-SIRM/ARITHION",
     "release_tag": "v0.2.1",
     "release_commit": "57f6454d4caecd32f795beae703561c881d8bdf8",
-    "inspected_main_commit": "2e835b2bcf941ed629d68df189263b55a77d8739",
+    "inspected_main_commit": "46788dfe7b46ef32c664b3f810aaae93aca19353",
     "ci_run": "51291869845",
     "ci_conclusion": "success",
     "python_versions": [
@@ -124,6 +124,29 @@
     ],
     "tests_per_python_version": 433,
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "relationship_to_this_repository": "SHARED_RESEARCH_PROGRAMME_CONTEXT_NOT_RUNTIME_DEPENDENCY"
+    "relationship_to_this_repository": "PINNED_CI_EXACT_OPERATOR_VERIFICATION_NOT_RUNTIME_DEPENDENCY",
+    "ci_run_commit": "2e835b2bcf941ed629d68df189263b55a77d8739",
+    "ci_integration": {
+      "workflow": ".github/workflows/ci.yml",
+      "script": "proof_audit/check_arithion_exact_schur.py",
+      "stage": "A1_FINITE_LEVEL_1_TO_2_SCHUR_RECURSION",
+      "graph_source_repository": "RFT-SIRM/Evgeny-Theorem",
+      "graph_source_commit": "f3f0442c2070d938d72a7487260d1a50784ab687",
+      "scalar_domain": "Q(i)",
+      "angle_point": {
+        "cos_half": "3/5",
+        "sin_half": "4/5"
+      },
+      "spectral_parameter": "z=-1",
+      "configurations": [
+        "noncommuting_face_axis",
+        "commuting_fixed_axis_control"
+      ],
+      "responses": [
+        "6x6_corner",
+        "8x8_augmented"
+      ],
+      "scope": "FINITE_EXACT_REGRESSION_NOT_UNIVERSAL_THEOREM_OR_RH_BRIDGE"
+    }
   }
 }
