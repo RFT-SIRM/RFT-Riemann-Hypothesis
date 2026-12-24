@@ -72,6 +72,8 @@ A successful build confirms that Lean accepts the development in the pinned envi
 
 - [Boundary Schur recursion for the actual SU(2) connection](BOUNDARY_SCHUR_RECURSION.md): exact 6-by-6 / 8-by-8 response recursion with the copy-2 edge flip and glue spectral-shift correction; includes a source-pinned regression script.
 
+- [ARITHION exact operator integration](../docs/ARITHION_INTEGRATION.md): pinned Q(i) direct-versus-recursive Schur comparison for the six-dimensional corner and eight-dimensional augmented responses, with a reproducible CI script. This is finite computational evidence, not a universal theorem or an RH bridge.
+
 - [All-level Green-pair recursion](CYCLE_GREEN_PAIR_RECURSION.md): exact classical induction for the infinitesimal Gram difference at every finite refinement level; written-proof status and RH boundary are explicit.
 
 - §8 now derives scalar interior Dirichlet-determinant recurrences and reconstructs the full finite-graph determinant from the 6-by-6 boundary response.
