@@ -1,8 +1,8 @@
 # Computational research
 
-**Status: no RH computation is claimed in the bootstrap snapshot.**
+**Status: finite exact operator verification is integrated; no RH computation or RH proof is claimed.**
 
-This directory is reserved for exact and numerical subprojects with explicit evidence boundaries.
+The ARITHION-backed finite Schur regression is documented in [ARITHION integration](../docs/ARITHION_INTEGRATION.md) and implemented by `proof_audit/check_arithion_exact_schur.py`. At the pinned rational point and spectral parameter, it compares exact Q(i) boundary responses at levels 1 and 2 for the non-commuting connection and its commuting control. This is a finite cross-check of the written recursion, not a universal all-level proof, continuum result, or zeta/RH bridge.
 
 ## Required records
 
