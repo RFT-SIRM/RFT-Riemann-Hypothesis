@@ -33,7 +33,7 @@ The project does **not** claim to have proved RH. A computational pattern, spect
 
 The wider RFT-SIRM programme includes [ARITHION v0.2.1](https://github.com/RFT-SIRM/ARITHION/releases/tag/v0.2.1), a typed source-language and exact mathematical-computing toolkit. Its implemented components include exact rational and Gaussian-rational arithmetic, typed finite-dimensional algebra, proof-carrying rational-equality certificates, independent verification, selected Lean 4 formal models, explicit numerical semantics, and finite graph and operator libraries.
 
-For this Riemann-Hypothesis snapshot, ARITHION is documented as related research infrastructure, not as a direct runtime dependency. The Riemann-specific scripts use pinned graph/operator sources and a separately tested Python workflow. The distinction, engine verification record, research chronology, and performance-measurement boundary are documented in [ENGINE_AND_RESEARCH_PROVENANCE.md](ENGINE_AND_RESEARCH_PROVENANCE.md).
+ARITHION is now a pinned **CI verification dependency** for one exact finite-operator regression; it is not linked into the research scripts as a production runtime. The new [integration record](docs/ARITHION_INTEGRATION.md) describes how ARITHION reconstructs the pinned SU(2) connection over Q(i), checks gauge covariance, and compares the exact level-one-to-level-two corner and augmented Schur responses with direct full-matrix calculations. The existing NumPy/mpmath checks remain in CI as a separate numerical comparison. This is a finite engineering verification, not an RH proof or a continuum result. The engine architecture, release provenance, and evidence boundaries remain in [ENGINE_AND_RESEARCH_PROVENANCE.md](ENGINE_AND_RESEARCH_PROVENANCE.md).
 
 ## Exact finite-graph result — 24 December 2026
 
@@ -87,6 +87,7 @@ The Clay Mathematics Institute's RH page still lists the problem as **Active**. 
 | [Equivalent criteria](criteria/README.md) | Compare Li, Weil, Nyman–Beurling, Robin/Lagarias, and prime-counting formulations with exact hypotheses. |
 | [RFT-SIRM methodology](METHODOLOGY.md) | Define objects first, derive exact invariants, prove bridges, then formalize and independently verify. |
 | [Computational platform and provenance](ENGINE_AND_RESEARCH_PROVENANCE.md) | ARITHION architecture, verification record, research lineage, direct-dependency boundary, and performance/energy status. |
+| [ARITHION exact integration](docs/ARITHION_INTEGRATION.md) | Pinned exact Q(i) finite Schur-regression, reproduction command, CI stage, and explicit proof boundary. |
 | [Claims and evidence](CLAIMS_AND_EVIDENCE.md) | Maintain a claim-by-claim record with evidence status, source revision, and open obligations. |
 | [Open problems](OPEN_PROBLEMS.md) | Keep unresolved mathematical and engineering questions explicit. |
 | [Roadmap](ROADMAP.md) | Work through acceptance-gated research stages. |
