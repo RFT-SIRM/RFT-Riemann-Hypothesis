@@ -1,6 +1,6 @@
 # RH-BRIDGE-01: research record
 
-**Status: WORKING DRAFT.** This note establishes no bridge to the Riemann zeta function and does not change the status of any claim in `data/claims.json`. Statements are marked PROVED (proof given here), CHECKED (finite exact computation), CONDITIONAL, or OPEN. Literature references in section 6 are listed from memory and have not been retrieved against primary sources in this pass.
+**Status: WORKING DRAFT.** This note establishes no bridge to the Riemann zeta function and does not change the status of any claim in `data/claims.json`. Statements are marked PROVED (proof given here), CHECKED (finite exact computation), CONDITIONAL, or OPEN. Section 6 separates the literature that was retrieved from the literature that was not.
 
 ## 1. Audit of the starting result
 
@@ -93,6 +93,15 @@ What the pass did achieve: an independent finite confirmation of the coefficient
 3. Only if a quantity with a pole or an arithmetic coefficient pattern appears, test it against one fixed RH criterion with its full normalization.
 4. Formalize nothing until a paper proof of a new statement exists.
 
-## 6. Literature to retrieve and check
+## 6. Literature
 
-Not retrieved in this pass: Teplyaev on spectral zeta functions of fractals and complex dynamics; Fukushima–Shima on the gasket spectrum; Kassel–Lévy on the infinitesimal determinant (already cited in the Boundary Schur note); Riemann–von Mangoldt counting formula; Montgomery's pair-correlation paper; Berry–Keating and Connes on spectral approaches to $\zeta$; Terras and Ihara on graph zeta functions.
+**Retrieved and read (abstracts and the statements quoted below only; proofs not re-checked):**
+
+- A. Teplyaev, *Spectral zeta functions of fractals and the complex dynamics of polynomials*, Trans. Amer. Math. Soc. 359 (2007), 4339–4358, arXiv:math/0505546. For the Laplacian on the Sierpiński gasket the spectral zeta function has a meromorphic continuation to a half-plane with poles in an arithmetic progression, and is a product of a polynomial zeta function and a geometric part. In the paper's convention $\zeta(s)=\sum\lambda_j^{-s/2}$ the leading pole is at the spectral dimension, which for the gasket is $2\log3/\log5$; in the convention $\sum\lambda_j^{-s}$ used above it is at $\log3/\log5$. **This is for the untwisted Laplacian only.**
+- The same paper proves that the Riemann zeta function is the zeta function of a quadratic polynomial associated with the Laplacian on an interval. This is the classical statement that the eigenvalues of the Dirichlet or Neumann interval Laplacian are $(j\pi)^2$, so $\sum\lambda_j^{-s/2}=\pi^s\zeta(s)$. **It says nothing about the non-trivial zeros**: the spectrum here is the integers, not the zero heights. It must not be read as support for a gasket bridge.
+- Fukushima–Shima, *On a spectral analysis for the Sierpiński gasket*, Potential Anal. 1 (1992), 1–35 (listed in the bibliography of the Teplyaev paper; not read).
+- Derfel–Grabner–Vogl, *The zeta function of the Laplacian on certain fractals*, Trans. Amer. Math. Soc. (analytic continuation and pole structure for a class of self-similar fractals; abstract read only).
+
+**Not retrieved in this pass:** any treatment of magnetic or non-Abelian connection Laplacians on the gasket (the closest classical objects to the rescaled limit in section 3a); Kassel–Lévy on the infinitesimal determinant (cited in the Boundary Schur note); the Riemann–von Mangoldt counting formula; Montgomery's pair-correlation paper; Berry–Keating and Connes on spectral approaches to $\zeta$; Terras and Ihara on graph zeta functions.
+
+Whether the existence of the limit in section 3a, and the pole structure of its spectral zeta function, are known for the twisted operator is **not established by this survey**.
