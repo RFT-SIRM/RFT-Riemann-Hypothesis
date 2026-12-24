@@ -55,7 +55,26 @@ Numerically (CHECKED) the triangle spectrum matches $g(\theta)$ to $2\cdot10^{-1
 2. a refinement scaling (the audit records that the standard $(3/2)5^m$ scaling sends the fixed-angle bottom of the spectrum to infinity and that $\theta_m=O(5^{-m/2})$ is necessary but not sufficient; neither statement is re-derived here);
 3. an unbounded limiting operator.
 
-**Necessary conditions for any identification with $\zeta$ (PROVED consequences of classical facts, CONDITIONAL on the limit existing).** A Hilbert–Pólya type identification needs spectral data whose counting function is $N(T)=\frac T{2\pi}\log\frac T{2\pi e}+O(\log T)$ (Riemann–von Mangoldt). A pole of $\int x^{-s}d\nu$ at $s=1$ needs mass near $0$ of order $\nu([0,\varepsilon])\sim\varepsilon$. Self-similar gasket decimation gives power-law counting with log-periodic corrections, with the exponent set by the ratio $\log 3/\log 5$ (to be confirmed against the literature in section 6 for the twisted case, which is not covered by the classical results). If the twisted family keeps that three-copy, factor-five decimation, the exponent sits at $\log3/\log5\approx0.683$, not at $1$, and the counting law has no $\log$ factor. This is a structural mismatch but is **not** a theorem for the twisted operator.
+**Necessary conditions for any identification with $\zeta$ (PROVED consequences of classical facts, CONDITIONAL on the limit existing).** A Hilbert–Pólya type identification needs spectral data whose counting function is $N(T)=\frac T{2\pi}\log\frac T{2\pi e}+O(\log T)$ (Riemann–von Mangoldt). A pole of $\int x^{-s}d\nu$ at $s=1$ needs mass near $0$ of order $\nu([0,\varepsilon])\sim\varepsilon$. Self-similar gasket decimation gives power-law counting with log-periodic corrections, with the exponent set by the ratio $\log 3/\log 5$ (to be confirmed against the literature in section 6 for the twisted case, which is not covered by the classical results). If the twisted family keeps that three-copy, factor-five decimation, the exponent sits at $\log3/\log5\approx0.683$, not at $1$, and the counting law has no $\log$ factor. This is a structural mismatch but is **not** a theorem for the twisted operator. Section 3a gives numerical support that the low spectrum of the rescaled family converges.
+
+## 3a. Numerical exploration of the regime $\theta_m=c\,5^{-m/2}$ (NUMERICAL, not a proof)
+
+`computational/low_spectrum_scaling.py` computes $5^m$ times the lowest eigenvalues of the non-commuting operator $H_m(\theta_m)$ with $\theta_m=c\,5^{-m/2}$ for $m\le6$ (dense double-precision diagonalization).
+
+| $c$ | $5^m\lambda_1$ for $m=1,\dots,6$ | $5^m\lambda_3$ for $m=1,\dots,6$ |
+|---|---|---|
+| 0 | 0 (doubly degenerate) | 8.486, 14.258, 16.817, 17.669, 17.944, 18.033 |
+| 1 | 0.0547, 0.0727, 0.0784, 0.0802, 0.0808, 0.0810 | 8.223, 13.950, 16.649, 17.621, 17.962, 18.084 |
+| 3 | 0.4699, 0.6501, 0.7058, 0.7227, 0.7278, 0.7293 | 7.718, 13.585, 16.731, 17.983, 18.468, 18.658 |
+| 10 | 3.922, 6.731, 7.758, 8.032, 8.100, 8.114 | 6.865, 15.191, 21.520, 24.123, 25.155, 25.583 |
+
+Observations:
+
+1. For every fixed index $j$ and every tested $c$, the sequence $5^m\lambda_j(H_m(\theta_m))$ converges (the differences decrease geometrically), and the low eigenvalues are doubly degenerate. The limit for $c=0$ is close to $18$ for the first non-zero eigenvalue.
+2. The ground level behaves like $0.081\,c^2$ in the limit ($c=1$: $0.0810$, $c=3$: $0.7293$, $c=10$: $8.114$), consistent with the quadratic bound of Proposition 2.
+3. Hence the scaling $\theta_m=O(5^{-m/2})$ produces a one-parameter family of rescaled operators with a **discrete** limiting spectrum, and no accumulation at $0$ other than the usual one at infinity.
+
+Consequence for the bridge question (CONDITIONAL on the numerical limit existing and on the classical gasket counting law carrying over to the twisted operator): the natural limiting object is a magnetic Laplacian on the Sierpiński gasket with flux parameter $c$. Its spectral zeta function would be governed by the gasket spectral dimension $d_s=2\log3/\log5$, giving a first singularity at $s=d_s/2=\log3/\log5\approx0.683$. That is different from $s=1$, and the counting function would have power-law growth with log-periodic corrections, not $\frac T{2\pi}\log T$. This is not proved here. It was not checked numerically either: the levels reached ($m\le6$) are too few to fit the counting exponent reliably.
 
 ## 4. Outcome
 
