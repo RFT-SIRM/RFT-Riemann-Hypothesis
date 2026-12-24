@@ -334,21 +334,25 @@ The raw-column Gram convention is now explicit: for rank two, the determinant co
 
 ## 36. All-level Green-pair theorem for the infinitesimal SU(2) coefficient
 
-The three scalar Green-pair identities are now proved for every refinement level in [proof_audit/CYCLE_GREEN_PAIR_RECURSION.md](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). The induction uses the single colour-1 orientation reversal in copy 2, invariant local Green drops across the distinguished edge, and the one-dimensional macro-cycle complement in the parent cycle space.
+The three scalar Green-pair identities are now proved for every refinement level in [the all-level Green-pair proof](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). The induction uses the single colour-1 orientation reversal in copy 2, invariant local Green drops across the distinguished edge, and the one-dimensional macro-cycle complement in the parent cycle space.
 
 For every $m\ge1$,
+
 $$
 E_{m,01}=-\frac1{18},\qquad
 E_{m,02}=3^{m-3},\qquad
 E_{m,12}=\frac19,
 $$
+
 and hence
+
 $$
 \boxed{\lambda_m^{NC}-\lambda_m^C
 =\frac{2\cdot3^{m-1}+1}{36}.}
 $$
+
 This is an exact classical theorem about the infinitesimal cycle-space Gram coefficient of the pinned finite-graph SU(2) connections. It is recorded as WRITTEN_PROOF: the proof is not yet Lean-checked or independently peer-reviewed.
 
 The source-pinned regression uses fraction-free exact arithmetic through level 4 and an independent floating-point solve through level 6. The maximum observed floating-point discrepancy for the three colour pairings and two local transfer pairings is $3.755\times10^{-13}$ in run 51440995064. The independent triangle calibration gives $\Gamma=1/144$, $T=3$, and direct leading determinant coefficient $1/16=T^2\Gamma$.
 
-The DLSF application and fixed-level finite-angle determinant checks are recorded in §19 of [BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md). They do not determine the commuting control scalar, give estimates uniform in graph level, or justify exchanging $m\to\infty$ and $\theta\downarrow0$. No zeta/L-function identity or RH-equivalent bridge has been established.
+The DLSF application and fixed-level finite-angle determinant checks are recorded in §19 of [the DLSF and finite-angle determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md). They do not determine the commuting control scalar, give estimates uniform in graph level, or justify exchanging $m\to\infty$ and $\theta\downarrow0$. No zeta/L-function identity or RH-equivalent bridge has been established.
