@@ -249,6 +249,8 @@ def validate_project() -> list[str]:
         "NOTICE",
         ".zenodo.json",
         "ENGINE_AND_RESEARCH_PROVENANCE.md",
+        "docs/ARITHION_INTEGRATION.md",
+        "proof_audit/check_arithion_exact_schur.py",
         "docs/RELEASE_NOTES_0.1.1.md",
         "CITATION.cff",
         "CHARTER.md",
