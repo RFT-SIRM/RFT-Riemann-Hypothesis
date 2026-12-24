@@ -66,11 +66,11 @@ The ARITHION v0.2.1 release is at tag commit:
 
 `57f6454d4caecd32f795beae703561c881d8bdf8`.
 
-The inspected `main` branch is at:
+The inspected `main` branch is now at:
 
-`2e835b2bcf941ed629d68df189263b55a77d8739`.
+`46788dfe7b46ef32c664b3f810aaae93aca19353`.
 
-The branch is two commits ahead of the release tag. The commit comparison reports changes only to `README.md` and `docs/NEXT_SESSION.md`; it does not report changes to the executable implementation or formalization. The CI run below is attached to the inspected `main` revision.
+It is eight commits ahead of the v0.2.1 release. The release-to-main comparison reports changes only to `README.md`, `docs/NEXT_SESSION.md`, and the added documentation badge SVGs; the Python implementation and Lean formalization are unchanged from the pinned release. The historical CI run below is tied to commit `2e835b2bcf941ed629d68df189263b55a77d8739`, not the newer documentation-only main head.
 
 **Successful CI run:** [ARITHION run 51291869845](https://github.com/RFT-SIRM/ARITHION/actions/runs/51291869845).
 
@@ -84,13 +84,13 @@ The release changelog records eleven exact executable examples. The Lean job's A
 
 ## 4. How this Riemann-Hypothesis repository relates to ARITHION
 
-The Riemann-Hypothesis project is part of the same RFT-SIRM research programme and lists ARITHION as its typed exact-computing platform. The connection is methodological and architectural in this source snapshot, not a direct package dependency.
+The Riemann-Hypothesis project is part of the same RFT-SIRM research programme. Its earlier source snapshot recorded ARITHION as associated platform infrastructure, not as a direct package dependency. The current branch now adds a deliberately narrow, pinned CI integration while preserving that runtime distinction.
 
-The Riemann-specific scripts in this repository currently execute as standalone Python research scripts. The graph and SU(2) conventions are frozen to [Evgeny-Theorem at commit f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/tree/f3f0442c2070d938d72a7487260d1a50784ab687). The three-copy gluing and copy-2 orientation argument are pinned to [General-Field-Theory at commit cb553d701feac8cbeab3ddbe49dc77fb6f0be82b](https://github.com/RFT-SIRM/General-Field-Theory/tree/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b). The finite-angle determinant expansion is checked against the cited work of Kassel and Lévy, [arXiv:2610.16963](https://arxiv.org/abs/2610.16963).
+The Riemann-specific graph and SU(2) conventions remain frozen to [Evgeny-Theorem at commit f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/tree/f3f0442c2070d938d72a7487260d1a50784ab687). The three-copy gluing and copy-2 orientation argument remain pinned to [General-Field-Theory at commit cb553d701feac8cbeab3ddbe49dc77fb6f0be82b](https://github.com/RFT-SIRM/General-Field-Theory/tree/cb553d701feac8cbeab3ddbe49dc77fb6f0be82b). The finite-angle determinant expansion is checked against the cited work of Kassel and Lévy, [arXiv:2610.16963](https://arxiv.org/abs/2610.16963).
 
-The repository CI uses its own Python scripts, the pinned graph/operator source, NumPy 1.26.4, and mpmath 1.3.0. The current Riemann-specific code does not import the ARITHION package as a runtime dependency. Accordingly, this release does not claim that the ARITHION interpreter or proof kernels executed or formally certified the Riemann-specific theorem.
+**New direct CI use:** `proof_audit/check_arithion_exact_schur.py` installs the immutable ARITHION v0.2.1 source release and independently reconstructs the finite graph operator over Q(i). It evaluates the six-dimensional corner and eight-dimensional augmented Schur responses directly at level 1, applies the written three-copy recursion including the single copy-2 edge flip and glue spectral-shift correction, and compares the exact level-2 responses entry by entry with a fresh full-matrix calculation. It runs for both the non-commuting face-axis connection and the fixed-axis commuting control, at `cos(theta/2)=3/5`, `sin(theta/2)=4/5`, and `z=-1`. It also checks exact gauge covariance and non-commutation of the x/y rotations. The mathematical and trust boundaries are in [ARITHION_INTEGRATION.md](docs/ARITHION_INTEGRATION.md).
 
-A future direct integration would require a pinned ARITHION API or module dependency, an explicit adapter for the graph/operator data, a reproducible command, and tests that establish the exact relationship between the research scripts and the engine. That integration is a separate engineering deliverable, not something inferred from shared authorship or repository links.
+The existing NumPy 1.26.4 / mpmath 1.3.0 scripts remain a separate floating-point regression layer. The ARITHION package is installed only in CI; no research script, financial application, or production runtime links to it. The new exact calculation is a finite regression of the written Schur recursion, not an all-level Lean theorem, a continuum limit, a spectral-zeta identity, or an RH proof. The integration is pinned to ARITHION v0.2.1 at `57f6454d4caecd32f795beae703561c881d8bdf8`.
 
 ## 5. External RH formalizations and original RFT-SIRM work
 
