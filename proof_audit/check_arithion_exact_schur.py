@@ -289,6 +289,7 @@ def main() -> int:
     require(installed_version == ARITHION_VERSION,
             f"expected ARITHION {ARITHION_VERSION}, found {installed_version}")
     checked_revision(UPSTREAM, UPSTREAM_REVISION, "Evgeny-Theorem")
+    sys.path.insert(0, str(UPSTREAM / "src"))
 
     # The two non-commuting Pauli axes must remain genuinely non-commuting
     # at the exact rational point used in this finite regression.
