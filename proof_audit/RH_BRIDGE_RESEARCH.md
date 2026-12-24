@@ -104,6 +104,27 @@ The differences of consecutive values of $\lambda^{NC}_m/N_m$ decrease by a fact
 
 **Consequence.** The all-level Green-pair theorem is not an isolated finite-graph identity. Together with Proposition 3 it fixes the exact difference of the ground-state slopes of the twisted operator and its control: $\lim_{\theta\to0}\theta^{-2}(\lambda_{\min}(H^{NC}_m)-\lambda_{\min}(H^C_m))=(2\cdot3^{m-1}+1)/(36N_m)$. Whether the individual quantities $\lambda^{NC}_m/N_m$ have a closed form in $m$ (which would give the exact limit of the ground-state coefficient of the rescaled limiting operator) is OPEN.
 
+## 3c. The limit of the ground-state slope (NUMERICAL)
+
+`computational/gram_limit_extrapolation.py` evaluates $\lambda^{NC}_m/N_m$ and $\lambda^{C}_m/N_m$ for $m\le9$ (sparse LU, double precision; the exact values for $m\le5$ in Section 3b and the exact reconstruction for $m=6,7$ below agree with it):
+
+| $m$ | $N_m$ | $\lambda^{NC}_m/N_m$ | $\lambda^{C}_m/N_m$ |
+|---|---|---|---|
+| 6 | 1095 | 0.0809944 | 0.0686402 |
+| 7 | 3282 | 0.0810575 | 0.0687090 |
+| 8 | 9843 | 0.0810783 | 0.0687317 |
+| 9 | 29526 | 0.0810852 | 0.0687392 |
+
+Consecutive differences decrease by factors between $0.32$ and $0.331$, approaching $1/3$. Aitken extrapolation of the last values gives
+$$\lim_m\frac{\lambda^{NC}_m}{N_m}\approx0.081089,\qquad\lim_m\frac{\lambda^{C}_m}{N_m}\approx0.068743,$$
+each with an uncertainty that I estimate at a few units of the last digit (the extrapolated values were still drifting in the seventh digit between $m=7$ and $m=9$). Their difference, $0.012346$, equals $1/81$ to the printed accuracy, which is the limit of $(2\cdot3^{m-1}+1)/(36N_m)$ with $N_m=(3^{m+1}+3)/2$; this is an exact consequence of the all-level theorem.
+
+Exact values for $m=6,7$ (reconstructed from the double-precision solve by multiplying by $2\cdot3^{m+1}5^{m-1}$, which gives integers for $\lambda^{NC}$ to within $4\cdot10^{-4}$ and half-integers for $\lambda^C$; the same reconstruction reproduces the exact values for $m\le5$ and the all-level difference formula for $m=6,7$): $\lambda^{NC}_6=1212265735/(2\cdot3^7\cdot5^5)$ and $\lambda^{NC}_7=54544614676/(2\cdot3^8\cdot5^6)$. These two are numerically reconstructed and not exactly computed.
+
+**Negative search result (CHECKED, exact arithmetic on the seven values).** There is no linear recurrence of order $\le3$ with constant coefficients for $\lambda^{NC}_m$ or $\lambda^C_m$ separately (the difference satisfies the recurrence with characteristic polynomial $(x-1)(x-3)$). Neither sequence is a combination of at most six terms chosen from $3^m,m3^m,m^23^m,1,m,(3/5)^m,m(3/5)^m,(1/5)^m,(1/3)^m,(9/5)^m,(1/25)^m,(3/25)^m$ (with $3^m$ and $1$ always included). The seven values do not determine a longer recurrence. So no simple closed form was found; the recursion for these quantities is probably not a finite exponential sum, in line with the nonlinear renormalization map of the gasket, but this is a guess.
+
+The constant $3/37\approx0.081081$ is excluded as the limit of $\lambda^{NC}_m/N_m$ by the extrapolation.
+
 ## 4. Outcome
 
 None of the acceptance criteria A, B or C is met.
@@ -116,7 +137,7 @@ What the pass did achieve: an independent finite confirmation of the coefficient
 
 ## 5. Next steps
 
-1. Find closed forms for $\lambda^{NC}_m$ and $\lambda^C_m$ (the recursion for the Schur complements in `BOUNDARY_SCHUR_RECURSION.md` is the natural tool), which would give the exact ground-state coefficient of the rescaled limit.
+1. Derive a recursion for $\lambda^{NC}_m$ and $\lambda^C_m$ from the Schur complements in `BOUNDARY_SCHUR_RECURSION.md`. Section 3c shows that no constant-coefficient recurrence of order at most $3$ exists, so the recursion is expected to involve more than the cycle-space quantities of one level.
 2. Treat the regime $\theta_m\to4\pi\mathbb Z$: determine the small-$x$ behaviour of the spectral measures, and the density near $0$, under a scaling law derived from the Schur recursion. The fixed-angle gap is closed by Proposition 2.
 3. Check the log-periodic decimation structure of the twisted operator against the classical gasket results.
 4. Only if a quantity with a pole or an arithmetic coefficient pattern appears, test it against one fixed RH criterion with its full normalization.
