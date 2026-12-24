@@ -93,7 +93,7 @@ The portfolio provides research practices, not automatic mathematical consequenc
 
 Current contextual source revisions are listed in references/PROGRAMME_SOURCE_PINS.md.
 
-The relationship is not a blanket software dependency. In the RFT-Riemann-Hypothesis v0.1.1 source snapshot, the research scripts use pinned Evgeny-Theorem graph/operator modules and the repository's own Python checks; they do not import ARITHION as a runtime package. ARITHION is therefore cited as associated programme infrastructure and a platform direction, not as the engine that has already executed or formally certified the Riemann-specific calculations. See [ENGINE_AND_RESEARCH_PROVENANCE.md](ENGINE_AND_RESEARCH_PROVENANCE.md) for the implementation and verification boundaries.
+The relationship is not a blanket software dependency. In the RFT-Riemann-Hypothesis v0.1.1 source snapshot, the research calculations used pinned Evgeny-Theorem graph/operator modules and the repository's own Python checks. The current integration adds ARITHION v0.2.1 as a pinned CI verifier for one exact finite Schur-recursion regression; it remains separate from the research scripts' application/runtime path. See [ARITHION_INTEGRATION.md](docs/ARITHION_INTEGRATION.md) for the scope, and [ENGINE_AND_RESEARCH_PROVENANCE.md](ENGINE_AND_RESEARCH_PROVENANCE.md) for the broader verification boundaries.
 
 ## 4. Prohibited shortcuts
 
