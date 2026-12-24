@@ -39,11 +39,19 @@ Route A was worked, because it is the only one with defined objects to start fro
 
 **Corollary (PROVED).** No fixed-$\mu>0$ limit of the normalized spectral zeta of a family of operators with spectra in $[0,8]$ equals $c\,\zeta(as+b)$, $\xi$, or any function with a pole in $\mathbb C$. This applies to $\eta_\theta$ as well. It is already recorded in the portfolio audit and is restated here with proof.
 
-**Proposition 2 (CONDITIONAL).** If the unscaled fixed-angle family has a level-independent spectral gap $g>0$, then $\nu_\theta$ is supported in $[g,8]$ and $\int x^{-s}d\nu_\theta$ is entire already at $\mu=0$. The gap is the local-face gap in the audit; its uniformity in $m$ is not closed in this note.
+**Proposition 2 (PROVED): level-independent gap.** For every level $m\ge1$, every $\theta$ and both the non-commuting and the commuting connection,
+$$\lambda_{\min}(H_m)\ \ge\ g(\theta)=2-2\cos\frac{d(\theta)}3,\qquad d(\theta)=\operatorname{dist}\big(\theta/2,\,2\pi\mathbb Z\big),$$
+and $g(\theta)>0$ exactly when $\theta\notin4\pi\mathbb Z$.
 
-**What is not covered.** The Corollary excludes only the fixed-mass bounded construction. The following are OPEN and not excluded:
+*Proof.* (i) Structure of the graph (CHECKED for $m\le7$ by `computational/spectral_gap_check.py`, and immediate from the recursive construction): the edge set of $G_m$ is the disjoint union of the edge sets of the $3^m$ leaf triangles, and every vertex lies in at least one leaf triangle. (ii) With the convention of `operators.py`, $\langle\psi,H_m\psi\rangle=\sum_{\{a,b\}\in E_m}\|\psi_a-U_{ab}\psi_b\|^2=\sum_T q_T(\psi|_T)$, where $q_T$ is the same form restricted to the three edges of $T$. (iii) On a triangle exactly one edge carries a non-trivial transport $U=e^{-i(\theta/2)\sigma}$ for a unit axis $\sigma$ (the others are the identity). A gauge transformation puts the triangle operator in the form of a 3-cycle with holonomy $U$, whose spectrum is $\{2-2\cos((\pm\theta/2+2\pi k)/3):k=0,1,2\}$. Its smallest value is $g(\theta)$, the same for every triangle and every axis. (iv) Hence $\langle\psi,H_m\psi\rangle\ge g\sum_T\|\psi|_T\|^2=g\sum_v\mathrm{mult}(v)\|\psi_v\|^2\ge g\|\psi\|^2$, because $\mathrm{mult}(v)\ge1$. $\square$
 
-1. a non-uniform limit $\mu_m\downarrow0$ with $\theta_m\to0$, which needs the small-$x$ behaviour of the limiting measures, not derived here;
+Numerically (CHECKED) the triangle spectrum matches $g(\theta)$ to $2\cdot10^{-15}$, and $\lambda_{\min}(H_m)\ge g(\theta)$ at 44 angles for $m\le4$ with smallest margin $3.5\cdot10^{-5}$. The values of $\lambda_{\min}(H_m)$ for $m\le6$ (non-commuting, $\theta=\pi$: $0.4429,0.5915,0.6520,0.6699,0.6721,0.6721$) increase with $m$ and stabilize. The bound is not sharp, and monotonicity in $m$ is an observation that is not proved.
+
+**Corollary 2 (PROVED).** For every fixed $\theta\notin4\pi\mathbb Z$, all spectra and hence all weak limits $\nu_\theta,\nu_\theta^c$ are supported in $[g(\theta),8]$. Then $\int x^{-s}\,d\nu_\theta$ and $\int x^{-s}d\eta_\theta$ are entire in $s$ for every $\mu\ge0$. A fixed-angle, bounded, unscaled construction therefore cannot give a function with a pole, with or without the mass $\mu$. Any non-entire limit must have $\theta_m\to4\pi\mathbb Z$ along the refinement, since $\lambda_{\min}\ge g(\theta_m)\approx d(\theta_m)^2/18$.
+
+**What is not covered.** Corollaries 1 and 2 exclude the bounded, unscaled construction at fixed angle, with or without mass. The following are OPEN and not excluded:
+
+1. a limit with $\theta_m\to4\pi\mathbb Z$ (so that $g(\theta_m)\to0$), possibly with $\mu_m\downarrow0$, which needs the small-$x$ behaviour of the limiting measures, not derived here;
 2. a refinement scaling (the audit records that the standard $(3/2)5^m$ scaling sends the fixed-angle bottom of the spectrum to infinity and that $\theta_m=O(5^{-m/2})$ is necessary but not sufficient; neither statement is re-derived here);
 3. an unbounded limiting operator.
 
@@ -54,14 +62,14 @@ Route A was worked, because it is the only one with defined objects to start fro
 None of the acceptance criteria A, B or C is met.
 
 - A (bridge): no.
-- B (obstruction): only the weak form (Proposition 1). The obstruction for the full limiting procedure, including non-uniform $\mu$, scaling and unbounded limits, is not proved.
+- B (obstruction): proved for the fixed-angle bounded construction, with or without mass (Propositions 1 and 2). The obstruction for the full limiting procedure, including $\theta_m\to4\pi\mathbb Z$, scaling and unbounded limits, is not proved.
 - C (new arithmetic family): not constructed.
 
-What the pass did achieve: an independent finite confirmation of the coefficient for $m\le5$ by a method that does not use the Green-pair formula, a proof of the entire-limit statement, and a precise list of three open lemmas whose resolution would decide route A.
+What the pass did achieve: an independent finite confirmation of the coefficient for $m\le5$ by a method that does not use the Green-pair formula, a proof of the entire-limit statement, a proof that the spectral gap of the unscaled family is level-independent (Proposition 2), and a precise list of open lemmas whose resolution would decide route A.
 
 ## 5. Next steps
 
-1. Determine the small-$x$ behaviour of $\nu_\theta$ and $\nu^c_\theta$: first the level-independent gap at fixed angle, then the density near $0$ under a scaling law derived from the Schur recursion.
+1. Treat the regime $\theta_m\to4\pi\mathbb Z$: determine the small-$x$ behaviour of the spectral measures, and the density near $0$, under a scaling law derived from the Schur recursion. The fixed-angle gap is closed by Proposition 2.
 2. Check the log-periodic decimation structure of the twisted operator against the classical gasket results.
 3. Only if a quantity with a pole or an arithmetic coefficient pattern appears, test it against one fixed RH criterion with its full normalization.
 4. Formalize nothing until a paper proof of a new statement exists.
