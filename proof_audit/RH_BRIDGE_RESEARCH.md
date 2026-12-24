@@ -76,6 +76,34 @@ Observations:
 
 Consequence for the bridge question (CONDITIONAL on the numerical limit existing and on the classical gasket counting law carrying over to the twisted operator): the natural limiting object is a magnetic Laplacian on the Sierpiński gasket with flux parameter $c$. Its spectral zeta function would be governed by the gasket spectral dimension $d_s=2\log3/\log5$, giving a first singularity at $s=d_s/2=\log3/\log5\approx0.683$. That is different from $s=1$, and the counting function would have power-law growth with log-periodic corrections, not $\frac T{2\pi}\log T$. This is not proved here. It was not checked numerically either: the levels reached ($m\le6$) are too few to fit the counting exponent reliably.
 
+## 3b. The ground-state slope is the Green-pair Gram eigenvalue
+
+Let $N_m=|V_m|$ and let $\lambda^{NC}_m=\tfrac14\sum_a\|Pq_a\|^2$, $\lambda^{C}_m=\tfrac14\|P\sum_aq_a\|^2$ be the cycle-space Gram eigenvalues of Section 1.
+
+**Proposition 3 (PROVED by second-order perturbation theory; CHECKED for $m\le5$).** For every level $m$,
+$$\lim_{\theta\to0}\frac{\lambda_{\min}(H_m(\theta))}{\theta^2}=\frac{\lambda_m^{NC}}{N_m},\qquad \lim_{\theta\to0}\frac{\lambda_{\min}(H^{C}_m(\theta))}{\theta^2}=\frac{\lambda_m^{C}}{N_m},$$
+and in both cases the lowest eigenvalue is twofold degenerate to this order.
+
+*Proof.* $H_m(\theta)$ is a Hermitian matrix whose entries are polynomials in $\cos(\theta/2)$ and $\sin(\theta/2)$, hence analytic in $\theta$, and $H_m(0)=\Delta\otimes I_2$ has kernel $\{\mathbf 1\otimes\xi:\xi\in\mathbb C^2\}$. By Rellich–Kato analytic perturbation theory the two eigenvalues that start at $0$ are $\theta^2\mu_{1,2}+O(\theta^3)$, where $\mu_{1,2}$ are the eigenvalues of the second-order effective form on the kernel, which is the Schur complement obtained by minimizing over the first-order correction. Concretely, take $\psi_v=\xi+\theta\varphi_v$. With $U_e=e^{-i\theta\sigma_e/2}$ on the flux edges and $U_e=I$ elsewhere,
+$$\|\psi_a-U_e\psi_b\|^2=\theta^2\Big\|\varphi_a-\varphi_b+\tfrac i2\,\sigma_e\xi\,\mathbf 1_{e\text{ flux}}\Big\|^2+O(\theta^3).$$
+Minimizing $\sum_e(\cdot)$ over $\varphi$ gives $\theta^2\|Pw\|^2$ with $w=\sum_aq_a\otimes\tfrac i2\sigma_a\xi$, because the minimizer removes exactly the component of $w$ in the range of the coboundary, i.e. $P$ is the projection onto its orthogonal complement (the cycle space). Then
+$$\|Pw\|^2=\tfrac14\sum_{a,b}\langle Pq_a,Pq_b\rangle\,\langle\sigma_a\xi,\sigma_b\xi\rangle=\tfrac14\sum_a\|Pq_a\|^2=\lambda^{NC}_m\|\xi\|^2,$$
+since $\langle Pq_a,Pq_b\rangle$ is real and symmetric, while for $a\ne b$ the quantity $\langle\xi,\sigma_a\sigma_b\xi\rangle$ is purely imaginary and antisymmetric, so the cross terms cancel. The effective form is therefore $\lambda_m^{NC}\|\xi\|^2$ on a space of norm $\|\mathbf 1\otimes\xi\|^2=N_m\|\xi\|^2$, which gives both claims. For the control, $w=P\sum_aq_a\otimes\tfrac i2\sigma_z\xi$ and the same computation gives $\lambda^C_m$. $\square$
+
+**Check.** `computational/ground_state_slope_check.py` computes $\lambda^{NC}_m,\lambda^C_m$ exactly and compares with the lowest eigenvalue of $H_m(10^{-3})/\theta^2$:
+
+| $m$ | $N_m$ | $\lambda^{NC}_m$ | $\lambda^{NC}_m/N_m$ | eigenvalue slope | $\lambda^C_m$ | $\lambda^C_m/N_m$ |
+|---|---|---|---|---|---|---|
+| 1 | 6 | 1/3 | 0.055556 | 0.055554 | 1/4 | 0.041667 |
+| 2 | 15 | 59/54 | 0.072840 | 0.072839 | 97/108 | 0.059877 |
+| 3 | 42 | 6668/2025 | 0.078401 | 0.078401 | 22397/8100 | 0.065835 |
+| 4 | 123 | 599371/60750 | 0.080213 | 0.080214 | 1013117/121500 | 0.067792 |
+| 5 | 366 | 13474457/455625 | 0.080802 | 0.080803 | 45645953/1822500 | 0.068431 |
+
+The differences of consecutive values of $\lambda^{NC}_m/N_m$ decrease by a factor of about $1/3$, consistent with the limit $\approx0.0811$ seen in Section 3a. The difference $\lambda^{NC}_m-\lambda^C_m=(2\cdot3^{m-1}+1)/36$ is the written all-level theorem. The denominators of $\lambda_m^{NC}$ and $\lambda_m^{C}$ contain powers of $5$, which is the gasket resistance renormalization factor $5/3$; this is an observation and is not derived here.
+
+**Consequence.** The all-level Green-pair theorem is not an isolated finite-graph identity. Together with Proposition 3 it fixes the exact difference of the ground-state slopes of the twisted operator and its control: $\lim_{\theta\to0}\theta^{-2}(\lambda_{\min}(H^{NC}_m)-\lambda_{\min}(H^C_m))=(2\cdot3^{m-1}+1)/(36N_m)$. Whether the individual quantities $\lambda^{NC}_m/N_m$ have a closed form in $m$ (which would give the exact limit of the ground-state coefficient of the rescaled limiting operator) is OPEN.
+
 ## 4. Outcome
 
 None of the acceptance criteria A, B or C is met.
@@ -84,14 +112,15 @@ None of the acceptance criteria A, B or C is met.
 - B (obstruction): proved for the fixed-angle bounded construction, with or without mass (Propositions 1 and 2). The obstruction for the full limiting procedure, including $\theta_m\to4\pi\mathbb Z$, scaling and unbounded limits, is not proved.
 - C (new arithmetic family): not constructed.
 
-What the pass did achieve: an independent finite confirmation of the coefficient for $m\le5$ by a method that does not use the Green-pair formula, a proof of the entire-limit statement, a proof that the spectral gap of the unscaled family is level-independent (Proposition 2), and a precise list of open lemmas whose resolution would decide route A.
+What the pass did achieve: an independent finite confirmation of the coefficient for $m\le5$ by a method that does not use the Green-pair formula, a proof of the entire-limit statement, a proof that the spectral gap of the unscaled family is level-independent (Proposition 2), a proof that the ground-state slope at small angle equals the Green-pair Gram eigenvalue divided by the number of vertices (Proposition 3), and a precise list of open lemmas whose resolution would decide route A.
 
 ## 5. Next steps
 
-1. Treat the regime $\theta_m\to4\pi\mathbb Z$: determine the small-$x$ behaviour of the spectral measures, and the density near $0$, under a scaling law derived from the Schur recursion. The fixed-angle gap is closed by Proposition 2.
-2. Check the log-periodic decimation structure of the twisted operator against the classical gasket results.
-3. Only if a quantity with a pole or an arithmetic coefficient pattern appears, test it against one fixed RH criterion with its full normalization.
-4. Formalize nothing until a paper proof of a new statement exists.
+1. Find closed forms for $\lambda^{NC}_m$ and $\lambda^C_m$ (the recursion for the Schur complements in `BOUNDARY_SCHUR_RECURSION.md` is the natural tool), which would give the exact ground-state coefficient of the rescaled limit.
+2. Treat the regime $\theta_m\to4\pi\mathbb Z$: determine the small-$x$ behaviour of the spectral measures, and the density near $0$, under a scaling law derived from the Schur recursion. The fixed-angle gap is closed by Proposition 2.
+3. Check the log-periodic decimation structure of the twisted operator against the classical gasket results.
+4. Only if a quantity with a pole or an arithmetic coefficient pattern appears, test it against one fixed RH criterion with its full normalization.
+5. Formalize nothing until a paper proof of a new statement exists.
 
 ## 6. Literature
 
