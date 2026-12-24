@@ -28,7 +28,7 @@ and there is a finite subset (t\subseteq G) with
 while
 [
 \dim_{\mathbb C}\left(
-\sum_{s\in t}\operatorname{range}(P_s)
+\sum_{s\in t}\mathrm{range}(P_s)
 \right)
 \geq (1-4b^{-2})D.\mathrm{rowDim}.
 ]
@@ -57,7 +57,7 @@ This is a uniform statement over **every** target subspace (F). It says that som
 
 3. **Second-moment bound.** `Fits.exists_translate_finrank_comap_le` in `New/Filling/Moments.lean` combines the unitary representation identity, the amplitude-sum formula, the central-projection trace estimate, and the rank bound
 [
-\dim\operatorname{range}(e_0)
+\dim\mathrm{range}(e_0)
 \leq |G|\cdot\mathrm{besselDegree}\cdot\mathrm{mass}(E,r).
 ]
 It yields a translate for which the preimage of any given subspace has dimension at most
@@ -82,7 +82,7 @@ The general lemma `exists_few_translates` in `New/Heights/OneDeterminant.lean` i
 
 Write
 [
-T(t)=\sum_{s\in t}\operatorname{range}(B_s),\qquad
+T(t)=\sum_{s\in t}\mathrm{range}(B_s),\qquad
 c(t)=\dim(W/T(t)).
 ]
 The source uses the logarithmic potential

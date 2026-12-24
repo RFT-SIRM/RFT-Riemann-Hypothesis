@@ -46,7 +46,7 @@ Bibliographic records are maintained in bibliography.bib. Exact statements, conv
 
 ## Graph connections and infinitesimal covariant Laplacians
 
-- Adrien Kassel and Thierry Lévy, “Determinantal linear spanning forests,” arXiv:2610.16963 (12 October 2026): https://arxiv.org/abs/2610.16963. The paper treats covariant graph Laplacians for arbitrary finite-rank unitary local systems, including SU(2), and proves a leading-order determinant expansion near the trivial connection (Section 7, Theorem 7.1). Its Schur-expansion proposition identifies the leading coefficient with the squared norm of the wedge of the infinitesimal connection columns projected onto \$\\ker d_{h_0}^*\$. For the trivial connection, this is the graph cycle space. The theorem is finite-graph and fixed-rank; it does not establish a refinement limit.
+- Adrien Kassel and Thierry Lévy, “Determinantal linear spanning forests,” arXiv:2610.16963 (12 October 2026): https://arxiv.org/abs/2610.16963. The paper treats covariant graph Laplacians for arbitrary finite-rank unitary local systems, including SU(2), and proves a leading-order determinant expansion near the trivial connection (Section 7, Theorem 7.1). Its Schur-expansion proposition identifies the leading coefficient with the squared norm of the wedge of the infinitesimal connection columns projected onto $\ker d_{h_0}^*$. For the trivial connection, this is the graph cycle space. The theorem is finite-graph and fixed-rank; it does not establish a refinement limit.
 
 
 ## Frozen graph-theoretic research sources

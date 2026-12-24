@@ -18,8 +18,8 @@ Put (D_r=\mathrm{rowDim}=\dim_{\mathbb C}(\mathrm{rows})), (H=\mathrm{mainHeight
 - a local-to-global index bound `D.IndexLe y δ`;
 - an all-automorphism covolume estimate
   [
-  \operatorname{covolumeSq}(\Theta_1\circ y,\sigma)\le e^V
-  \quad\text{for every }\sigma\in\operatorname{Aut}(\mathbb C).
+  \mathrm{covolumeSq}(\Theta_1\circ y,\sigma)\le e^V
+  \quad\text{for every }\sigma\in\mathrm{Aut}(\mathbb C).
   ]
 
 Under these hypotheses, `Data.integral_forms_long` proves
@@ -44,7 +44,7 @@ The proof constructs, for every prime (ell) and every field isomorphism (\iota:\
 
 The lemma `Data.heightLe_volume_rows` proves
 [
-\operatorname{HeightLe}
+\mathrm{HeightLe}
 \left(V+2\delta+D_r b,\;
 \iota\mapsto\frac{\mathfrak z(\theta_\iota)}{\mathfrak z(1)}
 \right).
@@ -77,7 +77,7 @@ The scalar (c_{\mathrm{vol}}) is nonzero and has `CostsSquares` cost (m^2). The 
 
 For every (jin{1,ldots,m}), `heightLe_liftVolume_ratio` in `New/Rows/LiftVolumeHeight.lean` proves
 [
-\operatorname{HeightLe}
+\mathrm{HeightLe}
 \left(D_r k(\mathrm{logB}\,B_0-\mathrm{dirCost}),\;
 \iota\mapsto
 \frac{\lambda_j(1)}{\lambda_j(\theta_\iota^j)}
@@ -89,7 +89,7 @@ Its proof compares the two single-step Gram volumes using a compressed Gram oper
 
 Multiplying over (j), using (mkB_0=\mathrm{budget}) and (mk\,\mathrm{dirCost}=H), and including the scalar (c_{\mathrm{vol}}), gives
 [
-\operatorname{HeightLe}
+\mathrm{HeightLe}
 \left(2D_r(2L-H),\;
 \iota\mapsto
 \frac{\mathfrak z(1)^2}{\mathfrak z(\theta_\iota)^2}
@@ -153,7 +153,7 @@ The source lemma `Data.exists_family_covolumeSq_le` in `LongForms.lean` combines
   ]
   and
   [
-  \operatorname{covolumeSq}(\Theta_1\circ y,\sigma)
+  \mathrm{covolumeSq}(\Theta_1\circ y,\sigma)
   \le
   \exp\left(n(H-m\,\mathrm{remainder}+L)\right)
   ]

@@ -27,9 +27,9 @@ $$
 be the other endpoint of the unique flux edge incident to the right corner $c_1$. It is an interior vertex. Define the six-dimensional corner response and the eight-dimensional augmented response by
 
 $$
-S_m(z)=\operatorname{Schur}_{\{c_0,c_1,c_2\}}K_m(z),
+S_m(z)=\mathrm{Schur}_{\{c_0,c_1,c_2\}}K_m(z),
 \qquad
-\widehat S_m(z)=\operatorname{Schur}_{\{c_0,c_1,c_2,w_m\}}K_m(z).
+\widehat S_m(z)=\mathrm{Schur}_{\{c_0,c_1,c_2,w_m\}}K_m(z).
 $$
 
 Each vertex carries a two-dimensional spin space, so these responses are $6\times6$ and $8\times8$ matrices, respectively. Boundary coordinates are always ordered as displayed.
@@ -69,7 +69,7 @@ Define the flipped corner response by
 
 $$
 S_m^{\mathrm{flip}}(z)=
-\operatorname{Schur}_{\{c_0,c_1,c_2\}}
+\mathrm{Schur}_{\{c_0,c_1,c_2\}}
 \bigl(\widehat S_m(z)+\Delta_m\bigr).
 $$
 
@@ -112,7 +112,7 @@ The exact six-corner recursion is
 $$
 \boxed{
 S_{m+1}(z)=
-\operatorname{Schur}_{\{p_0,p_1,p_2\}}
+\mathrm{Schur}_{\{p_0,p_1,p_2\}}
 \left(
 E_{[p_0,g_{01},g_{20}]}(S_m)
 +E_{[g_{01},p_1,g_{12}]}(S_m)
@@ -155,7 +155,7 @@ Eliminating only the three glue vertices gives
 $$
 \boxed{
 \widehat S_{m+1}(z)=
-\operatorname{Schur}_{\{p_0,p_1,p_2,w_{m+1}\}}
+\mathrm{Schur}_{\{p_0,p_1,p_2,w_{m+1}\}}
 \left(
 E_{[p_0,g_{01},g_{20}]}(S_m)
 +E_{[g_{01},p_1,g_{12},w_{m+1}]}(\widehat S_m)
@@ -674,7 +674,7 @@ $$
 $$
 Writing $a_1,a_2$ for the two columns of the edge-valued one-form, this gives $a_2=-\mathcal J a_1$ edgewise. The projection $P_m$ is real and acts only on the edge coordinate, so the same relation holds for the projected columns. An antiunitary with square $-I$ maps each vector to an orthogonal vector of equal norm. Hence the projected column Gram matrix is exactly scalar:
 $$
-\operatorname{Gram}_m(A)=\lambda_m(A)I_2,\qquad
+\mathrm{Gram}_m(A)=\lambda_m(A)I_2,\qquad
 \Gamma_m(A)=\lambda_m(A)^2.
 $$
 This proves the equality of its two eigenvalues for every level, rather than treating the observed degeneracy as a numerical pattern.
@@ -692,7 +692,7 @@ The successful pinned CI run on 23 December 2026 gives:
 | 5 | 6.77376199071265 | 6.44141153083484 | 0.332350459877810 | 0.000454030682893182 |
 | 6 | 8.97026838090831 | 8.63926691285483 | 0.331001468053481 | 0.000151142222855471 |
 
-For levels 1--3, the direct finite-$\theta$ determinant ratios converge toward the cycle-space prediction as $\theta$ is halved from $0.02$ to $0.005$; the worst observed absolute error is $1.129\\times10^{-3}$ at level 1 and $\theta=0.02$. The two Gram eigenvalues coincide exactly by the quaternionic antiunitary symmetry proved in §19.2.
+For levels 1--3, the direct finite-$\theta$ determinant ratios converge toward the cycle-space prediction as $\theta$ is halved from $0.02$ to $0.005$; the worst observed absolute error is $1.129\times10^{-3}$ at level 1 and $\theta=0.02$. The two Gram eigenvalues coincide exactly by the quaternionic antiunitary symmetry proved in §19.2.
 
 The raw log-Gram ratio decreases toward approximately $0.33$ across these six levels, while its per-spin-degree normalization decreases by approximately a factor of three per refinement. This is a finite-level numerical trend only: the data do not prove convergence of the raw sequence, identify its limiting constant, or justify exchanging the graph-level limit with the infinitesimal-angle limit.
 

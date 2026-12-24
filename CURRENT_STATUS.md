@@ -190,7 +190,7 @@ $$
 
 for every fixed $\theta\notin4\pi\mathbb Z$. Thus the present fixed-angle family is not a finite continuum connection-Laplacian limit under the standard scaling.
 
-For a level-dependent angle $\theta_m$, the local obstruction is asymptotic to $5^m\operatorname{dist}(\theta_m,4\pi\mathbb Z)^2/24$. Keeping this bounded requires $\operatorname{dist}(\theta_m,4\pi\mathbb Z)=O(5^{-m/2})$; this is necessary, not sufficient. The repository source does not define the connection curvature or any canonical angle scaling on the resistance space. Numerical scaling scenarios and the distinction between the SG dynamical zeta polynomial $z(5-4z)$ and the interval polynomial $2z(2-z)$ are recorded in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §8.
+Write $d_{4\pi\mathbb Z}(\theta)=\min_{k\in\mathbb Z}|\theta-4\pi k|$. For a level-dependent angle $\theta_m$, the local obstruction is asymptotic to $5^m d_{4\pi\mathbb Z}(\theta_m)^2/24$. Keeping this bounded requires $d_{4\pi\mathbb Z}(\theta_m)=O(5^{-m/2})$; this is necessary, not sufficient. The repository source does not define the connection curvature or any canonical angle scaling on the resistance space. Numerical scaling scenarios and the distinction between the SG dynamical zeta polynomial $z(5-4z)$ and the interval polynomial $2z(2-z)$ are recorded in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §8.
 
 The standard SG spectral zeta therefore cannot be relabelled as the Riemann zeta. The fixed-angle FT-4 candidate does not supply an RH bridge; S14 remains open. The next task is to define and prove a continuum gauge-field scaling, not to start a release.
 
@@ -231,23 +231,23 @@ The formulas and source-pinned checks are in [proof_audit/BOUNDARY_SCHUR_RECURSI
 
 ## 22. Explicit series and error bound for the normalized log-determinant density
 
-For every \$\\mu>0\$, the boundary Schur and Dirichlet determinant recurrences give
+For every $\mu>0$, the boundary Schur and Dirichlet determinant recurrences give
 
 $$
-\\mathcal L(\\mu,\\theta)
-=\\lim_{m\\to\\infty}\\frac{\\log\\det(H_m(\\theta)+\\mu I)}{N_m}
-=\\frac{\\log D_1(-\\mu)}9+
-\\sum_{j=1}^{\\infty}\\frac{\\log\\det G_j(-\\mu)}{3^{j+2}}.
+\mathcal L(\mu,\theta)
+=\lim_{m\to\infty}\frac{\log\det(H_m(\theta)+\mu I)}{N_m}
+=\frac{\log D_1(-\mu)}9+
+\sum_{j=1}^{\infty}\frac{\log\det G_j(-\mu)}{3^{j+2}}.
 $$
 
-The glue block \$G_j\$ is only 6-by-6. Positivity and the spectral bound \$0\\leq H_m\\leq8I\$ imply that its eigenvalues lie in \$[\\mu,8+\\mu]\$. Therefore the series tail after \$M\$ terms is at most
+The glue block $G_j$ is only 6-by-6. Positivity and the spectral bound $0\leq H_m\leq8I$ imply that its eigenvalues lie in $[\mu,8+\mu]$. Therefore the series tail after $M$ terms is at most
 
 $$
-\\frac{C_\\mu}{3^{M+1}},\\qquad
-C_\\mu=\\max\\{|\\log\\mu|,\\log(8+\\mu)\\}.
+\frac{C_\mu}{3^{M+1}},\qquad
+C_\mu=\max\{|\log\mu|,\log(8+\mu)\}.
 $$
 
-Subtracting the two connection configurations gives the effective-action density difference with tail at most \$2C_\\mu/3^{M+1}\$. This formula holds for all positive masses, not merely \$\\mu>8\$. It is derived in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §9. The current numerical script evaluates 30 terms and reports the analytic truncation bound separately from floating-point roundoff. It now also evaluates the series at $\theta=\pi/2$ for $\mu=10^{-1},10^{-3},0$, using the local-face spectral gap to keep the same tail estimate valid at zero mass.
+Subtracting the two connection configurations gives the effective-action density difference with tail at most $2C_\mu/3^{M+1}$. This formula holds for all positive masses, not merely $\mu>8$. It is derived in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §9. The current numerical script evaluates 30 terms and reports the analytic truncation bound separately from floating-point roundoff. It now also evaluates the series at $\theta=\pi/2$ for $\mu=10^{-1},10^{-3},0$, using the local-face spectral gap to keep the same tail estimate valid at zero mass.
 
 
 ## 23. Independent determinant/moment cross-check
@@ -262,74 +262,74 @@ The CI script now evaluates the normalized effective-action density difference a
 
 ## 25. Massless angle scan and exact high-mass asymmetry
 
-The 23-point massless scan for \$\\theta=k\\pi/6\$, \$k=1,\\ldots,23\$, is recorded in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §11. All 22 non-\$2\\pi\$ samples are positive; the value at \$2\\pi\$ is exactly zero. The sampled function is not symmetric under \$\\theta\\mapsto4\\pi-\\theta\$: its largest reflected discrepancy is \$5.1563\\times10^{-4}\$, compared with combined analytic tails below \$3.2\\times10^{-14}\$. Positivity away from \$2\\pi\$ remains unproved.
+The 23-point massless scan for $\theta=k\pi/6$, $k=1,\ldots,23$, is recorded in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §11. All 22 non-$2\pi$ samples are positive; the value at $2\pi$ is exactly zero. The sampled function is not symmetric under $\theta\mapsto4\pi-\theta$: its largest reflected discrepancy is $5.1563\times10^{-4}$, compared with combined analytic tails below $3.2\times10^{-14}$. Positivity away from $2\pi$ remains unproved.
 
 A stronger analytic statement is available at high mass. From the exact pinned seventh and eighth normalized moments,
 
 $$
-\\mathcal F(\\mu,\\theta)-\\mathcal F(\\mu,4\\pi-\\theta)
-=\\frac{16\\sin^3(\\theta/2)}{27\\mu^7}
--\\frac{(3584-384\\cos(\\theta/2))\\sin^3(\\theta/2)}{216\\mu^8}
+\mathcal F(\mu,\theta)-\mathcal F(\mu,4\pi-\theta)
+=\frac{16\sin^3(\theta/2)}{27\mu^7}
+-\frac{(3584-384\cos(\theta/2))\sin^3(\theta/2)}{216\mu^8}
 +R_9,
 $$
 
-with \$|R_9|\\leq\\frac49(8/\\mu)^9/(1-8/\\mu)\$ for \$\\mu>8\$. Thus the reflected asymmetry is rigorously nonzero for all sufficiently large masses whenever \$\\sin(\\theta/2)\\ne0\$. It comes from the exact odd-in-\$s\$ term in \$I_7\$. This is not an RH criterion or a positivity theorem.
+with $|R_9|\leq\frac49(8/\mu)^9/(1-8/\mu)$ for $\mu>8$. Thus the reflected asymmetry is rigorously nonzero for all sufficiently large masses whenever $\sin(\theta/2)\ne0$. It comes from the exact odd-in-$s$ term in $I_7$. This is not an RH criterion or a positivity theorem.
 
 
 ## 26. Small-angle massless diagnostic
 
-The fixed-size determinant series is additionally evaluated at \$\\mu=0\$ for \$\\theta=0.2,0.1,0.05,0.02,0.01\$, approaching the gap-closing trivial connection at zero from the right. The exact local gap behaves as \$\\theta^2/36+O(\\theta^4)\$; the analytic tail constant therefore grows logarithmically as the angle shrinks. These data are exploratory and do not justify interchanging the infinite-level and zero-angle limits. The script reports its analytic series tail at each sample.
+The fixed-size determinant series is additionally evaluated at $\mu=0$ for $\theta=0.2,0.1,0.05,0.02,0.01$, approaching the gap-closing trivial connection at zero from the right. The exact local gap behaves as $\theta^2/36+O(\theta^4)$; the analytic tail constant therefore grows logarithmically as the angle shrinks. These data are exploratory and do not justify interchanging the infinite-level and zero-angle limits. The script reports its analytic series tail at each sample.
 
 
 ## 27. Self-similar small-angle scaling diagnostic
 
-The massless determinant series is evaluated on \$\\theta_j=0.2\\,5^{-j/2}\$, \$j=0,\\ldots,5\$, and the scaled ratio \$\\mathcal F(0,\\theta_j)/\\theta_j^{d_s}\$ is reported for \$d_s=\\log9/\\log5\$. This tests a candidate spectral-dimension exponent motivated by the gasket's eigenvalue and volume renormalization factors. The scaling is a conjectural diagnostic; neither convergence to a constant nor absence of log-periodic oscillation is assumed.
+The massless determinant series is evaluated on $\theta_j=0.2\,5^{-j/2}$, $j=0,\ldots,5$, and the scaled ratio $\mathcal F(0,\theta_j)/\theta_j^{d_s}$ is reported for $d_s=\log9/\log5$. This tests a candidate spectral-dimension exponent motivated by the gasket's eigenvalue and volume renormalization factors. The scaling is a conjectural diagnostic; neither convergence to a constant nor absence of log-periodic oscillation is assumed.
 
 
 ## 28. Second phase in the spectral-dimension scaling scan
 
-The self-similar scan now runs two starting phases, \$\\theta_0=0.2\$ and \$\\theta_0=0.1\$, each with seven points \$\\theta_j=\\theta_0 5^{-j/2}\$. Comparing \$\\mathcal F(0,\\theta_j)/\\theta_j^{d_s}\$ across the two sequences is intended to detect possible log-periodic phase dependence, not to assume a constant amplitude.
+The self-similar scan now runs two starting phases, $\theta_0=0.2$ and $\theta_0=0.1$, each with seven points $\theta_j=\theta_0 5^{-j/2}$. Comparing $\mathcal F(0,\theta_j)/\theta_j^{d_s}$ across the two sequences is intended to detect possible log-periodic phase dependence, not to assume a constant amplitude.
 
 
 ## 29. High-precision small-angle computation
 
-A separate mpmath implementation at 50 decimal digits now evaluates nine points for each of the two self-similar phases \$\\theta_j=\\theta_0 5^{-j/2}\$, \$\\theta_0=0.2,0.1\$. It cross-checks the first point of each phase against the double-precision script, then reports \$\\mathcal F(0,\\theta)/\\theta^{d_s}\$, local exponents, and the analytic series-tail bounds. This reduces numerical-conditioning concerns but remains numerical evidence; the candidate \$\\theta^{d_s}\$ asymptotic is unproved.
+A separate mpmath implementation at 50 decimal digits now evaluates nine points for each of the two self-similar phases $\theta_j=\theta_0 5^{-j/2}$, $\theta_0=0.2,0.1$. It cross-checks the first point of each phase against the double-precision script, then reports $\mathcal F(0,\theta)/\theta^{d_s}$, local exponents, and the analytic series-tail bounds. This reduces numerical-conditioning concerns but remains numerical evidence; the candidate $\theta^{d_s}$ asymptotic is unproved.
 
 
 ## 30. Extended 80-digit small-angle scan
 
-The mpmath calculation now uses \$80\$ decimal digits, \$45\$ determinant-series terms, and \$16\$ self-similar scales for each of \$\\theta_0=0.2,0.1\$. The smaller angles test convergence of the normalized amplitude and the subleading correction beyond the earlier 50-digit range. Numerical fitting does not itself prove an asymptotic coefficient.
+The mpmath calculation now uses $80$ decimal digits, $45$ determinant-series terms, and $16$ self-similar scales for each of $\theta_0=0.2,0.1$. The smaller angles test convergence of the normalized amplitude and the subleading correction beyond the earlier 50-digit range. Numerical fitting does not itself prove an asymptotic coefficient.
 
 
 ## 31. Two-term small-angle asymptotic diagnostic
 
-The high-precision scan now uses 90 decimal digits, 55 series terms, and 25 scales per phase. In addition to the local exponent, it tests the exact contraction \$5^{-(2-d_s)/2}=3/5\$, implied by \$d_s=\\log9/\\log5\$. Under the conjectural expansion \$\\mathcal F(0,\\theta)=C\\theta^{d_s}+A\\theta^2+o(\\theta^2)\$, the script computes fixed-ratio Richardson and Aitken extrapolations for \$C\$, plus the corresponding \$A\$ estimates. These diagnostics do not establish the expansion.
+The high-precision scan now uses 90 decimal digits, 55 series terms, and 25 scales per phase. In addition to the local exponent, it tests the exact contraction $5^{-(2-d_s)/2}=3/5$, implied by $d_s=\log9/\log5$. Under the conjectural expansion $\mathcal F(0,\theta)=C\theta^{d_s}+A\theta^2+o(\theta^2)$, the script computes fixed-ratio Richardson and Aitken extrapolations for $C$, plus the corresponding $A$ estimates. These diagnostics do not establish the expansion.
 
 
 ## 32. Eight-phase test for log-periodic modulation
 
-The 90-digit script now samples eight phases \$p=0,1/8,\\ldots,7/8\$ within one period of the scaling \$\\theta\\mapsto\\theta/\\sqrt5\$. Each phase is followed for six additional refinement scales, with Richardson and Aitken extrapolation of the normalized amplitude. A nonzero phase spread that persists under further refinement would indicate log-periodic modulation; the current test is diagnostic only.
+The 90-digit script now samples eight phases $p=0,1/8,\ldots,7/8$ within one period of the scaling $\theta\mapsto\theta/\sqrt5$. Each phase is followed for six additional refinement scales, with Richardson and Aitken extrapolation of the normalized amplitude. A nonzero phase spread that persists under further refinement would indicate log-periodic modulation; the current test is diagnostic only.
 
 
 ## 33. Finite-level infinitesimal determinant from DLSF
 
-Kassel--Lévy's 2026 DLSF theorem is now applied to the actual rank-two GFT connection. The infinitesimal edge field is \$A_e=i\\sigma_{a(e)}/2\$ in increasing-index orientation, so \$U_e(\\theta)=\\exp(-\\theta A_e)\$ matches the pinned edge matrices. For each finite level, the determinant's leading \$\\theta^4\$ coefficient is \$ T_m^2\$ times the two-column cycle-space Gram determinant \$\\Gamma_m(A)\$. The common tree factor cancels between the non-commuting and commuting models, yielding the exact finite-level identity
+Kassel--Lévy's 2026 DLSF theorem is now applied to the actual rank-two GFT connection. The infinitesimal edge field is $A_e=i\sigma_{a(e)}/2$ in increasing-index orientation, so $U_e(\theta)=\exp(-\theta A_e)$ matches the pinned edge matrices. For each finite level, the determinant's leading $\theta^4$ coefficient is $ T_m^2$ times the two-column cycle-space Gram determinant $\Gamma_m(A)$. The common tree factor cancels between the non-commuting and commuting models, yielding the exact finite-level identity
 
 $$
-\\lim_{\\theta\\downarrow0}
-\\left(\\log\\det H_m^{\\rm NC}(\\theta)-\\log\\det H_m^{\\rm C}(\\theta)\\right)
-=\\log\\frac{\\Gamma_m(A^{\\rm NC})}{\\Gamma_m(A^{\\rm C})}.
+\lim_{\theta\downarrow0}
+\left(\log\det H_m^{\rm NC}(\theta)-\log\det H_m^{\rm C}(\theta)\right)
+=\log\frac{\Gamma_m(A^{\rm NC})}{\Gamma_m(A^{\rm C})}.
 $$
 
 The projection formula and independent finite-angle comparison are in [proof_audit/check_dlsf_infinitesimal.py](proof_audit/check_dlsf_infinitesimal.py), with the theoretical matching in §19 of [BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md). This controls the small-angle limit at each fixed graph only; the level dependence of the Gram ratio and the interchange of limits remain open.
 
 
-The green CI run 51431143712 computed \$\\log(\\Gamma_m^{NC}/\\Gamma_m^C)\$ at levels 1--6 as \$0.5753641,0.3919473,0.3493746,0.3364819,0.3323505,0.3310015\$. After division by the spin dimension \$2|V_m|\$, the values are \$0.0479470,0.0130649,0.00415922,0.00136781,0.000454031,0.000151142\$. These support a decreasing normalized trend but do not establish either limit. The finite-angle check confirms convergence to the Gram ratio at levels 1--3, with error decreasing under angle halving.
+The green CI run 51431143712 computed $\log(\Gamma_m^{NC}/\Gamma_m^C)$ at levels 1--6 as $0.5753641,0.3919473,0.3493746,0.3364819,0.3323505,0.3310015$. After division by the spin dimension $2|V_m|$, the values are $0.0479470,0.0130649,0.00415922,0.00136781,0.000454031,0.000151142$. These support a decreasing normalized trend but do not establish either limit. The finite-angle check confirms convergence to the Gram ratio at levels 1--3, with error decreasing under angle halving.
 
 
 ## 35. DLSF zero-mode normalization calibrated
 
-The raw-column Gram convention is now explicit: for rank two, the determinant coefficient is (T_m^2Gamma_m(A)), not (|V_m|^2T_m^2Gamma_m(A)). The (|V_m|^2) appearing in the orthonormal-zero-mode form of the Schur expansion cancels against the (1/sqrt{|V_m|}) normalization of each of the two constant spin sections. A direct three-cycle with one twisted edge independently gives (Gamma=1/144), (T=3), and (lim_{	heta	o0}det H(	heta)/	heta^4=1/16=T^2Gamma). This calibration is now part of the DLSF CI script. The NC/control Gram-ratio data are unaffected.
+The raw-column Gram convention is now explicit: for rank two, the determinant coefficient is $T_m^2\Gamma_m(A)$, not $|V_m|^2T_m^2\Gamma_m(A)$. The $|V_m|^2$ appearing in the orthonormal-zero-mode form of the Schur expansion cancels against the $1/\sqrt{|V_m|}$ normalization of each of the two constant spin sections. A direct three-cycle with one twisted edge independently gives $\Gamma=1/144$, $T=3$, and (lim_{	heta	o0}det H(	heta)/	heta^4=1/16=T^2Gamma). This calibration is now part of the DLSF CI script. The NC/control Gram-ratio data are unaffected.
 
 
 ## 36. All-level Green-pair theorem for the infinitesimal SU(2) coefficient

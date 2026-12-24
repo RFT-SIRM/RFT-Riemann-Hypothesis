@@ -62,11 +62,11 @@ The pinned declaration `Data.short_forms` proves existence of a positive rationa
 
 There is a set (S\subseteq\mathrm{integralRamified}) with
 $$
-\operatorname{span}_{\mathbb C}(S)=\mathrm{ramifiedColumns},
+\mathrm{span}_{\mathbb C}(S)=\mathrm{ramifiedColumns},
 $$
-such that for every (phi\in S), every (s\in G), and every (\sigma\in\operatorname{Aut}(\mathbb C)),
+such that for every (phi\in S), every (s\in G), and every (\sigma\in\mathrm{Aut}(\mathbb C)),
 $$
-\operatorname{normSqAt}(\Theta_1(B_s\phi),\sigma)
+\mathrm{normSqAt}(\Theta_1(B_s\phi),\sigma)
 \le\exp\left(h_{main}-m\,\mathrm{remainder}
 +\log(b)\,\mathrm{budget}\right).
 $$

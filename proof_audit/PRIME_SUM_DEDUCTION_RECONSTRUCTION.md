@@ -143,8 +143,8 @@ r_{M,d_0}(s)=
 \frac{
 \displaystyle\sum_{\xi\bmod M}
 \left(
-\operatorname{ord}_s\widetilde L(\xi)
--\operatorname{ord}_s\widetilde L(\xi\,\chi_{d_0})
+\mathrm{ord}_s\widetilde L(\xi)
+-\mathrm{ord}_s\widetilde L(\xi\,\chi_{d_0})
 \right)}
 {\varphi(M)\,s(1-s)}.
 $$

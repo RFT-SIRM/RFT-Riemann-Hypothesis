@@ -81,7 +81,7 @@ For every k at least one, define
 
 $$
 I_k(\theta)=\int_0^8 x^k\,d\eta_\theta(x)
-=\lim_{m\to\infty}\frac{\operatorname{Tr}(H_m^k)-\operatorname{Tr}((H_m^c)^k)}{N_m},
+=\lim_{m\to\infty}\frac{\mathrm{Tr}(H_m^k)-\mathrm{Tr}((H_m^c)^k)}{N_m},
 $$
 
 and set I_0=0.
@@ -92,8 +92,8 @@ For real t at least zero, let
 
 $$
 G_m(t)=\int e^{-tx}\,d\eta_m(x)
-=\frac{\operatorname{Tr}(e^{-tH_m})-
-\operatorname{Tr}(e^{-tH_m^c})}{N_m}.
+=\frac{\mathrm{Tr}(e^{-tH_m})-
+\mathrm{Tr}(e^{-tH_m^c})}{N_m}.
 $$
 
 Weak convergence gives pointwise convergence to
@@ -186,8 +186,8 @@ and hence
 
 $$
 \lim_{m\to\infty}\frac{
-\operatorname{Tr}(H_m+\mu I)^{-1}
--\operatorname{Tr}(H_m^c+\mu I)^{-1}}{N_m}
+\mathrm{Tr}(H_m+\mu I)^{-1}
+-\mathrm{Tr}(H_m^c+\mu I)^{-1}}{N_m}
 =\frac{\partial F}{\partial\mu}.
 $$
 
@@ -461,7 +461,7 @@ Thus the fixed-angle family used in the moment calculation is not a finite conti
 Let θ depend on the refinement level and set
 
 $$
-\varepsilon_m=\operatorname{dist}(\theta_m,4\pi\mathbb Z)\in[0,2\pi].
+\varepsilon_m=d_{4\pi\mathbb Z}(\theta_m)=\min_{k\in\mathbb Z}|\theta_m-4\pi k|\in[0,2\pi].
 $$
 
 Then the exact local gap is
@@ -524,8 +524,8 @@ For the normalized unshifted spectral-zeta difference at fixed nontrivial θ, de
 
 $$
 Z_m(s)=\frac1{N_m}
-\left(\operatorname{Tr}H_m^{-s}
--\operatorname{Tr}(H_m^c)^{-s}\right).
+\left(\mathrm{Tr}H_m^{-s}
+-\mathrm{Tr}(H_m^c)^{-s}\right).
 $$
 
 With c_m=(3/2)5^m, the scaled transform is exactly c_m^{-s}Z_m(s). The uniform gap makes Z_m(s) uniformly bounded on compact s-sets, so c_m^{-s}Z_m(s) tends locally uniformly to zero in Re(s)>0. Multiplying back by c_m^s simply recovers the entire unscaled limit from Section 7. This normalized empirical transform is not the unnormalized spectral zeta of the continuum Laplacian; constructing the latter requires spectral decimation or another analysis of the unnormalized eigenvalue sequence and multiplicities.

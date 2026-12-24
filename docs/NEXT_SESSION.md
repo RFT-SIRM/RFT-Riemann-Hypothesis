@@ -219,14 +219,14 @@ The same source-pinned CI check compares the two response recursions, the two Di
 The boundary recursion now yields an exact series for the normalized log-determinant density at every positive mass:
 
 $$
-\\mathcal L(\\mu,\\theta)=
-\\frac{\\log D_1(-\\mu)}9+
-\\sum_{j=1}^{\\infty}\\frac{\\log\\det G_j(-\\mu)}{3^{j+2}}.
+\mathcal L(\mu,\theta)=
+\frac{\log D_1(-\mu)}9+
+\sum_{j=1}^{\infty}\frac{\log\det G_j(-\mu)}{3^{j+2}}.
 $$
 
-The 6-by-6 glue blocks have spectrum in \$[\\mu,8+\\mu]\$, giving the explicit tail bound \$C_\\mu/3^{M+1}\$ after M terms, with \$C_\\mu=\\max(|\\log\\mu|,\\log(8+\\mu))\$. The NC-minus-control difference has twice this bound. This representation is independent of the large-mass moment expansion and can be evaluated at small positive mass using only fixed-size matrices. Full proof: §9 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
+The 6-by-6 glue blocks have spectrum in $[\mu,8+\mu]$, giving the explicit tail bound $C_\mu/3^{M+1}$ after M terms, with $C_\mu=\max(|\log\mu|,\log(8+\mu))$. The NC-minus-control difference has twice this bound. This representation is independent of the large-mass moment expansion and can be evaluated at small positive mass using only fixed-size matrices. Full proof: §9 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
-Next: compare its finite-term values with the independent heat-kernel/moment representation at overlapping masses, then map how the fixed-size recursion behaves as \$\\mu\\downarrow0\$. The massless extension follows from the fixed-angle gap except at angles where the two operators coincide; separate individual determinants at zero modes are not claimed. No RH bridge is established.
+Next: compare its finite-term values with the independent heat-kernel/moment representation at overlapping masses, then map how the fixed-size recursion behaves as $\mu\downarrow0$. The massless extension follows from the fixed-angle gap except at angles where the two operators coincide; separate individual determinants at zero modes are not claimed. No RH bridge is established.
 
 
 ## Latest mathematical continuation — 23 December 2026 (independent high-mass check)

@@ -28,7 +28,7 @@ The coefficient also has the symmetric zero-sum representation
 $$
 \lambda_n=
 \lim_{T\to\infty}
-\sum_{\substack{\rho\\|\operatorname{Im}\rho|\leq T}}
+\sum_{\substack{\rho\\|\mathrm{Im}\rho|\leq T}}
 \left(1-\left(1-\frac1{\rho}\right)^n\right),
 $$
 where nontrivial zeros are counted with multiplicity. The limit is symmetric in the ordinates; this is not an unordered or absolutely convergent sum.

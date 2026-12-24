@@ -30,7 +30,7 @@ $$
 For an ordered, counterclockwise upward face $f_i=(a_i,b_i,c_i)$, its scalar holonomy is therefore
 
 $$
-\operatorname{Hol}(f_i)=
+\mathrm{Hol}(f_i)=
 \begin{cases}
 e^{-i\phi},&a_i<b_i,\\
 e^{+i\phi},&a_i>b_i.
@@ -106,13 +106,13 @@ $$
 \beta=+\frac{\theta}{4\pi}\pmod1
 $$
 
-under Chen–Guo's convention $\operatorname{Hol}(\gamma)=e^{2\pi i\alpha}$. This is a **different connection**, not a gauge rewriting of the current one. Moreover, to use the published spectral-decimation formula one must still replace or separately analyze the combinatorial operator normalization.
+under Chen–Guo's convention $\mathrm{Hol}(\gamma)=e^{2\pi i\alpha}$. This is a **different connection**, not a gauge rewriting of the current one. Moreover, to use the published spectral-decimation formula one must still replace or separately analyze the combinatorial operator normalization.
 
 The distinction is visible in an exact finite calculation. For one scalar channel, let $H_m^{\mathrm{index}}$ be the current commuting control and $H_m^{\mathrm{face}}$ the separately defined face-oriented comparison. Exact symbolic matrix arithmetic gives, for $m=1,\ldots,5$,
 
 $$
-\operatorname{Tr}\bigl((H_m^{\mathrm{index}})^4\bigr)
--\operatorname{Tr}\bigl((H_m^{\mathrm{face}})^4\bigr)
+\mathrm{Tr}\bigl((H_m^{\mathrm{index}})^4\bigr)
+-\mathrm{Tr}\bigl((H_m^{\mathrm{face}})^4\bigr)
 =-16n_m\sin^2(\theta/2).
 $$
 
@@ -139,7 +139,7 @@ A direct Pauli-matrix calculation gives the exact gauge-invariant commutator tra
 
 $$
 \boxed{
-\operatorname{tr}(U_xU_yU_x^{-1}U_y^{-1})
+\mathrm{tr}(U_xU_yU_x^{-1}U_y^{-1})
 =2\bigl(1-2s^4\bigr).
 }
 $$

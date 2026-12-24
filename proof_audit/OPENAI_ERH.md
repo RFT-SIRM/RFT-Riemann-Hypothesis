@@ -85,9 +85,9 @@ The manuscript presents the same reduction in Part I, especially Lemma 3.3 and P
 In Comparison/Gain.lean, the normalized gain is
 
 $$
-\operatorname{gain}(H,J;V,\mathrm{lows},y)
+\mathrm{gain}(H,J;V,\mathrm{lows},y)
 =
-\frac{J(V_{\mathrm{final}})-H(V)-\operatorname{charge}(\mathrm{lows})}{n}.
+\frac{J(V_{\mathrm{final}})-H(V)-\mathrm{charge}(\mathrm{lows})}{n}.
 $$
 
 The admissibility hypotheses control low signals, output heights, and tag tests. The arithmetic theorem is assembled in Activation/Theorem.lean from product-formula, price, pressure, sensor, transfer, and extraction estimates.

@@ -18,16 +18,16 @@ $$
 $$
 Fix the logarithmic-integral normalization
 $$
-\operatorname{Li}_2(x)=\int_2^x\frac{dt}{\log t}.
+\mathrm{Li}_2(x)=\int_2^x\frac{dt}{\log t}.
 $$
-It differs by an additive constant from the principal-value convention $\operatorname{li}(x)$; this does not affect the asymptotic error term below.
+It differs by an additive constant from the principal-value convention $\mathrm{li}(x)$; this does not affect the asymptotic error term below.
 
 ## Equivalent RH statements
 
 **von Koch's prime-counting form** is
 $$
 \boxed{
-\pi(x)=\operatorname{Li}_2(x)+O\!\left(\sqrt{x}\log x\right)
+\pi(x)=\mathrm{Li}_2(x)+O\!\left(\sqrt{x}\log x\right)
 \quad(x\to\infty).
 }
 $$

@@ -105,9 +105,9 @@ and the pinned copy-order lemma proves that $\phi_1$ preserves the order of all 
 
 In copy 2, $\phi_2(c_1)$ is an old glue vertex: it is the same point as $\phi_1(c_2)$, already created in copy 1. In contrast, $w_m$ is not a corner of the child graph, so $\phi_2(w_m)$ is not a glue vertex and is first created among the new vertices of copy 2. The numbering-by-first-appearance rule therefore gives
 $$
-\operatorname{index}(\phi_2(c_1))
+\mathrm{index}(\phi_2(c_1))
 <
-\operatorname{index}(\phi_2(w_m)).
+\mathrm{index}(\phi_2(w_m)).
 $$
 This is the reverse of the child edge orientation $w_m\to c_1$ just proved. Hence the edge $e_m=\{w_m,c_1\}$ is reversed in copy 2 at every level.
 
@@ -183,7 +183,7 @@ $$
 At each glue vertex the corresponding sources cancel, so the parent divergence of $h$ is zero. Thus $h$ is a nonzero parent cycle. Its restriction to each child is a gradient, hence is orthogonal to that child's cycle space. The cycle-rank identity then gives
 $$
 Z_{m+1}=Z_m^{(0)}\oplus Z_m^{(1)}\oplus Z_m^{(2)}
-\oplus\operatorname{span}\{h\},
+\oplus\mathrm{span}\{h\},
 \tag{5}
 $$
 an orthogonal direct sum.
