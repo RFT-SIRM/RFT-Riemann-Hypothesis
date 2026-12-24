@@ -54,7 +54,7 @@ The source-level reconstruction and itemized obligation inventory are recorded i
 
 ## 6. Theorem B: enough forms
 
-The source-level reconstruction and itemized obligation inventory are recorded in [THEOREM_B_RECONSTRUCTION.md](THEOREM_B_RECONSTRUCTION.md). The exact theorem chooses a finite set of group translates whose projected Poincaré images span at least (1-4b^{-2}) of the row dimension, with total translate cost at most (5\,\mathrm{rowDim}\log(1+b^2)). The proof is split into the automorphic Poincaré/Petersson second-moment estimate, the ramifying-operator dimension correction, and the finite-dimensional greedy lemma `exists_few_translates`. S10 has met its itemized-obligation acceptance gate; a complete classical proof of B is not claimed.
+The source-level reconstruction and itemized obligation inventory are recorded in [THEOREM_B_RECONSTRUCTION.md](THEOREM_B_RECONSTRUCTION.md). The exact theorem chooses a finite set of group translates whose projected Poincaré images span at least $1-4b^{-2}$ of the row dimension, with total translate cost at most $5\,\mathrm{rowDim}\log(1+b^2)$. The proof is split into the automorphic Poincaré/Petersson second-moment estimate, the ramifying-operator dimension correction, and the finite-dimensional greedy lemma `exists_few_translates`. S10 has met its itemized-obligation acceptance gate; a complete classical proof of B is not claimed.
 
 
 ## 7. Theorem C: integral forms are long

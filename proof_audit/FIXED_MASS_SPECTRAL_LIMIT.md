@@ -316,7 +316,7 @@ E_T(\psi)=
 +\|\psi_c-\psi_a\|^2.
 $$
 
-A constant unitary change of spin basis diagonalizes U, because U is normal. Its two eigenvalues are $e^{i\phi}$ and $e^{-i\phi}$, where $\phi=\theta/2$. The 6-by-6 local face matrix therefore splits into two scalar 3-by-3 Hermitian matrices, one for z=e^{i\phi} and one for z^{-1}:
+A constant unitary change of spin basis diagonalizes U, because U is normal. Its two eigenvalues are $e^{i\phi}$ and $e^{-i\phi}$, where $\phi=\theta/2$. The 6-by-6 local face matrix therefore splits into two scalar 3-by-3 Hermitian matrices, one for $z=e^{i\phi}$ and one for $z^{-1}$:
 
 $$
 L_z=

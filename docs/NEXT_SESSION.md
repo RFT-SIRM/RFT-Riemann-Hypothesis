@@ -117,7 +117,7 @@ The second research deliverable is [proof_audit/THEOREM_B_RECONSTRUCTION.md](../
 
 ## S11 — Theorem C source reconstruction
 
-The third research deliverable is [proof_audit/THEOREM_C_RECONSTRUCTION.md](../proof_audit/THEOREM_C_RECONSTRUCTION.md). It records the precise inequality (D_r(H-3L)\le V+2\delta), the upper and lower height estimates for the same normalized lift-volume ratio, the `IsFitFamily` and `crude_rows` inputs, the full-chain volume factorization, the one-determinant argument, and the product-formula closure. Six classical obligation groups are itemized. S11 is complete under the itemized-obligation gate; C is not labelled HUMAN_RECONSTRUCTED.
+The third research deliverable is [proof_audit/THEOREM_C_RECONSTRUCTION.md](../proof_audit/THEOREM_C_RECONSTRUCTION.md). It records the precise inequality $D_r(H-3L)\le V+2\delta$, the upper and lower height estimates for the same normalized lift-volume ratio, the `IsFitFamily` and `crude_rows` inputs, the full-chain volume factorization, the one-determinant argument, and the product-formula closure. Six classical obligation groups are itemized. S11 is complete under the itemized-obligation gate; C is not labelled HUMAN_RECONSTRUCTED.
 
 **Next research gate:** S12 — close the prime-sum deduction. Reconstruct the exact `star_inequality`, error budget and cancellations from A/B/C; then follow `eventually_primeError_le_rpow`, `IsPolar.exists_window_sub_mul_le`, `entireL_ne_zero_of_primeError_le`, and the final `New.grh` implication, keeping constants and exceptional hypotheses explicit. Do not change the claim ledger or call this a complete classical proof until the analytic input and Landau step have been checked.
 
