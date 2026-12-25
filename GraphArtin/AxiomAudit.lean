@@ -8,3 +8,13 @@ import GraphArtin
 #print axioms RFT.GraphArtin.symmetricRootResolvent_to_kernel
 #print axioms RFT.GraphArtin.stieltjesKernel_substitution
 #print axioms RFT.GraphArtin.symmetricRootStieltjes_identity
+#print axioms RFT.GraphArtin.sgCopy0_injective
+#print axioms RFT.GraphArtin.sgCopy1_injective
+#print axioms RFT.GraphArtin.sgCopy2_injective
+#print axioms RFT.GraphArtin.sgCopy0_weight
+#print axioms RFT.GraphArtin.sgCopy1_weight
+#print axioms RFT.GraphArtin.sgCopy2_weight
+#print axioms RFT.GraphArtin.sgCopy01_intersection
+#print axioms RFT.GraphArtin.sgCopy02_intersection
+#print axioms RFT.GraphArtin.sgCopy12_intersection
+#print axioms RFT.GraphArtin.sgVertices_weight

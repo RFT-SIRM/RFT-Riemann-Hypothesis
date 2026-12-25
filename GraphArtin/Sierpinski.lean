@@ -1,0 +1,199 @@
+import Mathlib
+
+namespace RFT.GraphArtin
+
+/--
+Vertices of the level-m gasket are represented by integer barycentric
+coordinates whose sum is 2^m.  This avoids floating-point coordinates and
+retains the three distinguished outer corners.
+-/
+abbrev SGVertex := Nat × Nat × Nat
+
+/-- An edge is stored as an ordered pair; it represents an undirected edge. -/
+abbrev SGEdge := SGVertex × SGVertex
+
+/-- An elementary triangular face, with the inherited cyclic orientation. -/
+abbrev SGFace := SGVertex × SGVertex × SGVertex
+
+/-- Sum of the integer barycentric coordinates of a vertex. -/
+def sgWeight (v : SGVertex) : Nat := v.1 + v.2.1 + v.2.2
+
+/--
+The three level-m copies inside level m+1.  The scale is encoded by the
+integer shift 2^m in the corresponding barycentric coordinate.
+-/
+def sgCopy0 (m : Nat) (v : SGVertex) : SGVertex :=
+  (2 ^ m + v.1, v.2.1, v.2.2)
+
+def sgCopy1 (m : Nat) (v : SGVertex) : SGVertex :=
+  (v.1, 2 ^ m + v.2.1, v.2.2)
+
+def sgCopy2 (m : Nat) (v : SGVertex) : SGVertex :=
+  (v.1, v.2.1, 2 ^ m + v.2.2)
+
+/-- Each copy map is injective on vertex coordinates. -/
+theorem sgCopy0_injective (m : Nat) : Function.Injective (sgCopy0 m) := by
+  intro x y h
+  rcases x with ⟨x0, x1, x2⟩
+  rcases y with ⟨y0, y1, y2⟩
+  simp [sgCopy0] at h
+  rcases h with ⟨h0, h1, h2⟩
+  have h0' : x0 = y0 := by omega
+  simp [h0', h1, h2]
+
+theorem sgCopy1_injective (m : Nat) : Function.Injective (sgCopy1 m) := by
+  intro x y h
+  rcases x with ⟨x0, x1, x2⟩
+  rcases y with ⟨y0, y1, y2⟩
+  simp [sgCopy1] at h
+  rcases h with ⟨h0, h1, h2⟩
+  have h1' : x1 = y1 := by omega
+  simp [h0, h1', h2]
+
+theorem sgCopy2_injective (m : Nat) : Function.Injective (sgCopy2 m) := by
+  intro x y h
+  rcases x with ⟨x0, x1, x2⟩
+  rcases y with ⟨y0, y1, y2⟩
+  simp [sgCopy2] at h
+  rcases h with ⟨h0, h1, h2⟩
+  have h2' : x2 = y2 := by omega
+  simp [h0, h1, h2']
+
+/-- Each copy map sends level-m barycentric coordinates to level m+1. -/
+theorem sgCopy0_weight (m : Nat) (v : SGVertex)
+    (hv : sgWeight v = 2 ^ m) :
+    sgWeight (sgCopy0 m v) = 2 ^ (m + 1) := by
+  rcases v with ⟨a, b, c⟩
+  simp [sgWeight, sgCopy0] at hv ⊢
+  rw [pow_succ]
+  omega
+
+theorem sgCopy1_weight (m : Nat) (v : SGVertex)
+    (hv : sgWeight v = 2 ^ m) :
+    sgWeight (sgCopy1 m v) = 2 ^ (m + 1) := by
+  rcases v with ⟨a, b, c⟩
+  simp [sgWeight, sgCopy1] at hv ⊢
+  rw [pow_succ]
+  omega
+
+theorem sgCopy2_weight (m : Nat) (v : SGVertex)
+    (hv : sgWeight v = 2 ^ m) :
+    sgWeight (sgCopy2 m v) = 2 ^ (m + 1) := by
+  rcases v with ⟨a, b, c⟩
+  simp [sgWeight, sgCopy2] at hv ⊢
+  rw [pow_succ]
+  omega
+
+/--
+The first and second child copies meet only at their shared midpoint.
+The level hypotheses are stated explicitly so this lemma also applies
+to arbitrary subsets of a level-m simplex.
+-/
+theorem sgCopy01_intersection (m : Nat) (x y : SGVertex)
+    (hx : sgWeight x = 2 ^ m) (hy : sgWeight y = 2 ^ m)
+    (h : sgCopy0 m x = sgCopy1 m y) :
+    sgCopy0 m x = (2 ^ m, 2 ^ m, 0) := by
+  rcases x with ⟨x0, x1, x2⟩
+  rcases y with ⟨y0, y1, y2⟩
+  simp [sgWeight, sgCopy0, sgCopy1] at hx hy h
+  rcases h with ⟨h0, h1, h2⟩
+  have hzero : x0 = 0 ∧ y1 = 0 ∧ x2 = 0 := by omega
+  rcases hzero with ⟨hx0, hy1, hx2⟩
+  have hx1 : x1 = 2 ^ m := by omega
+  simp [sgCopy0, hx0, hx1, hx2]
+
+/-- The first and third child copies meet only at their shared midpoint. -/
+theorem sgCopy02_intersection (m : Nat) (x y : SGVertex)
+    (hx : sgWeight x = 2 ^ m) (hy : sgWeight y = 2 ^ m)
+    (h : sgCopy0 m x = sgCopy2 m y) :
+    sgCopy0 m x = (2 ^ m, 0, 2 ^ m) := by
+  rcases x with ⟨x0, x1, x2⟩
+  rcases y with ⟨y0, y1, y2⟩
+  simp [sgWeight, sgCopy0, sgCopy2] at hx hy h
+  rcases h with ⟨h0, h1, h2⟩
+  have hzero : x0 = 0 ∧ x1 = 0 ∧ y2 = 0 := by omega
+  rcases hzero with ⟨hx0, hx1, hy2⟩
+  have hx2 : x2 = 2 ^ m := by omega
+  simp [sgCopy0, hx0, hx1, hx2]
+
+/-- The second and third child copies meet only at their shared midpoint. -/
+theorem sgCopy12_intersection (m : Nat) (x y : SGVertex)
+    (hx : sgWeight x = 2 ^ m) (hy : sgWeight y = 2 ^ m)
+    (h : sgCopy1 m x = sgCopy2 m y) :
+    sgCopy1 m x = (0, 2 ^ m, 2 ^ m) := by
+  rcases x with ⟨x0, x1, x2⟩
+  rcases y with ⟨y0, y1, y2⟩
+  simp [sgWeight, sgCopy1, sgCopy2] at hx hy h
+  rcases h with ⟨h0, h1, h2⟩
+  have hzero : x0 = 0 ∧ x1 = 0 ∧ y2 = 0 := by omega
+  rcases hzero with ⟨hx0, hx1, hy2⟩
+  have hx2 : x2 = 2 ^ m := by omega
+  simp [sgCopy1, hx0, hx1, hx2]
+
+/-- Map an edge by applying a child embedding to both endpoints. -/
+def mapSGEdge (f : SGVertex → SGVertex) (e : SGEdge) : SGEdge :=
+  (f e.1, f e.2)
+
+/-- Map a face by applying a child embedding to its three vertices. -/
+def mapSGFace (f : SGVertex → SGVertex) (t : SGFace) : SGFace :=
+  (f t.1, f t.2.1, f t.2.2)
+
+/-- The unrefined graph: one triangle with its three vertices and edges. -/
+def sgBaseVertices : Finset SGVertex :=
+  {(1, 0, 0), (0, 1, 0), (0, 0, 1)}
+
+def sgBaseEdges : Finset SGEdge :=
+  {((1, 0, 0), (0, 1, 0)),
+   ((0, 1, 0), (0, 0, 1)),
+   ((0, 0, 1), (1, 0, 0))}
+
+def sgBaseFaces : Finset SGFace :=
+  {((1, 0, 0), (0, 1, 0), (0, 0, 1))}
+
+/--
+Finite vertex, edge, and face sets of the standard recursive gasket.
+At each step the parent consists of three embedded copies, with their
+shared vertices identified by coordinate equality.
+-/
+def sgVertices : Nat → Finset SGVertex
+  | 0 => sgBaseVertices
+  | m + 1 =>
+      (sgVertices m).image (sgCopy0 m) ∪
+        ((sgVertices m).image (sgCopy1 m) ∪
+          (sgVertices m).image (sgCopy2 m))
+
+def sgEdges : Nat → Finset SGEdge
+  | 0 => sgBaseEdges
+  | m + 1 =>
+      (sgEdges m).image (mapSGEdge (sgCopy0 m)) ∪
+        ((sgEdges m).image (mapSGEdge (sgCopy1 m)) ∪
+          (sgEdges m).image (mapSGEdge (sgCopy2 m)))
+
+def sgFaces : Nat → Finset SGFace
+  | 0 => sgBaseFaces
+  | m + 1 =>
+      (sgFaces m).image (mapSGFace (sgCopy0 m)) ∪
+        ((sgFaces m).image (mapSGFace (sgCopy1 m)) ∪
+          (sgFaces m).image (mapSGFace (sgCopy2 m)))
+
+/-- Every level-m graph vertex has barycentric coordinate sum 2^m. -/
+theorem sgVertices_weight (m : Nat) (v : SGVertex)
+    (hv : v ∈ sgVertices m) : sgWeight v = 2 ^ m := by
+  induction m generalizing v with
+  | zero =>
+      rcases v with ⟨a, b, c⟩
+      simp only [sgVertices, sgBaseVertices,
+        Finset.mem_insert, Finset.mem_singleton] at hv
+      rcases hv with h | h | h <;> simp_all [sgWeight]
+  | succ m ih =>
+      simp only [sgVertices, Finset.mem_union, Finset.mem_image] at hv
+      rcases hv with h0 | h12
+      · rcases h0 with ⟨w, hw, rfl⟩
+        exact sgCopy0_weight m w (ih w hw)
+      · rcases h12 with h1 | h2
+        · rcases h1 with ⟨w, hw, rfl⟩
+          exact sgCopy1_weight m w (ih w hw)
+        · rcases h2 with ⟨w, hw, rfl⟩
+          exact sgCopy2_weight m w (ih w hw)
+
+end RFT.GraphArtin
