@@ -68,17 +68,18 @@ theorem stieltjesKernel_substitution
     (z - lam / 6) / (z ^ 2 - z * lam / 3 + 1 / 3) =
       1 / (2 * z) +
         (3 - (z⁻¹) ^ 2) / 2 * (3 * z + z⁻¹ - lam)⁻¹ := by
+  have hfactor :
+      3 * z + z⁻¹ - lam =
+        3 * z⁻¹ * (z ^ 2 - z * lam / 3 + 1 / 3) := by
+    field_simp [hz]
+    ring
   have hquad : z ^ 2 - z * lam / 3 + 1 / 3 ≠ 0 := by
     intro h
     apply hden
-    have hfactor :
-        3 * z + z⁻¹ - lam =
-          3 * z⁻¹ * (z ^ 2 - z * lam / 3 + 1 / 3) := by
-      field_simp [hz]
-      ring
     rw [hfactor, h]
     simp
-  field_simp [hz, hden, hquad]
+  rw [hfactor]
+  field_simp [hz, hquad]
   ring_nf
 
 /-- Full pointwise quadratic-root Stieltjes identity. -/
