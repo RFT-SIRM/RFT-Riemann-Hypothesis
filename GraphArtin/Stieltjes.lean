@@ -78,9 +78,16 @@ theorem stieltjesKernel_substitution
     apply hden
     rw [hfactor, h]
     simp
+  have hdenPoly : 1 - z * lam + z ^ 2 * 3 ≠ 0 := by
+    have hfactorPoly :
+        1 - z * lam + z ^ 2 * 3 =
+          3 * (z ^ 2 - z * lam / 3 + 1 / 3) := by
+      ring
+    rw [hfactorPoly]
+    exact mul_ne_zero (by norm_num) hquad
   rw [hfactor]
-  field_simp [hz, hquad]
-  ring_nf
+  field_simp [hz, hquad, hdenPoly]
+  ring
 
 /-- Full pointwise quadratic-root Stieltjes identity. -/
 theorem symmetricRootStieltjes_identity
