@@ -89,7 +89,7 @@ One session has one deliverable and one acceptance gate. Expensive Lean builds a
 ### S14 — Select one independent RFT-SIRM target
 Choose one exact target with a proved route to an RH criterion. Perform novelty and literature checks before calculations.
 
-**Finite-graph result obtained:** the pinned index-oriented SU(2) gasket connections have an exact all-level infinitesimal cycle-space Gram difference, $\lambda_m^{NC}-\lambda_m^C=(2\cdot3^{m-1}+1)/36$, with a written Green-pair induction in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). This is a concrete graph-spectral theorem, but it does not determine the continuum zero-angle/refinement limit or give a theorem-level map to zeta or an RH criterion. The broader bridge audit remains in [RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md).
+**Finite-graph result obtained:** the pinned index-oriented SU(2) gasket connections have an exact all-level infinitesimal cycle-space Gram difference, λ<sub>m</sub><sup>NC</sup> − λ<sub>m</sub><sup>C</sup> = (2 · 3<sup>m−1</sup> + 1) / 36, with a written Green-pair induction in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). This is a concrete graph-spectral theorem, but it does not determine the continuum zero-angle/refinement limit or give a theorem-level map to zeta or an RH criterion. The broader bridge audit remains in [RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md).
 
 **Acceptance:** precise theorem statement, legitimate bridge, assumptions, and proof plan.
 

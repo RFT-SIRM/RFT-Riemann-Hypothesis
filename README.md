@@ -37,35 +37,81 @@ For this Riemann-Hypothesis snapshot, ARITHION is documented as related research
 
 ## Exact finite-graph result — 24 December 2026
 
-For the pinned index-oriented Sierpiński graph family, a written all-level induction proves that the scalar cycle-space Gram eigenvalue difference of the non-commuting rank-two SU(2) connection and its commuting control is
+For the pinned index-oriented Sierpiński graph family, an all-level induction proves the following exact difference between the scalar cycle-space Gram eigenvalues of the non-commuting rank-two SU(2) connection and its commuting control:
 
-$$
-\boxed{\lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}\qquad(m\ge1).}
-$$
+<p align="center">
+  <strong>λ<sub>m</sub><sup>NC</sup> − λ<sub>m</sub><sup>C</sup> = (2 · 3<sup>m−1</sup> + 1) / 36, &nbsp; m ≥ 1.</strong>
+</p>
 
-The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md). The release-specific summary is in [Release notes 0.1.1](docs/RELEASE_NOTES_0.1.1.md).
+The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
-This is a theorem about the infinitesimal coefficient on each finite graph in the specified family. The proof is written but not Lean-checked or independently peer-reviewed. It does **not** establish a continuum limit, an identity with the Riemann zeta function, or the Riemann Hypothesis.
+This is a theorem about the infinitesimal coefficient on each finite graph in the specified family. Its status is **WRITTEN_PROOF**: it has not yet been checked by Lean or independently peer-reviewed. It does not establish a continuum limit, an identity with the Riemann zeta function, or the Riemann Hypothesis.
 
+## Finite graph–Artin connection — 25 December 2026
 
+At angle θ = π, the pinned non-commuting edge transports give the two-dimensional representation of the quaternion group Q₈. The commuting control is the direct sum of the two one-dimensional characters of C₄. These assignments define connected voltage covers of each finite Sierpiński graph.
 
-## Finite graph-Artin connection — 25 December 2026
+For each finite level m, the twisted adjacency matrix gives the connection Laplacian
 
-At angle $\theta=\pi$, the pinned non-commuting edge transports are exactly the two-dimensional representation of the quaternion group $Q_8$; the commuting control is the sum of the two one-dimensional characters of $C_4$. These assignments define connected voltage covers of each finite Sierpiński graph.
+<p align="center">
+  <strong>H<sub>m</sub>(π) = D<sub>m</sub> ⊗ I₂ − M<sub>ρ,m</sub>.</strong>
+</p>
 
-For every finite level $m$, the corresponding twisted adjacency matrix gives the pinned connection Laplacian as $H_m(\pi)=D_m\otimes I_2-M_{\rho,m}$. The Bass–Stark–Terras determinant formula for the associated graph Artin L-function specializes at $u=1$ to this same matrix. The local-face spectral gap makes the determinant nonzero and fixes the leading Laurent coefficient.
+The Bass–Stark–Terras determinant formula for the corresponding graph-Artin L-function specializes at u = 1 to this same finite-level determinant factor. The local-face spectral gap makes the determinant nonzero and fixes the leading Laurent coefficient.
 
-The exact derivation is in [the finite graph-Artin bridge note](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md); [the integer-quaternion verifier](computational/check_quaternion_voltage_cover.py) checks both voltage-cover groups and connectedness through level 4.
+The derivation is in [the finite graph-Artin bridge note](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md). The [integer-quaternion verifier](computational/check_quaternion_voltage_cover.py) checks both voltage-cover groups and their connectedness through level 4.
 
-This is a finite graph-theoretic L-function identity, not a number-field L-function or the Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. The unique weak limit of the non-universal poles is now proved as the quadratic-root push-forward of a limiting local adjacency spectral measure; its explicit density and any arithmetic interpretation remain open. This result does not prove RH.
+This is a finite graph-theoretic L-function identity, not a number-field L-function or the Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. The result does not prove RH.
 
 ## Graph-Artin poles under refinement
 
-For every finite level, the Q8 factor has pole order $3^{m+1}-3$ at each of $u=\pm1$; each C4 character has order $(3^{m+1}-3)/2$. All other poles stay at distance at least $1/7$ from both points, uniformly in the graph level.
+For every finite graph level:
 
-The normalized measures of the remaining poles converge weakly. The limit is the quadratic-root push-forward of the unique local weak limit of the twisted adjacency spectral measures, with support characterized by $3u^2-\lambda u+1=0$ for $\lambda$ in the limiting adjacency support. The local-face gaps for both sign choices of the connection Laplacian imply the sharper enclosure $\operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3]$, so the pole support is contained in $\{|u|=1/\sqrt3\}\cup[-a_+,-a_-]\cup[a_-,a_+]$, where $a_\pm=(2+\sqrt3\pm\sqrt{4\sqrt3-5})/6$. The whole containing set is not asserted to be filled. Their first and third complex moments are zero, their second moment tends to $-1/9$, and their mean logarithmic modulus tends to $-\frac12\log3$. Their fourth moments distinguish Q8 from either C4 character by the exact difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$. An explicit density remains unknown. The adjacency Stieltjes transform is now given by the differentiated finite-dimensional Schur series both for real $w>2+\sqrt3$ and throughout both nonreal half-planes, with explicit geometric tails; the pole-measure transform follows by $m_\mu(z)=1/(2z)+(3-z^{-2})m_\sigma(3z+1/z)/2$. See [the pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md), [the weak-limit proof](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md), and [the Stieltjes-transform derivation](proof_audit/GRAPH_ARTIN_STIELTJES.md).
+- The Q₈ factor has a pole of order 3<sup>m+1</sup> − 3 at each of u = +1 and u = −1.
+- Each individual C₄ character has pole order (3<sup>m+1</sup> − 3) / 2 at each of those points.
+- Every other pole remains at distance at least 1/7 from both +1 and −1, uniformly in the graph level.
 
-The local Lean layer now has a kernel-checked algebraic slice and a preliminary exact barycentric graph-geometry slice. The geometry slice proves injectivity and level preservation of the three child maps, forces any pairwise child-image collision to its designated midpoint, and proves the coordinate-sum invariant for recursively defined vertices. It does not yet prove correspondence to the pinned index-ordered graph, exact edge/face partition or counts, or flux orientation. The graph-derived four-cycle recurrence, finite determinant-root moment identity, measure-level transform, and full graph-Artin/weak-limit/Schur proofs remain open for formalization. See [LEAN_FORMALIZATION.md](docs/LEAN_FORMALIZATION.md).
+The normalized measures of the remaining poles converge weakly. Their limit is the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency operators. The root relation is
+
+<p align="center">
+  <strong>3u² − λu + 1 = 0.</strong>
+</p>
+
+The sharper certified enclosure for the limiting adjacency measure is
+
+<p align="center">
+  <strong>σ<sub>ρ</sub> ⊆ [−2 − √3, 2 + √3].</strong>
+</p>
+
+Consequently, the supports of the limiting non-universal pole measures are contained in
+
+<p align="center">
+  <strong>{u : |u| = 1/√3} ∪ [−a<sub>+</sub>, −a<sub>−</sub>] ∪ [a<sub>−</sub>, a<sub>+</sub>],</strong>
+</p>
+
+where
+
+<p align="center">
+  <strong>a<sub>±</sub> = (2 + √3 ± √(4√3 − 5)) / 6.</strong>
+</p>
+
+This is a containing set, not a claim that every point in it belongs to the support. The exact support components and an explicit density remain unknown.
+
+The limiting measures also have the following moment data: their first and third complex moments are zero; their second moment tends to −1/9; and their mean logarithmic modulus tends to −½ log 3. The Q₈/C₄ fourth-moment difference is
+
+<p align="center">
+  <strong>−8(3<sup>m−1</sup> + 5) / (243(3<sup>m</sup> + 1)) → −8/729.</strong>
+</p>
+
+The adjacency Stieltjes transform is represented by the differentiated finite-dimensional Schur series for real w > 2 + √3 and for every non-real w, with explicit geometric remainder bounds. The pole-measure transform is
+
+<p align="center">
+  <strong>m<sub>μ</sub>(z) = 1/(2z) + ((3 − z<sup>−2</sup>) / 2) m<sub>σ</sub>(3z + 1/z).</strong>
+</p>
+
+See the [pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md), [weak-limit proof](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md), and [Stieltjes-transform derivation](proof_audit/GRAPH_ARTIN_STIELTJES.md).
+
+The local Lean development currently checks algebraic identities and several exact graph-geometry slices. It proves child-map injectivity and level preservation, forces pairwise child-image collisions to their designated midpoint, and establishes exact edge coverage plus nondegeneracy of each ordered leaf face. It does not yet prove correspondence with the pinned index-ordered graph, uniqueness of edge ownership, the complete face-edge partition, exact global counts, or flux orientation. The graph-derived four-cycle recurrence, determinant-root moment identification, measure-level transform, and full graph-Artin/weak-limit/Schur arguments remain outside the current Lean formalization. See [LEAN_FORMALIZATION.md](docs/LEAN_FORMALIZATION.md).
 
 ## The mathematical target
 

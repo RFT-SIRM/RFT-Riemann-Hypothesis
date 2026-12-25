@@ -78,9 +78,9 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 
 **Remaining work before this formalization gate can be closed:**
 1. Prove correspondence with the pinned index-ordered graph builder, including vertex/face ordering, vertex/edge/face counts, duplicate-free edge and face families, the exact pairwise intersections on generated vertex sets, and the face-edge partition.
-2. Formalize the source's index-oriented flux-edge convention, modulo-three face-axis assignment, the unique copy-2 orientation reversal, and the Q8/C4 voltage-cover groups and connectedness.
+2. Formalize the source's index-oriented flux-edge convention, modulo-three face-axis assignment, the unique copy-2 orientation reversal, and the Q₈/C₄ voltage-cover groups and connectedness.
 3. Derive the weighted simple four-cycle recurrence from the graph gluing instead of taking it as an input definition.
-4. Prove the finite fourth-moment trace identity for the Q8/C4 determinant-root measures.
+4. Prove the finite fourth-moment trace identity for the Q₈/C₄ determinant-root measures.
 5. Formalize the Bass determinant specialization and universal pole multiplicities.
 6. Formalize local face gaps, rank-six spectral comparison, and the sharpened support enclosure.
 7. Formalize weak convergence, the limiting quadratic-root push-forward, and the measure-level Stieltjes identity.
@@ -88,21 +88,34 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 
 **Acceptance:** all of the above are proved by the local Lean kernel with pinned toolchain and Mathlib revisions, theorem-specific axiom reports, no `sorryAx`, and explicit source/dependency boundaries. Python numerical regressions remain independent diagnostics, not proofs.
 
-## RH-GRAPH-ARTIN-01 — Determine the limiting Q8/C4 graph-Artin pole distribution (WEAK-LIMIT THEOREM SOLVED — 25 December 2026)
+## RH-GRAPH-ARTIN-01 — Determine the limiting Q₈/C₄ graph-Artin pole distribution
+**WEAK-LIMIT THEOREM SOLVED — 25 December 2026**
 
-**Solved result:** [GRAPH_ARTIN_WEAK_LIMIT.md](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md) proves weak convergence of the normalized non-universal pole measures for the Q8 representation and for either C4 character. The limit is the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency operators. The proof uses local weak convergence of the voltage-labelled graphs, convergence of the three-corner boundary resolvent, and a finite-rank determinant comparison followed by logarithmic-potential compactness.
+**Solved result.** [GRAPH_ARTIN_WEAK_LIMIT.md](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md) proves weak convergence of the normalized non-universal pole measures for the Q₈ representation and for either C₄ character. The limit is the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency operators. The proof uses local weak convergence of the voltage-labelled graphs, convergence of the three-corner boundary resolvent, and a finite-rank determinant comparison followed by logarithmic-potential compactness.
 
-**Exact characterization:** if $\sigma_\rho$ is the limiting adjacency spectral measure, then
-$$
+**Exact characterization.** If σ<sub>ρ</sub> is the limiting adjacency spectral measure, then
+
+```math
 \mu_\rho=\frac12\int\left(\delta_{r_+(\lambda)}+\delta_{r_-(\lambda)}\right)d\sigma_\rho(\lambda),
 \qquad
 3r_\pm(\lambda)^2-\lambda r_\pm(\lambda)+1=0.
-$$
-Its support is characterized by the same quadratic relation over $\operatorname{supp}\sigma_\rho$ and is contained in $\{|u|=1/\sqrt3\}\cup[-1,-1/3]\cup[1/3,1]$. The Q8 and C4 limits are distinct, with fourth-moment difference $-8/729$.
+```
 
-**New analytic tool:** [GRAPH_ARTIN_STIELTJES.md](proof_audit/GRAPH_ARTIN_STIELTJES.md) gives the adjacency Stieltjes transform for real $w>2+\sqrt3$, with tail $(1+64/\delta^2)/(\delta\,3^{M+1})$, $\delta=w-(2+\sqrt3)$, and for every nonreal $w$, with tail $(1+64/\eta^2)/(\eta\,3^{M+1})$, $\eta=|\operatorname{Im}w|$. The latter follows from the sign-definite imaginary part of the Schur complement and provides the analytic transform throughout both half-planes. The pole-measure Stieltjes transform follows from $m_\mu(z)=1/(2z)+(3-z^{-2})m_\sigma(3z+1/z)/2$.
+The limiting pole measures have the sharper certified enclosure:
 
-**Sharper support bound:** the two local-face gaps for $H_-$ and $H_+$, combined with the rank-six corner correction, give $\operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3]$. Therefore the limiting non-universal poles lie in the inverse image of this shorter interval under $z\mapsto3z+1/z$, contained in the circle $|z|=1/\sqrt3$ and the two real intervals $[-a_+,-a_-]$ and $[a_-,a_+]$, with $a_\pm=(2+\sqrt3\pm\sqrt{4\sqrt3-5})/6$.
+- adjacency support: σ<sub>ρ</sub> ⊆ [−2 − √3, 2 + √3];
+- pole support: contained in the circle |u| = 1/√3 and the two real intervals [−a₊, −a₋] and [a₋, a₊], where a<sub>±</sub> = (2 + √3 ± √(4√3 − 5)) / 6.
 
-**Numerical reconnaissance:** CI now samples the Poisson-smoothed values $-\pi^{-1}\operatorname{Im}m_\sigma(x+i\eta)$ for two small positive $\eta$ values across the sharper enclosure. These finite-$\eta$ profiles help identify candidate support components but are not an exact support theorem.
-**Remaining refinements:** the actual support components or an explicit density of $\sigma_\rho$ are not established; they require analysis of the Stieltjes boundary values. Any arithmetic interpretation still requires a separate theorem. The graph-Artin result is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.
+The displayed set is a containing region; the exact support components are not established.
+
+**Moments and analytic transform.** The first and third complex moments vanish, the second moment tends to −1/9, and the mean logarithmic modulus tends to −½ log 3. The Q₈/C₄ fourth-moment difference is −8(3<sup>m−1</sup> + 5) / (243(3<sup>m</sup> + 1)), tending to −8/729.
+
+[GRAPH_ARTIN_STIELTJES.md](proof_audit/GRAPH_ARTIN_STIELTJES.md) gives the adjacency Stieltjes transform for real w > 2 + √3. For non-real w, the explicit derivative-tail estimate uses η = |Im(w)| > 0 and remainder bound (1 + 64/η²) / (η · 3<sup>M+1</sup>). For real w, put δ = w − (2 + √3) > 0; the corresponding bound is (1 + 64/δ²) / (δ · 3<sup>M+1</sup>). The pole-measure transform is
+
+```math
+m_\mu(z)=\frac{1}{2z}+\frac{3-z^{-2}}{2}\,m_\sigma\left(3z+\frac1z\right).
+```
+
+The CI's finite-η Poisson-smoothed profiles are numerical reconnaissance only. They can suggest candidate support bands but do not identify the exact support; that requires analysis of the Stieltjes boundary values as η → 0⁺.
+
+**Remaining boundary.** An explicit density, the exact support components, and any arithmetic interpretation remain open. The graph-Artin result is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.

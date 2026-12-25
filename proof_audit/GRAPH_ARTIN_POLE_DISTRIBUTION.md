@@ -113,10 +113,14 @@ to Q8 and to each C4 character.
 For a unit kernel vector of $P_{\rho,m}(u)$, set
 $\mu=\langle x,M_{\rho,m}x\rangle\in[-4,4]$ and
 $q=\langle x,((D_m-I)\otimes I_d)x\rangle\in[1,3]$.
-The bound $|\mu|\le4$ follows from
-$2\sum_{\{v,w\}\in E_m}\|x_v\|\|x_w\|
-\le\sum_v\deg(v)\|x_v\|^2\le4\|x\|^2$.
-Then $1-u\mu+u^2q=0$. With $r=|u|$,
+The bound |μ| ≤ 4 follows from the degree estimate
+
+```math
+2\sum_{\{v,w\}\in E_m}\|x_v\|\,\|x_w\|
+\leq\sum_v\deg(v)\|x_v\|^2\leq4\|x\|^2.
+```
+
+Then 1 − uμ + u²q = 0. With r = |u|,
 
 $$
 1\le4r+3r^2,\qquad r^2\le4r+1.

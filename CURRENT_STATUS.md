@@ -69,9 +69,11 @@ This project separates machine-checked formal validity, full human-readable reco
 ## 7. RFT-SIRM status
 
 - No RFT-SIRM proof of RH is claimed, and no theorem linking the Sierpiński/SU(2) operators to the nontrivial zeros of the classical Riemann zeta function is established.
-- A finite graph-Artin identity is now established for the pinned connection at theta = pi: the non-commuting operator corresponds to a connected Q8 voltage cover, while the commuting control corresponds to the two characters of a connected C4 cover. The Bass-Stark-Terras formula identifies the graph-Artin determinant factor at u = 1 with the finite-level connection Laplacian.
+- A finite graph-Artin identity is now established for the pinned connection at θ = π: the non-commuting operator corresponds to a connected Q₈ voltage cover, while the commuting control corresponds to the two characters of a connected C₄ cover. The Bass–Stark–Terras formula identifies the graph-Artin determinant factor at u = 1 with the finite-level connection Laplacian.
 - This graph L-function is indexed by primitive graph cycles and is rational in its graph variable. No graph cycle has been identified with a rational prime, and no map to the classical zeta function, a number-field L-function, an explicit formula, or a prime-counting object is established.
-- The normalized non-universal Q8/C4 graph-Artin pole measures now have a proved unique weak limit: the quadratic-root push-forward of the limiting local spectral measure of the twisted adjacency operators. The two local-face gaps imply $\operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3]$, sharpening the pole-support enclosure to the circle $|u|=1/\sqrt3$ and the two real intervals $[-a_+,-a_-]$, $[a_-,a_+]$, where $a_\pm=(2+\sqrt3\pm\sqrt{4\sqrt3-5})/6$. The Q8/C4 fourth-moment separation tends to $-8/729$. The limiting adjacency Stieltjes transform now has a differentiated Schur-series formula on real $w>2+\sqrt3$ and for every nonreal $w$, with explicit uniform tails in both domains; the pole-measure transform follows by an exact rational substitution. Exact support components, explicit density, and any arithmetic interpretation remain open.
+- The normalized non-universal Q₈/C₄ graph-Artin pole measures have a proved unique weak limit: the quadratic-root push-forward of the limiting local spectral measure of the twisted adjacency operators.
+- **Certified support enclosure.** The limiting adjacency measure satisfies σ<sub>ρ</sub> ⊆ [−2 − √3, 2 + √3]. The limiting pole measures are contained in the circle |u| = 1/√3 and the two real intervals [−a₊, −a₋] and [a₋, a₊], where a<sub>±</sub> = (2 + √3 ± √(4√3 − 5)) / 6. This is a containing region; the exact support components are not established.
+- **Moments and Stieltjes transform.** The first and third complex moments vanish, the second moment tends to −1/9, and the mean logarithmic modulus tends to −½ log 3. The Q₈/C₄ fourth-moment difference tends to −8/729. The adjacency Stieltjes transform is derived for real w > 2 + √3 and all non-real w, with explicit uniform tails; the pole-measure transform follows by the exact identity m<sub>μ</sub>(z) = 1/(2z) + ((3 − z<sup>−2</sup>) / 2) m<sub>σ</sub>(3z + 1/z). Exact support components, an explicit density, and any arithmetic interpretation remain open.
 - The local `GraphArtin` Lean package now has 32 theorem-specific declarations in its kernel axiom audit. In addition to the scalar algebra, child-map geometry, and exact edge coverage, commit `96558e4403f235a62d16d912b5a3cf8225b6bf4f` proves that every ordered leaf face has three pairwise distinct vertices and that its own side Finset has cardinality exactly three (`RFT-GRAPH-ARTIN-LEAN-005`). The audit reports the standard axiom set for 26 declarations, only `propext` for the three child-map injectivity declarations, `[propext, Quot.sound]` for `sgFacesOrdered_nondegenerate`, and no axiomatic dependencies for `sgFaceAxis_lt_three` and `sgFaceVerticesDistinct_map`; no `sorryAx` appears. Cross-face side-set disjointness, unique edge ownership, global V/E/F counts, source-index correspondence, oriented transports, and the copy-2 reversal remain open. This is not a formalization of RH or an RH-equivalent criterion.
 - No local Lean formalization of RH or an equivalent criterion is claimed.
 - Neither external Lean proof line has been independently rebuilt by this repository.
@@ -169,32 +171,32 @@ At the pinned General-Field-Theory revision cb553d701feac8cbeab3ddbe49dc77fb6f0b
 
 The resulting limiting heat-trace difference G_theta(t) is entire, vanishes to order at least four at t=0, and satisfies the exact positive-mass representation
 
-$$
+```math
 F(\mu,\theta)=-\int_0^\infty e^{-\mu t}G_\theta(t)\,\frac{dt}{t},
 \qquad \mu>0.
-$$
+```
 
 The normalized log-determinant difference and the normalized resolvent-trace difference therefore have limits for every strictly positive mass. A centered-moment expansion with an explicit tail bound is also derived. Full derivation, assumptions, dependency hashes, and limitations are in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md).
 
 The fixed-angle small-mass limit is now also established at written-proof level. Every elementary face has exactly one flux edge; the face-edge incidence count equals the graph edge count, so the faces partition the edges. The 6-by-6 face operator has least eigenvalue $2-2\cos(\arccos(\cos(\theta/2))/3)$, positive for $\theta\notin4\pi\mathbb Z$. Summing the local quadratic-form bounds gives a level-independent global spectral gap for both connections. At $\theta\in2\pi\mathbb Z$ the two connections coincide exactly. Hence the normalized log-determinant difference has a finite $\mu\downarrow0$ limit at every angle. For nontrivial angles the unshifted limiting spectral-zeta difference is entire, not a direct source of the Riemann-zeta pole. Full derivation: [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §7.
 
-The all-order recurrence remains a written proof rather than a complete Lean theorem. This fixed-angle spectral-zeta route does not produce a classical zeta/RH bridge. Separately, the finite graph-Artin identity at theta = pi is now established: the non-commuting connection gives a Q8 voltage cover, the commuting control gives a C4 cover, and the Bass determinant specializes to the finite-level connection Laplacian; see [TWISTED_IHARA_ARTIN_BRIDGE.md](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md). Its non-universal pole measures now have a proved unique weak limit; the limiting local adjacency density and any arithmetic interpretation remain open. For S14, the next step remains a separately specified, level-rescaled operator and a proved arithmetic transform. The graph-Artin weak-limit theorem and the arithmetic bridge are distinct gates; no RFT-SIRM RH proof is claimed.
+The all-order recurrence remains a written proof rather than a complete Lean theorem. This fixed-angle spectral-zeta route does not produce a classical zeta/RH bridge. Separately, the finite graph-Artin identity at θ = π is now established: the non-commuting connection gives a Q₈ voltage cover, the commuting control gives a C₄ cover, and the Bass determinant specializes to the finite-level connection Laplacian; see [TWISTED_IHARA_ARTIN_BRIDGE.md](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md). Its non-universal pole measures now have a proved unique weak limit; the limiting local adjacency density and any arithmetic interpretation remain open. For S14, the next step remains a separately specified, level-rescaled operator and a proved arithmetic transform. The graph-Artin weak-limit theorem and the arithmetic bridge are distinct gates; no RFT-SIRM RH proof is claimed.
 
 
 ## 18. Continuum-scaling audit of the GFT connection family
 
 The standard positive Sierpiński-gasket graph Laplacian scale is $(3/2)5^m$. Applied to the fixed-angle SU(2) family, the proved local-face gap gives
 
-$$
+```math
 \lambda_{\min}\!\left(\frac32 5^mH_m(\theta)\right)
 \geq\frac32 5^m\lambda_{\mathrm{face}}(\theta)\to\infty
-$$
+```
 
 for every fixed $\theta\notin4\pi\mathbb Z$. Thus the present fixed-angle family is not a finite continuum connection-Laplacian limit under the standard scaling.
 
 Write $d_{4\pi\mathbb Z}(\theta)=\min_{k\in\mathbb Z}|\theta-4\pi k|$. For a level-dependent angle $\theta_m$, the local obstruction is asymptotic to $5^m d_{4\pi\mathbb Z}(\theta_m)^2/24$. Keeping this bounded requires $d_{4\pi\mathbb Z}(\theta_m)=O(5^{-m/2})$; this is necessary, not sufficient. The repository source does not define the connection curvature or any canonical angle scaling on the resistance space. Numerical scaling scenarios and the distinction between the SG dynamical zeta polynomial $z(5-4z)$ and the interval polynomial $2z(2-z)$ are recorded in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §8.
 
-The standard SG spectral zeta therefore cannot be relabelled as the Riemann zeta. The fixed-angle FT-4 candidate does not supply a classical zeta/RH bridge; the finite Q8/C4 graph-Artin identity is a separate finite-graph result and does not resolve the continuum-scaling obstruction. S14 remains open. The next task is to define and prove a continuum gauge-field scaling, not to start a release.
+The standard SG spectral zeta therefore cannot be relabelled as the Riemann zeta. The fixed-angle FT-4 candidate does not supply a classical zeta/RH bridge; the finite Q₈/C₄ graph-Artin identity is a separate finite-graph result and does not resolve the continuum-scaling obstruction. S14 remains open. The next task is to define and prove a continuum gauge-field scaling, not to start a release.
 
 
 ## 19. Magnetic spectral-decimation compatibility audit
@@ -217,16 +219,16 @@ For every real $z<0$, positivity of the connection Laplacian makes all Schur eli
 
 The same boundary skeleton yields exact scalar recurrences for the interior Dirichlet determinants. If $D_m(z)$ is the determinant of $H_m-zI$ with its three outer corners removed, and $\widehat D_m(z)$ is the determinant with the three corners and $w_m$ removed, then for real $z<0$:
 
-$$
+```math
 D_{m+1}=D_m^3\det G_m,\qquad
 \widehat D_{m+1}=D_m^2\widehat D_m\det\widehat G_m.
-$$
+```
 
 Here $G_m,\widehat G_m$ are the $6\times6$ principal blocks on the glue spin spaces of the ordinary and augmented parent skeletons before glue elimination. The edge flip does not alter the child's interior Dirichlet block because it joins the retained corner $c_1$ to the auxiliary vertex $w_m$. The full determinant is recovered as
 
-$$
+```math
 \log\det(H_m-zI)=\log D_m(z)+\log\det S_m(z).
-$$
+```
 
 The formulas and source-pinned checks are in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §8. Together these updates permit fixed-size computation of the finite-graph log-determinant. They are written-proof level and not yet Lean-checked; no RH bridge is claimed.
 
@@ -235,19 +237,19 @@ The formulas and source-pinned checks are in [proof_audit/BOUNDARY_SCHUR_RECURSI
 
 For every $\mu>0$, the boundary Schur and Dirichlet determinant recurrences give
 
-$$
+```math
 \mathcal L(\mu,\theta)
 =\lim_{m\to\infty}\frac{\log\det(H_m(\theta)+\mu I)}{N_m}
 =\frac{\log D_1(-\mu)}9+
 \sum_{j=1}^{\infty}\frac{\log\det G_j(-\mu)}{3^{j+2}}.
-$$
+```
 
 The glue block $G_j$ is only 6-by-6. Positivity and the spectral bound $0\leq H_m\leq8I$ imply that its eigenvalues lie in $[\mu,8+\mu]$. Therefore the series tail after $M$ terms is at most
 
-$$
+```math
 \frac{C_\mu}{3^{M+1}},\qquad
 C_\mu=\max\{|\log\mu|,\log(8+\mu)\}.
-$$
+```
 
 Subtracting the two connection configurations gives the effective-action density difference with tail at most $2C_\mu/3^{M+1}$. This formula holds for all positive masses, not merely $\mu>8$. It is derived in [proof_audit/BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md), §9. The current numerical script evaluates 30 terms and reports the analytic truncation bound separately from floating-point roundoff. It now also evaluates the series at $\theta=\pi/2$ for $\mu=10^{-1},10^{-3},0$, using the local-face spectral gap to keep the same tail estimate valid at zero mass.
 
@@ -268,12 +270,12 @@ The 23-point massless scan for $\theta=k\pi/6$, $k=1,\ldots,23$, is recorded in 
 
 A stronger analytic statement is available at high mass. From the exact pinned seventh and eighth normalized moments,
 
-$$
+```math
 \mathcal F(\mu,\theta)-\mathcal F(\mu,4\pi-\theta)
 =\frac{16\sin^3(\theta/2)}{27\mu^7}
 -\frac{(3584-384\cos(\theta/2))\sin^3(\theta/2)}{216\mu^8}
 +R_9,
-$$
+```
 
 with $|R_9|\leq\frac49(8/\mu)^9/(1-8/\mu)$ for $\mu>8$. Thus the reflected asymmetry is rigorously nonzero for all sufficiently large masses whenever $\sin(\theta/2)\ne0$. It comes from the exact odd-in-$s$ term in $I_7$. This is not an RH criterion or a positivity theorem.
 
@@ -317,11 +319,11 @@ The 90-digit script now samples eight phases $p=0,1/8,\ldots,7/8$ within one per
 
 Kassel--Lévy's 2026 DLSF theorem is now applied to the actual rank-two GFT connection. The infinitesimal edge field is $A_e=i\sigma_{a(e)}/2$ in increasing-index orientation, so $U_e(\theta)=\exp(-\theta A_e)$ matches the pinned edge matrices. For each finite level, the determinant's leading $\theta^4$ coefficient is $ T_m^2$ times the two-column cycle-space Gram determinant $\Gamma_m(A)$. The common tree factor cancels between the non-commuting and commuting models, yielding the exact finite-level identity
 
-$$
+```math
 \lim_{\theta\downarrow0}
 \left(\log\det H_m^{\rm NC}(\theta)-\log\det H_m^{\rm C}(\theta)\right)
 =\log\frac{\Gamma_m(A^{\rm NC})}{\Gamma_m(A^{\rm C})}.
-$$
+```
 
 The projection formula and independent finite-angle comparison are in [proof_audit/check_dlsf_infinitesimal.py](proof_audit/check_dlsf_infinitesimal.py), with the theoretical matching in §19 of [BOUNDARY_SCHUR_RECURSION.md](proof_audit/BOUNDARY_SCHUR_RECURSION.md). This controls the small-angle limit at each fixed graph only; the level dependence of the Gram ratio and the interchange of limits remain open.
 
@@ -340,18 +342,18 @@ The three scalar Green-pair identities are now proved for every refinement level
 
 For every $m\ge1$,
 
-$$
+```math
 E_{m,01}=-\frac1{18},\qquad
 E_{m,02}=3^{m-3},\qquad
 E_{m,12}=\frac19,
-$$
+```
 
 and hence
 
-$$
+```math
 \boxed{\lambda_m^{NC}-\lambda_m^C
 =\frac{2\cdot3^{m-1}+1}{36}.}
-$$
+```
 
 This is an exact classical theorem about the infinitesimal cycle-space Gram coefficient of the pinned finite-graph SU(2) connections. It is recorded as WRITTEN_PROOF: the proof is not yet Lean-checked or independently peer-reviewed.
 

@@ -21,12 +21,14 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 - **S3:** static audit of the OpenAI extended formalization. Full map: [proof_audit/OPENAI_ERH.md](../proof_audit/OPENAI_ERH.md).
 - **S4:** measured the available execution container and recorded a source-specific NO-GO decision for both Lean builds. Details: [docs/RESOURCE_AUDIT.md](RESOURCE_AUDIT.md).
 - **RH-GRAPH-ARTIN-01 weak-limit gate:** proved the unique weak limit of the normalized non-universal Q8/C4 graph-Artin pole measures as a quadratic-root push-forward of the local adjacency spectral limit. Full written proof: [GRAPH_ARTIN_WEAK_LIMIT.md](../proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md). Explicit density and an arithmetic bridge remain open.
-- **Graph-Artin Stieltjes gate:** derived the limiting adjacency Stieltjes transform for real $w>2+\sqrt3$ and every nonreal $w$ from the differentiated finite-dimensional Schur/Dirichlet series, with explicit derivative-tail bounds; the pole-measure transform is an exact rational substitution. The two local-face gaps sharpen the adjacency support to $[-2-\sqrt3,2+\sqrt3]$ and the corresponding pole-support enclosure to shorter real intervals. Proofs: [GRAPH_ARTIN_STIELTJES.md](../proof_audit/GRAPH_ARTIN_STIELTJES.md) and [GRAPH_ARTIN_WEAK_LIMIT.md](../proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md). The optional finite-$\\eta$ scan reports candidate bands only; use the complex Stieltjes boundary values as $\\eta\\downarrow0$ to locate the actual support components; no explicit density or arithmetic bridge is claimed.
+- **Graph-Artin Stieltjes gate:** the limiting adjacency Stieltjes transform is derived for real w > 2 + √3 and every non-real w (Im(w) ≠ 0) from the differentiated finite-dimensional Schur/Dirichlet series, with explicit derivative-tail bounds. The pole-measure transform is an exact rational substitution. The two local-face gaps sharpen the adjacency support to [−2 − √3, 2 + √3] and give the corresponding pole-support enclosure by the circle |u| = 1/√3 and two symmetric real intervals. The optional finite-η scan reports candidate bands only; the exact support components require analysis of the complex Stieltjes boundary values as η → 0⁺. No explicit density or arithmetic bridge is claimed.
 - **Lean algebraic and graph-geometry slices passed:** the initial algebraic declarations were kernel-checked at `8facb7809c76f517a2508438f0a9a0178d633d81`; child-map geometry at `1bba785461801796b50a73522fd0b1b3c8198363`; edge coverage at `1f1adcedf7b50a30fd5ca054c385698e2977d25b`; and individual-face nondegeneracy/cardinality at `96558e4403f235a62d16d912b5a3cf8225b6bf4f`. At the latest revision, Lean 4.37.1 / Mathlib v4.37.1 passed `lake build GraphArtin` and `AxiomAudit` for all 32 declarations. Twenty-six report `[propext, Classical.choice, Quot.sound]`, three child-map injectivity declarations report only `[propext]`, `sgFacesOrdered_nondegenerate` reports `[propext, Quot.sound]`, and `sgFaceAxis_lt_three` plus `sgFaceVerticesDistinct_map` report no axioms; no `sorryAx` occurs. The new `RFT-GRAPH-ARTIN-LEAN-005` proves that every ordered leaf face is nondegenerate and its own side Finset has cardinality three. This still does not prove pairwise disjointness across faces, unique edge ownership, exact V/E/F counts, or source-index correspondence. Next: prove distinct faces share at most one vertex, then establish the face-edge partition and exact graph counts. The weighted cycle recurrence derivation, fourth-moment trace identity, full weak-limit and Schur proofs remain open. See [LEAN_FORMALIZATION.md](../docs/LEAN_FORMALIZATION.md).
 
-## Last verified project-integrity CI
+## Last verified project-integrity CI before documentation cleanup
 
-The current release-candidate snapshot `295f952f598c8c9aafaff29e17a5a02829db1695` on `main` passed project-integrity run [51461795348](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51461795348). The single integrity job completed all 11 workflow steps successfully, including repository validation, Python unit tests, the pinned SU(2) source checkout, boundary Schur recursion, 90-digit small-angle diagnostics, DLSF determinant verification, and Green-pair recurrence regressions. The workflow validates this repository's local checks; it does not compile either external Lean project or provide theorem-specific axiom reports.
+The last fully verified baseline before this documentation cleanup was the main branch at SHA 6691bd8b4f7ee40712f15f66447808a7326e87a4. Project-integrity run [51767219947](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/actions/runs/51767219947) completed successfully on 25 December 2026. All three jobs passed: the local Lean build and 32-declaration axiom audit; the finite graph-Artin and bounded numerical regressions; and the registry, source-pin, link, project-test, Schur-recursion, Stieltjes-tail, small-angle, DLSF, and Green-pair checks.
+
+This workflow validates the repository's local checks. It does not compile either external Lean proof project or provide an RH proof.
 
 ## External source pins
 
@@ -168,10 +170,10 @@ Next mathematical target: obtain quantitative large-t bounds for G_theta(t), equ
 
 The unscaled fixed-angle small-mass problem is now closed at written-proof level. The elementary faces partition the graph edges: every edge lies in a face, and 3|F_m|=|E_m|. Each decorated face has a 6-by-6 local connection-Laplacian matrix whose exact minimum eigenvalue is
 
-$$
+```math
 \lambda_{\mathrm{face}}(\theta)=
 2-2\cos\left(\frac{\arccos(\cos(\theta/2))}{3}\right).
-$$
+```
 
 This is positive for theta outside 4πZ and independent of the Pauli axis. Summing face energies gives the same level-independent lower bound for both the non-commuting operator and its commuting control. At theta in 2πZ the two global operators coincide exactly. Consequently the normalized log-determinant difference has a finite mu-down-to-zero limit for every angle; the unshifted limiting zeta difference is entire (or zero). The proof and source boundaries are in [FIXED_MASS_SPECTRAL_LIMIT.md](../proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §7.
 
@@ -209,10 +211,10 @@ Next: analyze the rational matrix recursion (fixed points, poles, characteristic
 
 The boundary Schur state now carries two scalar Dirichlet log-determinants as well. Its exact updates are
 
-$$
+```math
 D_{m+1}=D_m^3\det G_m,\qquad
 \widehat D_{m+1}=D_m^2\widehat D_m\det\widehat G_m,
-$$
+```
 
 and the full graph determinant is reconstructed by $\det(H_m-zI)=D_m\det S_m(z)$. The edge flip leaves the child interior principal block unchanged because it only changes an edge from retained $c_1$ to interior $w_m$. See §8 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
@@ -223,11 +225,11 @@ The same source-pinned CI check compares the two response recursions, the two Di
 
 The boundary recursion now yields an exact series for the normalized log-determinant density at every positive mass:
 
-$$
+```math
 \mathcal L(\mu,\theta)=
 \frac{\log D_1(-\mu)}9+
 \sum_{j=1}^{\infty}\frac{\log\det G_j(-\mu)}{3^{j+2}}.
-$$
+```
 
 The 6-by-6 glue blocks have spectrum in $[\mu,8+\mu]$, giving the explicit tail bound $C_\mu/3^{M+1}$ after M terms, with $C_\mu=\max(|\log\mu|,\log(8+\mu))$. The NC-minus-control difference has twice this bound. This representation is independent of the large-mass moment expansion and can be evaluated at small positive mass using only fixed-size matrices. Full proof: §9 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
@@ -260,12 +262,12 @@ Next: inspect those data, formulate only conjectures supported by the scan, and 
 The $\mu=0$ grid $\theta=k\pi/6,\ k=1,\ldots,23$, is recorded in §11 of [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md). All sampled values except the exact zero at $2\pi$ are positive; the grid does not prove universal positivity. The function is not symmetric under $\theta\mapsto4\pi-\theta$.
 
 That asymmetry is now derived analytically for large mass from the pinned exact moments:
-$$
+```math
 \mathcal F(\mu,\theta)-\mathcal F(\mu,4\pi-\theta)
 =\frac{16\sin^3(\theta/2)}{27\mu^7}
 -\frac{(3584-384\cos(\theta/2))\sin^3(\theta/2)}{216\mu^8}
 +R_9,
-$$
+```
 with $|R_9|\leq\frac49(8/\mu)^9/(1-8/\mu)$ for $\mu>8$. This proves non-evenness and the eventual sign of the reflected difference at each fixed nonexceptional angle. See §12 of the boundary Schur note.
 
 Next: investigate whether the positive massless values can be proved globally, perhaps by a determinant comparison or an operator inequality. Do not promote the finite grid to a theorem. No RH bridge or release claim is made.
@@ -322,13 +324,13 @@ This isolates a concrete sequence $\log(\Gamma_m^{NC}/\Gamma_m^C)/N_m$. Its refi
 ## Latest continuation — 24 December 2026: all-level finite-graph theorem
 
 The Green-pair recursion is now proved for every level in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). It establishes
-$$
+```math
 E_{m,01}=-\frac1{18},\qquad
 E_{m,02}=3^{m-3},\qquad
 E_{m,12}=\frac19,
 \qquad
 \lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36}.
-$$
+```
 The proof uses the unique colour-1 edge reversal in copy 2, two invariant local Green drops, and the one-dimensional macro-cycle created by three-copy gluing. Exact rational regressions cover levels 1--4; independent floating-point regressions cover levels 5--6 and the local edge-transfer constants.
 
 The DLSF normalization is calibrated against both its fixed-graph expansion and a direct one-flux triangle determinant. In the raw-column Gram convention used by the source-pinned script, the leading coefficient is $T_m^2\Gamma_m(A)$. The finite-angle determinant checks converge to the fixed-level Gram prediction as the angle is halved.
