@@ -9,8 +9,10 @@ retains the three distinguished outer corners.
 -/
 abbrev SGVertex := Nat × Nat × Nat
 
-/-- An edge is stored as an ordered pair; it represents an undirected edge. -/
-abbrev SGEdge := SGVertex × SGVertex
+/-- An undirected edge is represented by its finite set of two endpoints. -/
+abbrev SGEdge := Finset SGVertex
+
+def sgEdge (a b : SGVertex) : SGEdge := {a, b}
 
 /-- An elementary triangular face, with the inherited cyclic orientation. -/
 abbrev SGFace := SGVertex × SGVertex × SGVertex
@@ -132,7 +134,7 @@ theorem sgCopy12_intersection (m : Nat) (x y : SGVertex)
 
 /-- Map an edge by applying a child embedding to both endpoints. -/
 def mapSGEdge (f : SGVertex → SGVertex) (e : SGEdge) : SGEdge :=
-  (f e.1, f e.2)
+  e.image f
 
 /-- Map a face by applying a child embedding to its three vertices. -/
 def mapSGFace (f : SGVertex → SGVertex) (t : SGFace) : SGFace :=
@@ -143,12 +145,9 @@ def sgBaseVertices : Finset SGVertex :=
   {(1, 0, 0), (0, 1, 0), (0, 0, 1)}
 
 def sgBaseEdges : Finset SGEdge :=
-  {((1, 0, 0), (0, 1, 0)),
-   ((0, 1, 0), (0, 0, 1)),
-   ((0, 0, 1), (1, 0, 0))}
-
-def sgBaseFaces : Finset SGFace :=
-  {((1, 0, 0), (0, 1, 0), (0, 0, 1))}
+  {sgEdge (1, 0, 0) (0, 1, 0),
+   sgEdge (0, 1, 0) (0, 0, 1),
+   sgEdge (0, 0, 1) (1, 0, 0)}
 
 /--
 Finite vertex, edge, and face sets of the standard recursive gasket.
@@ -169,12 +168,62 @@ def sgEdges : Nat → Finset SGEdge
         ((sgEdges m).image (mapSGEdge (sgCopy1 m)) ∪
           (sgEdges m).image (mapSGEdge (sgCopy2 m)))
 
-def sgFaces : Nat → Finset SGFace
-  | 0 => sgBaseFaces
+/-!
+The face list keeps the child-major traversal order of the pinned graph
+construction: all faces in copy 0, then copy 1, then copy 2.  The cyclic
+order inside each face is inherited from the child.
+-/
+def sgFacesOrdered : Nat → List SGFace
+  | 0 => [((1, 0, 0), (0, 1, 0), (0, 0, 1))]
   | m + 1 =>
-      (sgFaces m).image (mapSGFace (sgCopy0 m)) ∪
-        ((sgFaces m).image (mapSGFace (sgCopy1 m)) ∪
-          (sgFaces m).image (mapSGFace (sgCopy2 m)))
+      ((sgFacesOrdered m).map (mapSGFace (sgCopy0 m))) ++
+        ((sgFacesOrdered m).map (mapSGFace (sgCopy1 m))) ++
+          ((sgFacesOrdered m).map (mapSGFace (sgCopy2 m)))
+
+/-- The unordered finite set underlying the ordered face traversal. -/
+def sgFaces (m : Nat) : Finset SGFace := (sgFacesOrdered m).toFinset
+
+/-- Number of entries in the ordered face traversal at level m. -/
+theorem sgFacesOrdered_length (m : Nat) :
+    (sgFacesOrdered m).length = 3 ^ m := by
+  induction m with
+  | zero => simp [sgFacesOrdered]
+  | succ m ih =>
+      calc
+        (sgFacesOrdered (m + 1)).length = 3 ^ m + 3 ^ m + 3 ^ m := by
+          simp [sgFacesOrdered, ih]
+        _ = 3 ^ (m + 1) := by
+          rw [pow_succ]
+          omega
+
+/-- The source assigns the non-commuting axis by the global face index mod 3. -/
+def sgFaceAxis (faceIndex : Nat) : Nat := faceIndex % 3
+
+theorem sgFaceAxis_lt_three (faceIndex : Nat) : sgFaceAxis faceIndex < 3 := by
+  exact Nat.mod_lt _ (by decide)
+
+/-- Every positive-level child block has length divisible by three. -/
+theorem sgThreePow_mod_three (m : Nat) (hm : 0 < m) :
+    3 ^ m % 3 = 0 := by
+  cases m with
+  | zero => omega
+  | succ m => simp [pow_succ, Nat.mul_mod]
+
+/--
+At every positive parent level, the face-index axis is inherited unchanged
+inside each child block because each preceding block has length 3^m.
+-/
+theorem sgFaceAxis_childBlock (m child localIndex : Nat)
+    (hm : 0 < m) :
+    sgFaceAxis (child * 3 ^ m + localIndex) = sgFaceAxis localIndex := by
+  unfold sgFaceAxis
+  have hpow := sgThreePow_mod_three m hm
+  rw [Nat.add_mod, Nat.mul_mod, hpow]
+  simp
+
+/-- The distinguished flux edge of an oriented face is its first side. -/
+def sgFaceFluxEdge (face : SGFace) : SGEdge :=
+  sgEdge face.1 face.2.1
 
 /-- Every level-m graph vertex has barycentric coordinate sum 2^m. -/
 theorem sgVertices_weight (m : Nat) (v : SGVertex)

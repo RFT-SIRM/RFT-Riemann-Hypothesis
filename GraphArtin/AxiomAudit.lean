@@ -18,3 +18,7 @@ import GraphArtin
 #print axioms RFT.GraphArtin.sgCopy02_intersection
 #print axioms RFT.GraphArtin.sgCopy12_intersection
 #print axioms RFT.GraphArtin.sgVertices_weight
+#print axioms RFT.GraphArtin.sgFacesOrdered_length
+#print axioms RFT.GraphArtin.sgFaceAxis_lt_three
+#print axioms RFT.GraphArtin.sgThreePow_mod_three
+#print axioms RFT.GraphArtin.sgFaceAxis_childBlock
