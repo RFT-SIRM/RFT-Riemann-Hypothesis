@@ -75,11 +75,11 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 **Solved result:** [GRAPH_ARTIN_WEAK_LIMIT.md](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md) proves weak convergence of the normalized non-universal pole measures for the Q8 representation and for either C4 character. The limit is the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency operators. The proof uses local weak convergence of the voltage-labelled graphs, convergence of the three-corner boundary resolvent, and a finite-rank determinant comparison followed by logarithmic-potential compactness.
 
 **Exact characterization:** if $\sigma_\rho$ is the limiting adjacency spectral measure, then
-$
+$$
 \mu_\rho=\frac12\int\left(\delta_{r_+(\lambda)}+\delta_{r_-(\lambda)}\right)d\sigma_\rho(\lambda),
 \qquad
 3r_\pm(\lambda)^2-\lambda r_\pm(\lambda)+1=0.
-$
+$$
 Its support is characterized by the same quadratic relation over $\operatorname{supp}\sigma_\rho$ and is contained in $\{|u|=1/\sqrt3\}\cup[-1,-1/3]\cup[1/3,1]$. The Q8 and C4 limits are distinct, with fourth-moment difference $-8/729$.
 
 **Remaining refinements:** an explicit density or more concrete interval description of $\operatorname{supp}\sigma_\rho$ is not established. Any arithmetic interpretation still requires a separate theorem. The graph-Artin result is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.

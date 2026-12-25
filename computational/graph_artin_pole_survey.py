@@ -223,10 +223,10 @@ def survey(level: int, label: str, H: np.ndarray, degree: list[int],
         w = 3*u + 1/u
         resolvent = np.linalg.inv(w*I - M)
         G = resolvent[np.ix_(boundary_dofs, boundary_dofs)]
-        F = boundary_identity - 2*u*G
+        boundary_factor = boundary_identity - 2*u*G
         sign_p, log_p = np.linalg.slogdet(P)
         sign_q, log_q = np.linalg.slogdet(Q)
-        sign_f, log_f = np.linalg.slogdet(F)
+        sign_f, log_f = np.linalg.slogdet(boundary_factor)
         assert abs(log_p - log_q - log_f) < 3e-7
         assert abs(sign_p - sign_q*sign_f) < 3e-6
 

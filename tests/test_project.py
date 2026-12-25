@@ -104,7 +104,7 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("exact_T == -Fraction(3**(level - 1) + 5, 81)", survey)
         self.assertIn("mean(u^4)", survey)
         self.assertIn("Q = I - u*M + 3*u*u*I", survey)
-        self.assertIn("F = boundary_identity - 2*u*G", survey)
+        self.assertIn("boundary_factor = boundary_identity - 2*u*G", survey)
         self.assertIn("shortest_path_length(adjacency, source, target) == 2**level", survey)
         self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
 
