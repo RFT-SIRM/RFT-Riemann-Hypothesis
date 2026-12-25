@@ -214,7 +214,7 @@ Finally, the finite-rank resolvent identity from (1) gives
 \le\frac{12}{N_m\eta^2},
 \qquad w=4+t.
 ```
-Since σ<sub>m,ρ</sub>⇒σ<sub>ρ</sub> and λ↦(w−λ)<sup>−1</sup> is bounded and continuous for nonreal w, the first normalized trace converges to m<sub>σ&lt;sub&gt;ρ&lt;/sub&gt;</sub>(w). Local uniform convergence justifies the limit. Thus (6) represents the Stieltjes transform throughout both nonreal half-planes, not only on the real ray w>2+√(3). Its boundary values remain the route to determining the exact support components.
+Since σ<sub>m,ρ</sub>⇒σ<sub>ρ</sub> and λ↦(w−λ)<sup>−1</sup> is bounded and continuous for nonreal w, the first normalized trace converges to m<sub>σ<sub>ρ</sub></sub>(w). Local uniform convergence justifies the limit. Thus (6) represents the Stieltjes transform throughout both nonreal half-planes, not only on the real ray w>2+√(3). Its boundary values remain the route to determining the exact support components.
 
 ## 3. Stieltjes transform of the non-universal pole measure
 

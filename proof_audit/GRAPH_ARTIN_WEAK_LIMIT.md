@@ -258,7 +258,7 @@ for almost every u, because
 \frac1{n_m}\log\frac{c_m^P}{c_m^Q}
 =-\frac{3\log3}{2v_m}\longrightarrow0.
 ```
-Thus U<sup>P</sup>ₘ(u)→ U<sub>μ&lt;sub&gt;ρ&lt;/sub&gt;</sub>(u) almost everywhere.
+Thus U<sup>P</sup>ₘ(u)→ U<sub>μ<sub>ρ</sub></sub>(u) almost everywhere.
 
 It remains to pass from almost-everywhere convergence to convergence of zero measures. The preceding finite-level pole bound in the pole-distribution proof places every zero of det Pₘ in the fixed compact annulus
 ```math
