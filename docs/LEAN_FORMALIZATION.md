@@ -2,7 +2,7 @@
 
 ## Status
 
-**Local status: LEAN_CHECKED_LOCAL for the algebraic and preliminary graph-geometry slices.** The initial algebraic tranche was kernel-checked at commit `8facb7809c76f517a2508438f0a9a0178d633d81`. The added barycentric graph-geometry declarations were kernel-checked at commit `1bba785461801796b50a73522fd0b1b3c8198363`; `lake build GraphArtin` and the expanded theorem-specific axiom audit both completed successfully with the pinned toolchain.
+**Local status: LEAN_CHECKED_LOCAL for the algebraic, preliminary graph-geometry, and exact face-edge-coverage slices.** The initial algebraic tranche was kernel-checked at `8facb7809c76f517a2508438f0a9a0178d633d81`. The barycentric child-map geometry was kernel-checked at `1bba785461801796b50a73522fd0b1b3c8198363`. The recursive face-edge coverage identities were kernel-checked at `1f1adcedf7b50a30fd5ca054c385698e2977d25b`; on that revision, `lake build GraphArtin` and the expanded theorem-specific axiom audit both completed successfully with Lean 4.37.1 / Mathlib v4.37.1.
 
 This remains a partial formalization. It does **not** close the full graph-Artin or weak-limit proof stage.
 
@@ -70,22 +70,33 @@ The kernel-checked geometry declarations prove:
 - if two different child maps send level-(m) triples to the same point, that point is forced to be their corresponding midpoint ((2^m,2^m,0)), ((2^m,0,2^m)), or ((0,2^m,2^m));
 - every element of the recursively defined `sgVertices m` has coordinate sum (2^m).
 
-**Boundary:** these are exact coordinate and child-map lemmas, not yet a complete formalization of the pinned index-ordered graph builder. The current proofs do not establish the exact correspondence to its vertex indices or face order, the cardinalities, duplicate-free undirected edge/face representation, the face-edge partition, or the source's flux-edge orientation and modulo-three axis convention. The exceptional copy-2 orientation reversal is also not formalized.
+**Boundary:** these are exact coordinate, child-map, face-list, and index-modulo-three lemmas, not yet a complete formalization of the pinned index-ordered graph builder. The source correspondence for vertex indices and face indices, exact cardinalities, duplicate-free edge/face ownership, the pairwise-disjoint face-edge partition, the source's oriented flux-edge convention, and the exceptional copy-2 orientation reversal are not yet formalized. The modulo-three axis rule is defined on the Lean face-list index and its inheritance across positive-depth child blocks is kernel-checked; matching that abstract indexing to the pinned Python traversal remains open.
 
+### Exact recursive face-edge coverage
+
+`GraphArtin/Sierpinski.lean` defines the three sides of an ordered face as an unordered finite set and recursively unions these side sets along a face list. Lean proves the exact identity
+
+```lean
+sgEdges m = sgFaceEdgesList (sgFacesOrdered m)
+```
+
+for every level `m`. The proof is by induction on the three-copy construction: mapping a child face maps precisely its three sides, and concatenating the child face lists corresponds to unioning their edge families. Lean also proves `sgFaceFluxEdge_mem_graph`, so the distinguished first side of every face in the ordered traversal is an element of the recursively defined graph edge set.
+
+**Boundary:** this is an equality of unions, hence exact edge coverage in both directions. It is **not yet a partition theorem**: pairwise disjointness of side sets belonging to distinct leaf faces, uniqueness of face ownership for each edge, and the exact edge/face counts remain open. It also concerns the recursive barycentric model; the exact vertex-index and orientation correspondence with the pinned Python builder remains a separate gate. The source revision containing the kernel-checked declarations is `1f1adcedf7b50a30fd5ca054c385698e2977d25b`.
 ## Axiom audit
 
-`GraphArtin/AxiomAudit.lean` audits all 18 declarations. The original eight algebraic declarations and the seven new geometry declarations other than injectivity report the standard Lean/Mathlib axiom set:
+`GraphArtin/AxiomAudit.lean` audits all 28 declarations. Twenty-four declarations report the standard Lean/Mathlib axiom set:
 
 `[propext, Classical.choice, Quot.sound]`
 
-The three child-map injectivity declarations report only `[propext]`. No `sorryAx` appears in any of the 18 reports. The proofs are accepted by the Lean kernel. This is a local axiom report, not a claim that every mathematical input used by the wider graph-Artin project has been formalized.
+The three child-map injectivity declarations report only `[propext]`, and `sgFaceAxis_lt_three` has no axiomatic dependencies. No `sorryAx` appears in any of the 28 reports. The proofs are accepted by the Lean kernel. This is a local axiom report, not a claim that every mathematical input used by the wider graph-Artin project has been formalized.
 
 ## Still outside Lean
 
 The following parts remain written proofs with source-pinned numerical regressions; they are **not** claimed as Lean theorems:
 
-1. The correspondence of the barycentric finite-set model with the pinned index-ordered graph builder; exact vertex/edge/face cardinalities; duplicate-free edge and face representation; and the face-edge partition.
-2. The source's face-list ordering, vertex-index ordering, Q8/C4 voltage assignments, connected-cover proofs, and the exceptional copy-2 orientation reversal.
+1. The correspondence of the barycentric finite-set model with the pinned index-ordered graph builder; exact vertex/edge/face cardinalities; nondegeneracy of every face and edge; pairwise disjointness of distinct face-edge sets and unique edge ownership (the current Lean theorem proves coverage, not a partition).
+2. The source-index correspondence for face and vertex order, the oriented flux-edge convention, Q8/C4 voltage assignments and connected-cover proofs, and the exceptional copy-2 orientation reversal. The modulo-three rule and child-block inheritance have been proved for the Lean face-list index, but the source-index identification remains open.
 3. The combinatorial four-cycle classification, boundary-cycle weights, and derivation of the recurrence $T_{m+1}=3T_m+10/81$ from graph gluing.
 4. The identification of the fourth-moment expression with actual finite determinant-root moments.
 5. The Bass–Stark–Terras determinant specialization and exact finite-level universal pole orders.
@@ -95,8 +106,8 @@ The following parts remain written proofs with source-pinned numerical regressio
 
 ## Next formalization sequence
 
-1. Prove the exact correspondence between the barycentric model and the pinned index-ordered graph; establish vertex/edge/face counts, duplicate-free edge and face families, the face-edge partition, and all three-copy gluing identities.
-2. Encode the exact source face order, vertex-index order, edge orientation, modulo-three axis rule, and copy-2 orientation reversal; then define the Q8/C4 transports and prove the voltage-cover group, connectedness, and representation statements.
+1. Prove nondegenerate faces/edges and pairwise disjointness of distinct face-edge sets, upgrading the kernel-checked coverage identity to a face-edge partition; then establish exact vertex/edge/face counts and the correspondence with the pinned source's vertex and face indices.
+2. Complete the source-index and oriented-edge correspondence, then formalize the Q8/C4 transports and the unique copy-2 orientation reversal; prove the voltage-cover group, connectedness, and representation statements. The abstract modulo-three face-axis rule and child-block inheritance are already kernel-checked.
 3. Prove the simple four-cycle classification and weighted boundary update; derive the scalar recurrence from the graph rather than postulating it.
 4. Define the finite twisted adjacency/Laplacian matrices and prove the fourth-moment trace identity, including the cycle-holonomy sum.
 5. Formalize the Bass determinant identity and universal pole multiplicities.

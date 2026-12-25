@@ -148,6 +148,7 @@ class ResearchProjectTests(unittest.TestCase):
         for relative in (
             "GraphArtin.lean",
             "GraphArtin/FourCycle.lean",
+            "GraphArtin/Sierpinski.lean",
             "GraphArtin/Stieltjes.lean",
             "GraphArtin/AxiomAudit.lean",
         ):
@@ -175,12 +176,42 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("does not yet formalize", scope)
         for relative in (
             "GraphArtin/FourCycle.lean",
+            "GraphArtin/Sierpinski.lean",
             "GraphArtin/Stieltjes.lean",
             "GraphArtin/AxiomAudit.lean",
         ):
             source = (ROOT / relative).read_text(encoding="utf-8")
             self.assertNotIn("sorryAx", source)
             self.assertNotIn("admit", source)
+
+    def test_graph_artin_recursive_face_edge_coverage_is_kernel_checked(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(
+            item for item in registry["claims"]
+            if item["id"] == "RFT-GRAPH-ARTIN-LEAN-004"
+        )
+        self.assertEqual(claim["status"], "LEAN_CHECKED_LOCAL")
+        self.assertEqual(
+            claim["source_revision"],
+            "RFT-Riemann-Hypothesis@1f1adcedf7b50a30fd5ca054c385698e2977d25b",
+        )
+        self.assertIn("pairwise disjoint", claim["scope"])
+        for source in claim["sources"]:
+            if source.startswith("https://"):
+                continue
+            self.assertTrue((ROOT / source).is_file(), source)
+        geometry = (ROOT / "GraphArtin" / "Sierpinski.lean").read_text(encoding="utf-8")
+        self.assertIn("theorem sgEdges_eq_sgFaceEdgesList", geometry)
+        self.assertIn("theorem sgFaceFluxEdge_mem_graph", geometry)
+        audit = (ROOT / "GraphArtin" / "AxiomAudit.lean").read_text(encoding="utf-8")
+        self.assertIn("#print axioms RFT.GraphArtin.sgEdges_eq_sgFaceEdgesList", audit)
+        self.assertIn("#print axioms RFT.GraphArtin.sgFaceFluxEdge_mem_graph", audit)
+        scope = (ROOT / "docs" / "LEAN_FORMALIZATION.md").read_text(encoding="utf-8")
+        self.assertIn("exact edge coverage", scope)
+        self.assertIn("pairwise disjointness", scope)
+        self.assertNotIn("face-edge partition is kernel-checked", scope)
+        self.assertNotIn("sorryAx", geometry)
+        self.assertNotIn("admit", geometry)
 
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:

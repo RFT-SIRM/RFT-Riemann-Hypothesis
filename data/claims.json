@@ -216,6 +216,25 @@
         "Formalize the source face-order modulo-three axis rule, the index-oriented flux-edge convention, and the unique copy-2 orientation reversal.",
         "Derive the weighted simple four-cycle recurrence from the formal graph gluing and identify the resulting expression with the finite determinant-root fourth-moment trace difference."
       ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-004",
+      "title": "The recursively defined Sierpinski edge family is exactly the union of the sides of its ordered leaf faces, and every distinguished face flux edge belongs to the graph.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "At the pinned Lean/Mathlib environment, the recursive graph edge family sgEdges m equals sgFaceEdgesList (sgFacesOrdered m) for every level m, and the distinguished first side of each ordered face belongs to sgEdges m. This is exact edge coverage by face sides. It does not establish that the face-edge sets are pairwise disjoint, that each edge has a unique face owner, or the exact vertex/edge/face cardinalities. The equality is for the repository's recursive barycentric model; its bijective correspondence with the pinned source's vertex-index and edge-orientation conventions is still open.",
+      "sources": [
+        "GraphArtin/Sierpinski.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md",
+        "https://github.com/RFT-SIRM/Evgeny-Theorem/blob/f3f0442c2070d938d72a7487260d1a50784ab687/src/graph/sg_graph.py"
+      ],
+      "source_revision": "RFT-Riemann-Hypothesis@1f1adcedf7b50a30fd5ca054c385698e2977d25b",
+      "open_obligations": [
+        "Prove that each recursive leaf face has three distinct vertices and three distinct sides, and that side sets of distinct leaf faces are pairwise disjoint; this would upgrade coverage to a face-edge partition.",
+        "Prove exact vertex, edge, and face cardinalities and the bijection between the barycentric model and the pinned source's vertex/face indices.",
+        "Formalize the source's exact oriented flux-edge convention, the Q8/C4 transports, and the exceptional copy-2 orientation reversal.",
+        "Derive the weighted simple four-cycle recurrence from the graph gluing and identify it with the finite determinant-root fourth-moment trace difference."
+      ]
     }
   ]
 }

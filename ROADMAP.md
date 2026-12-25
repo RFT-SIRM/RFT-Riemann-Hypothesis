@@ -62,7 +62,7 @@ The proof is documented in [CYCLE_GREEN_PAIR_RECURSION.md](proof_audit/CYCLE_GRE
 ## R4 — New theorem and formalization
 **IN PROGRESS — finite-graph theorem written; formalization and independent review open**
 
-The all-level Green-pair theorem is recorded with pinned source revisions and regression scripts. The next acceptance gate is independent proof review, followed where appropriate by a pinned Lean formalization and theorem-specific axiom/dependency audit. The continuum zero-angle/refinement limit and any RH bridge remain separate open problems.
+The all-level Green-pair theorem is recorded with pinned source revisions and regression scripts. The local Lean package now kernel-checks the scalar algebra, the initial barycentric three-copy geometry, and exact edge coverage by the ordered leaf-face sides (`RFT-GRAPH-ARTIN-LEAN-004`, source revision `1f1adcedf7b50a30fd5ca054c385698e2977d25b`). The next formalization gate is to prove nondegeneracy and pairwise disjointness of face-edge sets, exact V/E/F counts, and correspondence with the pinned source indices before encoding the oriented transports and deriving the graph cycle recurrence. The fourth-moment trace identity, weak-limit measure argument, and analytic Schur results remain outside Lean. The continuum zero-angle/refinement limit and any RH bridge remain separate open problems.
 
 ## R5 — Independent assessment
 **OPEN**
