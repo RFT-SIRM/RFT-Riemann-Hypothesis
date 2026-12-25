@@ -37,4 +37,6 @@ for nm,s in (("NC/N",x),("C/N",y)):
     # Richardson with ratio 1/3 then Aitken
     ait=[s[i]-(s[i+1]-s[i])**2/((s[i+2]-s[i+1])-(s[i+1]-s[i])) for i in range(len(s)-2)]
     print(nm,"Aitken",ait[-4:])
-print("difference limit",x[-1]-y[-1], " (2*3^(m-1)+1)/(36N) at m=9:", (2*3**8+1)/(36*vals[-1][0]))
+last_level = len(vals)
+expected_difference = (2 * 3 ** (last_level - 1) + 1) / (36 * vals[-1][0])
+print(f"difference at m={last_level}", x[-1] - y[-1], f"all-level formula at m={last_level}:", expected_difference)
