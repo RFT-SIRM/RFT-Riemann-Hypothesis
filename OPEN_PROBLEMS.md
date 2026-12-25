@@ -72,16 +72,19 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 
 ## RH-GRAPH-ARTIN-LEAN-01 — Complete the Lean formalization of the graph-Artin results
 
-**Initial algebraic tranche passed:** at commit `8facb7809c76f517a2508438f0a9a0178d633d81`, the pinned Lean 4.37.1 / Mathlib v4.37.1 project built successfully and the theorem-specific axiom audit completed. The scalar recurrence consequences and pointwise quadratic-root Stieltjes-kernel identities are recorded separately as `LEAN_CHECKED_LOCAL` claims `RFT-GRAPH-ARTIN-LEAN-001` and `RFT-GRAPH-ARTIN-LEAN-002`. Their exact scope and limitations are in [LEAN_FORMALIZATION.md](docs/LEAN_FORMALIZATION.md).
+**Initial algebraic tranche passed:** at commit `8facb7809c76f517a2508438f0a9a0178d633d81`, the pinned Lean 4.37.1 / Mathlib v4.37.1 project built successfully and the theorem-specific axiom audit completed. The scalar recurrence consequences and pointwise quadratic-root Stieltjes-kernel identities are recorded as `LEAN_CHECKED_LOCAL` claims `RFT-GRAPH-ARTIN-LEAN-001` and `RFT-GRAPH-ARTIN-LEAN-002`.
+
+**Preliminary graph-geometry slice passed:** at commit `1bba785461801796b50a73522fd0b1b3c8198363`, `GraphArtin/Sierpinski.lean` defines the exact integer-barycentric child maps and recursive finite vertex, edge, and face families. The local kernel proves child-map injectivity, level-weight preservation, forced pairwise midpoint collisions, and the level-weight invariant for every recursively defined vertex. The expanded `AxiomAudit` covers 18 declarations; no `sorryAx` is reported. The exact scope and limitations are recorded in [LEAN_FORMALIZATION.md](docs/LEAN_FORMALIZATION.md).
 
 **Remaining work before this formalization gate can be closed:**
-1. Define the finite Sierpiński graph, face/edge partition, and three-copy gluing in Lean.
-2. Define weighted simple four-cycles and holonomies; derive the cycle recurrence from graph gluing instead of taking it as a definition.
-3. Prove the finite fourth-moment trace identity for the Q8/C4 determinant-root measures.
-4. Formalize the Q8/C4 voltage-cover group, connectedness, representations, and Bass determinant specialization.
-5. Formalize universal pole multiplicities, local face gaps, rank-six spectral comparison, and the sharpened support enclosure.
-6. Formalize weak convergence, the limiting quadratic-root push-forward, and the measure-level Stieltjes identity.
-7. Formalize the complex Schur/Dirichlet recursion, half-plane positivity, differentiated series, and geometric tails.
+1. Prove correspondence with the pinned index-ordered graph builder, including vertex/face ordering, vertex/edge/face counts, duplicate-free edge and face families, the exact pairwise intersections on generated vertex sets, and the face-edge partition.
+2. Formalize the source's index-oriented flux-edge convention, modulo-three face-axis assignment, the unique copy-2 orientation reversal, and the Q8/C4 voltage-cover groups and connectedness.
+3. Derive the weighted simple four-cycle recurrence from the graph gluing instead of taking it as an input definition.
+4. Prove the finite fourth-moment trace identity for the Q8/C4 determinant-root measures.
+5. Formalize the Bass determinant specialization and universal pole multiplicities.
+6. Formalize local face gaps, rank-six spectral comparison, and the sharpened support enclosure.
+7. Formalize weak convergence, the limiting quadratic-root push-forward, and the measure-level Stieltjes identity.
+8. Formalize the complex Schur/Dirichlet recursion, half-plane positivity, differentiated series, and geometric tails.
 
 **Acceptance:** all of the above are proved by the local Lean kernel with pinned toolchain and Mathlib revisions, theorem-specific axiom reports, no `sorryAx`, and explicit source/dependency boundaries. Python numerical regressions remain independent diagnostics, not proofs.
 

@@ -2,9 +2,9 @@
 
 ## Status
 
-**Initial algebraic tranche: LEAN_CHECKED_LOCAL.** The root Lake project and all declarations listed below built successfully with Lean's kernel on commit `8facb7809c76f517a2508438f0a9a0178d633d81`. The theorem-specific axiom audit completed in the same workflow.
+**Local status: LEAN_CHECKED_LOCAL for the algebraic and preliminary graph-geometry slices.** The initial algebraic tranche was kernel-checked at commit `8facb7809c76f517a2508438f0a9a0178d633d81`. The added barycentric graph-geometry declarations were kernel-checked at commit `1bba785461801796b50a73522fd0b1b3c8198363`; `lake build GraphArtin` and the expanded theorem-specific axiom audit both completed successfully with the pinned toolchain.
 
-This is a partial formalization. It does **not** close the full graph-Artin or weak-limit proof stage.
+This remains a partial formalization. It does **not** close the full graph-Artin or weak-limit proof stage.
 
 ## Pinned environment
 
@@ -54,30 +54,49 @@ $$
 
 **Boundary:** this is a pointwise identity for complex numbers under explicit nonzero-denominator hypotheses. It is not yet a theorem about integrating against the limiting spectral measure. It does not prove weak convergence, analytic boundary values, or the actual support.
 
+### Preliminary exact barycentric graph geometry
+
+`GraphArtin/Sierpinski.lean` introduces `SGVertex := Nat × Nat × Nat` with level weight equal to the sum of the three coordinates. The three child maps add (2^m) to, respectively, the first, second, or third coordinate:
+[
+(a,b,c)mapsto(2^m+a,b,c),quad
+(a,b,c)mapsto(a,2^m+b,c),quad
+(a,b,c)mapsto(a,b,2^m+c).
+]
+The file defines recursive finite vertex, edge, and face families using these maps.
+
+The kernel-checked geometry declarations prove:
+- all three child maps are injective;
+- each map sends a level-(m) coordinate triple to coordinate sum (2^{m+1});
+- if two different child maps send level-(m) triples to the same point, that point is forced to be their corresponding midpoint ((2^m,2^m,0)), ((2^m,0,2^m)), or ((0,2^m,2^m));
+- every element of the recursively defined `sgVertices m` has coordinate sum (2^m).
+
+**Boundary:** these are exact coordinate and child-map lemmas, not yet a complete formalization of the pinned index-ordered graph builder. The current proofs do not establish the exact correspondence to its vertex indices or face order, the cardinalities, duplicate-free undirected edge/face representation, the face-edge partition, or the source's flux-edge orientation and modulo-three axis convention. The exceptional copy-2 orientation reversal is also not formalized.
+
 ## Axiom audit
 
-`GraphArtin/AxiomAudit.lean` prints the dependencies of all eight declarations. Each reports exactly the same standard Lean/Mathlib axiom set:
+`GraphArtin/AxiomAudit.lean` audits all 18 declarations. The original eight algebraic declarations and the seven new geometry declarations other than injectivity report the standard Lean/Mathlib axiom set:
 
 `[propext, Classical.choice, Quot.sound]`
 
-No `sorryAx` appears in any of the eight reports. The proofs are accepted by the Lean kernel. This is a local axiom report, not a claim that every mathematical input used by the wider graph-Artin project has been formalized.
+The three child-map injectivity declarations report only `[propext]`. No `sorryAx` appears in any of the 18 reports. The proofs are accepted by the Lean kernel. This is a local axiom report, not a claim that every mathematical input used by the wider graph-Artin project has been formalized.
 
 ## Still outside Lean
 
 The following parts remain written proofs with source-pinned numerical regressions; they are **not** claimed as Lean theorems:
 
-1. The finite Sierpiński graph construction, face/edge partition, Q8/C4 voltage assignments, and connected-cover proofs.
-2. The combinatorial four-cycle classification, boundary-cycle weights, exceptional orientation flip, and derivation of the recurrence $T_{m+1}=3T_m+10/81$ from graph gluing.
-3. The identification of the fourth-moment expression with actual finite determinant-root moments.
-4. The Bass–Stark–Terras determinant specialization and exact finite-level universal pole orders.
-5. The two local face-gap inequalities, rank-six spectral comparison, and sharpened support enclosure.
-6. Local weak convergence, the limiting quadratic-root push-forward, and the measure-level Stieltjes transform.
-7. The matrix-valued Schur/Dirichlet recursion, complex half-plane estimate, derivative series, and geometric tail bound.
+1. The correspondence of the barycentric finite-set model with the pinned index-ordered graph builder; exact vertex/edge/face cardinalities; duplicate-free edge and face representation; and the face-edge partition.
+2. The source's face-list ordering, vertex-index ordering, Q8/C4 voltage assignments, connected-cover proofs, and the exceptional copy-2 orientation reversal.
+3. The combinatorial four-cycle classification, boundary-cycle weights, and derivation of the recurrence $T_{m+1}=3T_m+10/81$ from graph gluing.
+4. The identification of the fourth-moment expression with actual finite determinant-root moments.
+5. The Bass–Stark–Terras determinant specialization and exact finite-level universal pole orders.
+6. The two local face-gap inequalities, rank-six spectral comparison, and sharpened support enclosure.
+7. Local weak convergence, the limiting quadratic-root push-forward, and the measure-level Stieltjes transform.
+8. The matrix-valued Schur/Dirichlet recursion, complex half-plane estimate, derivative series, and geometric tail bound.
 
 ## Next formalization sequence
 
-1. Define each finite Sierpiński graph and its face/edge data in Lean; prove the edge partition and three-copy gluing identities.
-2. Define the exact Q8/C4 edge labels and prove the voltage-cover group, connectedness, and representation statements.
+1. Prove the exact correspondence between the barycentric model and the pinned index-ordered graph; establish vertex/edge/face counts, duplicate-free edge and face families, the face-edge partition, and all three-copy gluing identities.
+2. Encode the exact source face order, vertex-index order, edge orientation, modulo-three axis rule, and copy-2 orientation reversal; then define the Q8/C4 transports and prove the voltage-cover group, connectedness, and representation statements.
 3. Prove the simple four-cycle classification and weighted boundary update; derive the scalar recurrence from the graph rather than postulating it.
 4. Define the finite twisted adjacency/Laplacian matrices and prove the fourth-moment trace identity, including the cycle-holonomy sum.
 5. Formalize the Bass determinant identity and universal pole multiplicities.

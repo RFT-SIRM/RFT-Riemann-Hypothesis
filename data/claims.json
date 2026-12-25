@@ -197,6 +197,25 @@
         "Define the actual quadratic-root push-forward as a measure and prove the integral Stieltjes identity.",
         "Connect the pointwise identity to the limiting adjacency spectral measure proved in the written weak-limit argument."
       ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-003",
+      "title": "The preliminary integer-barycentric Sierpinski vertex model has kernel-checked child-map and level invariants.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "At the pinned local Lean environment, the three child maps on Nat-valued barycentric triples are injective and send coordinate sum 2^m to 2^(m+1). For each pair of child maps, equality of images of level-m triples forces the common image to be the corresponding glue midpoint; every element of the recursively defined sgVertices m has coordinate sum 2^m. The file also defines recursive finite vertex, edge, and face families, but this claim does not assert their equivalence to the pinned index-ordered graph builder, exact edge/face uniqueness or partition, cardinality formulae, or flux-orientation conventions.",
+      "sources": [
+        "GraphArtin/Sierpinski.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md",
+        "https://github.com/RFT-SIRM/Evgeny-Theorem/blob/f3f0442c2070d938d72a7487260d1a50784ab687/src/graph/sg_graph.py"
+      ],
+      "source_revision": "RFT-Riemann-Hypothesis@1bba785461801796b50a73522fd0b1b3c8198363",
+      "open_obligations": [
+        "Prove the correspondence between the barycentric finite-set model and the pinned index-ordered graph builder, including source vertex and face ordering.",
+        "Prove the exact child intersections on the recursively generated vertex sets, distinct endpoints and face vertices, duplicate-free edge and face unions, the vertex/edge/face counts, and the face-edge partition.",
+        "Formalize the source face-order modulo-three axis rule, the index-oriented flux-edge convention, and the unique copy-2 orientation reversal.",
+        "Derive the weighted simple four-cycle recurrence from the formal graph gluing and identify the resulting expression with the finite determinant-root fourth-moment trace difference."
+      ]
     }
   ]
 }
