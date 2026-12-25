@@ -105,6 +105,7 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("mean(u^4)", survey)
         self.assertIn("Q = I - u*M + 3*u*u*I", survey)
         self.assertIn("F = boundary_identity - 2*u*G", survey)
+        self.assertIn("shortest_path_length(adjacency, source, target) == 2**level", survey)
         self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
 
     def test_portfolio_repositories_are_context_only(self) -> None:

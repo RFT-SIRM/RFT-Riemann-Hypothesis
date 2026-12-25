@@ -45,6 +45,19 @@ def enumerate_simple_cycles(adjacency: list[set[int]], length: int):
     return cycles
 
 
+def shortest_path_length(adjacency: list[set[int]], source: int, target: int) -> int:
+    queue = [(source, 0)]
+    seen = {source}
+    for vertex, distance in queue:
+        if vertex == target:
+            return distance
+        for neighbour in adjacency[vertex]:
+            if neighbour not in seen:
+                seen.add(neighbour)
+                queue.append((neighbour, distance + 1))
+    raise AssertionError(f"no path between {source} and {target}")
+
+
 def qmul(left, right):
     a, b, c, d = left
     e, f, g, h = right
@@ -130,6 +143,11 @@ def exact_graph_checks(level: int):
         degree[b] += 1
         adjacency[a].add(b)
         adjacency[b].add(a)
+
+    corners = sorted(boundary)
+    for index, source in enumerate(corners):
+        for target in corners[index + 1:]:
+            assert shortest_path_length(adjacency, source, target) == 2**level
 
     assert all(degree[v] == 2 for v in boundary)
     assert all(degree[v] == 4 for v in range(n) if v not in boundary)
