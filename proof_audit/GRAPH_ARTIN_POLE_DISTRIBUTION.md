@@ -245,23 +245,6 @@ $$
 and the remaining determinant poles account for the complementary
 fraction, also tending to one half.
 
-## 7. Remaining open work
-
-The exact universal poles, their orders, a uniform exclusion radius,
-compact support, and the first three moments plus logarithmic mean of
-the remaining poles are established. Still open are:
-
-1. Prove weak convergence without passing to a subsequence and determine
-   the limiting measure or its support.
-2. Find a higher pole moment or another statistic distinguishing Q8
-   from the two C4 characters, and derive its refinement recurrence.
-3. Establish any arithmetic interpretation by a separate theorem.
-
-No graph cycle is identified with a rational prime, no graph-Artin pole
-is identified with a Riemann-zeta zero, and no RH-equivalent criterion
-is proved.
-
-
 ## 6. The fourth pole moment separates Q8 from C4
 
 For a simple 4-cycle $C$, let $\alpha_Q(C)\in Q_8$ and
@@ -393,3 +376,17 @@ Thus the Q8 and C4 non-universal pole measures are already
 distinguished by an exact fourth-moment statistic at every finite
 level, with nonzero limiting separation. This does not prove
 convergence of either measure or identify its support.
+
+## 7. Remaining open work
+
+The exact universal poles, their orders, a uniform exclusion radius,
+compact support, the first three moments, logarithmic mean, and the
+representation-separating fourth moment are established. Still open are:
+
+1. Prove weak convergence without passing to a subsequence.
+2. Determine the limiting measure, its support, or an exact characterization.
+3. Establish any arithmetic interpretation by a separate theorem.
+
+No graph cycle is identified with a rational prime, no graph-Artin pole
+is identified with a Riemann-zeta zero, and no RH-equivalent criterion
+is proved.
