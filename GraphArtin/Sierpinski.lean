@@ -418,4 +418,96 @@ theorem sgFacesOrdered_faceEdges_card (m : Nat) (face : SGFace)
   sgFaceEdges_card_of_vertices_distinct face
     (sgFacesOrdered_nondegenerate m face hface)
 
+
+/-- Select one of the three vertices of an oriented triangular face. -/
+def sgFaceVertex (face : SGFace) (i : Fin 3) : SGVertex :=
+  if i.val = 0 then face.1 else if i.val = 1 then face.2.1 else face.2.2
+
+/-- Face-vertex selection commutes with an injective or non-injective vertex map. -/
+theorem sgFaceVertex_map (f : SGVertex → SGVertex) (face : SGFace) (i : Fin 3) :
+    sgFaceVertex (mapSGFace f face) i = f (sgFaceVertex face i) := by
+  fin_cases i <;> simp [sgFaceVertex, mapSGFace]
+
+/-- Every vertex of an ordered level-m leaf face has barycentric weight 2^m. -/
+theorem sgFacesOrdered_vertex_weight (m : Nat) (face : SGFace)
+    (hface : face ∈ sgFacesOrdered m) (i : Fin 3) :
+    sgWeight (sgFaceVertex face i) = 2 ^ m := by
+  induction m generalizing face with
+  | zero =>
+      simp only [sgFacesOrdered, List.mem_singleton] at hface
+      subst face
+      fin_cases i <;> norm_num [sgFaceVertex, sgWeight]
+  | succ m ih =>
+      change face ∈
+        (((sgFacesOrdered m).map (mapSGFace (sgCopy0 m)) ++
+          (sgFacesOrdered m).map (mapSGFace (sgCopy1 m))) ++
+          (sgFacesOrdered m).map (mapSGFace (sgCopy2 m))) at hface
+      rcases List.mem_append.mp hface with h01 | h2
+      · rcases List.mem_append.mp h01 with h0 | h1
+        · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h0
+          rw [← hEq, sgFaceVertex_map]
+          exact sgCopy0_weight m (sgFaceVertex childFace i) (ih childFace hchild i)
+        · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h1
+          rw [← hEq, sgFaceVertex_map]
+          exact sgCopy1_weight m (sgFaceVertex childFace i) (ih childFace hchild i)
+      · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h2
+        rw [← hEq, sgFaceVertex_map]
+        exact sgCopy2_weight m (sgFaceVertex childFace i) (ih childFace hchild i)
+
+/-- Tags for the three half-scale child copies. -/
+inductive SGChild
+  | zero
+  | one
+  | two
+  deriving DecidableEq
+
+/-- The embedding associated with a child-copy tag. -/
+def sgChildCopy (m : Nat) : SGChild → SGVertex → SGVertex
+  | .zero => sgCopy0 m
+  | .one => sgCopy1 m
+  | .two => sgCopy2 m
+
+/-- The unique midpoint shared by a pair of distinct child copies. -/
+def sgChildMidpoint (m : Nat) : SGChild → SGChild → SGVertex
+  | .zero, .one => (2 ^ m, 2 ^ m, 0)
+  | .one, .zero => (2 ^ m, 2 ^ m, 0)
+  | .zero, .two => (2 ^ m, 0, 2 ^ m)
+  | .two, .zero => (2 ^ m, 0, 2 ^ m)
+  | .one, .two => (0, 2 ^ m, 2 ^ m)
+  | .two, .one => (0, 2 ^ m, 2 ^ m)
+  | _, _ => (0, 0, 0)
+
+/--
+Two different child copies of level-m simplex points can only meet at
+their prescribed common midpoint. This packages the three pairwise
+intersection lemmas for all six ordered pairs of distinct children.
+-/
+theorem sgChildCopy_intersection (m : Nat) (i j : SGChild) (hij : i ≠ j)
+    (x y : SGVertex)
+    (hx : sgWeight x = 2 ^ m) (hy : sgWeight y = 2 ^ m)
+    (h : sgChildCopy m i x = sgChildCopy m j y) :
+    sgChildCopy m i x = sgChildMidpoint m i j := by
+  cases i <;> cases j
+  · exact False.elim (hij rfl)
+  · simpa [sgChildCopy, sgChildMidpoint] using
+      sgCopy01_intersection m x y hx hy h
+  · simpa [sgChildCopy, sgChildMidpoint] using
+      sgCopy02_intersection m x y hx hy h
+  · have hmid := sgCopy01_intersection m y x hy hx h.symm
+    calc
+      sgCopy1 m x = sgCopy0 m y := h
+      _ = (2 ^ m, 2 ^ m, 0) := hmid
+  · exact False.elim (hij rfl)
+  · simpa [sgChildCopy, sgChildMidpoint] using
+      sgCopy12_intersection m x y hx hy h
+  · have hmid := sgCopy02_intersection m y x hy hx h.symm
+    calc
+      sgCopy2 m x = sgCopy0 m y := h
+      _ = (2 ^ m, 0, 2 ^ m) := hmid
+  · have hmid := sgCopy12_intersection m y x hy hx h.symm
+    calc
+      sgCopy2 m x = sgCopy1 m y := h
+      _ = (0, 2 ^ m, 2 ^ m) := hmid
+  · exact False.elim (hij rfl)
+
 end RFT.GraphArtin

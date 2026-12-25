@@ -36,3 +36,7 @@ import GraphArtin
 #print axioms RFT.GraphArtin.sgFacesOrdered_nondegenerate
 #print axioms RFT.GraphArtin.sgFaceEdges_card_of_vertices_distinct
 #print axioms RFT.GraphArtin.sgFacesOrdered_faceEdges_card
+
+#print axioms RFT.GraphArtin.sgFaceVertex_map
+#print axioms RFT.GraphArtin.sgFacesOrdered_vertex_weight
+#print axioms RFT.GraphArtin.sgChildCopy_intersection
