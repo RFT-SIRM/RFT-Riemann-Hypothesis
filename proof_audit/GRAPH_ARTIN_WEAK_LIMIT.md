@@ -216,16 +216,16 @@ $$
 \tag{15}
 $$
 The same local-face gap argument applied to both $H_-=D\otimes I-M$ and $H_+=D\otimes I+M$ shows that
-$
+$$
 \operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3].
-$
+$$
 Indeed $M$ and $-M$ each differ by rank at most six from a matrix whose spectrum is contained in $[-4,2+\sqrt3]$; the fixed-rank empirical spectral correction vanishes as the graph grows. Therefore, putting $A=2+\sqrt3$ and $a_\pm=(A\pm\sqrt{A^2-12})/6$, the support is contained in the sharper set
-$
+$$
 \Gamma_*=
 \left\{|u|=\frac1{\sqrt3}\right\}
 \cup[-a_+,-a_-]\cup[a_-,a_+].
 \tag{16}
-$
+$$
 No assertion that the support fills all of $\Gamma$ is made; that would require a separate description of $\operatorname{supp}\sigma_\rho$.
 
 ## 6. Transfer of the limit from $Q_m$ to the Bass polynomial $P_m$

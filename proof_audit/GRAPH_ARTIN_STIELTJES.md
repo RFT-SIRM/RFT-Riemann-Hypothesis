@@ -14,25 +14,25 @@ H_m=4I-2\Pi_m-M_m,
 \tag{1}
 $$
 for $t>-g$, where
-$
+$$
 g=2-\sqrt3,\qquad A=4-g=2+\sqrt3,\qquad \delta=t+g>0.
-$
+$$
 Also $0\preceq H_m\preceq8I$.
 
 The local-face estimate in the pole-distribution proof gives
-$
+$$
 H_{-,m}=D_m\otimes I_2-M_m\succeq gI,\qquad
 H_{+,m}=D_m\otimes I_2+M_m\succeq gI.
-$
+$$
 Since $D_m\otimes I_2=4I-2\Pi_m$,
-$
+$$
 M_m=(4I-H_{-,m})-2\Pi_m,\qquad
 -M_m=(4I-H_{+,m})-2\Pi_m.
-$
+$$
 Both matrices $4I-H_{\pm,m}$ have spectrum in $[-4,4-g]$, and the correction has rank six. The Hermitian rank inequality therefore shows that the empirical spectral measures of $M_m$ and of $-M_m$ have the same weak limits as their respective unperturbed matrices. Passing to the limit in both inclusions gives the sharper two-sided support bound
-$
+$$
 \boxed{\operatorname{supp}\sigma_\rho\subset[-4+g,4-g]=[-2-\sqrt3,2+\sqrt3]=[-A,A].}
-$
+$$
 This argument applies to Q8 and to the two-dimensional C4 control; its two conjugate one-dimensional sectors have the same spectral measure.
 
 Let
@@ -40,18 +40,18 @@ $$
 \sigma_{m,\rho}=\frac1{N_m}\sum_{\lambda\in\operatorname{spec}(M_m)}\delta_\lambda
 $$
 be the normalized adjacency spectral measure, and let $\sigma_\rho$ be its weak limit from the pole-distribution theorem. Since $H_m+tI\succeq\delta I$, the positive determinant lemma and $\operatorname{rank}\Pi_m=6$ give
-$
+$$
 0\le
 \log\det(H_m+tI+2\Pi_m)-\log\det(H_m+tI)
 \le6\log(1+2/\delta).
 \tag{2}
-$
+$$
 After division by $N_m$, the boundary correction vanishes. Since $4+t>A$, the sharpened support bound and (1) therefore imply
 $$
 \mathcal L_\rho(t):=
 \lim_{m\to\infty}\frac1{N_m}\log\det(H_m+tI)
 =
-\int_{[-4,4]}\log(4+t-\lambda)\,d\sigma_\rho(\lambda).
+\int_{[-A,A]}\log(4+t-\lambda)\,d\sigma_\rho(\lambda).
 \tag{3}
 $$
 Differentiating under the integral, justified by the spectral distance $\delta>0$, yields the Stieltjes transform
@@ -73,7 +73,7 @@ $$
 \sum_{j=1}^{\infty}\frac{\log\det G_j(-t)}{3^{j+2}},
 \tag{5}
 $$
-where $D_1(-t)$ is the level-one interior Dirichlet determinant and $G_j(-t)$ is the $6\times6$ glue block in the level-$j+1$ skeleton before the three glue vertices are eliminated.
+where $D_1(-t)$ is the level-one interior Dirichlet determinant and $G_j(-t)$ is the $6\times6$ glue block in the level-$j+1$ skeleton before the three glue vertices are eliminated. The exact block determinant factorization remains valid throughout $t>-g$: in the original notation its matrix is $K_m(z)=H_m-zI$ with $z=-t<g$, and $H_m-zI\succeq\delta I$, so every principal block and every Schur complement used in the recursion is positive definite.
 
 Write
 $$
@@ -112,7 +112,7 @@ $$
 \qquad
 \mathscr S'(t)=X(t)^*X(t).
 $$
-Since $A_{II}\succeq\delta I$ and $\|A_{IS}\|\le\|H\|\le8,
+Since $A_{II}\succeq\delta I$ and $\|A_{IS}\|\le\|H\|\le8$,
 $$
 0\preceq\mathscr S'(t)
 \preceq\left(1+\frac{64}{\delta^2}\right)I.
@@ -131,7 +131,7 @@ $$
 0\le\frac{d}{dt}\log D_1(-t)\le\frac6\delta.
 \tag{9}
 $$
-Equations (8)–(9) prove local uniform convergence of the derivative series on every compact subinterval of $(-g,\infty), and justify termwise differentiation in (5).
+Equations (8)–(9) prove local uniform convergence of the derivative series on every compact subinterval of $(-g,\infty)$, and justify termwise differentiation in (5). The undifferentiated series also has a uniform tail in this range: every $6\times6$ glue block has spectrum in $[\delta,8+t]$, so with $C_\delta=\max\{|\log\delta|,\log(8+t)\}$ the tail after $M$ glue terms is at most $C_\delta/3^{M+1}$.
 
 Truncating (6) after $M$ glue terms has the explicit tail bound
 $$
@@ -147,7 +147,7 @@ m_{\sigma_\rho}(4+t)
 }
 \tag{10}
 $$
-Thus the Stieltjes transform is computable on the full real ray $w>2+\sqrt3 using only the fixed-size boundary state, with a rigorous geometric truncation error.
+Thus the Stieltjes transform is computable on the full real ray $w>2+\sqrt3$ using only the fixed-size boundary state, with a rigorous geometric truncation error. Since $g>0$, this domain includes $t=0$ and hence the point $w=4$.
 
 ## 3. Stieltjes transform of the non-universal pole measure
 
@@ -195,7 +195,7 @@ $$
 \tag{12}
 $$
 Since $\operatorname{supp}\sigma_\rho\subset[-A,A]$, (12) gives the sharper containing set
-$
+$$
 \operatorname{supp}\mu_\rho
 \subset
 \left\{|z|=\frac1{\sqrt3}\right\}
@@ -203,7 +203,7 @@ $
 \qquad
 a_\pm=\frac{A\pm\sqrt{A^2-12}}6
 =\frac{2+\sqrt3\pm\sqrt{4\sqrt3-5}}6.
-$
+$$
 Equation (12) is sharper: only preimages of the actual limiting adjacency support occur. Determining that support, its interval components, and any density remains open.
 
 ## 4. Evidence boundary
