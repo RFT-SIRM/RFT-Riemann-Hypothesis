@@ -39,9 +39,9 @@ For this Riemann-Hypothesis snapshot, ARITHION is documented as related research
 
 For the pinned index-oriented Sierpiński graph family, an all-level induction proves the following exact difference between the scalar cycle-space Gram eigenvalues of the non-commuting rank-two SU(2) connection and its commuting control:
 
-<p align="center">
-  <strong>λ<sub>m</sub><sup>NC</sup> − λ<sub>m</sub><sup>C</sup> = (2 · 3<sup>m−1</sup> + 1) / 36, &nbsp; m ≥ 1.</strong>
-</p>
+```math
+\\lambda_m^{NC}-\\lambda_m^{C}=\\frac{2\\cdot3^{m-1}+1}{36},\\qquad m\\ge1.
+```
 
 The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md).
 
@@ -57,7 +57,7 @@ For each finite level m, the twisted adjacency matrix gives the connection Lapla
   <strong>H<sub>m</sub>(π) = D<sub>m</sub> ⊗ I₂ − M<sub>ρ,m</sub>.</strong>
 </p>
 
-The Bass–Stark–Terras determinant formula for the corresponding graph-Artin L-function specializes at u = 1 to this same finite-level determinant factor. The local-face spectral gap makes the determinant nonzero and fixes the leading Laurent coefficient.
+At u = 1, the Bass–Stark–Terras formula gives the graph-Artin determinant as the determinant of this finite-level connection Laplacian. The local-face spectral gap makes the determinant nonzero and fixes the leading Laurent coefficient.
 
 The derivation is in [the finite graph-Artin bridge note](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md). The [integer-quaternion verifier](computational/check_quaternion_voltage_cover.py) checks both voltage-cover groups and their connectedness through level 4.
 
