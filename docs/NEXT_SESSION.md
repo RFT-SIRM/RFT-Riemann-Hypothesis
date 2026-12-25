@@ -20,6 +20,7 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 - **S2:** community cleanup classified as the same Alpöge/Sernau proof lineage, not a third independent proof.
 - **S3:** static audit of the OpenAI extended formalization. Full map: [proof_audit/OPENAI_ERH.md](../proof_audit/OPENAI_ERH.md).
 - **S4:** measured the available execution container and recorded a source-specific NO-GO decision for both Lean builds. Details: [docs/RESOURCE_AUDIT.md](RESOURCE_AUDIT.md).
+- **RH-GRAPH-ARTIN-01 weak-limit gate:** proved the unique weak limit of the normalized non-universal Q8/C4 graph-Artin pole measures as a quadratic-root push-forward of the local adjacency spectral limit. Full written proof: [GRAPH_ARTIN_WEAK_LIMIT.md](../proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md). Explicit density and an arithmetic bridge remain open.
 
 ## Last verified project-integrity CI
 

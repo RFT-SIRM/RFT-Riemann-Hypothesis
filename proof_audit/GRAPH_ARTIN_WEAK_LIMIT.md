@@ -91,7 +91,7 @@ G_m(w)=J_m^*(wI-M_m)^{-1}J_m,
 
 The graph distance between any two distinct outer corners of \(G_m\) is \(2^m\). This follows by induction from the three-copy gluing: a path between two parent corners either crosses their common glue, with two child-corner-to-corner segments of length \(2^{m-1}\), or uses the other two copies and is no shorter.
 
-For each fixed \(k\), the diagonal corner blocks of \(J_m^*M_m^kJ_m\) stabilize as \(m\) increases. Indeed, each parent corner is inherited from one child corner; the new glue vertices are at child-corner distance \(2^m\), and the one exceptional edge reversal in copy two is at that same diverging distance from the copy-two outer corner. Thus a fixed-radius ball at an outer corner is eventually unchanged. The off-diagonal corner blocks of \(J_m^*M_m^kJ_m\) vanish once \(k<2^m\), by the corner-distance bound. Therefore
+For each fixed \(k\), the diagonal corner blocks of \(J_m^*M_m^kJ_m\) stabilize as \(m\) increases. Indeed, each parent corner is inherited from one child corner; the new glue vertices are at child-corner distance \(2^m\), and the one exceptional edge reversal in copy two is at graph distance at least \(2^m-1\) from the copy-two outer corner. Thus a fixed-radius ball at an outer corner is eventually unchanged. The off-diagonal corner blocks of \(J_m^*M_m^kJ_m\) vanish once \(k<2^m\), by the corner-distance bound. Therefore
 \[
 J_m^*p(M_m)J_m
 \]

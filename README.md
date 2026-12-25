@@ -44,13 +44,13 @@ For every finite level $m$, the corresponding twisted adjacency matrix gives the
 
 The exact derivation is in [the finite graph-Artin bridge note](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md); [the integer-quaternion verifier](computational/check_quaternion_voltage_cover.py) checks both voltage-cover groups and connectedness through level 4.
 
-This is a finite graph-theoretic L-function identity, not a number-field L-function or the Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. The limiting pole distribution and any arithmetic interpretation remain open; this result does not prove RH.
+This is a finite graph-theoretic L-function identity, not a number-field L-function or the Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. The unique weak limit of the non-universal poles is now proved as the quadratic-root push-forward of a limiting local adjacency spectral measure; its explicit density and any arithmetic interpretation remain open. This result does not prove RH.
 
 ## Graph-Artin poles under refinement
 
 For every finite level, the Q8 factor has pole order $3^{m+1}-3$ at each of $u=\pm1$; each C4 character has order $(3^{m+1}-3)/2$. All other poles stay at distance at least $1/7$ from both points, uniformly in the graph level.
 
-The normalized measures of the remaining poles are supported in one fixed compact annulus. Their first and third complex moments are zero, their second moment tends to $-1/9$, and their mean logarithmic modulus tends to $-\frac12\log3$. Their fourth moments distinguish Q8 from either C4 character by the exact difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$. The full limiting distribution is not yet identified. See [the pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md).
+The normalized measures of the remaining poles converge weakly. The limit is the quadratic-root push-forward of the unique local weak limit of the twisted adjacency spectral measures, with support characterized by $3u^2-\lambda u+1=0$ for $\lambda$ in the limiting adjacency support. It is contained in $\{|u|=1/\sqrt3\}\cup[-1,-1/3]\cup[1/3,1]$, without a claim that this whole set is filled. Their first and third complex moments are zero, their second moment tends to $-1/9$, and their mean logarithmic modulus tends to $-\frac12\log3$. Their fourth moments distinguish Q8 from either C4 character by the exact difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$. An explicit density remains unknown. See [the pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md) and [the weak-limit proof](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md).
 
 ## The mathematical target
 
