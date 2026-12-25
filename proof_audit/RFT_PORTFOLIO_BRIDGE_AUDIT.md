@@ -1,7 +1,7 @@
 # RFT-SIRM portfolio: audit of possible bridges to RH
 
-**Snapshot:** 23 December 2026  
-**Status:** static source audit; no RFT-SIRM bridge to the Riemann zeta function has been established.
+**Snapshot:** 25 December 2026  
+**Status:** static source audit plus a finite graph-Artin follow-up result; no RFT-SIRM bridge to the classical Riemann zeta function has been established.
 
 ## 1. Purpose and standard of evidence
 
@@ -150,3 +150,12 @@ This is a candidate research substrate, not a selected independent proof route. 
 
 
 **All-level infinitesimal graph theorem (24 December 2026):** the three colour-source Green pairings for the pinned index-oriented SU(2) gasket are now derived by an exact three-copy induction. This proves $\lambda_m^{NC}-\lambda_m^C=(2\cdot3^{m-1}+1)/36$ for every finite level $m\ge1$; see [CYCLE_GREEN_PAIR_RECURSION.md](CYCLE_GREEN_PAIR_RECURSION.md). The theorem is a finite-graph result and does not imply a continuum limit, a zeta/L-function identity, or RH.
+
+
+## 6. Finite graph-Artin intermediate result — 25 December 2026
+
+A new finite graph-theoretic layer is now established for the pinned Sierpiński/SU(2) connection. At theta = pi, the three non-commuting edge transports are exactly the two-dimensional representation of Q8; the commuting control is the direct sum of the two characters of C4. The face-cycle voltage assignments generate these groups, and the corresponding derived covers are connected.
+
+For each finite level m, the twisted adjacency matrix gives the pinned connection Laplacian H_m(pi) = D_m tensor I_2 - M_(rho,m). The Bass–Stark–Terras determinant formula for the associated graph Artin L-function specializes at u = 1 to this same matrix. The local-face gap makes the determinant nonzero and gives the explicit leading Laurent coefficient. The written derivation is [TWISTED_IHARA_ARTIN_BRIDGE.md](TWISTED_IHARA_ARTIN_BRIDGE.md); the exact integer-quaternion regression is [check_quaternion_voltage_cover.py](../computational/check_quaternion_voltage_cover.py), which checks both covers through level 4.
+
+This is a proved finite graph-Artin identity, not a number-field L-function or the classical Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. It neither identifies the nontrivial zeta zeros nor supplies an RH-equivalent criterion. The asymptotic pole distribution of the Q8/C4 graph-Artin families is tracked separately in [RH-GRAPH-ARTIN-01](../OPEN_PROBLEMS.md#rh-graph-artin-01). The classical RH bridge remains open.
