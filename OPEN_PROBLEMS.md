@@ -72,7 +72,7 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 
 ## RH-GRAPH-ARTIN-01 — Determine the limiting Q8/C4 graph-Artin pole distribution
 
-**Established partial result:** [GRAPH_ARTIN_POLE_DISTRIBUTION.md](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md) proves the exact universal poles at $u=\pm1$, their level-dependent orders, a uniform $1/7$ exclusion radius for every other pole, a compact annulus containing the remaining poles, and exact formulas for their first three moments and logarithmic radial mean. Every subsequential weak limit of the normalized non-universal pole measures obeys these constraints.
+**Established partial result:** [GRAPH_ARTIN_POLE_DISTRIBUTION.md](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md) proves the exact universal poles at $u=\pm1$, their level-dependent orders, a uniform $1/7$ exclusion radius for every other pole, a compact annulus containing the remaining poles, exact first-through-third moments, logarithmic radial mean, and an exact fourth-moment distinction between Q8 and C4. Every subsequential weak limit obeys these constraints.
 
 **Additional established result:** the exact fourth moments distinguish Q8 from either C4 character, with normalized difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$; the weighted four-cycle induction and exact finite-level regression are in section 6 of the pole-distribution proof.
 
