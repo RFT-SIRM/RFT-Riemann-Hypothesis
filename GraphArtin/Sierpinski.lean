@@ -327,4 +327,63 @@ theorem sgFaceFluxEdge_mem_graph (m : Nat) (face : SGFace)
   apply sgFaceEdges_subset_list face (sgFacesOrdered m) hface
   simp [sgFaceEdges, sgFaceFluxEdge]
 
+
+/-- Three vertices of an oriented triangular face are pairwise distinct. -/
+def sgFaceVerticesDistinct (face : SGFace) : Prop :=
+  face.1 ≠ face.2.1 ∧ face.2.1 ≠ face.2.2 ∧ face.2.2 ≠ face.1
+
+/-- An injective vertex map preserves nondegeneracy of a triangular face. -/
+theorem sgFaceVerticesDistinct_map (f : SGVertex → SGVertex)
+    (hf : Function.Injective f) (face : SGFace)
+    (hface : sgFaceVerticesDistinct face) :
+    sgFaceVerticesDistinct (mapSGFace f face) := by
+  rcases face with ⟨a, b, c⟩
+  change a ≠ b ∧ b ≠ c ∧ c ≠ a at hface
+  rcases hface with ⟨hab, hbc, hca⟩
+  change f a ≠ f b ∧ f b ≠ f c ∧ f c ≠ f a
+  exact ⟨fun h => hab (hf h), fun h => hbc (hf h), fun h => hca (hf h)⟩
+
+/--
+Every ordered leaf face at every level has three distinct vertices.
+The proof follows the recursive child-map construction and uses only
+injectivity of the three coordinate embeddings.
+-/
+theorem sgFacesOrdered_nondegenerate (m : Nat) (face : SGFace)
+    (hface : face ∈ sgFacesOrdered m) :
+    sgFaceVerticesDistinct face := by
+  induction m generalizing face with
+  | zero =>
+      simp only [sgFacesOrdered, List.mem_singleton] at hface
+      subst face
+      norm_num [sgFaceVerticesDistinct]
+  | succ m ih =>
+      simp only [sgFacesOrdered, List.mem_append, List.mem_map] at hface
+      rcases hface with h0 | h12
+      · obtain ⟨childFace, hchild, rfl⟩ := h0
+        exact sgFaceVerticesDistinct_map (sgCopy0 m)
+          (sgCopy0_injective m) childFace (ih childFace hchild)
+      · rcases h12 with h1 | h2
+        · obtain ⟨childFace, hchild, rfl⟩ := h1
+          exact sgFaceVerticesDistinct_map (sgCopy1 m)
+            (sgCopy1_injective m) childFace (ih childFace hchild)
+        · obtain ⟨childFace, hchild, rfl⟩ := h2
+          exact sgFaceVerticesDistinct_map (sgCopy2 m)
+            (sgCopy2_injective m) childFace (ih childFace hchild)
+
+/-- A nondegenerate triangular face has exactly three distinct sides. -/
+theorem sgFaceEdges_card_of_vertices_distinct (face : SGFace)
+    (hface : sgFaceVerticesDistinct face) :
+    (sgFaceEdges face).card = 3 := by
+  rcases face with ⟨a, b, c⟩
+  change a ≠ b ∧ b ≠ c ∧ c ≠ a at hface
+  rcases hface with ⟨hab, hbc, hca⟩
+  simp [sgFaceEdges, sgEdge, hab, hbc, hca]
+
+/-- Every ordered leaf face contributes exactly three distinct sides. -/
+theorem sgFacesOrdered_faceEdges_card (m : Nat) (face : SGFace)
+    (hface : face ∈ sgFacesOrdered m) :
+    (sgFaceEdges face).card = 3 :=
+  sgFaceEdges_card_of_vertices_distinct face
+    (sgFacesOrdered_nondegenerate m face hface)
+
 end RFT.GraphArtin

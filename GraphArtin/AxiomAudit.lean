@@ -32,3 +32,7 @@ import GraphArtin
 
 #print axioms RFT.GraphArtin.sgEdges_eq_sgFaceEdgesList
 #print axioms RFT.GraphArtin.sgFaceFluxEdge_mem_graph
+#print axioms RFT.GraphArtin.sgFaceVerticesDistinct_map
+#print axioms RFT.GraphArtin.sgFacesOrdered_nondegenerate
+#print axioms RFT.GraphArtin.sgFaceEdges_card_of_vertices_distinct
+#print axioms RFT.GraphArtin.sgFacesOrdered_faceEdges_card
