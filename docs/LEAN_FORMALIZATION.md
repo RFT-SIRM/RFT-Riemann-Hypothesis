@@ -29,21 +29,21 @@ and proves its closed form
 $$
 T_k=-\frac{3^k+5}{81}.
 $$
-The level-indexed version is defined by \(T_m^{\mathrm{level}}=T_{m-1}\). Lean proves the corresponding closed form and recurrence, and proves the exact rational simplification of the expression
+The level-indexed version is defined by $T_m^{\mathrm{level}}=T_{m-1}$. Lean proves the corresponding closed form and recurrence, and proves the exact rational simplification of the expression
 $$
 \Delta_m^{(4)}
 =\frac{8T_m^{\mathrm{level}}}{3(3^m+1)}
 =-\frac{8(3^{m-1}+5)}{243(3^m+1)}.
 $$
 
-**Boundary:** the Lean source currently takes the scalar recurrence as its definition. It does not yet formalize the graph-theoretic enumeration and boundary-gluing argument that derives this recurrence from the actual weighted simple four-cycles. Nor does it yet prove that the defined expression \(\Delta_m^{(4)}\) equals the fourth-moment difference of the finite graph-Artin determinant-root measures.
+**Boundary:** the Lean source currently takes the scalar recurrence as its definition. It does not yet formalize the graph-theoretic enumeration and boundary-gluing argument that derives this recurrence from the actual weighted simple four-cycles. Nor does it yet prove that the defined expression $\Delta_m^{(4)}$ equals the fourth-moment difference of the finite graph-Artin determinant-root measures.
 
 ### Pointwise Stieltjes-kernel algebra
 
 `GraphArtin/Stieltjes.lean` proves:
 
-- a nonzero root of \(3r^2-\lambda r+1=0\) satisfies \(3r+r^{-1}=\lambda\);
-- given \(r_1+r_2=\lambda/3\) and \(r_1r_2=1/3\), the symmetric resolvent reduces to one quadratic denominator;
+- a nonzero root of $3r^2-\lambda r+1=0$ satisfies $3r+r^{-1}=\lambda$;
+- given $r_1+r_2=\lambda/3$ and $r_1r_2=1/3$, the symmetric resolvent reduces to one quadratic denominator;
 - the pointwise rational identity
 $$
 \frac12\left(\frac1{z-r_1}+\frac1{z-r_2}\right)
@@ -67,7 +67,7 @@ No `sorryAx` appears in any of the eight reports. The proofs are accepted by the
 The following parts remain written proofs with source-pinned numerical regressions; they are **not** claimed as Lean theorems:
 
 1. The finite Sierpiński graph construction, face/edge partition, Q8/C4 voltage assignments, and connected-cover proofs.
-2. The combinatorial four-cycle classification, boundary-cycle weights, exceptional orientation flip, and derivation of the recurrence \(T_{m+1}=3T_m+10/81\) from graph gluing.
+2. The combinatorial four-cycle classification, boundary-cycle weights, exceptional orientation flip, and derivation of the recurrence $T_{m+1}=3T_m+10/81$ from graph gluing.
 3. The identification of the fourth-moment expression with actual finite determinant-root moments.
 4. The Bass–Stark–Terras determinant specialization and exact finite-level universal pole orders.
 5. The two local face-gap inequalities, rank-six spectral comparison, and sharpened support enclosure.
