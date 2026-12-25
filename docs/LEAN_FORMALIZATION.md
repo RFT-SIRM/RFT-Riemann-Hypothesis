@@ -29,7 +29,7 @@ and proves its closed form
 ```math
 T_k=-\frac{3^k+5}{81}.
 ```
-The level-indexed version is defined by Tₘ<sup>level</sup>=T<sub>m-1</sub>. Lean proves the corresponding closed form and recurrence, and proves the exact rational simplification of the expression
+The level-indexed version is defined by Tₘ<sup>level</sup>=T<sub>m−1</sub>. Lean proves the corresponding closed form and recurrence, and proves the exact rational simplification of the expression
 ```math
 \Delta_m^{(4)}
 =\frac{8T_m^{\mathrm{level}}}{3(3^m+1)}
@@ -42,7 +42,7 @@ The level-indexed version is defined by Tₘ<sup>level</sup>=T<sub>m-1</sub>. Le
 
 `GraphArtin/Stieltjes.lean` proves:
 
-- a nonzero root of 3r²-λ r+1=0 satisfies 3r+r⁻¹=λ;
+- a nonzero root of 3r²−λ r+1=0 satisfies 3r+r<sup>−1</sup>=λ;
 - given r₁+r₂=λ/3 and r₁r₂=1/3, the symmetric resolvent reduces to one quadratic denominator;
 - the pointwise rational identity
 ```math
@@ -102,7 +102,7 @@ The following parts remain written proofs with source-pinned numerical regressio
 
 1. Pairwise disjointness of side sets belonging to distinct ordered leaf faces, or the equivalent at-most-one-common-vertex theorem; unique edge ownership and the full face-edge partition; exact global vertex/edge/face cardinalities; and correspondence with the pinned index-ordered source graph.
 2. The source-index correspondence for face and vertex order, the oriented flux-edge convention, Q8/C4 voltage assignments and connected-cover proofs, and the exceptional copy-2 orientation reversal. The modulo-three rule and child-block inheritance have been proved for the Lean face-list index, but the source-index identification remains open.
-3. The combinatorial four-cycle classification, boundary-cycle weights, and derivation of the recurrence T<sub>m+1</sub>=3Tₘ+10/81 from graph gluing.
+3. The combinatorial four-cycle classification, boundary-cycle weights, and derivation of the recurrence Tₘ₊₁=3Tₘ+10/81 from graph gluing.
 4. The identification of the fourth-moment expression with actual finite determinant-root moments.
 5. The Bass–Stark–Terras determinant specialization and exact finite-level universal pole orders.
 6. The two local face-gap inequalities, rank-six spectral comparison, and sharpened support enclosure.

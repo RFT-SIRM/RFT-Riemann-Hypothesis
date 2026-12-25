@@ -27,7 +27,7 @@ Q_W(g)>0
 ```
 for every nonzero complex-valued g∈ C₀<sup>∞</sup>((0,∞)).
 
-On RH, 1-ρ¯=ρ, and therefore
+On RH, 1−ρ̄=ρ, and therefore
 ```math
 Q_W(g)=\sum_\rho |G(\rho)|^2.
 ```

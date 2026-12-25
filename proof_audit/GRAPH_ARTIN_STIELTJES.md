@@ -13,23 +13,23 @@ H_m=4I-2\Pi_m-M_m,
 (4+t)I-M_m=H_m+tI+2\Pi_m
 \tag{1}
 ```
-for t>-g, where
+for t>−g, where
 ```math
 g=2-\sqrt3,\qquad A=4-g=2+\sqrt3,\qquad \delta=t+g>0.
 ```
-Also 0preceq Hₘpreceq8I.
+Also 0⪯ Hₘ⪯8I.
 
 The local-face estimate in the pole-distribution proof gives
 ```math
 H_{-,m}=D_m\otimes I_2-M_m\succeq gI,\qquad
 H_{+,m}=D_m\otimes I_2+M_m\succeq gI.
 ```
-Since Dₘ⊗ I₂=4I-2Πₘ,
+Since Dₘ⊗ I₂=4I−2Πₘ,
 ```math
 M_m=(4I-H_{-,m})-2\Pi_m,\qquad
 -M_m=(4I-H_{+,m})-2\Pi_m.
 ```
-Both matrices 4I-H<sub>±,m</sub> have spectrum in [-4,4-g], and the correction has rank six. The Hermitian rank inequality therefore shows that the empirical spectral measures of Mₘ and of -Mₘ have the same weak limits as their respective unperturbed matrices. Passing to the limit in both inclusions gives the sharper two-sided support bound
+Both matrices 4I−H<sub>±,m</sub> have spectrum in [−4,4−g], and the correction has rank six. The Hermitian rank inequality therefore shows that the empirical spectral measures of Mₘ and of −Mₘ have the same weak limits as their respective unperturbed matrices. Passing to the limit in both inclusions gives the sharper two-sided support bound
 ```math
 \boxed{\operatorname{supp}\sigma_\rho\subset[-4+g,4-g]=[-2-\sqrt3,2+\sqrt3]=[-A,A].}
 ```
@@ -39,7 +39,7 @@ Let
 ```math
 \sigma_{m,\rho}=\frac1{N_m}\sum_{\lambda\in\operatorname{spec}(M_m)}\delta_\lambda
 ```
-be the normalized adjacency spectral measure, and let σ<sub>ρ</sub> be its weak limit from the pole-distribution theorem. Since Hₘ+tIsucceqδ I, the positive determinant lemma and rankΠₘ=6 give
+be the normalized adjacency spectral measure, and let σ<sub>ρ</sub> be its weak limit from the pole-distribution theorem. Since Hₘ+tI⪰δ I, the positive determinant lemma and rank Πₘ=6 give
 ```math
 0\le
 \log\det(H_m+tI+2\Pi_m)-\log\det(H_m+tI)
@@ -73,7 +73,7 @@ The existing Dirichlet recursion gives
 \sum_{j=1}^{\infty}\frac{\log\det G_j(-t)}{3^{j+2}},
 \tag{5}
 ```
-where D₁(-t) is the level-one interior Dirichlet determinant and G<sub>j</sub>(-t) is the 6×6 glue block in the level-j+1 skeleton before the three glue vertices are eliminated. The exact block determinant factorization remains valid throughout t>-g: in the original notation its matrix is Kₘ(z)=Hₘ-zI with z=-t<g, and Hₘ-zIsucceqδ I, so every principal block and every Schur complement used in the recursion is positive definite.
+where D₁(−t) is the level-one interior Dirichlet determinant and G<sub>j</sub>(−t) is the 6×6 glue block in the level-j+1 skeleton before the three glue vertices are eliminated. The exact block determinant factorization remains valid throughout t>−g: in the original notation its matrix is Kₘ(z)=Hₘ−zI with z=−t<g, and Hₘ−zI⪰δ I, so every principal block and every Schur complement used in the recursion is positive definite.
 
 Write
 ```math
@@ -91,11 +91,11 @@ m_{\sigma_\rho}(4+t)=
 \tag{6}
 ```
 
-Here the derivatives in (6) are obtained by differentiating the same 6×6/8×8 Schur updates; the copy-2 edge-flip matrix is independent of t, while the glue correction zI₂, with z=-t, has derivative -I₂.
+Here the derivatives in (6) are obtained by differentiating the same 6×6/8×8 Schur updates; the copy-2 edge-flip matrix is independent of t, while the glue correction zI₂, with z=−t, has derivative −I₂.
 
 ### Uniform derivative bound
 
-For any finite connection Laplacian 0preceq Hpreceq8I, partition A(t)=H+tI into retained skeleton coordinates S and eliminated interior coordinates I. Its Schur complement is
+For any finite connection Laplacian 0⪯ H⪯8I, partition A(t)=H+tI into retained skeleton coordinates S and eliminated interior coordinates I. Its Schur complement is
 ```math
 \mathscr S(t)=A_{SS}-A_{SI}A_{II}^{-1}A_{IS}.
 ```
@@ -112,13 +112,13 @@ the minimizing property of the Schur complement gives
 \qquad
 \mathscr S'(t)=X(t)^*X(t).
 ```
-Since A<sub>II</sub>succeqδ I and ‖A<sub>IS</sub>‖≤‖H‖≤8,
+Since A<sub>II</sub>⪰δ I and ‖A<sub>IS</sub>‖≤‖H‖≤8,
 ```math
 0\preceq\mathscr S'(t)
 \preceq\left(1+\frac{64}{\delta^2}\right)I.
 \tag{7}
 ```
-The glue matrix G<sub>j</sub>(-t) is a six-dimensional principal compression of this skeleton Schur complement. Since the full Schur complement is formed from Hₘ+tIsucceqδ I, the previous spectral bound gives G<sub>j</sub>(-t)succeqδ I₆. Consequently
+The glue matrix G<sub>j</sub>(−t) is a six-dimensional principal compression of this skeleton Schur complement. Since the full Schur complement is formed from Hₘ+tI⪰δ I, the previous spectral bound gives G<sub>j</sub>(−t)⪰δ I₆. Consequently
 ```math
 0\le
 \operatorname{Tr}\!\left(G_j(-t)^{-1}\dot G_j(t)\right)
@@ -131,7 +131,7 @@ The level-one Dirichlet block has six interior spin coordinates, so
 0\le\frac{d}{dt}\log D_1(-t)\le\frac6\delta.
 \tag{9}
 ```
-Equations (8)–(9) prove local uniform convergence of the derivative series on every compact subinterval of (-g,∞), and justify termwise differentiation in (5). The undifferentiated series also has a uniform tail in this range: every 6×6 glue block has spectrum in [δ,8+t], so with C<sub>δ</sub>=max{|logδ|,log(8+t)} the tail after M glue terms is at most C<sub>δ</sub>/3<sup>M+1</sup>.
+Equations (8)–(9) prove local uniform convergence of the derivative series on every compact subinterval of (−g,∞), and justify termwise differentiation in (5). The undifferentiated series also has a uniform tail in this range: every 6×6 glue block has spectrum in [δ,8+t], so with C<sub>δ</sub>=max{|logδ|,log(8+t)} the tail after M glue terms is at most C<sub>δ</sub>/3<sup>M+1</sup>.
 
 Truncating (6) after M glue terms has the explicit tail bound
 ```math
@@ -151,11 +151,11 @@ Thus the Stieltjes transform is computable on the full real ray w>2+√(3) using
 
 ### Complex Stieltjes parameters
 
-The same differentiated recursion converges for every nonreal t. Put η=|Imt|>0 and let A(t)=H+tI. Every principal block of A(t) has inverse norm at most 1/η. For a retained skeleton S and eliminated interior I, write
+The same differentiated recursion converges for every nonreal t. Put η=|Im t|>0 and let A(t)=H+tI. Every principal block of A(t) has inverse norm at most 1/η. For a retained skeleton S and eliminated interior I, write
 ```math
 \mathscr S(t)=A_{SS}-A_{SI}A_{II}^{-1}A_{IS}.
 ```
-Set Y=-A<sub>II</sub>⁻¹A<sub>IS</sub> and X=(I,Y)<sup>T</sup>. Then
+Set Y=−A<sub>II</sub><sup>−1</sup>A<sub>IS</sub> and X=(I,Y)<sup>T</sup>. Then
 ```math
 A(t)X=\begin{pmatrix}\mathscr S(t)\\0\end{pmatrix},
 \qquad
@@ -166,7 +166,7 @@ Taking imaginary parts gives
 \operatorname{sgn}(\operatorname{Im}t)\operatorname{Im}\mathscr S(t)
 =\eta X^*X\succeq\eta I.
 ```
-Thus every principal compression of the skeleton response, in particular the glue block G<sub>j</sub>(-t), has inverse norm at most 1/η.
+Thus every principal compression of the skeleton response, in particular the glue block G<sub>j</sub>(−t), has inverse norm at most 1/η.
 
 The derivative is obtained directly from the Schur formula:
 ```math
@@ -214,7 +214,7 @@ Finally, the finite-rank resolvent identity from (1) gives
 \le\frac{12}{N_m\eta^2},
 \qquad w=4+t.
 ```
-Since σ<sub>m,ρ</sub>⇒σ<sub>ρ</sub> and λ↦(w-λ)⁻¹ is bounded and continuous for nonreal w, the first normalized trace converges to m<sub>σ<sub>ρ</sub></sub>(w). Local uniform convergence justifies the limit. Thus (6) represents the Stieltjes transform throughout both nonreal half-planes, not only on the real ray w>2+√(3). Its boundary values remain the route to determining the exact support components.
+Since σ<sub>m,ρ</sub>⇒σ<sub>ρ</sub> and λ↦(w−λ)<sup>−1</sup> is bounded and continuous for nonreal w, the first normalized trace converges to m<sub>σ&lt;sub&gt;ρ&lt;/sub&gt;</sub>(w). Local uniform convergence justifies the limit. Thus (6) represents the Stieltjes transform throughout both nonreal half-planes, not only on the real ray w>2+√(3). Its boundary values remain the route to determining the exact support components.
 
 ## 3. Stieltjes transform of the non-universal pole measure
 
@@ -226,7 +226,7 @@ r_+(\lambda)+r_-(\lambda)=\lambda/3,
 \qquad
 r_+(\lambda)r_-(\lambda)=1/3.
 ```
-For z∉suppμ<sub>ρ</sub>, z≠0, define
+For z∉supp μ<sub>ρ</sub>, z≠0, define
 ```math
 m_{\mu_\rho}(z)=\int\frac{d\mu_\rho(u)}{z-u}.
 ```
@@ -245,7 +245,7 @@ m_{\sigma_\rho}\!\left(3z+\frac1z\right).
 \end{aligned}
 \tag{11}
 ```
-In particular, for real z>a₊, the argument 3z+z⁻¹ is greater than A, and the right-hand side is evaluated directly by (6) with
+In particular, for real z>a₊, the argument 3z+z<sup>−1</sup> is greater than A, and the right-hand side is evaluated directly by (6) with
 ```math
 t=3z+z^{-1}-4>-g.
 ```
@@ -261,7 +261,7 @@ The support relation can be written compactly as
 }
 \tag{12}
 ```
-Since suppσ<sub>ρ</sub>⊂[-A,A], (12) gives the sharper containing set
+Since supp σ<sub>ρ</sub>⊂[−A,A], (12) gives the sharper containing set
 ```math
 \operatorname{supp}\mu_\rho
 \subset

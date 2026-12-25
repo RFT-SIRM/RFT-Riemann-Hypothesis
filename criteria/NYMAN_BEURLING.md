@@ -6,7 +6,7 @@ For 0<θ≤1 and 0<t≤1, define
 ```math
 \rho_\theta(t)=\left\{\frac{\theta}{t}\right\},
 ```
-where {u}=u-lfloor urfloor is the fractional part.
+where {u}=u−⌊ u⌋ is the fractional part.
 
 Let B be the complex linear space of finite combinations
 ```math

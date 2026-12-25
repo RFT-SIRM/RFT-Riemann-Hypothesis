@@ -4,7 +4,7 @@
 
 ## 1. Fixed graph and representations
 
-Let Fₘ=3<sup>m</sup>, Vₘ=(3Fₘ+3)/2, Eₘ=3Fₘ, and rₘ=Eₘ-Vₘ+1=(3Fₘ-1)/2. The pinned graph has exactly three degree-two outer corners; every other vertex has degree four. Exactly six edges meet the outer corners, and no edge joins two outer corners. These statements follow by induction from the three-copy gluing rule. The edge set is the disjoint union of the elementary face-edge sets.
+Let Fₘ=3<sup>m</sup>, Vₘ=(3Fₘ+3)/2, Eₘ=3Fₘ, and rₘ=Eₘ−Vₘ+1=(3Fₘ−1)/2. The pinned graph has exactly three degree-two outer corners; every other vertex has degree four. Exactly six edges meet the outer corners, and no edge joins two outer corners. These statements follow by induction from the three-copy gluing rule. The edge set is the disjoint union of the elementary face-edge sets.
 
 Use d=2 for the standard representation of Q₈, and d=1 for either individual character of C₄. Let M<sub>ρ,m</sub> be the Hermitian twisted adjacency matrix, and define
 
@@ -26,17 +26,17 @@ L_{\rho,m}(u)^{-1}
 \qquad a_{m,d}=d(r_m-1)=d(V_m-3).
 ```
 
-## 2. Exact universal poles at both u=1 and u=-1
+## 2. Exact universal poles at both u=1 and u=−1
 
-At θ=π, each local triangle holonomy has eigenvalues +i,-i in the two-dimensional representations, or is one of these scalars in an individual C₄ character. The local connection Laplacian on a triangle therefore has least eigenvalue
+At θ=π, each local triangle holonomy has eigenvalues +i,−i in the two-dimensional representations, or is one of these scalars in an individual C₄ character. The local connection Laplacian on a triangle therefore has least eigenvalue
 
 ```math
 g=2-2\cos(\pi/6)=2-\sqrt3.
 ```
 
-Because the face-edge sets partition the graph edges and every vertex lies in a face, summing the local forms gives H<sub>-,m</sub>succeq gI.
+Because the face-edge sets partition the graph edges and every vertex lies in a face, summing the local forms gives H<sub>−,m</sub>⪰ gI.
 
-The signless operator H<sub>+,m</sub> is also a connection Laplacian: replace every oriented edge transport Uₑ by -Uₑ. Each triangular holonomy is multiplied by (-1)³=-1, which leaves the eigenvalue set {+i,-i} unchanged. Thus H<sub>+,m</sub>succeq gI as well. In particular,
+The signless operator H<sub>+,m</sub> is also a connection Laplacian: replace every oriented edge transport Uₑ by −Uₑ. Each triangular holonomy is multiplied by (−1)³=−1, which leaves the eigenvalue set {+i,−i} unchanged. Thus H<sub>+,m</sub>⪰ gI as well. In particular,
 
 ```math
 P_{\rho,m}(1)=H_{-,m},\qquad P_{\rho,m}(-1)=H_{+,m},
@@ -54,11 +54,11 @@ so the determinant does not vanish at either point. The graph-Artin function has
 =\frac1{2^{a_{m,d}}\det H_{+,m}}.
 ```
 
-Thus the Q8 pole order is 3<sup>m+1</sup>-3 at each point, and each individual C4 character has order (3<sup>m+1</sup>-3)/2.
+Thus the Q8 pole order is 3<sup>m+1</sup>−3 at each point, and each individual C4 character has order (3<sup>m+1</sup>−3)/2.
 
-## 3. Uniform exclusion disks around +1 and -1
+## 3. Uniform exclusion disks around +1 and −1
 
-Let Bₘ project onto the spin degrees of freedom at the three outer corners. The degree profile is Dₘ⊗ I<sub>d</sub>=4I-2Bₘ. Direct substitution gives
+Let Bₘ project onto the spin degrees of freedom at the three outer corners. The degree profile is Dₘ⊗ I<sub>d</sub>=4I−2Bₘ. Direct substitution gives
 
 ```math
 P_{\rho,m}(u)
@@ -66,7 +66,7 @@ P_{\rho,m}(u)
 +2(1-u)B_m\right],
 ```
 
-and, for v=-u,
+and, for v=−u,
 
 ```math
 P_{\rho,m}(-v)
@@ -75,8 +75,8 @@ P_{\rho,m}(-v)
 ```
 
 If u≠0 is a determinant root, take a unit kernel vector x and put
-λ=⟨ x,H<sub>-,m</sub>x⟩≥ g,
-b=⟨ x,Bₘx⟩∈[0,1], and c=3-2b∈[1,3].
+λ=⟨ x,H<sub>−,m</sub>x⟩≥ g,
+b=⟨ x,Bₘx⟩∈[0,1], and c=3−2b∈[1,3].
 The first identity yields
 
 ```math
@@ -84,7 +84,7 @@ cu^2-(c+1-\lambda)u+1=0. \tag{1}
 ```
 
 For non-real u, (1) gives |u|²=1/c and then
-|u-1|²=λ/c≥ g/3>1/49.
+|u−1|²=λ/c≥ g/3>1/49.
 A negative real root is more than distance one from +1.
 For a positive real root, if 6/7≤ u≤1, then
 
@@ -94,25 +94,25 @@ cu^2-(c+1-\lambda)u+1
 ```
 
 because the right side is increasing there and equals
-(73-42√(3))/49>0 at u=6/7.
-For u≥1 the expression is at least u²-√(3)u+1>0.
+(73−42√(3))/49>0 at u=6/7.
+For u≥1 the expression is at least u²−√(3)u+1>0.
 Hence no positive real root is at or above 6/7. Altogether,
 
 ```math
 |u-1|\ge\frac17.
 ```
 
-The same argument applied to the second identity, with v=-u and
-H<sub>+,m</sub>succeq gI, gives |u+1|≥1/7. Therefore the only pole
-inside either open disk |u-1|<1/7 or |u+1|<1/7 is its central
+The same argument applied to the second identity, with v=−u and
+H<sub>+,m</sub>⪰ gI, gives |u+1|≥1/7. Therefore the only pole
+inside either open disk |u−1|<1/7 or |u+1|<1/7 is its central
 universal pole. The radius is independent of graph level and applies
 to Q8 and to each C4 character.
 
 ## 4. Compact support of the remaining pole measures
 
 For a unit kernel vector of P<sub>ρ,m</sub>(u), set
-μ=⟨ x,M<sub>ρ,m</sub>x⟩∈[-4,4] and
-q=⟨ x,((Dₘ-I)⊗ I<sub>d</sub>)x⟩∈[1,3].
+μ=⟨ x,M<sub>ρ,m</sub>x⟩∈[−4,4] and
+q=⟨ x,((Dₘ−I)⊗ I<sub>d</sub>)x⟩∈[1,3].
 The bound |μ| ≤ 4 follows from the degree estimate
 
 ```math
@@ -140,7 +140,7 @@ term one, and leading coefficient
 ```
 
 If its roots are u<sub>m,j</sub> counted with multiplicity, then
-∏<sub>j</sub> u<sub>m,j</sub>=3<sup>-d(Vₘ-3)</sup>.
+∏<sub>j</sub> u<sub>m,j</sub>=3<sup>−d(Vₘ−3)</sup>.
 The normalized root measures
 
 ```math
@@ -152,8 +152,8 @@ of levels has a weakly convergent subsequence.
 
 ## 5. Exact moments and refinement limits
 
-Set Qₘ=(Dₘ-I)⊗ I<sub>d</sub>, Aₘ=Qₘ⁻¹M<sub>ρ,m</sub>,
-and Cₘ=Qₘ⁻¹. Then
+Set Qₘ=(Dₘ−I)⊗ I<sub>d</sub>, Aₘ=Qₘ<sup>−1</sup>M<sub>ρ,m</sub>,
+and Cₘ=Qₘ<sup>−1</sup>. Then
 
 ```math
 \frac{\det P_{\rho,m}(u)}{u^{2dV_m}\det Q_m}
@@ -189,7 +189,7 @@ For the last equality, six edges join a degree-two corner to a
 degree-four vertex; all remaining edges join two degree-four vertices.
 Also Tr(AₘCₘ)=0.
 
-The graph has exactly 4·3<sup>m-1</sup> simple 3-cycles. At level one
+The graph has exactly 4·3<sup>m−1</sup> simple 3-cycles. At level one
 these are the three elementary faces and the central triangle. At
 higher levels the graph consists of three copies meeting pairwise at
 single vertices; a cycle using more than one copy must use a path
@@ -199,9 +199,9 @@ at each refinement. Every such 3-cycle has exactly one flux edge:
 this holds in the level-one graph, and the face-axis sequence resets
 in each recursive copy because its face count is divisible by three.
 Its holonomy is therefore one generator or its inverse. The Q8 trace
-is zero, while either C4 character takes the holonomy to +i or -i.
+is zero, while either C4 character takes the holonomy to +i or −i.
 The two orientations contribute conjugate terms, so
-TrAₘ³=0.
+Tr Aₘ³=0.
 
 Comparison of coefficients now gives
 
@@ -261,7 +261,7 @@ For a simple 4-cycle C, let α<sub>Q</sub>(C)∈ Q₈ and
 ```
 
 The real parts are independent of the starting point and orientation.
-Let q<sub>v</sub>=deg(v)-1 and put
+Let q<sub>v</sub>=deg(v)−1 and put
 
 ```math
 T_m=\sum_{C\text{ simple }4\text{-cycle}}
@@ -274,7 +274,7 @@ At level one there are exactly three simple 4-cycles, one through
 each outer corner. The cycles through c₀ and c₁ each contain
 two flux edges with distinct Q8 axes. Their Q8 normalized real trace
 is zero; the two C4 phases have opposite orientations and multiply
-to the identity, whose real character is one. Thus δ=-1
+to the identity, whose real character is one. Thus δ=−1
 on these two cycles. The cycle through c₂ has no flux edge, so
 δ=0. Each cycle contains one degree-two corner and three
 degree-four vertices, hence has weight 1/27. Therefore
@@ -294,7 +294,7 @@ It therefore has length at least six. Every simple 4-cycle at level
 m+1 is inherited from exactly one child, and there are 3<sup>m</sup> of
 them.
 
-Each child has three boundary 4-cycles with values (-1,-1,0) at
+Each child has three boundary 4-cycles with values (−1,−1,0) at
 the ordered corners (c₀,c₁,c₂). When a child corner is glued,
 its degree changes from two to four and its cycle weight is divided
 by three. The corner maps are
@@ -320,9 +320,9 @@ proved in [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md),
 §2. This edge lies on the child boundary 4-cycle at c₁ together
 with the adjacent flux edge of the next colour. The axes are y,z
 for Q8 and both are z for C4. Before reversal the C4 phases cancel;
-after reversal their product is -1. The Q8 product remains an
+after reversal their product is −1. The Q8 product remains an
 imaginary quaternion and its normalized real trace remains zero.
-Thus δ changes from -1 to +1. The cycle is now a glue
+Thus δ changes from −1 to +1. The cycle is now a glue
 cycle, so its weight is 1/81 and the additional correction is
 2/81. It follows that
 
@@ -338,8 +338,8 @@ Solving this recurrence with the base value gives
 
 ### Fourth pole moment
 
-Set A=Q⁻¹M and C=Q⁻¹, with Q=(D-I)⊗ I<sub>d</sub>.
-The coefficient of t⁴ in logdet(I-tA+t²C) is
+Set A=Q<sup>−1</sup>M and C=Q<sup>−1</sup>, with Q=(D−I)⊗ I<sub>d</sub>.
+The coefficient of t⁴ in logdet(I−tA+t²C) is
 
 ```math
 -\frac12\operatorname{Tr}C^2
@@ -363,7 +363,7 @@ oriented rooted walks. Consequently,
 ```
 
 Using
-log∏<sub>j</sub>(1-tu<sub>j</sub>)=-∑<sub>k≥1</sub>t<sup>k</sup>∑<sub>j</sub> u<sub>j</sub><sup>k</sup>/k,
+log∏<sub>j</sub>(1−tu<sub>j</sub>)=−∑<sub>k≥1</sub>t<sup>k</sup>∑<sub>j</sub> u<sub>j</sub><sup>k</sup>/k,
 the same identity holds for the fourth power sums of the determinant
 roots. Under the normalization defining μ<sub>m,ρ</sub> this gives
 
@@ -387,19 +387,17 @@ The unique weak limit is now proved in
 [GRAPH_ARTIN_WEAK_LIMIT.md](GRAPH_ARTIN_WEAK_LIMIT.md). The limiting measure is
 the quadratic-root push-forward of the limiting local spectral measure
 of the twisted adjacency operators. Its support is characterized by
-the relation 3u²-λ u+1=0 with
-λ∈suppσ<sub>ρ</sub> and is contained in
-```math
-{|u|=1/√(3)}∪[-1,-1/3]∪[1/3,1].
-```
+the relation 3u²−λ u+1=0 with
+λ∈supp σ<sub>ρ</sub> and is contained in
+{|u|=1/√(3)}∪[−1,−1/3]∪[1/3,1].
 
 The Q8 and C4 limits are distinct: their fourth moments differ by
--8/729.
+−8/729.
 
 ## 8. Remaining open work
 
 An explicit density or a more concrete description of
-suppσ<sub>ρ</sub> remains open. Any arithmetic
+supp σ<sub>ρ</sub> remains open. Any arithmetic
 interpretation also requires a separate theorem.
 
 No graph cycle is identified with a rational prime, no graph-Artin pole

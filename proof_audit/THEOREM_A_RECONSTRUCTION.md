@@ -10,8 +10,8 @@ Pinned source: [ShortAndEnough.lean](https://github.com/lsernau/grh-lean/blob/72
 
 The fixed record `P : Parameters` in `New/Data/Different.lean` has:
 - N₀>0, 18480∣ N₀;
-- d prime, N₀∣2(d+1), N₀nmid d+1, i.e. d≡ N₀/2-1 mod N₀;
-- K=ℚ(√(-d)), and E=K(ζ<sub>N₁</sub>), where N₁=3<sup>c</sup>2<sup>s</sup>N₀ and c=⌊log₃s⌋+5.
+- d prime, N₀∣2(d+1), N₀∤ d+1, i.e. d≡ N₀/2−1 mod N₀;
+- K=ℚ(√(−d)), and E=K(ζ<sub>N₁</sub>), where N₁=3<sup>c</sup>2<sup>s</sup>N₀ and c=⌊log₃s⌋+5.
 
 The structure `D : Data P` in `New/Data/AdmissibleData.lean` stores all assumptions used by Theorem A, not just scale variables:
 
@@ -24,7 +24,7 @@ The structure `D : Data P` in `New/Data/AdmissibleData.lean` stores all assumpti
 | `m_mem, r_mem, m_pow, r_pow` | √(x)≤ m≤2√(x), x⁵≤ r≤3x⁵, plus specified power-of-two and power-of-three conditions. |
 | `exists_prime_window` | Primes in the required residue class in short logarithmic windows throughout the stated range. |
 
-Derived quantities include x=e<sup>log X</sup>, x₁=e<sup>log X₁</sup>, b=e<sup>log B</sup>, k=r+1-m, and f, the number of infinite places of E. The finite group G is the selected product of general-linear groups over residue fields. The column space consists of algebraic forms on a definite unitary group; the row space consists of automorphic forms on an indefinite unitary group. These are the pinned source spaces, not arbitrary Hilbert spaces.
+Derived quantities include x=e<sup>log X</sup>, x₁=e<sup>log X₁</sup>, b=e<sup>log B</sup>, k=r+1−m, and f, the number of infinite places of E. The finite group G is the selected product of general-linear groups over residue fields. The column space consists of algebraic forms on a definite unitary group; the row space consists of automorphic forms on an indefinite unitary group. These are the pinned source spaces, not arbitrary Hilbert spaces.
 
 `New.Data.exists_data` in `New/Data/DataExist.lean` proves that for 0<ε/6 and ε<1/100, all sufficiently large x admit D with
 ```math
@@ -35,7 +35,7 @@ and the required lower bound on the number of thick places.
 
 ## 2. Source and target objects
 
-- **Ramified columns:** `Data.ramifiedColumns` in `New/Columns/ChainValuation.lean` is the range of the ramifying operator, the product over primes dividing the chosen different-generator of factors 1-z<sub>w</sub>, where z<sub>w</sub> is central translation. It is a specific subspace of the columns.
+- **Ramified columns:** `Data.ramifiedColumns` in `New/Columns/ChainValuation.lean` is the range of the ramifying operator, the product over primes dividing the chosen different-generator of factors 1−z<sub>w</sub>, where z<sub>w</sub> is central translation. It is a specific subspace of the columns.
 - **Integral ramified columns:** `Data.integralRamified` in `ShortAndEnough.lean` consists of those ramified columns that are integral at every rational prime and every p-adic embedding. Integrality means the Weyl gauge of every value is at most one; see `integralFormsAt` in `Lib/Adelic/CuspForms/ClassReps.lean`.
 - **Poincaré map:** `Data.poincare` in `New/Filling/FillingTheorem.lean` is the chosen Poincaré-series map from columns to principal forms.
 - **Seesaw scalar:** `Data.seesaw` in `New/Seesaw/SeesawTheorem.lean` supplies a nonzero cₛₛ∈ℂ<sup>×</sup>. Its identity equates the m-fold theta-lift chain of the Poincaré series of cₛₛφ with the definite-side chain B<sub>μ</sub><sup>Ψ</sup>φ, for a suitable good datum Ψ.
@@ -56,7 +56,7 @@ h_{main}=m k\,\mathrm{dirCost},\qquad
 
 ## 3. Exact theorem statement
 
-The pinned declaration `Data.short_forms` proves existence of a positive rational normalization q∈ℚ<sub>>0</sub> and a map B=qBₛ with both properties below.
+The pinned declaration `Data.short_forms` proves existence of a positive rational normalization q∈ℚ<sub>&gt;0</sub> and a map B=qBₛ with both properties below.
 
 ### A1 — spanning family and simultaneous archimedean bound
 
@@ -80,7 +80,7 @@ For every finite t⊆ G, every n, and every family y:Fin(n)→rows, if each y<su
 |t|\cdot\dim_{\mathbb C}(\mathrm{Column})\cdot\mathrm{budget}\right).
 ```
 
-`IndexLe` is stronger than ordinary integrality. It supplies local exponents e<sub>ℓ</sub> whose sum over every finite set of primes is bounded by the displayed global quantity. For every prime ℓ, p-adic embedding, and permitted twist, an O<sub>ι</sub>-matrix u exists with determinant norm at least e<sup>-e<sub>ℓ</sub></sup>, such that the row combinations given by u acquire integral theta-lift images.
+`IndexLe` is stronger than ordinary integrality. It supplies local exponents e<sub>ℓ</sub> whose sum over every finite set of primes is bounded by the displayed global quantity. For every prime ℓ, p-adic embedding, and permitted twist, an O<sub>ι</sub>-matrix u exists with determinant norm at least e<sup>−e&lt;sub&gt;ℓ&lt;/sub&gt;</sup>, such that the row combinations given by u acquire integral theta-lift images.
 
 The underlying `IndexDvd` in `New/Core/ModuleIndex.lean` says that every finite family in a source module M admits a square matrix over the valuation ring whose determinant divides z and whose row combinations lie in the target integral submodule N. `IndexDvd.sup` combines finitely many translated families, raising the divisor exponent to the number of translates. This is the source of the factor |t| in A2.
 
@@ -100,11 +100,11 @@ The Lean source contains proofs of these intermediate declarations at its pinned
 |---|---|---|---|
 | A-1 | `New.Data.exists_data` | Construct admissible data for every sufficiently large x: simultaneous scales; thick places with the three-term-free property; the two primes and generator of prescribed norm; prime windows in the required residue class. The source uses class-group pigeonholing, prime-in-progression existence, and a Behrend-type construction. All constants and exceptional cases need a single explicit derivation. | `New/Data/DataExist.lean`, `New/Data/AdmissibleData.lean`, `New/Data/Different.lean` |
 | A-2 | `Data.span_short_ramifiedColumns` | Show that integral algebraic forms with simultaneous conjugate bounds span the ramified column space. This passes through `span_isShort_eq_top`, a short-basis construction for a standard space, the different/cyclotomic hypotheses, and the dimension loss of the ramifying operator. | `New/Columns/ChainValuation.lean` |
-| A-3 | `Data.ramifiedColumns_fill_rows`, `Data.poincare` | Recover the quantitative Poincaré filling statement: finite-level translates and the good-type idempotent fill target rows with the exact (1+φ)/(2)+b⁻²-dimension bound. The representation, bad-share estimate, Petersson pairing, and normalizations must be checked together. | `New/Filling/FillingTheorem.lean`, `New/Filling/RowDimension.lean`, `New/Filling/Moments.lean` |
+| A-3 | `Data.ramifiedColumns_fill_rows`, `Data.poincare` | Recover the quantitative Poincaré filling statement: finite-level translates and the good-type idempotent fill target rows with the exact (1+φ)/(2)+b<sup>−2</sup>-dimension bound. The representation, bad-share estimate, Petersson pairing, and normalizations must be checked together. | `New/Filling/FillingTheorem.lean`, `New/Filling/RowDimension.lean`, `New/Filling/Moments.lean` |
 | A-4 | `Data.seesaw` | Reconstruct the identity between the definite theta-lift chain and the indefinite Poincaré chain, including local/global Bessel or Fourier–Jacobi period transfer, admissible finite data, integrality of unfolded coefficients, and the nonzero scalar independent of the source form and twist. | `New/Seesaw/SeesawTheorem.lean`, `New/Seesaw/UnfoldingStages.lean`, `New/Filling/FillingTheorem.lean` |
 | A-5 | `Data.weylNormSq_Bmu_le`, `normSqAt_goodProjTranslate_le` | Derive the uniform all-conjugates bound: operator growth across all m lifts, finite-group projection, standard-class cardinalities, and exact per-row contribution. | `New/Columns/LocalStatement.lean`, `New/Rows/MonomialCoefficientVector.lean` |
 | A-6 | `Data.exists_indexDvd_Bmu_divisible` | Prove the local p-adic statement for every prime and allowed twist: Hecke transfer, marked-prime operators, valuation gains/losses, and determinant/index estimate. Separate the exceptional level prime, ramified primes, and non-split primes exactly as `allowedLoss` does. | `New/Columns/LocalStatement.lean`, `New/Columns/MarkedPrimeType.lean`, `New/Columns/TwistedHeckeType.lean`, `New/Core/ModuleIndex.lean` |
-| A-7 | `Data.sum_allowedLoss_mul_log_le`, `Data.heightPerRow_le`, `Data.remainder_eq` | Verify the global accounting: local losses sum to f,a(log b)³; the level prime pays the lift excess; prime sums and main terms cancel with the stated signs and normalizations. | `New/Columns/SizeEstimates.lean`, `New/Endgame/ShortAndEnough.lean` |
+| A-7 | `Data.sum_allowedLoss_mul_log_le`, `Data.heightPerRow_le`, `Data.remainder_eq` | Verify the global accounting: local losses sum to f a(log b)³; the level prime pays the lift excess; prime sums and main terms cancel with the stated signs and normalizations. | `New/Columns/SizeEstimates.lean`, `New/Endgame/ShortAndEnough.lean` |
 
 ### Literature boundary
 

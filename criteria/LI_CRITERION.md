@@ -33,7 +33,7 @@ The coefficient also has the symmetric zero-sum representation
 ```
 where nontrivial zeros are counted with multiplicity. The limit is symmetric in the ordinates; this is not an unordered or absolutely convergent sum.
 
-Multiplication of ξ by a nonzero constant does not change λₙ: its logarithm adds a constant, and the n-th derivative of sⁿ⁻¹ is zero for n≥1. The functional-equation normalization and zero-order convention must nevertheless be kept fixed in a derivation.
+Multiplication of ξ by a nonzero constant does not change λₙ: its logarithm adds a constant, and the n-th derivative of s<sup>n−1</sup> is zero for n≥1. The functional-equation normalization and zero-order convention must nevertheless be kept fixed in a derivation.
 
 ## Sources
 

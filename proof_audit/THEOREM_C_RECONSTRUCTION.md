@@ -8,7 +8,7 @@ Pinned sources: [LongForms.lean](https://github.com/lsernau/grh-lean/blob/72fead
 
 ## 1. Exact statement and hypotheses
 
-Put D<sub>r</sub>=rowDim=dim<sub>ℂ</sub>(rows), H=mainHeight, and L=logB·budget. The pinned theorem is conditional on:
+Put D<sub>r</sub>=rowDim=dim<sub>ℂ</sub>(rows), H=mainHeight, and L=logB ·budget. The pinned theorem is conditional on:
 
 - a linearly independent family y:Fin(n)→rows;
 - the near-spanning lower bound
@@ -38,7 +38,7 @@ The theorem is a lower bound on the covolume/height cost of the lifted family. I
 
 ## 2. The two height estimates
 
-The proof constructs, for every prime ℓ and every field isomorphism iota:ℂsimeqℚ¯<sub>ℓ</sub>, an m-fold twist θ<sub>iota</sub> satisfying `Data.IsFitFamily`. It then bounds the same normalized volume ratio in opposite directions.
+The proof constructs, for every prime ℓ and every field isomorphism ι:ℂ≃ℚ̄<sub>ℓ</sub>, an m-fold twist θ<sub>ι</sub> satisfying `Data.IsFitFamily`. It then bounds the same normalized volume ratio in opposite directions.
 
 ### C1 — upper height of the twisted-to-untwisted volume ratio
 
@@ -57,7 +57,7 @@ Here:
 - `exists_extend_basis_of_span_eq_top` completes y to a basis using that spanning family;
 - `one_determinant` converts the archimedean Gram bound, the local index matrices, the scalar-height cost, and integrality of pairings into a height bound for the determinant ratio.
 
-The key determinant lemma is in `New/Heights/OneDeterminant.lean`. In its general form, if a basis has an all-conjugates Gram determinant bound e<sup>α</sup>, a nonzero scalar γ has height cost g, local exponents e<sub>ℓ</sub> sum to at most δ, and local matrices of determinant norm at least e<sup>-e<sub>ℓ</sub></sup>|iota(γ)|<sup>k</sup> recombine the lifted basis into an integral lattice with integral pairings, then the squared-volume ratio has height at most
+The key determinant lemma is in `New/Heights/OneDeterminant.lean`. In its general form, if a basis has an all-conjugates Gram determinant bound e<sup>α</sup>, a nonzero scalar γ has height cost g, local exponents e<sub>ℓ</sub> sum to at most δ, and local matrices of determinant norm at least e<sup>−e&lt;sub&gt;ℓ&lt;/sub&gt;</sup>|ι(γ)|<sup>k</sup> recombine the lifted basis into an integral lattice with integral pairings, then the squared-volume ratio has height at most
 ```math
 \alpha+2\delta+kg.
 ```
@@ -87,7 +87,7 @@ B_0=\frac{\mathrm{budget}}{mk}.
 ```
 Its proof compares the two single-step Gram volumes using a compressed Gram operator. The archimedean determinant bound is obtained from comparison forms and a trace/eigenvalue estimate. The local ℓ-adic determinant bound uses the denominator statement in `IsFitFamily`, integral test vectors, and a p-adic Auerbach-basis construction. The remaining Hecke-value ratio is controlled by `heightLe_inv_heckeValueProd_div` in `New/Rows/HeckeValueHeight.lean`.
 
-Multiplying over j, using mkB₀=budget and mk,dirCost=H, and including the scalar c<sub>vol</sub>, gives
+Multiplying over j, using mkB₀=budget and mk dirCost=H, and including the scalar c<sub>vol</sub>, gives
 ```math
 \mathrm{HeightLe}
 \left(2D_r(2L-H),\;
@@ -119,7 +119,7 @@ Its proof passes through tidy grid-period data, a grid-path climb of cost 2m² s
 
 ## 4. Product-formula closure of Theorem C
 
-The height of a family z<sub>iota</sub> is defined in `New/Heights/Heights.lean` using one common nonzero multiplier A, an archimedean bound on every conjugate of A, local bounds on iota(Az<sub>iota</sub>), and a uniform bound for the sum of local exponents over finite sets of primes. Heights are subadditive under products and scale under powers.
+The height of a family z<sub>ι</sub> is defined in `New/Heights/Heights.lean` using one common nonzero multiplier A, an archimedean bound on every conjugate of A, local bounds on ι(Az<sub>ι</sub>), and a uniform bound for the sum of local exponents over finite sets of primes. Heights are subadditive under products and scale under powers.
 
 The exact closure in `Data.integral_forms_long` is:
 ```math
@@ -127,12 +127,12 @@ R_\iota=\frac{\mathfrak z(\theta_\iota)}{\mathfrak z(1)},
 \qquad
 R_\iota^2\,R_\iota^{-2}=1.
 ```
-C1 gives `HeightLe` for R² with bound 2(V+2δ+D<sub>r</sub>b); C2 gives `HeightLe` for R⁻² with bound 2D<sub>r</sub>(2L-H). Their product is the constant family 1, so `HeightLe.nonneg` and the rational product formula imply
+C1 gives `HeightLe` for R² with bound 2(V+2δ+D<sub>r</sub>b); C2 gives `HeightLe` for R<sup>−2</sup> with bound 2D<sub>r</sub>(2L−H). Their product is the constant family 1, so `HeightLe.nonneg` and the rational product formula imply
 ```math
 0\le
 2(V+2\delta+D_rb)+2D_r(2L-H).
 ```
-The source's scale estimate gives ble L. Rearranging yields
+The source's scale estimate gives b≤ L. Rearranging yields
 ```math
 D_r(H-3L)\le V+2\delta,
 ```
@@ -145,7 +145,7 @@ This is the global mechanism: the first height estimate sees the finite-family i
 The source lemma `Data.exists_family_covolumeSq_le` in `LongForms.lean` combines the already mapped A and B statements:
 
 - A supplies a spanning set of short integral ramified forms, a uniform all-conjugates norm bound, and a finite-translate local index estimate.
-- B selects finitely many translates whose projected Poincaré images span at least 1-4b⁻² of the row dimension, with total translate cost at most 5D<sub>r</sub>log(1+b²).
+- B selects finitely many translates whose projected Poincaré images span at least 1−4b<sup>−2</sup> of the row dimension, with total translate cost at most 5D<sub>r</sub>log(1+b²).
 - A basis is selected from the resulting image family. Its length n, index δ, and squared covolume satisfy
 ```math
   (1-4b^{-2})D_r\le n,\qquad
@@ -170,7 +170,7 @@ These are exactly the hypotheses needed to feed C into the global main inequalit
 | C-3 | `Data.volume_iota_eq_prod_liftVolume` | Derive the factorization of the full chain Gram determinant into the scalar factor and the (m) single-lift determinants. Check the auxiliary-lift injectivity/inner-product identity, iterated triangular lift identity, common Hecke–Rallis constants, and terminal level-index normalization. | `New/Rows/RowVolume.lean`, `New/Trace/GoodFormTransfer.lean`, `New/Rows/LiftVolumeHeight.lean` |
 | C-4 | `heightLe_liftVolume_ratio`, `norm_det_compressedGramOp_{padic,arch}_le` | Reconstruct the compressed-Gram determinant identity, the archimedean eigenvalue/trace bound, the local p-adic Auerbach and integrality argument, and the Hecke-value ratio contribution. Keep the full quantification over twists, conjugates, primes, and embeddings explicit. | `New/Rows/LiftVolumeHeight.lean`, `New/Rows/ComparisonForms.lean`, `New/Rows/HeckeValueHeight.lean` |
 | C-5 | `exists_extend_basis_of_span_eq_top`, `one_determinant`, `heightLe_volume_rows` | Write the basis-completion and determinant-height argument classically: the crude auxiliary forms complete the near-spanning independent family, local index matrices and the scalar cost produce integral lifted combinations, integral pairings bound the Gram determinant p-adically, and all-conjugate size controls it archimedeanly. | `New/Heights/OneDeterminant.lean`, `New/Exchange/CrudeRows.lean`, `New/Endgame/LongForms.lean` |
-| C-6 | `HeightLe.nonneg`, `log_product_formula`, final rearrangement | Derive the height calculus and nonnegativity of the constant family 1 from the rational product formula, then verify the exact factor of two, the blelogB·budget estimate, and the coefficient 3 in H-3L. | `New/Heights/Heights.lean`, `New/Endgame/LongForms.lean` |
+| C-6 | `HeightLe.nonneg`, `log_product_formula`, final rearrangement | Derive the height calculus and nonnegativity of the constant family 1 from the rational product formula, then verify the exact factor of two, the b≤logB ·budget estimate, and the coefficient 3 in H−3L. | `New/Heights/Heights.lean`, `New/Endgame/LongForms.lean` |
 
 ### Literature boundary
 

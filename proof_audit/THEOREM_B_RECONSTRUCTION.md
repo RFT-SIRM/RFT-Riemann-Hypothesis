@@ -32,7 +32,7 @@ while
 \right)
 \geq (1-4b^{-2})D.\mathrm{rowDim}.
 ```
-Here D.rowDim=dim<sub>ℂ</sub>(rows). The finite set t consists of translates in the finite group G. The conclusion is near-spanning, not exact spanning: the permitted missing dimension is at most 4b⁻²,D.rowDim.
+Here D.rowDim=dim<sub>ℂ</sub>(rows). The finite set t consists of translates in the finite group G. The conclusion is near-spanning, not exact spanning: the permitted missing dimension is at most 4b<sup>−2</sup> D.rowDim.
 
 ## 2. The spread property that feeds the theorem
 
@@ -43,7 +43,7 @@ For every subspace F≤ W, writing φ=dim(F)/dim(W), there is an index s∈Θ su
 \dim\bigl(B_s^{-1}(F)\bigr)
 \leq \left(\frac{1+\phi}{2}+\eta\right)\dim(V).
 ```
-In this project V=ramifiedColumns, W=rows, Bₛ=Pₛ, and the filling theorem proves `IsSpread` with η=b⁻².
+In this project V=ramifiedColumns, W=rows, Bₛ=Pₛ, and the filling theorem proves `IsSpread` with η=b<sup>−2</sup>.
 
 This is a uniform statement over **every** target subspace F. It says that some translate has a sufficiently small preimage of F; equivalently, its image contributes a definite amount of new dimension modulo F. It is stronger than saying that the union of all Poincaré images spans the rows.
 
@@ -53,7 +53,7 @@ This is a uniform statement over **every** target subspace F. It says that some 
 
 1. **Quantitative Poincaré/Petersson identity.** The source map `Data.poincare` is chosen to realize `D.filling_fits.poincareMap`. Its Petersson pairing is identified with the amplitude sum used by the Bessel-system formalism. This supplies the inner-product identity required by `Fits.exists_translate_finrank_comap_le`.
 
-2. **Small central-projection defect.** The tuple of central idempotents e₀ projects to the desired row type. The source invokes `bad_share_le` and `filling.eq_1` to bound the coefficient defect of each projection by the required b⁻⁸-scale. The residue-field cardinality and chosen-place factors are part of these estimates.
+2. **Small central-projection defect.** The tuple of central idempotents e₀ projects to the desired row type. The source invokes `bad_share_le` and `filling.eq_1` to bound the coefficient defect of each projection by the required b<sup>−8</sup>-scale. The residue-field cardinality and chosen-place factors are part of these estimates.
 
 3. **Second-moment bound.** `Fits.exists_translate_finrank_comap_le` in `New/Filling/Moments.lean` combines the unitary representation identity, the amplitude-sum formula, the central-projection trace estimate, and the rank bound
 ```math
@@ -72,7 +72,7 @@ at the intermediate level. This is the quantitative “spread” estimate coming
 \dim\ker(1-z_w)
 \leq (N-1)^{-1}\dim(\mathrm{Column})
 ```
-for each central factor, and sums the loss over the primes dividing the chosen different-generator. The same operator preserves a controlled shortness bound. The scale inequality b⁹≤ N-1 makes this additional dimension loss small enough to absorb the intermediate b⁻⁴ error into the final b⁻² spread parameter. The result is the exact `IsSpread` bound for Pₛ on ramified columns.
+for each central factor, and sums the loss over the primes dividing the chosen different-generator. The same operator preserves a controlled shortness bound. The scale inequality b⁹≤ N−1 makes this additional dimension loss small enough to absorb the intermediate b<sup>−4</sup> error into the final b<sup>−2</sup> spread parameter. The result is the exact `IsSpread` bound for Pₛ on ramified columns.
 
 The row dimension estimate `D.finrank_rows_le_mass` in `New/Filling/RowDimension.lean` supplies the rank hypothesis used in the second-moment step. The proof of `D.finrank_rows_ne_zero` in `FillingTheorem.lean` follows from the spread statement and the nontriviality of the column space.
 
@@ -108,7 +108,7 @@ Since Ψ(T(t))≥0, the same maximality constraint gives
 5\dim(W)\log(1+\eta^{-1}).
 ```
 
-Putting η=b⁻², V=Column, W=rows yields exactly the two numerical bounds in Theorem B. The finite-group index set makes the maximal finite set well-defined. The positivity of `finrank Column` comes from `D.columnCoords.nontrivial`; the positivity of `rowDim` comes from `D.finrank_rows_ne_zero`.
+Putting η=b<sup>−2</sup>, V=Column, W=rows yields exactly the two numerical bounds in Theorem B. The finite-group index set makes the maximal finite set well-defined. The positivity of `finrank Column` comes from `D.columnCoords.nontrivial`; the positivity of `rowDim` comes from `D.finrank_rows_ne_zero`.
 
 This is the mathematical content of the source's potential argument. The formal proof, including the constant estimates, is in the pinned lemma; a standalone classical write-up of the potential-drop inequalities is still required before claiming a complete classical reconstruction.
 
@@ -117,9 +117,9 @@ This is the mathematical content of the source's potential argument. The formal 
 | ID | Pinned formal input | Classical derivation/source check still required | Main files |
 |---|---|---|---|
 | B-1 | `D.filling_fits.petersson_poincare`, `Data.poincare` | Reconstruct the Poincaré-series map and the exact Petersson inner-product/amplitude-sum identity, with the source/target representations and normalizations fixed. | `New/Filling/FillingTheorem.lean`, `New/Filling/Moments.lean` |
-| B-2 | `bad_share_le`, `Filling.re_trace_besselS_le` | Derive the small trace of the bad central projections, including the b⁻⁸ hypothesis, residue-field factors, chosen places, and exact constant. | `New/Trace/BadShare.lean`, `New/Filling/Moments.lean` |
-| B-3 | `Fits.exists_translate_finrank_comap_le` | Present the second-moment argument in classical form: positive-type amplitude kernel, Bessel decomposition, unitary action, rank/mass bound, and passage from the averaged estimate to one good translate with the 19b⁻⁴/2 error. | `New/Filling/Moments.lean`, `New/Filling/CrudeEnergy.lean`, `New/Filling/FiniteSystem.lean` |
-| B-4 | `D.ramifyingOp_finrank_comap_and_short`, `D.ramifiedColumns_fill_rows` | Check the loss of dimension under each central factor, its sum over the primes dividing the different-generator, and the absorption into b⁻² using N-1ge b⁹. | `New/Columns/ChainValuation.lean`, `New/Filling/FillingTheorem.lean` |
+| B-2 | `bad_share_le`, `Filling.re_trace_besselS_le` | Derive the small trace of the bad central projections, including the b<sup>−8</sup> hypothesis, residue-field factors, chosen places, and exact constant. | `New/Trace/BadShare.lean`, `New/Filling/Moments.lean` |
+| B-3 | `Fits.exists_translate_finrank_comap_le` | Present the second-moment argument in classical form: positive-type amplitude kernel, Bessel decomposition, unitary action, rank/mass bound, and passage from the averaged estimate to one good translate with the 19b<sup>−4</sup>/2 error. | `New/Filling/Moments.lean`, `New/Filling/CrudeEnergy.lean`, `New/Filling/FiniteSystem.lean` |
+| B-4 | `D.ramifyingOp_finrank_comap_and_short`, `D.ramifiedColumns_fill_rows` | Check the loss of dimension under each central factor, its sum over the primes dividing the different-generator, and the absorption into b<sup>−2</sup> using N−1≥ b⁹. | `New/Columns/ChainValuation.lean`, `New/Filling/FillingTheorem.lean` |
 | B-5 | `IsSpread`, `exists_few_translates` | Write the greedy maximality/potential argument as a standalone proof, including the rank gain in W/F, the strict potential drop for codimension >4ηdim W, termination on finite G, and the constants 5 and 4. | `New/Heights/OneDeterminant.lean` |
 | B-6 | `D.finrank_rows_ne_zero`, `D.finrank_rows_le_mass` | Verify the nonzero row-space argument and the class-mass/formal-degree estimate under the exact level and stabilizer hypotheses. | `New/Filling/RowDimension.lean`, `New/Filling/FillingTheorem.lean` |
 

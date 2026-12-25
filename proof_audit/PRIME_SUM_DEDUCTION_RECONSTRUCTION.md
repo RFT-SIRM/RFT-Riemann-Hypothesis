@@ -44,7 +44,7 @@ d=\mathrm{rowDim},\qquad L=\log b\cdot\mathrm{budget},\qquad
 h=\mathrm{mainHeight}-m\,\mathrm{remainder}+L.
 ```
 
-Theorem A supplies short integral forms with simultaneous all-conjugates size control and a local index bound. Theorem B selects a finite translate family whose images miss at most 4b⁻²d dimensions and whose total translate cost is at most 5dlog(1+b²). Selecting a basis from these images gives a family y with
+Theorem A supplies short integral forms with simultaneous all-conjugates size control and a local index bound. Theorem B selects a finite translate family whose images miss at most 4b<sup>−2</sup>d dimensions and whose total translate cost is at most 5dlog(1+b²). Selecting a basis from these images gives a family y with
 ```math
 n\ge(1-4b^{-2})d,\qquad
 \delta\le5d\log(1+b^2)\,\mathrm{budget},
@@ -62,7 +62,7 @@ The source also proves the crude scale estimate
 ```math
 -h\le b^2x^{99}.
 ```
-Using d-n≤4d/b² and the index estimate,
+Using d−n≤4d/b² and the index estimate,
 ```math
 \begin{aligned}
 d(\mathrm{mainHeight}-3L)
@@ -71,7 +71,7 @@ d(\mathrm{mainHeight}-3L)
   +10d\log(1+b^2)\,\mathrm{budget}.
 \end{aligned}
 ```
-Substituting h=mainHeight-m,remainder+L, cancelling the common main-height term, and dividing by d>0 yields
+Substituting h=mainHeight−m remainder+L, cancelling the common main-height term, and dividing by d>0 yields
 ```math
 m\,\mathrm{remainder}
 \le4L+4x^{99}
@@ -114,7 +114,7 @@ R_M(x)=
 -\frac{\log x}{\varphi(M)}
 -\Re D_{M,d_0}(1).
 ```
-The source proves re_logDerivMean_one at M=1, identifying the constant as -1-chowlaSelbergConst(d₀). In Data.remainder_eq, the class action on the top places gives the exact relation
+The source proves re_logDerivMean_one at M=1, identifying the constant as −1−chowlaSelbergConst(d₀). In Data.remainder_eq, the class action on the top places gives the exact relation
 ```math
 \mathrm{remainder}
 =a\left[
@@ -165,7 +165,7 @@ R_{N_0}(x)
 +e^{-10^6\log x}.
 ```
 The admissible scale bounds, m≥√(x), and
-#thick≥#tops/log b control the first term. With the source's slack scale comparisons, the theorem eventually_primeError_le_rpow concludes
+#thick ≥#tops/log b control the first term. With the source's slack scale comparisons, the theorem eventually_primeError_le_rpow concludes
 ```math
 \boxed{R_{N_0}(x)\le x^{8\varepsilon-1/2}}
 \quad\text{for all sufficiently large }x.
@@ -183,7 +183,7 @@ The generic criterion entireL_ne_zero_of_primeError_le has the following hypothe
 - β>1/2;
 - a∈(ℤ/Mℤ)<sup>×</sup>;
 - every prime d₀≡ a mod M satisfies d₀≡7 mod 8 and (d₀,M)=1;
-- for every such prime, R<sub>M</sub>(x)≤ x<sup>β-1</sup> eventually.
+- for every such prime, R<sub>M</sub>(x)≤ x<sup>β−1</sup> eventually.
 
 It concludes that every entire Dirichlet L-function modulo M is nonzero in ℜ s>β, with the stated principal-character pole exception.
 
@@ -193,7 +193,7 @@ The proof first selects, in the prescribed prime class, a prime d₀ for which a
 ```
 The pinned lemma exists_entireL_quadTwist_ne_zero obtains this prime from a zero-density estimate for quadratic twists. The selected zero-free twists have order zero throughout the relevant real interval. The untwisted analytic orders are nonnegative on the real axis, so the displayed residue r<sub>M,d₀</sub>(x) has the nonnegative sign required by Landau's lemma.
 
-The source's IsPolar.landau is the one-sided Laplace-transform theorem: if E(v)≤ e<sup>(β-1)v</sup> eventually and the real residues are nonnegative for x>β, then all residues with real part greater than β vanish. Applied to E(v)=R<sub>M</sub>(e<sup>v</sup>), this contradicts the nonzero order forced by an assumed zero of the untwisted L-function at ρ. This is the analytic reason a one-sided prime-error estimate is sufficient.
+The source's IsPolar.landau is the one-sided Laplace-transform theorem: if E(v)≤ e<sup>(β−1)v</sup> eventually and the real residues are nonnegative for x>β, then all residues with real part greater than β vanish. Applied to E(v)=R<sub>M</sub>(e<sup>v</sup>), this contradicts the nonzero order forced by an assumed zero of the untwisted L-function at ρ. This is the analytic reason a one-sided prime-error estimate is sufficient.
 
 ## 6. The final modulus and the Riemann zeta function
 
@@ -214,7 +214,7 @@ and chooses the unit class
 ```math
 a=9240q-1=\frac M2-1\pmod M.
 ```
-This class is a unit and is 7 mod 8. Every prime in it therefore meets the quadratic-twist criterion; its parameter data satisfy the coprimality hypotheses. The source changes the character level from q to M, transfers the assumed zero, and invokes the one-sided criterion with the bound R<sub>M</sub>(x)≤ x<sup>β-1</sup>. Contradiction proves New.grh: no non-exceptional Dirichlet L-function zero lies in ℜ s>1/2.
+This class is a unit and is 7 mod 8. Every prime in it therefore meets the quadratic-twist criterion; its parameter data satisfy the coprimality hypotheses. The source changes the character level from q to M, transfers the assumed zero, and invokes the one-sided criterion with the bound R<sub>M</sub>(x)≤ x<sup>β−1</sup>. Contradiction proves New.grh: no non-exceptional Dirichlet L-function zero lies in ℜ s>1/2.
 
 The functional equation then gives New.zeros_on_line for Dirichlet L-functions in the critical strip. Specializing to the principal character of modulus 1, and using the completed zeta functional equation and the zero set of the Gamma factor to separate the trivial zeros, New.zeta_zeros_on_line yields the Riemann Hypothesis statement fixed by the pinned source.
 
@@ -226,7 +226,7 @@ The following are the missing human-readable derivations and literature checks b
 |---|---|---|---|
 | D-1 | star_inequality | Write the A/B/C covolume comparison with all dimensions, missing-rank loss, index budget, and scale inequalities explicit. The proof depends on the outstanding A-1…A-7, B-1…B-6, and C-1…C-6 obligations already itemized in their reconstruction files. | New/Main.lean, New/Endgame/LongForms.lean |
 | D-2 | heightPerRow_le, abs_mainHeight_add_remainder_le | Reconstruct the level-prime choice, Stirling estimate, Chowla–Selberg constant normalization, and the crude b²x⁹⁹ error bound with all scale hypotheses. | New/Endgame/ShortAndEnough.lean |
-| D-3 | primeError_eq_sum, remainder_eq | Present the exact finite weighted von Mangoldt identity and the class-action/counting argument that converts the top-place sum into R<sub>N₀</sub>(x)-R<sub>N₀</sub>(x₁) plus R₁(x₁). Track the main terms and logarithmic-derivative constants. | New/Endgame/PrimeError.lean, New/Endgame/ShortAndEnough.lean |
+| D-3 | primeError_eq_sum, remainder_eq | Present the exact finite weighted von Mangoldt identity and the class-action/counting argument that converts the top-place sum into R<sub>N₀</sub>(x)−R<sub>N₀</sub>(x₁) plus R₁(x₁). Track the main terms and logarithmic-derivative constants. | New/Endgame/PrimeError.lean, New/Endgame/ShortAndEnough.lean |
 | D-4 | isPolar_primeError | Give a classical Mellin/Laplace derivation of the meromorphic continuation and the residue formula, including convergence, pole removal, and analytic-order conventions for every twisted L-function. | New/Endgame/PrimeError.lean |
 | D-5 | IsPolar.eventually_moment_le, IsPolar.exists_window_sub_mul_le | Write the analytic moment argument independently: differentiation under the integral sign, Taylor coefficient bounds, the choice k∼ t²/9, and the three-term integral contradiction with its constants. | New/Endgame/OneSidedCriterion.lean, Lib/Analytic/Landau/PolarLandau.lean |
 | D-6 | zero_density_quadTwist, exists_entireL_quadTwist_ne_zero | Check and reconstruct the quadratic-twist zero-density estimate in the exact uniformity needed for all characters and the bounded vertical strip. The source attributes the method to Jutila (1975); verify the original theorem, parity, conductor changes, and arithmetic-progression selection. | Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean |

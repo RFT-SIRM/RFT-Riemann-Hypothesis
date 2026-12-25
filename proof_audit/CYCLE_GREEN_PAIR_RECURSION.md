@@ -4,7 +4,7 @@
 
 ## 1. Definitions
 
-Let Gₘ=(Vₘ,Eₘ) be the level-m graph from the pinned graph builder. Orient every edge from its smaller to its larger vertex index. Let ∂ₘ be the full incidence matrix, with entries -1 at the lower endpoint and +1 at the higher endpoint. Let Bₘ be ∂ₘ with the row of c₀=(0,0) deleted, and put
+Let Gₘ=(Vₘ,Eₘ) be the level-m graph from the pinned graph builder. Orient every edge from its smaller to its larger vertex index. Let ∂ₘ be the full incidence matrix, with entries −1 at the lower endpoint and +1 at the higher endpoint. Let Bₘ be ∂ₘ with the row of c₀=(0,0) deleted, and put
 ```math
 L_m=B_mB_m^{\mathsf T},\qquad
 P_m=I-B_m^{\mathsf T}L_m^{-1}B_m.
@@ -21,7 +21,7 @@ The unique flux edge incident to the right corner is
 e_m=\{w_m,c_1\},\qquad
 c_1=(1,0),\qquad w_m=(1-2^{-m},0).
 ```
-Its face index satisfies r₁=1 and rₘ₊₁=3<sup>m</sup>+rₘ, because the right-corner edge is inherited through copy 1, whose face-index block begins at 3<sup>m</sup>. Hence rₘ=(3<sup>m</sup>-1)/2≡1 mod 3, so it always has colour 1. Let ηₘ be its unit edge indicator and define
+Its face index satisfies r₁=1 and rₘ₊₁=3<sup>m</sup>+rₘ, because the right-corner edge is inherited through copy 1, whose face-index block begins at 3<sup>m</sup>. Hence rₘ=(3<sup>m</sup>−1)/2≡1 mod 3, so it always has colour 1. Let ηₘ be its unit edge indicator and define
 ```math
 E_{m,ae}=b_{m,a}^{\mathsf T}L_m^{-1}B_m\eta_m.
 ```
@@ -39,7 +39,7 @@ A_m^{NC}=\frac i2(q_{m,0}\sigma_x+q_{m,1}\sigma_y+q_{m,2}\sigma_z),
 \qquad
 A_m^C=\frac i2(q_{m,0}+q_{m,1}+q_{m,2})\sigma_z.
 ```
-The antiunitary J=iσ<sub>y</sub>K, with J²=-I, commutes with every element of su(2). Since Pₘ is real, it preserves the quaternionic relation between the two projected columns. Those columns are orthogonal and have equal norm, so their 2×2 Gram matrix is λₘ I₂; write Γₘ=λₘ².
+The antiunitary J=iσ<sub>y</sub>K, with J²=−I, commutes with every element of su(2). Since Pₘ is real, it preserves the quaternionic relation between the two projected columns. Those columns are orthogonal and have equal norm, so their 2×2 Gram matrix is λₘ I₂; write Γₘ=λₘ².
 
 For distinct colours, disjoint support gives
 ```math
@@ -69,8 +69,8 @@ The exact potential values are:
 | Vertex | u<sub>1,0</sub> | u<sub>1,1</sub> | u<sub>1,2</sub> |
 |---|---:|---:|---:|
 | v₀ | 0 | 0 | 0 |
-| v₁ | 11/18 | -1/18 | 1/9 |
-| v₂ | 7/18 | 1/18 | -1/9 |
+| v₁ | 11/18 | −1/18 | 1/9 |
+| v₂ | 7/18 | 1/18 | −1/9 |
 | v₃ | 5/9 | 5/9 | 2/9 |
 | v₄ | 1/2 | 1/6 | 1/3 |
 | v₅ | 4/9 | 1/9 | 1/9 |
@@ -122,7 +122,7 @@ Expressing parent edge vectors in child coordinates via the signed edge-coordina
 ```math
 q_{m+1,a}|_{\phi_j(G_m)}=q_{m,a}\quad(a=0,2,\ j=0,1,2),
 ```
-while the colour-1 field pulls back to q<sub>m,1</sub> in copies 0 and 1 and to q<sub>m,1</sub>-2ηₘ in copy 2.
+while the colour-1 field pulls back to q<sub>m,1</sub> in copies 0 and 1 and to q<sub>m,1</sub>−2ηₘ in copy 2.
 
 Fix a=0 or 2, and let u<sub>m,a</sub> solve
 ```math
@@ -209,7 +209,7 @@ Put
 M_{m,ab}=\langle P_mq_{m,a},P_mq_{m,b}\rangle=-E_{m,ab}
 \quad(a\ne b).
 ```
-By (5)--(6), a parent off-diagonal inner product is the sum of the three child contributions. The only changed child field is q<sub>m,1</sub>-2ηₘ in copy 2. Using (4),
+By (5)--(6), a parent off-diagonal inner product is the sum of the three child contributions. The only changed child field is q<sub>m,1</sub>−2ηₘ in copy 2. Using (4),
 ```math
 \begin{aligned}
 M_{m+1,01}&=3M_{m,01}-2r_0,\\
@@ -251,7 +251,7 @@ The script [check_cycle_green_pairings.py](check_cycle_green_pairings.py) indepe
 
 ## 7. Evidence boundary
 
-The DLSF theorem converts (9) into an exact difference of fixed-level leading determinant coefficients. It does not determine λₘ<sup>C</sup>, prove convergence of the raw finite-level logarithmic determinant ratio, or provide estimates uniform in m as θdownarrow0. It does not justify exchanging m→∞ and θdownarrow0. No identity with ζ(s), an L-function, a prime-counting function, or an RH-equivalent criterion is established here.
+The DLSF theorem converts (9) into an exact difference of fixed-level leading determinant coefficients. It does not determine λₘ<sup>C</sup>, prove convergence of the raw finite-level logarithmic determinant ratio, or provide estimates uniform in m as θ↓0. It does not justify exchanging m→∞ and θ↓0. No identity with ζ(s), an L-function, a prime-counting function, or an RH-equivalent criterion is established here.
 
 
 ## 8. Frozen source revisions and scope

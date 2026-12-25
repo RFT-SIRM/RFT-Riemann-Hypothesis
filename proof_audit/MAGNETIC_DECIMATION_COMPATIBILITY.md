@@ -64,7 +64,7 @@ n_1=0,\qquad n_{m+1}=3n_m+1,
 \boxed{n_m=\frac{3^{m-1}-1}{2}}.
 ```
 
-Since rₘ=(3<sup>m</sup>-1)/2≡1 mod 3 for every m≥1, and each parent copy-block offset is a multiple of three, every newly reversed face index jₘ₊₁ is also 1 mod 3. Hence all reversed faces have index 1 mod 3. In the non-commuting model the orientation reversals occur only among the y-axis faces; the x- and z-axis upward faces retain the positive sign.
+Since rₘ=(3<sup>m</sup>−1)/2≡1 mod 3 for every m≥1, and each parent copy-block offset is a multiple of three, every newly reversed face index jₘ₊₁ is also 1 mod 3. Hence all reversed faces have index 1 mod 3. In the non-commuting model the orientation reversals occur only among the y-axis faces; the x- and z-axis upward faces retain the positive sign.
 
 A direct enumeration of the pinned graph builder for levels 1 through 6 independently gives:
 
@@ -93,13 +93,13 @@ self-adjoint in the weighted space L²(V<sub>N</sub>,deg). Their spectral-decima
 There are **two independent mismatches** with the current GFT control:
 
 1. Its upward face flux is nonuniform, as shown in Section 2. The Chen–Guo theorem assumes one α for all upward triangles.
-2. GFT uses the combinatorial operator H=D-A<sub>ω</sub>, whereas Chen–Guo use D⁻¹H (equivalently the similar symmetric normalized operator D<sup>-1/2</sup>HD<sup>-1/2</sup>). The degree matrix is not a scalar multiple of the identity on these gasket graphs, so the spectra are not related by a constant rescaling.
+2. GFT uses the combinatorial operator H=D−A<sub>ω</sub>, whereas Chen–Guo use D<sup>−1</sup>H (equivalently the similar symmetric normalized operator D<sup>−1/2</sup>HD<sup>−1/2</sup>). The degree matrix is not a scalar multiple of the identity on these gasket graphs, so the spectra are not related by a constant rescaling.
 
 The flux-matching issue is present before the normalization issue. It is therefore incorrect to cite the Chen–Guo recursion as a theorem about the current commuting control.
 
 ### A separately defined uniform-face comparison
 
-One can define a different scalar comparison connection by assigning the phase in the **oriented face direction**, rather than in the increasing-index direction. That makes every upward face holonomy e<sup>-iφ</sup>. A finite enumeration through level 6 finds the downward unit triangles have the opposite holonomy e<sup>+iφ</sup>, corresponding to the uniform pair
+One can define a different scalar comparison connection by assigning the phase in the **oriented face direction**, rather than in the increasing-index direction. That makes every upward face holonomy e<sup>−iφ</sup>. A finite enumeration through level 6 finds the downward unit triangles have the opposite holonomy e<sup>+iφ</sup>, corresponding to the uniform pair
 
 ```math
 \alpha=-\frac{\theta}{4\pi}\pmod1,\qquad

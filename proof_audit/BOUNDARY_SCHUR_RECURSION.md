@@ -103,7 +103,7 @@ the three child corner maps are
 \phi_2:\ [c_0,c_1,c_2]\mapsto[g_{20},g_{12},p_2].
 ```
 
-The children are edge-disjoint. At a glue vertex, the parent degree is the sum of the two child-corner degrees; hence the unshifted graph Laplacian blocks add without a correction. But Kₘ(z)=Hₘ-zI contains a shift -zI₂ in each child. The two children therefore count -2zI₂ at a glue vertex, whereas the parent contains -zI₂. The parent skeleton is corrected by adding +zI₂ at each of g₀₁,g₁₂,g₂₀.
+The children are edge-disjoint. At a glue vertex, the parent degree is the sum of the two child-corner degrees; hence the unshifted graph Laplacian blocks add without a correction. But Kₘ(z)=Hₘ−zI contains a shift −zI₂ in each child. The two children therefore count −2zI₂ at a glue vertex, whereas the parent contains −zI₂. The parent skeleton is corrected by adding +zI₂ at each of g₀₁,g₁₂,g₂₀.
 
 For any ordered node map M, let E<sub>M</sub>(R) denote the matrix obtained by placing every 2×2 block of a child response R into the corresponding pair of parent skeleton slots, with zeros elsewhere. Let J<sub>G</sub>(z) denote the matrix supported on the three glue diagonal blocks, with zI₂ at each glue and zero elsewhere.
 
@@ -179,7 +179,7 @@ The derivation uses only the exact graph gluing, the unique copy-2 edge flip, an
 
 The reproducible script [check_boundary_schur_recursion.py](check_boundary_schur_recursion.py) imports the exact pinned graph and operator builders, computes the direct parent responses, and compares them with the recursively assembled 6×6 and 8×8 responses. It checks both connection configurations, three nonzero angles, and three negative spectral parameters, through the transitions 1→2, 2→3, and 3→4. The negative spectral parameters ensure positive-definite matrices and avoid Schur poles.
 
-The local independent calculation gave maximum absolute errors below 9×10⁻¹⁶ for both responses in all six angle/parameter/configuration combinations. The CI step reruns the same source-based comparison at the pinned upstream commit. This is floating-point evidence for the written recursion, not a proof of the identities; the proof is the block-assembly argument in Sections 2–5.
+The local independent calculation gave maximum absolute errors below 9×10<sup>−16</sup> for both responses in all six angle/parameter/configuration combinations. The CI step reruns the same source-based comparison at the pinned upstream commit. This is floating-point evidence for the written recursion, not a proof of the identities; the proof is the block-assembly argument in Sections 2–5.
 
 ## 7. What this result does and does not give
 
@@ -245,16 +245,16 @@ Finally, eliminating the child interiors and then the three outer-boundary block
 }
 ```
 
-The boundary state (Sₘ,Ŝₘ) together with two scalar Dirichlet log-determinants is therefore sufficient to compute the full finite-graph determinant without constructing the exponentially larger matrix at every level. For the effective action, set z=-μ with μ>0.
+The boundary state (Sₘ,Ŝₘ) together with two scalar Dirichlet log-determinants is therefore sufficient to compute the full finite-graph determinant without constructing the exponentially larger matrix at every level. For the effective action, set z=−μ with μ>0.
 
-The source-based script also checks these two scalar recurrences and the reconstructed full determinant against direct matrices. Across the same six angle/parameter/configuration cases and levels 1–4, the independent local calculation gave log-determinant errors below 1.2×10⁻¹³. The exact identities follow from the same staged block determinant factorization as the Schur responses; the numerical checks are regression evidence only.
+The source-based script also checks these two scalar recurrences and the reconstructed full determinant against direct matrices. Across the same six angle/parameter/configuration cases and levels 1–4, the independent local calculation gave log-determinant errors below 1.2×10<sup>−13</sup>. The exact identities follow from the same staged block determinant factorization as the Schur responses; the numerical checks are regression evidence only.
 
 This gives a constant-size recursion for the finite-graph log-determinant. It does not by itself establish an analytic continuation, a zeta identity, or an RH criterion.
 
 
 ## 9. A convergent series for the normalized log-determinant density
 
-Fix μ>0 and set z=-μ. Write
+Fix μ>0 and set z=−μ. Write
 
 ```math
 d_m=\log D_m(-\mu),\qquad
@@ -280,9 +280,9 @@ The full determinant identity is
 \log\det(H_m+\mu I)=d_m+\log\det S_m(-\mu).
 ```
 
-The matrix Sₘ(-μ) is a Schur complement of Hₘ+μ I onto six spin degrees of freedom. Since 0≤ Hₘ≤8I, its six eigenvalues lie in [μ,8+μ]. Consequently logdet Sₘ(-μ) is uniformly bounded in m, and its contribution divided by Nₘ=3<sup>m+1</sup>+3 tends to zero.
+The matrix Sₘ(−μ) is a Schur complement of Hₘ+μ I onto six spin degrees of freedom. Since 0≤ Hₘ≤8I, its six eigenvalues lie in [μ,8+μ]. Consequently logdet Sₘ(−μ) is uniformly bounded in m, and its contribution divided by Nₘ=3<sup>m+1</sup>+3 tends to zero.
 
-There is also a uniform bound on gₘ. The six-node skeleton Qₘ(-μ) is the Schur complement of the full parent matrix Hₘ₊₁+μ I onto its six skeleton vertices. For any positive-definite matrix with spectrum in [a,b], its Schur complement onto a coordinate subspace also has spectrum in [a,b]: the inverse Schur complement is the corresponding principal submatrix of the inverse, and principal compressions preserve these Rayleigh bounds. Hence the glue principal block Gₘ(-μ), which is 6×6, has spectrum in [μ,8+μ]. Put
+There is also a uniform bound on gₘ. The six-node skeleton Qₘ(−μ) is the Schur complement of the full parent matrix Hₘ₊₁+μ I onto its six skeleton vertices. For any positive-definite matrix with spectrum in [a,b], its Schur complement onto a coordinate subspace also has spectrum in [a,b]: the inverse Schur complement is the corresponding principal submatrix of the inverse, and principal compressions preserve these Rayleigh bounds. Hence the glue principal block Gₘ(−μ), which is 6×6, has spectrum in [μ,8+μ]. Put
 
 ```math
 C_\mu=\max\{|\log\mu|,\log(8+\mu)\}.
@@ -326,7 +326,7 @@ with truncation error at most 2C<sub>μ</sub>/3<sup>M+1</sup>. Here every G<sub>
 
 The regression script evaluates this series for 30 terms at each tested angle and mass and prints both the analytic truncation bound and the distinction that floating-point roundoff is additional. This is a new fixed-size representation of the normalized log-determinant density for all μ>0. It is independent of the large-μ trace-moment expansion and gives a practical route to evaluating the density at small positive mass.
 
-For the massless limit, at any fixed θ∉4πℤ, Section 7 supplies a level-independent gap λ<sub>face</sub>(θ)>0. The same proof then applies with the lower spectral bound μ+λ<sub>face</sub>(θ), and remains valid at μ=0. At angles in 2πℤ, the two connections coincide exactly, so their normalized log-determinant difference is zero; at 4πℤ the individual operators have the ordinary gasket zero modes, and separate massless log-determinant densities are not asserted. The source-pinned numerical script now evaluates the fixed-size determinant series directly at θ=π/2,μ=0, as well as at μ=10⁻¹ and 10⁻³, using C<sub>μ,θ</sub>=max{|log(μ+λ<sub>face</sub>(θ))|,log(8+μ)} in the analytic tail bound.
+For the massless limit, at any fixed θ∉4πℤ, Section 7 supplies a level-independent gap λ<sub>face</sub>(θ)>0. The same proof then applies with the lower spectral bound μ+λ<sub>face</sub>(θ), and remains valid at μ=0. At angles in 2πℤ, the two connections coincide exactly, so their normalized log-determinant difference is zero; at 4πℤ the individual operators have the ordinary gasket zero modes, and separate massless log-determinant densities are not asserted. The source-pinned numerical script now evaluates the fixed-size determinant series directly at θ=π/2,μ=0, as well as at μ=10<sup>−1</sup> and 10<sup>−3</sup>, using C<sub>μ,θ</sub>=max{|log(μ+λ<sub>face</sub>(θ))|,log(8+μ)} in the analytic tail bound.
 
 
 ## 10. Independent high-mass comparison with the trace-moment expansion
@@ -370,7 +370,7 @@ The all-order norm bound |Iₖ|≤2·8<sup>k</sup> gives
 \frac{2(8/\mu)^9}{9(1-8/\mu)}.
 ```
 
-The determinant-series truncation contributes the separate bound 2C<sub>μ</sub>/3<sup>M+1</sup>. The regression test checks that the numerical discrepancy between the two independent partial calculations is no larger than the sum of these two analytic bounds plus an explicit 10⁻¹² floating-point allowance. This does not turn floating-point arithmetic into an interval proof, but it is an independent consistency check of the block recursion against the already certified moment coefficients.
+The determinant-series truncation contributes the separate bound 2C<sub>μ</sub>/3<sup>M+1</sup>. The regression test checks that the numerical discrepancy between the two independent partial calculations is no larger than the sum of these two analytic bounds plus an explicit 10<sup>−12</sup> floating-point allowance. This does not turn floating-point arithmetic into an interval proof, but it is an independent consistency check of the block recursion against the already certified moment coefficients.
 
 
 ## 11. Full-period massless angle diagnostic
@@ -381,45 +381,45 @@ The fixed-size determinant series is now evaluated at μ=0 on the 23-point grid
 \theta_k=\frac{k\pi}{6},\qquad k=1,\ldots,23,
 ```
 
-which covers one 4π-period of the SU(2) connection while omitting the two endpoints where the local-face gap closes. The point k=12, i.e. θ=2π, is included: there the flux matrices are all -I, so the non-commuting and commuting operators coincide and F(0,2π)=0.
+which covers one 4π-period of the SU(2) connection while omitting the two endpoints where the local-face gap closes. The point k=12, i.e. θ=2π, is included: there the flux matrices are all −I, so the non-commuting and commuting operators coincide and F(0,2π)=0.
 
-The script reports the sampled range of F(0,θ) away from 2π and compares pairs θ and 4π-θ. These are numerical diagnostics only. In particular, a positive value at every sampled point would not prove strict positivity for every angle, and a small reflection discrepancy must be assessed against the separately reported analytic truncation tails and floating-point error. No reflection identity or sign theorem is claimed by this grid.
+The script reports the sampled range of F(0,θ) away from 2π and compares pairs θ and 4π−θ. These are numerical diagnostics only. In particular, a positive value at every sampled point would not prove strict positivity for every angle, and a small reflection discrepancy must be assessed against the separately reported analytic truncation tails and floating-point error. No reflection identity or sign theorem is claimed by this grid.
 
 
 The pinned CI run on 23 December 2026 returned the following values (30 glue terms; the final column is the sum of the two analytic series-tail bounds):
 
 | k | θ=kπ/6 | F(0,θ) | Tail bound |
 |---:|---:|---:|---:|
-| 1 | π/6 | 0.00266341094111677 | 1.580·10⁻¹⁴ |
-| 2 | π/3 | 0.00509153454278310 | 1.131·10⁻¹⁴ |
-| 3 | π/2 | 0.00645469797563125 | 8.697·10⁻¹⁵ |
-| 4 | 2π/3 | 0.00676497951937627 | 6.849·10⁻¹⁵ |
-| 5 | 5π/6 | 0.00625518751018217 | 6.733·10⁻¹⁵ |
-| 6 | π | 0.00521764151531467 | 6.733·10⁻¹⁵ |
-| 7 | 7π/6 | 0.00393494148480711 | 6.733·10⁻¹⁵ |
-| 8 | 4π/3 | 0.00264630829390589 | 6.733·10⁻¹⁵ |
-| 9 | 3π/2 | 0.00152761185504802 | 6.733·10⁻¹⁵ |
-| 10 | 5π/3 | 0.000686132821672070 | 6.733·10⁻¹⁵ |
-| 11 | 11π/6 | 0.000171916545007367 | 6.733·10⁻¹⁵ |
-| 12 | 2π | 0 | 6.733·10⁻¹⁵ |
-| 13 | 13π/6 | 0.000171031314278203 | 6.733·10⁻¹⁵ |
-| 14 | 7π/3 | 0.000678048035354539 | 6.733·10⁻¹⁵ |
-| 15 | 5π/2 | 0.00149565343299485 | 6.733·10⁻¹⁵ |
-| 16 | 8π/3 | 0.00255965877159192 | 6.733·10⁻¹⁵ |
-| 17 | 17π/6 | 0.00375226620546343 | 6.733·10⁻¹⁵ |
-| 18 | 3π | 0.00490402150432701 | 6.733·10⁻¹⁵ |
-| 19 | 19π/6 | 0.00581060557067659 | 6.733·10⁻¹⁵ |
-| 20 | 10π/3 | 0.00624935195585774 | 6.849·10⁻¹⁵ |
-| 21 | 7π/2 | 0.00598260203997203 | 8.697·10⁻¹⁵ |
-| 22 | 11π/3 | 0.00477900335800796 | 1.131·10⁻¹⁴ |
-| 23 | 23π/6 | 0.00255452027766356 | 1.580·10⁻¹⁴ |
+| 1 | π/6 | 0.00266341094111677 | 1.580·10<sup>−14</sup> |
+| 2 | π/3 | 0.00509153454278310 | 1.131·10<sup>−14</sup> |
+| 3 | π/2 | 0.00645469797563125 | 8.697·10<sup>−15</sup> |
+| 4 | 2π/3 | 0.00676497951937627 | 6.849·10<sup>−15</sup> |
+| 5 | 5π/6 | 0.00625518751018217 | 6.733·10<sup>−15</sup> |
+| 6 | π | 0.00521764151531467 | 6.733·10<sup>−15</sup> |
+| 7 | 7π/6 | 0.00393494148480711 | 6.733·10<sup>−15</sup> |
+| 8 | 4π/3 | 0.00264630829390589 | 6.733·10<sup>−15</sup> |
+| 9 | 3π/2 | 0.00152761185504802 | 6.733·10<sup>−15</sup> |
+| 10 | 5π/3 | 0.000686132821672070 | 6.733·10<sup>−15</sup> |
+| 11 | 11π/6 | 0.000171916545007367 | 6.733·10<sup>−15</sup> |
+| 12 | 2π | 0 | 6.733·10<sup>−15</sup> |
+| 13 | 13π/6 | 0.000171031314278203 | 6.733·10<sup>−15</sup> |
+| 14 | 7π/3 | 0.000678048035354539 | 6.733·10<sup>−15</sup> |
+| 15 | 5π/2 | 0.00149565343299485 | 6.733·10<sup>−15</sup> |
+| 16 | 8π/3 | 0.00255965877159192 | 6.733·10<sup>−15</sup> |
+| 17 | 17π/6 | 0.00375226620546343 | 6.733·10<sup>−15</sup> |
+| 18 | 3π | 0.00490402150432701 | 6.733·10<sup>−15</sup> |
+| 19 | 19π/6 | 0.00581060557067659 | 6.733·10<sup>−15</sup> |
+| 20 | 10π/3 | 0.00624935195585774 | 6.849·10<sup>−15</sup> |
+| 21 | 7π/2 | 0.00598260203997203 | 8.697·10<sup>−15</sup> |
+| 22 | 11π/3 | 0.00477900335800796 | 1.131·10<sup>−14</sup> |
+| 23 | 23π/6 | 0.00255452027766356 | 1.580·10<sup>−14</sup> |
 
-Every one of the 22 non-2π sample values is positive. This is a numerical grid, not a proof of positivity for every angle. The largest discrepancy between reflected pairs θ and 4π-θ is 5.1562756351853·10⁻⁴, far above the combined analytic series-tail bound 3.159·10⁻¹⁴. Thus the sampled function is not reflection-symmetric; Section 12 identifies the exact moment responsible for this asymmetry.
+Every one of the 22 non-2π sample values is positive. This is a numerical grid, not a proof of positivity for every angle. The largest discrepancy between reflected pairs θ and 4π−θ is 5.1562756351853·10<sup>−4</sup>, far above the combined analytic series-tail bound 3.159·10<sup>−14</sup>. Thus the sampled function is not reflection-symmetric; Section 12 identifies the exact moment responsible for this asymmetry.
 
 
-## 12. Exact high-mass asymmetry under θ↦4π-θ
+## 12. Exact high-mass asymmetry under θ↦4π−θ
 
-Let θ<sup>sharp</sup>=4π-θ, s=sin(θ/2), and c=cos(θ/2). Then s<sup>sharp</sup>=-s and c<sup>sharp</sup>=c. The pinned exact normalized moments I₄,I₅,I₆ are even under this transformation, but the seventh moment is
+Let θ<sup>♯</sup>=4π−θ, s=sin(θ/2), and c=cos(θ/2). Then s<sup>♯</sup>=−s and c<sup>♯</sup>=c. The pinned exact normalized moments I₄,I₅,I₆ are even under this transformation, but the seventh moment is
 
 ```math
 I_7(\theta)=\frac{s^2(-130368+22260c+56s)}{27},
@@ -478,7 +478,7 @@ In particular,
 +O(\mu^{-8}).
 ```
 
-Therefore the density is not an even function under θ↦4π-θ. For each fixed θ with sin(θ/2)≠0, the leading coefficient proves a nonzero reflected difference for all sufficiently large μ; its sign is the sign of sin(θ/2). This is an analytic consequence of the exact seventh moment, not an inference from the finite angle grid.
+Therefore the density is not an even function under θ↦4π−θ. For each fixed θ with sin(θ/2)≠0, the leading coefficient proves a nonzero reflected difference for all sufficiently large μ; its sign is the sign of sin(θ/2). This is an analytic consequence of the exact seventh moment, not an inference from the finite angle grid.
 
 The exact asymmetry is consistent with the source construction: the copy-order reversal always acts on the y-axis flux edge, while the x- and z-axis edges retain their original orientation. The continuum determinant density inherits that oriented axis-label structure.
 
@@ -502,7 +502,7 @@ These points approach the gap-closing angle θ=0 from the right. The local lower
 
 so the determinant-series tail constant grows like 2|logθ|, but remains finite at every sampled nonzero angle. The script prints the non-commuting-minus-control density and the explicit 30-term analytic tail bound at each point.
 
-This scan is intended to distinguish two possible behaviours: F(0,θ)→0 or convergence to a nonzero boundary value as θdownarrow0. It does not interchange the limits m→∞ and θdownarrow0 without proof. At θ=0 itself both finite operators have zero modes and the separate massless determinants are not defined.
+This scan is intended to distinguish two possible behaviours: F(0,θ)→0 or convergence to a nonzero boundary value as θ↓0. It does not interchange the limits m→∞ and θ↓0 without proof. At θ=0 itself both finite operators have zero modes and the separate massless determinants are not defined.
 
 
 ## 14. Self-similar small-angle scaling diagnostic
@@ -525,10 +525,10 @@ To test this without selecting arbitrary angle spacings, the script evaluates th
 \theta_j=0.2\,5^{-j/2},\qquad j=0,\ldots,5,
 ```
 
-and reports both F(0,θ<sub>j</sub>) and F(0,θ<sub>j</sub>)/θ<sub>j</sub><sup>dₛ</sup>, together with the analytic series-tail estimate. Constancy or convergence of the scaled values would support the exponent but would not prove it: log-periodic modulation and the nonuniformity of the θdownarrow0 limit remain possible. The exact spectral dimension by itself does not force this determinant asymptotic.
+and reports both F(0,θ<sub>j</sub>) and F(0,θ<sub>j</sub>)/θ<sub>j</sub><sup>dₛ</sup>, together with the analytic series-tail estimate. Constancy or convergence of the scaled values would support the exponent but would not prove it: log-periodic modulation and the nonuniformity of the θ↓0 limit remain possible. The exact spectral dimension by itself does not force this determinant asymptotic.
 
 
-The second run uses the same scale factor 5<sup>-1/2</sup> but starts at θ₀=0.1, rather than 0.2. Comparing the two scaled sequences tests whether the normalized amplitude has phase dependence in logθ. A persistent difference between limiting amplitudes would be evidence of log-periodic modulation; agreement would be evidence for a constant leading coefficient. Neither outcome alone proves an asymptotic law.
+The second run uses the same scale factor 5<sup>−1/2</sup> but starts at θ₀=0.1, rather than 0.2. Comparing the two scaled sequences tests whether the normalized amplitude has phase dependence in logθ. A persistent difference between limiting amplitudes would be evidence of log-periodic modulation; agreement would be evidence for a constant leading coefficient. Neither outcome alone proves an asymptotic law.
 
 
 ## 15. High-precision small-angle scaling
@@ -547,7 +547,7 @@ No asymptotic theorem is claimed. A constant limiting ratio, a phase-dependent l
 
 ## 16. Extended 80-digit small-angle scan
 
-The high-precision calculation has been extended to 80 decimal digits, 45 determinant-series terms, and 16 scales in each of the two starting phases. This moves the smallest sampled angle below 10⁻⁷. The analytic series-tail bound remains explicit at every scale. The extended run is intended to resolve the limiting coefficient and the decay rate of the normalized-amplitude correction; any fitted subleading exponent remains conjectural unless derived from the matrix renormalization recursion.
+The high-precision calculation has been extended to 80 decimal digits, 45 determinant-series terms, and 16 scales in each of the two starting phases. This moves the smallest sampled angle below 10<sup>−7</sup>. The analytic series-tail bound remains explicit at every scale. The extended run is intended to resolve the limiting coefficient and the decay rate of the normalized-amplitude correction; any fitted subleading exponent remains conjectural unless derived from the matrix renormalization recursion.
 
 
 ## 17. Testing the first analytic correction
@@ -564,7 +564,7 @@ exactly. Thus the candidate two-term expansion
 \mathcal F(0,\theta)=C\theta^{d_s}+A\theta^2+o(\theta^2)
 ```
 
-predicts that the normalized amplitude R(θ)=F(0,θ)/θ<sup>dₛ</sup> has first correction Aθ<sup>2-dₛ</sup>, contracting by exactly 3/5 under θ↦θ/√(5).
+predicts that the normalized amplitude R(θ)=F(0,θ)/θ<sup>dₛ</sup> has first correction Aθ<sup>2−dₛ</sup>, contracting by exactly 3/5 under θ↦θ/√(5).
 
 The high-precision script is extended to 90 digits, 55 determinant-series terms, and 25 scales in each phase. It now prints the local exponents, the observed ratio of consecutive increments, and two extrapolations of C: a fixed-3/5 Richardson estimate and an Aitken Δ² estimate. It also reports the corresponding estimate of A. These are numerical diagnostics for the proposed two-term asymptotic, not a proof of it.
 
@@ -612,7 +612,7 @@ Orient the DLSF edge as e:u→ v and take the skew-Hermitian infinitesimal 1-for
 A_e=\frac{i}{2}\sigma_{a(e)},\qquad A_{e^{-1}}=-A_e,
 ```
 
-with Aₑ=0 on non-flux edges. In the paper's half-edge convention, the forward transport is exp(θ Aₑ)=Uₑ(θ)<sup>dagger</sup>, and the reverse transport is exp(-θ Aₑ)=Uₑ(θ). Thus dₕ<sup>*</sup>dₕ reproduces exactly both GFT off-diagonal blocks, without changing the pinned edge orientation convention. The non-commuting model uses a(e)=ibmod3 for face index i; the commuting control uses a(e)=z. This is a rank-two unitary local system, so the theorem applies with N=2.
+with Aₑ=0 on non-flux edges. In the paper's half-edge convention, the forward transport is exp(θ Aₑ)=Uₑ(θ)<sup>†</sup>, and the reverse transport is exp(−θ Aₑ)=Uₑ(θ). Thus dₕ<sup>*</sup>dₕ reproduces exactly both GFT off-diagonal blocks, without changing the pinned edge orientation convention. The non-commuting model uses a(e)=i mod 3 for face index i; the commuting control uses a(e)=z. This is a rank-two unitary local system, so the theorem applies with N=2.
 
 Let Bₘ be an oriented incidence matrix of the unweighted graph, with one vertex row deleted, and let
 
@@ -659,7 +659,7 @@ while its 1-form inner product is
 =\frac12\sum_{e\in\vec E}x_e\langle\omega_1(e),\omega_2(e)\rangle_e
 \qquad\text{(Eq. 13).}
 ```
-For the trivial rank-two connection, H₀=ker d<sub>h₀</sub> consists of constant sections. Its orthonormal basis is therefore u<sub>j</sub>(v)=|Vₘ|<sup>-1/2</sup>e<sub>j</sub>, not the unnormalised constant sections v↦ e<sub>j</sub>. In the Schur-complement expansion (Section 7, Eqs. 50--58), the first-order map on H₀ has columns A<sub>j</sub>/√(|Vₘ|). Hence its 2×2 Gram determinant is |Vₘ|⁻²Γₘ(A), where Γₘ(A) is the determinant formed from the **raw edge columns** A₁,A₂ with the unit edge inner product. The nonzero-mode determinant contributes (|Vₘ|Tₘ)² by the matrix-tree theorem, so the product is
+For the trivial rank-two connection, H₀=ker d<sub>h₀</sub> consists of constant sections. Its orthonormal basis is therefore u<sub>j</sub>(v)=|Vₘ|<sup>−1/2</sup>e<sub>j</sub>, not the unnormalised constant sections v↦ e<sub>j</sub>. In the Schur-complement expansion (Section 7, Eqs. 50--58), the first-order map on H₀ has columns A<sub>j</sub>/√(|Vₘ|). Hence its 2×2 Gram determinant is |Vₘ|<sup>−2</sup>Γₘ(A), where Γₘ(A) is the determinant formed from the **raw edge columns** A₁,A₂ with the unit edge inner product. The nonzero-mode determinant contributes (|Vₘ|Tₘ)² by the matrix-tree theorem, so the product is
 ```math
 \boxed{\det H_m(\theta)
 =\theta^4\,T_m^2\,\Gamma_m(A)+O_m(\theta^5).}
@@ -668,11 +668,11 @@ This normalization is independently calibrated on the one-flux-edge triangle: th
 
 ### 19.2 Quaternionic scalarity of the rank-two Gram matrix
 
-Let J=iσ<sub>y</sub>K on the fundamental spin space, where K is complex conjugation. Then J²=-I, and for every Aₑ∈su(2),
+Let J=iσ<sub>y</sub>K on the fundamental spin space, where K is complex conjugation. Then J²=−I, and for every Aₑ∈su(2),
 ```math
 \mathcal J A_e\mathcal J^{-1}=A_e.
 ```
-Writing a₁,a₂ for the two columns of the edge-valued one-form, this gives a₂=-J a₁ edgewise. The projection Pₘ is real and acts only on the edge coordinate, so the same relation holds for the projected columns. An antiunitary with square -I maps each vector to an orthogonal vector of equal norm. Hence the projected column Gram matrix is exactly scalar:
+Writing a₁,a₂ for the two columns of the edge-valued one-form, this gives a₂=−J a₁ edgewise. The projection Pₘ is real and acts only on the edge coordinate, so the same relation holds for the projected columns. An antiunitary with square −I maps each vector to an orthogonal vector of equal norm. Hence the projected column Gram matrix is exactly scalar:
 ```math
 \mathrm{Gram}_m(A)=\lambda_m(A)I_2,\qquad
 \Gamma_m(A)=\lambda_m(A)^2.
@@ -692,13 +692,13 @@ The successful pinned CI run on 23 December 2026 gives:
 | 5 | 6.77376199071265 | 6.44141153083484 | 0.332350459877810 | 0.000454030682893182 |
 | 6 | 8.97026838090831 | 8.63926691285483 | 0.331001468053481 | 0.000151142222855471 |
 
-For levels 1--3, the direct finite-θ determinant ratios converge toward the cycle-space prediction as θ is halved from 0.02 to 0.005; the worst observed absolute error is 1.129×10⁻³ at level 1 and θ=0.02. The two Gram eigenvalues coincide exactly by the quaternionic antiunitary symmetry proved in §19.2.
+For levels 1--3, the direct finite-θ determinant ratios converge toward the cycle-space prediction as θ is halved from 0.02 to 0.005; the worst observed absolute error is 1.129×10<sup>−3</sup> at level 1 and θ=0.02. The two Gram eigenvalues coincide exactly by the quaternionic antiunitary symmetry proved in §19.2.
 
 The raw log-Gram ratio decreases toward approximately 0.33 across these six levels, while its per-spin-degree normalization decreases by approximately a factor of three per refinement. This is a finite-level numerical trend only: the data do not prove convergence of the raw sequence, identify its limiting constant, or justify exchanging the graph-level limit with the infinitesimal-angle limit.
 
 The projection formula is computationally preferable to enumerating the subgraphs underline K: it needs only a reduced graph Laplacian solve and a 2×2 Gram determinant. The new source-pinned script [check_dlsf_infinitesimal.py](check_dlsf_infinitesimal.py) evaluates this ratio through level 6 and compares it against direct finite-angle determinants at levels 1--3.
 
-This is a fixed-graph infinitesimal theorem applied to the actual SU(2) connection. It does **not** justify exchanging the limits θdownarrow0 and m→∞; the refinement asymptotics of Γₘ(A<sup>rm NC</sup>)/Γₘ(A<sup>rm C</sup>) are precisely what the new calculation is meant to investigate.
+This is a fixed-graph infinitesimal theorem applied to the actual SU(2) connection. It does **not** justify exchanging the limits θ↓0 and m→∞; the refinement asymptotics of Γₘ(A<sup>NC</sup>)/Γₘ(A<sup>C</sup>) are precisely what the new calculation is meant to investigate.
 
 
 The finite-level coefficient identity is therefore expressed in terms of the unnormalised edge-column Gram as Tₘ²Γₘ(A). The common factor Tₘ² cancels from the non-commuting/control ratio, exactly as used in the table. No vertex-count factor remains in this raw-Gram convention.
@@ -716,7 +716,7 @@ Let Bₘ be the reduced incidence matrix, Lₘ=BₘBₘ<sup>T</sup>, and b<sub>m
 ```math
 E_{m,ab}=b_{m,a}^{\mathsf T}L_m^{-1}b_{m,b}.
 ```
-Since Pₘ=I-Bₘ<sup>T</sup>Lₘ⁻¹Bₘ and the colour supports are disjoint,
+Since Pₘ=I−Bₘ<sup>T</sup>Lₘ<sup>−1</sup>Bₘ and the colour supports are disjoint,
 ```math
 q_{m,a}^{\mathsf T}P_mq_{m,b}=-E_{m,ab}\quad(a\ne b).
 ```

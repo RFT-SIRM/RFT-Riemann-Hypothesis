@@ -47,7 +47,7 @@ The recursive graph construction writes Gₘ₊₁ as three copies of Gₘ, with
 2. copies zero and one retain the child edge transports;
 3. in copy two, exactly one flux edge, the distinguished edge incident to the child corner c₁, has its orientation reversed; all other edge transports are unchanged.
 
-Thus, away from a fixed-radius neighbourhood of the six child-corner appearances and of that one exceptional edge, the rooted radius-R voltage-labelled neighbourhood in the parent is identical to the corresponding child neighbourhood. The degree is at most four, so the number of roots in these exceptional neighbourhoods is bounded by a constant C<sub>R</sub> depending only on R, not on m. Identifying the six glue-corner appearances changes only finitely many sample entries, while the normalization changes each remaining vertex weight by a relative O(vₘ⁻¹); the combined total variation cost is O(vₘ⁻¹).
+Thus, away from a fixed-radius neighbourhood of the six child-corner appearances and of that one exceptional edge, the rooted radius-R voltage-labelled neighbourhood in the parent is identical to the corresponding child neighbourhood. The degree is at most four, so the number of roots in these exceptional neighbourhoods is bounded by a constant C<sub>R</sub> depending only on R, not on m. Identifying the six glue-corner appearances changes only finitely many sample entries, while the normalization changes each remaining vertex weight by a relative O(vₘ<sup>−1</sup>); the combined total variation cost is O(vₘ<sup>−1</sup>).
 
 Let ν<sub>m,R</sub> be the law of the rooted radius-R voltage-labelled neighbourhood of a uniformly chosen vertex of Gₘ. The preceding coupling gives
 ```math
@@ -55,7 +55,7 @@ Let ν<sub>m,R</sub> be the law of the rooted radius-R voltage-labelled neighbou
 \le \frac{C_R}{v_m}.
 \tag{3}
 ```
-The vertex counts satisfy vₘ₊₁=3vₘ-3, so vₘasymp3<sup>m</sup> and the series ∑ₘvₘ⁻¹ converges. Hence ν<sub>m,R</sub> converges in total variation for every fixed R. The limits are consistent under restriction of radius, and define a limiting rooted voltage-labelled graph law.
+The vertex counts satisfy vₘ₊₁=3vₘ−3, so vₘ≍3<sup>m</sup> and the series ∑ₘvₘ<sup>−1</sup> converges. Hence ν<sub>m,R</sub> converges in total variation for every fixed R. The limits are consistent under restriction of radius, and define a limiting rooted voltage-labelled graph law.
 
 For each integer k≥0, the normalized trace
 ```math
@@ -71,7 +71,7 @@ Let
 \sigma_{m,\rho}=\frac1{dv_m}
  \sum_{\lambda\in\operatorname{spec}(M_m)}\delta_\lambda
 ```
-with eigenvalues counted with multiplicity. These are probability measures supported in [-4,4]. Compactness gives weakly convergent subsequences, and (4) shows that every such subsequence has the same moments. Polynomials are dense in C([-4,4]), so a probability measure on this interval is uniquely determined by its moments. It follows that the full sequence converges weakly:
+with eigenvalues counted with multiplicity. These are probability measures supported in [−4,4]. Compactness gives weakly convergent subsequences, and (4) shows that every such subsequence has the same moments. Polynomials are dense in C([−4,4]), so a probability measure on this interval is uniquely determined by its moments. It follows that the full sequence converges weakly:
 ```math
 \sigma_{m,\rho}\Longrightarrow\sigma_\rho.
 \tag{5}
@@ -89,19 +89,19 @@ G_m(w)=J_m^*(wI-M_m)^{-1}J_m,
 \tag{6}
 ```
 
-The graph distance between any two distinct outer corners of Gₘ is 2<sup>m</sup>. This follows by induction from the three-copy gluing: a path between two parent corners either crosses their common glue, with two child-corner-to-corner segments of length 2<sup>m-1</sup>, or uses the other two copies and is no shorter.
+The graph distance between any two distinct outer corners of Gₘ is 2<sup>m</sup>. This follows by induction from the three-copy gluing: a path between two parent corners either crosses their common glue, with two child-corner-to-corner segments of length 2<sup>m−1</sup>, or uses the other two copies and is no shorter.
 
-For each fixed k, the diagonal corner blocks of Jₘ<sup>*</sup>Mₘ<sup>k</sup>Jₘ stabilize as m increases. Indeed, each parent corner is inherited from one child corner; the new glue vertices are at child-corner distance 2<sup>m</sup>, and the one exceptional edge reversal in copy two is at graph distance at least 2<sup>m</sup>-1 from the copy-two outer corner. Thus a fixed-radius ball at an outer corner is eventually unchanged. The off-diagonal corner blocks of Jₘ<sup>*</sup>Mₘ<sup>k</sup>Jₘ vanish once k<2<sup>m</sup>, by the corner-distance bound. Therefore
+For each fixed k, the diagonal corner blocks of Jₘ<sup>*</sup>Mₘ<sup>k</sup>Jₘ stabilize as m increases. Indeed, each parent corner is inherited from one child corner; the new glue vertices are at child-corner distance 2<sup>m</sup>, and the one exceptional edge reversal in copy two is at graph distance at least 2<sup>m</sup>−1 from the copy-two outer corner. Thus a fixed-radius ball at an outer corner is eventually unchanged. The off-diagonal corner blocks of Jₘ<sup>*</sup>Mₘ<sup>k</sup>Jₘ vanish once k<2<sup>m</sup>, by the corner-distance bound. Therefore
 ```math
 J_m^*p(M_m)J_m
 ```
 converges for every fixed polynomial p.
 
-For fixed w∉[-4,4], uniformly approximate t↦(w-t)⁻¹ on [-4,4] by polynomials. The uniform operator bound from (2) then proves that Gₘ(w) converges. Moreover,
+For fixed w∉[−4,4], uniformly approximate t↦(w−t)<sup>−1</sup> on [−4,4] by polynomials. The uniform operator bound from (2) then proves that Gₘ(w) converges. Moreover,
 ```math
 \|G_m(w)\|\le\frac1{\operatorname{dist}(w,[-4,4])}.
 ```
-The functions Gₘ are holomorphic and locally uniformly bounded on ℂ∖[-4,4]; their pointwise convergence therefore is locally uniform. Denote the holomorphic limit by G<sub>∞</sub>(w). The Neumann expansion, uniform for |w|>4, gives
+The functions Gₘ are holomorphic and locally uniformly bounded on ℂ∖[−4,4]; their pointwise convergence therefore is locally uniform. Denote the holomorphic limit by G<sub>∞</sub>(w). The Neumann expansion, uniform for |w|>4, gives
 ```math
 G_\infty(w)=\frac1w I_{3d}+O(|w|^{-2})
 \qquad (w\to\infty).
@@ -118,7 +118,7 @@ For u≠0, put
 ```math
 w(u)=3u+\frac1u.
 ```
-Then Qₘ(u)=u(w(u)I-Mₘ).
+Then Qₘ(u)=u(w(u)I−Mₘ).
 
 Consider the full-measure open set
 ```math
@@ -131,7 +131,7 @@ For u∈Ω,
 \operatorname{Im}w(u)
 =\operatorname{Im}u\left(3-\frac1{|u|^2}\right)\ne0,
 ```
-so w(u)∉[-4,4]. The matrix determinant lemma applied to (1) yields
+so w(u)∉[−4,4]. The matrix determinant lemma applied to (1) yields
 ```math
 \begin{aligned}
 \det P_m(u)
@@ -180,7 +180,7 @@ Let λ<sub>m,1</sub>,…,λ<sub>m,dvₘ</sub> be the eigenvalues of Mₘ, counte
   (1-\lambda_{m,j}u+3u^2).
 \tag{12}
 ```
-For λ∈[-4,4], let r₊(λ),r₋(λ) be the two roots, counted with multiplicity, of
+For λ∈[−4,4], let r₊(λ),r<sub>−</sub>(λ) be the two roots, counted with multiplicity, of
 ```math
 3u^2-\lambda u+1=0,
 \qquad
@@ -215,22 +215,22 @@ The support has the exact implicit description
  \right\}.
 \tag{15}
 ```
-The same local-face gap argument applied to both H₋=D⊗ I-M and H₊=D⊗ I+M shows that
+The same local-face gap argument applied to both H<sub>−</sub>=D⊗ I−M and H₊=D⊗ I+M shows that
 ```math
 \operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3].
 ```
-Indeed M and -M each differ by rank at most six from a matrix whose spectrum is contained in [-4,2+√(3)]; the fixed-rank empirical spectral correction vanishes as the graph grows. Therefore, putting A=2+√(3) and a<sub>±</sub>=(A±√(A²-12))/6, the support is contained in the sharper set
+Indeed M and −M each differ by rank at most six from a matrix whose spectrum is contained in [−4,2+√(3)]; the fixed-rank empirical spectral correction vanishes as the graph grows. Therefore, putting A=2+√(3) and a<sub>±</sub>=(A±√(A²−12))/6, the support is contained in the sharper set
 ```math
 \Gamma_*=
 \left\{|u|=\frac1{\sqrt3}\right\}
 \cup[-a_+,-a_-]\cup[a_-,a_+].
 \tag{16}
 ```
-No assertion that the support fills all of Γ is made; that would require a separate description of suppσ<sub>ρ</sub>.
+No assertion that the support fills all of Γ is made; that would require a separate description of supp σ<sub>ρ</sub>.
 
 ## 6. Transfer of the limit from Qₘ to the Bass polynomial Pₘ
 
-Let nₘ=2dvₘ, and let μ<sup>P</sup><sub>m,ρ</sub> be the normalized zero measure of det Pₘ, with each zero counted with multiplicity and total mass one. Let cₘ<sup>P</sup>=3<sup>d(vₘ-3)</sup> and cₘ<sup>Q</sup>=3<sup>dvₘ</sup> be the leading coefficients of det Pₘ and det Qₘ, respectively. Define the centered logarithmic potentials
+Let nₘ=2dvₘ, and let μ<sup>P</sup><sub>m,ρ</sub> be the normalized zero measure of det Pₘ, with each zero counted with multiplicity and total mass one. Let cₘ<sup>P</sup>=3<sup>d(vₘ−3)</sup> and cₘ<sup>Q</sup>=3<sup>dvₘ</sup> be the leading coefficients of det Pₘ and det Qₘ, respectively. Define the centered logarithmic potentials
 ```math
 U^P_m(u)=\frac1{n_m}\log|\det P_m(u)|
           -\frac1{n_m}\log c_m^P,\qquad
@@ -244,7 +244,7 @@ By (12)–(14), the measures μ<sup>Q</sup><sub>m,ρ</sub> have common compact s
 U_{\mu_\rho}(u)=\int\log|u-z|\,d\mu_\rho(z).
 \tag{17}
 ```
-This standard potential-theory fact follows from local integrability of log|u-z|, together with continuity of its translates as L¹-functions on compact subsets.
+This standard potential-theory fact follows from local integrability of log|u−z|, together with continuity of its translates as L¹-functions on compact subsets.
 
 On Ω, (9) and (11) give
 ```math
@@ -258,7 +258,7 @@ for almost every u, because
 \frac1{n_m}\log\frac{c_m^P}{c_m^Q}
 =-\frac{3\log3}{2v_m}\longrightarrow0.
 ```
-Thus U<sup>P</sup>ₘ(u)→ U<sub>μ<sub>ρ</sub></sub>(u) almost everywhere.
+Thus U<sup>P</sup>ₘ(u)→ U<sub>μ&lt;sub&gt;ρ&lt;/sub&gt;</sub>(u) almost everywhere.
 
 It remains to pass from almost-everywhere convergence to convergence of zero measures. The preceding finite-level pole bound in the pole-distribution proof places every zero of det Pₘ in the fixed compact annulus
 ```math
@@ -269,14 +269,14 @@ The centered-potential representation
 ```math
 U^P_m(u)=\int\log|u-z|\,d\mu^P_{m,\rho}(z)
 ```
-therefore gives a uniform upper bound for U<sup>P</sup>ₘ on every compact subset of the plane. The compactness theorem for subharmonic functions now applies: every subsequence of U<sup>P</sup>ₘ has a further subsequence converging in L¹<sub>loc</sub>, unless it tends locally to -∞. The latter alternative is excluded by the finite almost-everywhere limit on Ω. Any L¹<sub>loc</sub> subsequential limit must equal U<sub>μ<sub>ρ</sub></sub> almost everywhere, because an L¹<sub>loc</sub>-convergent sequence has a further almost-everywhere convergent subsequence and the original sequence already has the pointwise limit above. Hence the whole sequence converges:
+therefore gives a uniform upper bound for U<sup>P</sup>ₘ on every compact subset of the plane. The compactness theorem for subharmonic functions now applies: every subsequence of U<sup>P</sup>ₘ has a further subsequence converging in L¹<sub>loc</sub>, unless it tends locally to −∞. The latter alternative is excluded by the finite almost-everywhere limit on Ω. Any L¹<sub>loc</sub> subsequential limit must equal U<sub>μ&lt;sub&gt;ρ&lt;/sub&gt;</sub> almost everywhere, because an L¹<sub>loc</sub>-convergent sequence has a further almost-everywhere convergent subsequence and the original sequence already has the pointwise limit above. Hence the whole sequence converges:
 ```math
 U^P_m\longrightarrow U_{\mu_\rho}
 \quad\text{in }L^1_{\mathrm{loc}}(\mathbb C).
 \tag{19}
 ```
 
-For a polynomial, (2π)⁻¹Δlog|p| is its zero divisor. Taking distributional Laplacians in (19) gives
+For a polynomial, (2π)<sup>−1</sup>Δlog|p| is its zero divisor. Taking distributional Laplacians in (19) gives
 ```math
 \mu^P_{m,\rho}\Longrightarrow\mu_\rho.
 \tag{20}
@@ -302,4 +302,4 @@ The fourth-moment computation in the pole-distribution proof passes to the limit
 ```
 Consequently the limiting Q8 and C4 pole measures are distinct.
 
-The proof does **not** give a closed-form density or an explicit interval description of suppσ<sub>ρ</sub>. It does not identify any graph cycle with a rational prime, any graph-Artin pole with a zero of the classical zeta function, or any RH-equivalent criterion. Those are separate problems.
+The proof does **not** give a closed-form density or an explicit interval description of supp σ<sub>ρ</sub>. It does not identify any graph cycle with a rational prime, any graph-Artin pole with a zero of the classical zeta function, or any RH-equivalent criterion. Those are separate problems.
