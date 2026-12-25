@@ -95,6 +95,7 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn(r"3u^2-\lambda u+1=0", weak_limit)
         self.assertIn(r"\operatorname{supp}\sigma_\rho", weak_limit)
         self.assertIn("finite-rank boundary correction", weak_limit)
+        self.assertIn("a_+", weak_limit)
         self.assertIn(r"L^1_{\mathrm{loc}}", weak_limit)
         note = (ROOT / "proof_audit" / "GRAPH_ARTIN_POLE_DISTRIBUTION.md").read_text(encoding="utf-8")
         for exact_statement in (r"|u-1|\ge\frac17", r"\longrightarrow-\frac19", r"\longrightarrow-\frac12\log3"):
@@ -115,7 +116,7 @@ class ResearchProjectTests(unittest.TestCase):
         proof = (ROOT / "proof_audit" / "GRAPH_ARTIN_STIELTJES.md").read_text(encoding="utf-8")
         for exact in (
             r"m_{\sigma_\rho}(4+t)",
-            r"\frac{1+64/t^2}{t\,3^{M+1}}",
+            r"\frac{1+64/\delta^2}{\delta\,3^{M+1}}",
             r"m_{\mu_\rho}(z)",
             r"3z+\frac1z",
         ):
@@ -124,6 +125,9 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("schur_with_derivative", script)
         self.assertIn("finite-rank bound", script)
         self.assertIn("series-tail", script)
+        self.assertIn("GAP = 2.0 - math.sqrt(3.0)", script)
+        self.assertIn("for mass in (-0.1, 0.0, 1.0, 2.0, 4.0)", script)
+        self.assertIn("delta = mass + GAP", script)
 
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
