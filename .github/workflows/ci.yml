@@ -87,6 +87,11 @@ jobs:
           ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
         run: python computational/check_quaternion_voltage_cover.py --max-level 4
 
+      - name: Survey graph-Artin pole bounds and asymptotic moments
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+        run: python computational/graph_artin_pole_survey.py --max-level 4
+
       - name: Verify exact finite Green-pair coefficients
         env:
           ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem

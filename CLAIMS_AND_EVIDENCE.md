@@ -32,6 +32,7 @@ The machine-readable registry is data/claims.json. This document explains the ev
 | RFT-RH-002 | An independent RFT-SIRM proof of RH has been established. | NOT_ESTABLISHED | No proof is claimed. |
 | RFT-SG-GREEN-001 | The infinitesimal cycle-space Gram eigenvalue difference for the pinned non-commuting SU(2) gasket connection and its commuting control is exactly $\frac{2\cdot3^{m-1}+1}{36}$ for every level m≥1. | WRITTEN_PROOF | Exact finite-graph induction; no continuum limit or RH bridge is established. |
 | RFT-GRAPH-ARTIN-001 | At theta=pi, the pinned SU(2) connection is a Q8 voltage representation and its Artin graph L-function has Bass determinant factor H_m(pi). | WRITTEN_PROOF | Exact finite graph-Artin identity; no number-field zeta or classical RH connection is established. |
+| RFT-GRAPH-ARTIN-POLES-001 | The Q8/C4 graph-Artin factors have exact universal poles, a level-independent gap to the other poles, and asymptotic moments for the remaining pole measures. | WRITTEN_PROOF | Exact pole orders, $1/7$ separation, compact root bounds, and moment limits; the unique weak limit remains OPEN. |
 | CRIT-001 | A criterion-by-criterion comparison has selected the first independent research target. | OPEN | Selection follows proof audit and reconstruction. |
 
 ## Required fields for every new claim

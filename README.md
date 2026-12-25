@@ -46,6 +46,12 @@ The exact derivation is in [the finite graph-Artin bridge note](proof_audit/TWIS
 
 This is a finite graph-theoretic L-function identity, not a number-field L-function or the Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. The limiting pole distribution and any arithmetic interpretation remain open; this result does not prove RH.
 
+## Graph-Artin poles under refinement
+
+For every finite level, the Q8 factor has pole order $3^{m+1}-3$ at each of $u=\pm1$; each C4 character has order $(3^{m+1}-3)/2$. All other poles stay at distance at least $1/7$ from both points, uniformly in the graph level.
+
+The normalized measures of the remaining poles are supported in one fixed compact annulus. Their first and third complex moments are zero, their second moment tends to $-1/9$, and their mean logarithmic modulus tends to $-\frac12\log3$. The full limiting distribution is not yet identified. See [the pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md).
+
 ## The mathematical target
 
 For the meromorphic continuation of the Riemann zeta function, RH states that every nontrivial zero lies on the critical line:

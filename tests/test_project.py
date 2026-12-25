@@ -83,6 +83,18 @@ class ResearchProjectTests(unittest.TestCase):
         source_pins = (ROOT / "references" / "PROGRAMME_SOURCE_PINS.md").read_text(encoding="utf-8")
         self.assertIn("f3f0442c2070d938d72a7487260d1a50784ab687", source_pins)
 
+    def test_graph_artin_pole_distribution_claim_has_explicit_limits(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(item for item in registry["claims"] if item["id"] == "RFT-GRAPH-ARTIN-POLES-001")
+        self.assertEqual(claim["status"], "WRITTEN_PROOF")
+        self.assertIn("full weak limit is not established", claim["scope"])
+        for source in claim["sources"]:
+            self.assertTrue((ROOT / source).is_file(), source)
+        note = (ROOT / "proof_audit" / "GRAPH_ARTIN_POLE_DISTRIBUTION.md").read_text(encoding="utf-8")
+        for exact_statement in ("$1/7$", "$-1/9$", "$-\\frac12\\log3$"):
+            self.assertIn(exact_statement, note)
+        self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
             with self.subTest(repository=item["repository"]):

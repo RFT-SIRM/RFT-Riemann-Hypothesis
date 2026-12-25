@@ -70,8 +70,10 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 **Acceptance:** an independent line-by-line mathematical review or a Lean development at a pinned toolchain with theorem-specific axiom and dependency reports. This task does not close the separate RH bridge.
 
 
-## RH-GRAPH-ARTIN-01 — Analyze the Q8/C4 Artin graph family
+## RH-GRAPH-ARTIN-01 — Determine the limiting Q8/C4 graph-Artin pole distribution
 
-Starting from the exact finite-level graph-Artin identity in proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md, determine the pole distribution and asymptotics of the non-commuting Q8 Artin L-functions and the two commuting C4 character factors as the Sierpiński level grows.
+**Established partial result:** [GRAPH_ARTIN_POLE_DISTRIBUTION.md](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md) proves the exact universal poles at $u=\pm1$, their level-dependent orders, a uniform $1/7$ exclusion radius for every other pole, a compact annulus containing the remaining poles, and exact formulas for their first three moments and logarithmic radial mean. Every subsequential weak limit of the normalized non-universal pole measures obeys these constraints.
 
-**Acceptance:** an exact statement about the graph-L-function poles or a rigorously controlled limiting object, with the base graph, representation, normalization, and limiting process fixed. Any proposed number-theoretic interpretation must be a separate theorem. This item is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.
+**Remaining task:** prove that the normalized non-universal pole measures converge without passing to a subsequence, determine the limiting measure or its support, and find a statistic that distinguishes the Q8 factor from the two C4 character factors. The numerical finite-level survey in computational/graph_artin_pole_survey.py is diagnostic, not a proof of convergence.
+
+**Acceptance:** a unique weak-limit theorem or an equally strong exact characterization of the limiting pole distribution, with the base graph, representation, normalization, and limiting process fixed. Any number-theoretic interpretation must be a separate theorem. This is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.

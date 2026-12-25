@@ -144,6 +144,23 @@
         "Determine the pole asymptotics of the Q8 and C4 graph-Artin families under refinement.",
         "Establish a separate arithmetic theorem before interpreting any graph-cycle quantity as a number-theoretic prime or zeta object."
       ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-POLES-001",
+      "title": "The finite Q8 and individual C4 graph-Artin factors have exact universal poles at u=±1, a level-independent separation from all other poles, and explicit asymptotic moments for the remaining pole measures.",
+      "status": "WRITTEN_PROOF",
+      "scope": "For every finite level m and representation dimension d=2 (Q8) or d=1 (either C4 character), the poles at ±1 have exact order d(r_m-1); all zeros of the Bass determinant stay at least 1/7 away from both. The normalized root-counting measures are supported in a fixed compact annulus and have exact first three moments and logarithmic radial mean, with limits 0, -1/9, 0, and -1/2 log(3). The full weak limit is not established.",
+      "sources": [
+        "proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md",
+        "proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md",
+        "computational/graph_artin_pole_survey.py"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Prove uniqueness and identify the weak limit of the normalized non-universal pole measures.",
+        "Find and prove a higher pole statistic that distinguishes Q8 from the two C4 characters.",
+        "Establish a separate arithmetic theorem before proposing a number-theoretic interpretation."
+      ]
     }
   ]
 }
