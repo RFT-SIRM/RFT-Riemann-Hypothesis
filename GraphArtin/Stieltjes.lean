@@ -3,40 +3,40 @@ import Mathlib
 namespace RFT.GraphArtin
 
 /--
-A nonzero root of 3 r^2 - λ r + 1 = 0 maps to the adjacency spectral
-parameter λ under r ↦ 3r + r⁻¹.
+A nonzero root of 3 r^2 - lam r + 1 = 0 maps to the adjacency spectral
+parameter lam under r ↦ 3r + r⁻¹.
 -/
-theorem quadraticRoot_map (r λ : ℂ) (hr : r ≠ 0)
-    (hroot : 3 * r ^ 2 - λ * r + 1 = 0) :
-    3 * r + r⁻¹ = λ := by
+theorem quadraticRoot_map (r lam : ℂ) (hr : r ≠ 0)
+    (hroot : 3 * r ^ 2 - lam * r + 1 = 0) :
+    3 * r + r⁻¹ = lam := by
   have hfactor :
-      3 * r + r⁻¹ - λ = (3 * r ^ 2 - λ * r + 1) / r := by
+      3 * r + r⁻¹ - lam = (3 * r ^ 2 - lam * r + 1) / r := by
     field_simp [hr]
     ring
-  have hzero : 3 * r + r⁻¹ - λ = 0 := by
+  have hzero : 3 * r + r⁻¹ - lam = 0 := by
     rw [hfactor, hroot]
     simp
   exact sub_eq_zero.mp hzero
 
 /--
-The symmetric resolvent of two numbers with sum λ/3 and product 1/3
+The symmetric resolvent of two numbers with sum lam/3 and product 1/3
 reduces to a single quadratic denominator.
 -/
 theorem symmetricRootResolvent_to_kernel
-    (z λ r₁ r₂ : ℂ)
-    (hsum : r₁ + r₂ = λ / 3)
+    (z lam r₁ r₂ : ℂ)
+    (hsum : r₁ + r₂ = lam / 3)
     (hprod : r₁ * r₂ = 1 / 3)
     (hz₁ : z - r₁ ≠ 0) (hz₂ : z - r₂ ≠ 0) :
     ((z - r₁)⁻¹ + (z - r₂)⁻¹) / 2 =
-      (z - λ / 6) / (z ^ 2 - z * λ / 3 + 1 / 3) := by
+      (z - lam / 6) / (z ^ 2 - z * lam / 3 + 1 / 3) := by
   have hproduct :
       (z - r₁) * (z - r₂) =
-        z ^ 2 - z * λ / 3 + 1 / 3 := by
+        z ^ 2 - z * lam / 3 + 1 / 3 := by
     calc
       (z - r₁) * (z - r₂) =
           z ^ 2 - z * (r₁ + r₂) + r₁ * r₂ := by ring
-      _ = z ^ 2 - z * λ / 3 + 1 / 3 := by rw [hsum, hprod]
-  have hquad : z ^ 2 - z * λ / 3 + 1 / 3 ≠ 0 := by
+      _ = z ^ 2 - z * lam / 3 + 1 / 3 := by rw [hsum, hprod]
+  have hquad : z ^ 2 - z * lam / 3 + 1 / 3 ≠ 0 := by
     have h := mul_ne_zero hz₁ hz₂
     rw [hproduct] at h
     exact h
@@ -50,17 +50,17 @@ push-forward. This is a pointwise algebraic identity; no measure-integral
 interchange is asserted here.
 -/
 theorem stieltjesKernel_substitution
-    (z λ : ℂ) (hz : z ≠ 0)
-    (hden : 3 * z + z⁻¹ - λ ≠ 0) :
-    (z - λ / 6) / (z ^ 2 - z * λ / 3 + 1 / 3) =
+    (z lam : ℂ) (hz : z ≠ 0)
+    (hden : 3 * z + z⁻¹ - lam ≠ 0) :
+    (z - lam / 6) / (z ^ 2 - z * lam / 3 + 1 / 3) =
       1 / (2 * z) +
-        (3 - (z⁻¹) ^ 2) / 2 * (3 * z + z⁻¹ - λ)⁻¹ := by
-  have hquad : z ^ 2 - z * λ / 3 + 1 / 3 ≠ 0 := by
+        (3 - (z⁻¹) ^ 2) / 2 * (3 * z + z⁻¹ - lam)⁻¹ := by
+  have hquad : z ^ 2 - z * lam / 3 + 1 / 3 ≠ 0 := by
     intro h
     apply hden
     have hfactor :
-        3 * z + z⁻¹ - λ =
-          3 * z⁻¹ * (z ^ 2 - z * λ / 3 + 1 / 3) := by
+        3 * z + z⁻¹ - lam =
+          3 * z⁻¹ * (z ^ 2 - z * lam / 3 + 1 / 3) := by
       field_simp [hz]
       ring
     rw [hfactor, h]
@@ -70,16 +70,16 @@ theorem stieltjesKernel_substitution
 
 /-- Full pointwise quadratic-root Stieltjes identity. -/
 theorem symmetricRootStieltjes_identity
-    (z λ r₁ r₂ : ℂ)
-    (hsum : r₁ + r₂ = λ / 3)
+    (z lam r₁ r₂ : ℂ)
+    (hsum : r₁ + r₂ = lam / 3)
     (hprod : r₁ * r₂ = 1 / 3)
     (hz : z ≠ 0)
     (hz₁ : z - r₁ ≠ 0) (hz₂ : z - r₂ ≠ 0)
-    (hden : 3 * z + z⁻¹ - λ ≠ 0) :
+    (hden : 3 * z + z⁻¹ - lam ≠ 0) :
     ((z - r₁)⁻¹ + (z - r₂)⁻¹) / 2 =
       1 / (2 * z) +
-        (3 - (z⁻¹) ^ 2) / 2 * (3 * z + z⁻¹ - λ)⁻¹ := by
-  rw [symmetricRootResolvent_to_kernel z λ r₁ r₂ hsum hprod hz₁ hz₂]
-  exact stieltjesKernel_substitution z λ hz hden
+        (3 - (z⁻¹) ^ 2) / 2 * (3 * z + z⁻¹ - lam)⁻¹ := by
+  rw [symmetricRootResolvent_to_kernel z lam r₁ r₂ hsum hprod hz₁ hz₂]
+  exact stieltjesKernel_substitution z lam hz hden
 
 end RFT.GraphArtin

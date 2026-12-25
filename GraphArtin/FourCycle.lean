@@ -54,6 +54,6 @@ theorem q8C4FourthMomentDifference_closed (m : Nat) :
         (243 * ((3 : ℚ) ^ m + 1)) := by
   unfold q8C4FourthMomentDifference
   rw [weightedFourCycleSum_closed]
-  ring
+  ring_nf
 
 end RFT.GraphArtin
