@@ -213,6 +213,43 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertNotIn("sorryAx", geometry)
         self.assertNotIn("admit", geometry)
 
+    def test_graph_artin_leaf_faces_are_kernel_checked_and_non_degenerate(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(
+            item for item in registry["claims"]
+            if item["id"] == "RFT-GRAPH-ARTIN-LEAN-005"
+        )
+        self.assertEqual(claim["status"], "LEAN_CHECKED_LOCAL")
+        self.assertEqual(
+            claim["source_revision"],
+            "RFT-Riemann-Hypothesis@96558e4403f235a62d16d912b5a3cf8225b6bf4f",
+        )
+        self.assertIn("pairwise disjoint", claim["scope"])
+        for source in claim["sources"]:
+            if source.startswith("https://"):
+                continue
+            self.assertTrue((ROOT / source).is_file(), source)
+        geometry = (ROOT / "GraphArtin" / "Sierpinski.lean").read_text(encoding="utf-8")
+        for declaration in (
+            "theorem sgFacesOrdered_nondegenerate",
+            "theorem sgFaceEdges_card_of_vertices_distinct",
+            "theorem sgFacesOrdered_faceEdges_card",
+        ):
+            self.assertIn(declaration, geometry)
+        audit = (ROOT / "GraphArtin" / "AxiomAudit.lean").read_text(encoding="utf-8")
+        for declaration in (
+            "sgFacesOrdered_nondegenerate",
+            "sgFaceEdges_card_of_vertices_distinct",
+            "sgFacesOrdered_faceEdges_card",
+        ):
+            self.assertIn(f"#print axioms RFT.GraphArtin.{declaration}", audit)
+        scope = (ROOT / "docs" / "LEAN_FORMALIZATION.md").read_text(encoding="utf-8")
+        self.assertIn("three pairwise distinct vertices", scope)
+        self.assertIn("does not prove", scope)
+        self.assertNotIn("pairwise disjointness is kernel-checked", scope)
+        self.assertNotIn("sorryAx", geometry)
+        self.assertNotIn("admit", geometry)
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
             with self.subTest(repository=item["repository"]):

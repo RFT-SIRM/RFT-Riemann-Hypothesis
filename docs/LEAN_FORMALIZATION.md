@@ -2,7 +2,7 @@
 
 ## Status
 
-**Local status: LEAN_CHECKED_LOCAL for the algebraic, preliminary graph-geometry, and exact face-edge-coverage slices.** The initial algebraic tranche was kernel-checked at `8facb7809c76f517a2508438f0a9a0178d633d81`. The barycentric child-map geometry was kernel-checked at `1bba785461801796b50a73522fd0b1b3c8198363`. The recursive face-edge coverage identities were kernel-checked at `1f1adcedf7b50a30fd5ca054c385698e2977d25b`; on that revision, `lake build GraphArtin` and the expanded theorem-specific axiom audit both completed successfully with Lean 4.37.1 / Mathlib v4.37.1.
+**Local status: LEAN_CHECKED_LOCAL for the algebraic, preliminary graph-geometry, exact face-edge-coverage, and individual-face nondegeneracy/cardinality slices.** The initial algebraic tranche was kernel-checked at `8facb7809c76f517a2508438f0a9a0178d633d81`; child-map geometry at `1bba785461801796b50a73522fd0b1b3c8198363`; edge coverage at `1f1adcedf7b50a30fd5ca054c385698e2977d25b`; and individual-face nondegeneracy/cardinality at `96558e4403f235a62d16d912b5a3cf8225b6bf4f`. On the latest revision, Lean 4.37.1 / Mathlib v4.37.1 passed `lake build GraphArtin` and the full 32-declaration theorem-specific axiom audit.
 
 This remains a partial formalization. It does **not** close the full graph-Artin or weak-limit proof stage.
 
@@ -83,9 +83,14 @@ sgEdges m = sgFaceEdgesList (sgFacesOrdered m)
 for every level `m`. The proof is by induction on the three-copy construction: mapping a child face maps precisely its three sides, and concatenating the child face lists corresponds to unioning their edge families. Lean also proves `sgFaceFluxEdge_mem_graph`, so the distinguished first side of every face in the ordered traversal is an element of the recursively defined graph edge set.
 
 **Boundary:** this is an equality of unions, hence exact edge coverage in both directions. It is **not yet a partition theorem**: pairwise disjointness of side sets belonging to distinct leaf faces, uniqueness of face ownership for each edge, and the exact edge/face counts remain open. It also concerns the recursive barycentric model; the exact vertex-index and orientation correspondence with the pinned Python builder remains a separate gate. The source revision containing the kernel-checked declarations is `1f1adcedf7b50a30fd5ca054c385698e2977d25b`.
+### Nondegenerate ordered leaf faces
+
+`GraphArtin/Sierpinski.lean` defines `sgFaceVerticesDistinct` and proves `sgFacesOrdered_nondegenerate`: every face in `sgFacesOrdered m` has three pairwise distinct vertices, for every level `m`. It then proves `sgFaceEdges_card_of_vertices_distinct` and `sgFacesOrdered_faceEdges_card`, so the finite set of unoriented sides of each individual ordered face has cardinality exactly three.
+
+**Boundary:** these are per-face statements. They establish that a face is nondegenerate and has three distinct sides; they do **not** establish that face-edge sets from different faces are disjoint, that an edge has a unique face owner, or the global vertex/edge/face counts. Combined with `sgEdges_eq_sgFaceEdgesList`, the current library proves coverage by three-sided nondegenerate faces, but not yet a partition. The declarations were kernel-checked at `96558e4403f235a62d16d912b5a3cf8225b6bf4f`.
 ## Axiom audit
 
-`GraphArtin/AxiomAudit.lean` audits all 28 declarations. Twenty-four declarations report the standard Lean/Mathlib axiom set:
+`GraphArtin/AxiomAudit.lean` audits all 32 declarations. Twenty-six report the standard Lean/Mathlib axiom set `[propext, Classical.choice, Quot.sound]`; the three child-map injectivity declarations report only `[propext]`; `sgFacesOrdered_nondegenerate` reports `[propext, Quot.sound]`; `sgFaceAxis_lt_three` and `sgFaceVerticesDistinct_map` report no axiomatic dependencies. No `sorryAx` appears in any report.
 
 `[propext, Classical.choice, Quot.sound]`
 
@@ -95,7 +100,7 @@ The three child-map injectivity declarations report only `[propext]`, and `sgFac
 
 The following parts remain written proofs with source-pinned numerical regressions; they are **not** claimed as Lean theorems:
 
-1. The correspondence of the barycentric finite-set model with the pinned index-ordered graph builder; exact vertex/edge/face cardinalities; nondegeneracy of every face and edge; pairwise disjointness of distinct face-edge sets and unique edge ownership (the current Lean theorem proves coverage, not a partition).
+1. Pairwise disjointness of side sets belonging to distinct ordered leaf faces, or the equivalent at-most-one-common-vertex theorem; unique edge ownership and the full face-edge partition; exact global vertex/edge/face cardinalities; and correspondence with the pinned index-ordered source graph.
 2. The source-index correspondence for face and vertex order, the oriented flux-edge convention, Q8/C4 voltage assignments and connected-cover proofs, and the exceptional copy-2 orientation reversal. The modulo-three rule and child-block inheritance have been proved for the Lean face-list index, but the source-index identification remains open.
 3. The combinatorial four-cycle classification, boundary-cycle weights, and derivation of the recurrence $T_{m+1}=3T_m+10/81$ from graph gluing.
 4. The identification of the fourth-moment expression with actual finite determinant-root moments.
@@ -106,7 +111,7 @@ The following parts remain written proofs with source-pinned numerical regressio
 
 ## Next formalization sequence
 
-1. Prove nondegenerate faces/edges and pairwise disjointness of distinct face-edge sets, upgrading the kernel-checked coverage identity to a face-edge partition; then establish exact vertex/edge/face counts and the correspondence with the pinned source's vertex and face indices.
+1. Prove that distinct ordered leaf faces share at most one vertex, hence their three-side Finsets are pairwise disjoint; combine this with the already kernel-checked coverage identity to obtain unique edge ownership and a face-edge partition. Then prove exact vertex/edge/face counts and the bijection with the pinned source's vertex and face indices.
 2. Complete the source-index and oriented-edge correspondence, then formalize the Q8/C4 transports and the unique copy-2 orientation reversal; prove the voltage-cover group, connectedness, and representation statements. The abstract modulo-three face-axis rule and child-block inheritance are already kernel-checked.
 3. Prove the simple four-cycle classification and weighted boundary update; derive the scalar recurrence from the graph rather than postulating it.
 4. Define the finite twisted adjacency/Laplacian matrices and prove the fourth-moment trace identity, including the cycle-holonomy sum.
