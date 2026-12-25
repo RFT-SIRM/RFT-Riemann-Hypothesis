@@ -401,14 +401,14 @@ theorem sgFaceEdges_card_of_vertices_distinct (face : SGFace)
   have hOuter :
       sgEdge a b ∉ insert (sgEdge b c) ({sgEdge c a} : Finset SGEdge) := by
     simp only [Finset.mem_insert, Finset.mem_singleton]
-    exact ⟨hAB_BC, hAB_CA⟩
+    exact fun h => h.elim hAB_BC hAB_CA
   have hInner : sgEdge b c ∉ ({sgEdge c a} : Finset SGEdge) := by
     simp only [Finset.mem_singleton]
     exact hBC_CA
   change (insert (sgEdge a b)
       (insert (sgEdge b c) ({sgEdge c a} : Finset SGEdge))).card = 3
-  rw [Finset.card_insert_of_not_mem hOuter]
-  rw [Finset.card_insert_of_not_mem hInner]
+  rw [Finset.card_insert_of_notMem hOuter]
+  rw [Finset.card_insert_of_notMem hInner]
   simp
 
 /-- Every ordered leaf face contributes exactly three distinct sides. -/
