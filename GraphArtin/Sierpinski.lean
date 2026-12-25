@@ -357,10 +357,7 @@ theorem sgFacesOrdered_nondegenerate (m : Nat) (face : SGFace)
       subst face
       norm_num [sgFaceVerticesDistinct]
   | succ m ih =>
-      change face ∈
-        (((sgFacesOrdered m).map (mapSGFace (sgCopy0 m)) ++
-          (sgFacesOrdered m).map (mapSGFace (sgCopy1 m))) ++
-          (sgFacesOrdered m).map (mapSGFace (sgCopy2 m))) at hface
+      rw [sgFacesOrdered, ← List.append_assoc] at hface
       rcases List.mem_append.mp hface with h01 | h2
       · rcases List.mem_append.mp h01 with h0 | h1
         · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h0
