@@ -80,6 +80,8 @@ class ResearchProjectTests(unittest.TestCase):
         report = (ROOT / "proof_audit" / "TWISTED_IHARA_ARTIN_BRIDGE.md").read_text(encoding="utf-8")
         self.assertIn("Stark and Terras", report)
         self.assertIn("2(r_m-1)", report)
+        source_pins = (ROOT / "references" / "PROGRAMME_SOURCE_PINS.md").read_text(encoding="utf-8")
+        self.assertIn("f3f0442c2070d938d72a7487260d1a50784ab687", source_pins)
 
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
