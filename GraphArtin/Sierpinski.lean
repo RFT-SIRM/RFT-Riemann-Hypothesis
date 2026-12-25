@@ -246,4 +246,84 @@ theorem sgVertices_weight (m : Nat) (v : SGVertex)
         · rcases h2 with ⟨w, hw, rfl⟩
           exact sgCopy2_weight m w (ih w hw)
 
+
+/-- The three unoriented sides of one elementary triangular face. -/
+def sgFaceEdges (face : SGFace) : Finset SGEdge :=
+  {sgEdge face.1 face.2.1,
+   sgEdge face.2.1 face.2.2,
+   sgEdge face.2.2 face.1}
+
+/-- Union of the edge sets of an ordered list of elementary faces. -/
+def sgFaceEdgesList : List SGFace → Finset SGEdge
+  | [] => ∅
+  | face :: faces => sgFaceEdges face ∪ sgFaceEdgesList faces
+
+/-- Mapping a face maps precisely its three unoriented sides. -/
+theorem sgFaceEdges_map (f : SGVertex → SGVertex) (face : SGFace) :
+    sgFaceEdges (mapSGFace f face) =
+      (sgFaceEdges face).image (mapSGEdge f) := by
+  rcases face with ⟨a, b, c⟩
+  simp [sgFaceEdges, mapSGFace, mapSGEdge, sgEdge]
+
+/-- Edge union distributes over concatenation of ordered face lists. -/
+theorem sgFaceEdgesList_append (faces₁ faces₂ : List SGFace) :
+    sgFaceEdgesList (faces₁ ++ faces₂) =
+      sgFaceEdgesList faces₁ ∪ sgFaceEdgesList faces₂ := by
+  induction faces₁ with
+  | nil =>
+      simp [sgFaceEdgesList]
+  | cons face rest ih =>
+      simp only [List.cons_append, sgFaceEdgesList]
+      rw [ih]
+      exact (Finset.union_assoc _ _ _).symm
+
+/-- Mapping every face in a list maps the union of all its sides. -/
+theorem sgFaceEdgesList_map (f : SGVertex → SGVertex)
+    (faces : List SGFace) :
+    sgFaceEdgesList (faces.map (mapSGFace f)) =
+      (sgFaceEdgesList faces).image (mapSGEdge f) := by
+  induction faces with
+  | nil =>
+      simp [sgFaceEdgesList]
+  | cons face rest ih =>
+      simp [sgFaceEdgesList, sgFaceEdges_map, ih, Finset.image_union]
+
+/--
+Every graph edge in the recursively defined finite graph is a side of
+at least one face in the source-ordered leaf-face traversal, and every
+such face side is a graph edge.  This is a coverage identity; pairwise
+disjointness of the face-edge sets is a separate theorem gate.
+-/
+theorem sgEdges_eq_sgFaceEdgesList (m : Nat) :
+    sgEdges m = sgFaceEdgesList (sgFacesOrdered m) := by
+  induction m with
+  | zero =>
+      simp [sgEdges, sgBaseEdges, sgFacesOrdered, sgFaceEdgesList,
+        sgFaceEdges, sgEdge]
+  | succ m ih =>
+      simp only [sgEdges, sgFacesOrdered, sgFaceEdgesList_append,
+        sgFaceEdgesList_map, ih]
+
+/-- Every individual face side, including its distinguished flux edge,
+belongs to the graph edge family at that level. -/
+theorem sgFaceEdges_subset_list (face : SGFace) (faces : List SGFace)
+    (hface : face ∈ faces) :
+    sgFaceEdges face ⊆ sgFaceEdgesList faces := by
+  induction faces with
+  | nil =>
+      simp at hface
+  | cons head tail ih =>
+      simp only [List.mem_cons] at hface
+      rcases hface with h | h
+      · subst face
+        exact Finset.subset_union_left
+      · exact Finset.Subset.trans (ih h) Finset.subset_union_right
+
+theorem sgFaceFluxEdge_mem_graph (m : Nat) (face : SGFace)
+    (hface : face ∈ sgFacesOrdered m) :
+    sgFaceFluxEdge face ∈ sgEdges m := by
+  rw [sgEdges_eq_sgFaceEdgesList]
+  apply sgFaceEdges_subset_list face (sgFacesOrdered m) hface
+  simp [sgFaceEdges, sgFaceFluxEdge]
+
 end RFT.GraphArtin
