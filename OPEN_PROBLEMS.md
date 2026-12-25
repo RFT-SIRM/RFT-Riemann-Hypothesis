@@ -70,12 +70,16 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 **Acceptance:** an independent line-by-line mathematical review or a Lean development at a pinned toolchain with theorem-specific axiom and dependency reports. This task does not close the separate RH bridge.
 
 
-## RH-GRAPH-ARTIN-01 — Determine the limiting Q8/C4 graph-Artin pole distribution
+## RH-GRAPH-ARTIN-01 — Determine the limiting Q8/C4 graph-Artin pole distribution (WEAK-LIMIT THEOREM SOLVED — 25 December 2026)
 
-**Established partial result:** [GRAPH_ARTIN_POLE_DISTRIBUTION.md](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md) proves the exact universal poles at $u=\pm1$, their level-dependent orders, a uniform $1/7$ exclusion radius for every other pole, a compact annulus containing the remaining poles, exact first-through-third moments, logarithmic radial mean, and an exact fourth-moment distinction between Q8 and C4. Every subsequential weak limit obeys these constraints.
+**Solved result:** [GRAPH_ARTIN_WEAK_LIMIT.md](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md) proves weak convergence of the normalized non-universal pole measures for the Q8 representation and for either C4 character. The limit is the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency operators. The proof uses local weak convergence of the voltage-labelled graphs, convergence of the three-corner boundary resolvent, and a finite-rank determinant comparison followed by logarithmic-potential compactness.
 
-**Additional established result:** the exact fourth moments distinguish Q8 from either C4 character, with normalized difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$; the weighted four-cycle induction and exact finite-level regression are in section 6 of the pole-distribution proof.
+**Exact characterization:** if $\sigma_\rho$ is the limiting adjacency spectral measure, then
+$
+\mu_\rho=\frac12\int\left(\delta_{r_+(\lambda)}+\delta_{r_-(\lambda)}\right)d\sigma_\rho(\lambda),
+\qquad
+3r_\pm(\lambda)^2-\lambda r_\pm(\lambda)+1=0.
+$
+Its support is characterized by the same quadratic relation over $\operatorname{supp}\sigma_\rho$ and is contained in $\{|u|=1/\sqrt3\}\cup[-1,-1/3]\cup[1/3,1]$. The Q8 and C4 limits are distinct, with fourth-moment difference $-8/729$.
 
-**Remaining task:** prove that the normalized non-universal pole measures converge without passing to a subsequence and determine the limiting measure or its support. The numerical finite-level survey in computational/graph_artin_pole_survey.py is diagnostic, not a proof of convergence.
-
-**Acceptance:** a unique weak-limit theorem or an equally strong exact characterization of the limiting pole distribution, with the base graph, representation, normalization, and limiting process fixed. Any number-theoretic interpretation must be a separate theorem. This is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.
+**Remaining refinements:** an explicit density or more concrete interval description of $\operatorname{supp}\sigma_\rho$ is not established. Any arithmetic interpretation still requires a separate theorem. The graph-Artin result is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.

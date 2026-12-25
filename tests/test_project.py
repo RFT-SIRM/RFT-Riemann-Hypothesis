@@ -87,9 +87,15 @@ class ResearchProjectTests(unittest.TestCase):
         registry = read_json(ROOT / "data" / "claims.json")
         claim = next(item for item in registry["claims"] if item["id"] == "RFT-GRAPH-ARTIN-POLES-001")
         self.assertEqual(claim["status"], "WRITTEN_PROOF")
-        self.assertIn("full weak limit is not established", claim["scope"])
+        self.assertIn("weakly", claim["scope"])
+        self.assertIn("proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md", claim["sources"])
         for source in claim["sources"]:
             self.assertTrue((ROOT / source).is_file(), source)
+        weak_limit = (ROOT / "proof_audit" / "GRAPH_ARTIN_WEAK_LIMIT.md").read_text(encoding="utf-8")
+        self.assertIn(r"3u^2-\\lambda u+1=0", weak_limit)
+        self.assertIn(r"\\operatorname{supp}\\sigma_\\rho", weak_limit)
+        self.assertIn("finite-rank boundary correction", weak_limit)
+        self.assertIn("L^1_loc", weak_limit)
         note = (ROOT / "proof_audit" / "GRAPH_ARTIN_POLE_DISTRIBUTION.md").read_text(encoding="utf-8")
         for exact_statement in (r"|u-1|\ge\frac17", r"\longrightarrow-\frac19", r"\longrightarrow-\frac12\log3"):
             self.assertIn(exact_statement, note)
@@ -97,6 +103,8 @@ class ResearchProjectTests(unittest.TestCase):
         survey = (ROOT / "computational" / "graph_artin_pole_survey.py").read_text(encoding="utf-8")
         self.assertIn("exact_T == -Fraction(3**(level - 1) + 5, 81)", survey)
         self.assertIn("mean(u^4)", survey)
+        self.assertIn("Q = I - u*M + 3*u*u*I", survey)
+        self.assertIn("F = boundary_identity - 2*u*G", survey)
         self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
 
     def test_portfolio_repositories_are_context_only(self) -> None:

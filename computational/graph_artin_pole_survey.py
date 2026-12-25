@@ -186,10 +186,32 @@ def survey(level: int, label: str, H: np.ndarray, degree: list[int],
     qdiag = np.repeat(np.asarray(degree, dtype=float), d) - 1.0
     leading_diag = 3.0 - 2.0 * boundary_mask
     linear_coeff = H - 4.0 * I + 2.0 * B
+    boundary_dofs = np.asarray(
+        [d*v + spin for v in sorted(boundary) for spin in range(d)],
+        dtype=int,
+    )
+    boundary_identity = np.eye(3*d, dtype=complex)
     for u in (0.37 + 0.19j, -0.21 + 0.31j, 0.81 + 0.07j):
         P = I - u*M + u*u*np.diag(qdiag)
         P_reconstructed = u*u*np.diag(leading_diag) + u*linear_coeff + I
         assert np.max(np.abs(P-P_reconstructed)) < 2e-8
+
+        # Degree-two corners are the only difference from the bulk pencil.
+        Q = I - u*M + 3*u*u*I
+        P_boundary = Q - 2*u*u*B
+        assert np.max(np.abs(P-P_boundary)) < 2e-8
+
+        # Finite-dimensional determinant lemma for the boundary correction.
+        w = 3*u + 1/u
+        resolvent = np.linalg.inv(w*I - M)
+        G = resolvent[np.ix_(boundary_dofs, boundary_dofs)]
+        F = boundary_identity - 2*u*G
+        sign_p, log_p = np.linalg.slogdet(P)
+        sign_q, log_q = np.linalg.slogdet(Q)
+        sign_f, log_f = np.linalg.slogdet(F)
+        assert abs(log_p - log_q - log_f) < 3e-7
+        assert abs(sign_p - sign_q*sign_f) < 3e-6
+
         Pminus = I + u*M + u*u*np.diag(qdiag)
         Pminus_reconstructed = (
             u*Hplus + (1-u)*(1-3*u)*I + 2*u*(1-u)*B

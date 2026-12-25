@@ -147,18 +147,18 @@
     },
     {
       "id": "RFT-GRAPH-ARTIN-POLES-001",
-      "title": "The finite Q8 and individual C4 graph-Artin factors have exact universal poles at u=±1, a level-independent separation from all other poles, and explicit asymptotic moments for the remaining pole measures.",
+      "title": "The Q8/C4 graph-Artin non-universal pole measures converge to the quadratic-root push-forward of a unique limiting local spectral measure, with exact universal poles and representation-separating moments.",
       "status": "WRITTEN_PROOF",
-      "scope": "For every finite level m and representation dimension d=2 (Q8) or d=1 (either C4 character), the poles at ±1 have exact order d(r_m-1); all zeros of the Bass determinant stay at least 1/7 away from both. The normalized root-counting measures are supported in a fixed compact annulus and have exact first three moments and logarithmic radial mean, with limits 0, -1/9, 0, and -1/2 log(3). The full weak limit is not established. The normalized fourth moments distinguish Q8 from either C4 character: their difference is -8(3^(m-1)+5)/(243(3^m+1)), tending to -8/729.",
+      "scope": "For every finite level m and representation dimension d=2 (Q8) or d=1 (either C4 character), the poles at ±1 have exact order d(r_m-1); all zeros of the Bass determinant stay at least 1/7 away from both. The normalized root-counting measures of the remaining poles converge weakly to the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency matrices. The limiting support is characterized by 3u^2-λu+1=0 for λ in the support of that local spectral measure and lies in a fixed compact set. The first three complex moments, logarithmic radial mean, and fourth-moment separation are exact; the Q8/C4 fourth-moment difference tends to -8/729. An explicit density and a separate arithmetic interpretation are not established.",
       "sources": [
         "proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md",
+        "proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md",
         "proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md",
         "computational/graph_artin_pole_survey.py"
       ],
       "source_revision": null,
       "open_obligations": [
-        "Prove uniqueness and identify the weak limit of the normalized non-universal pole measures.",
-        "Determine the support or an exact characterization of the limiting pole measures.",
+        "Determine an explicit density or a more concrete description of the support of the limiting local spectral measure, if possible.",
         "Establish a separate arithmetic theorem before proposing a number-theoretic interpretation."
       ]
     }

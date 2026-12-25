@@ -74,4 +74,6 @@ A successful build confirms that Lean accepts the development in the pinned envi
 
 - [All-level Green-pair recursion](CYCLE_GREEN_PAIR_RECURSION.md): exact classical induction for the infinitesimal Gram difference at every finite refinement level; written-proof status and RH boundary are explicit.
 
+- [Weak limit of the Q8/C4 graph-Artin poles](GRAPH_ARTIN_WEAK_LIMIT.md): local weak convergence of the twisted adjacency spectral measures, finite-rank boundary-resolvent comparison, and a unique weak-limit theorem for the non-universal Bass-polynomial roots.
+
 - §8 now derives scalar interior Dirichlet-determinant recurrences and reconstructs the full finite-graph determinant from the 6-by-6 boundary response.

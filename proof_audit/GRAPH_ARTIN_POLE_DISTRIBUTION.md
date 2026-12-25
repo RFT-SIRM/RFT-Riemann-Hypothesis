@@ -377,15 +377,24 @@ distinguished by an exact fourth-moment statistic at every finite
 level, with nonzero limiting separation. This does not prove
 convergence of either measure or identify its support.
 
-## 7. Remaining open work
+## 7. Weak convergence of the non-universal pole measures
 
-The exact universal poles, their orders, a uniform exclusion radius,
-compact support, the first three moments, logarithmic mean, and the
-representation-separating fourth moment are established. Still open are:
+The unique weak limit is now proved in
+[GRAPH_ARTIN_WEAK_LIMIT.md](GRAPH_ARTIN_WEAK_LIMIT.md). The limiting measure is
+the quadratic-root push-forward of the limiting local spectral measure
+of the twisted adjacency operators. Its support is characterized by
+the relation $3u^2-\lambda u+1=0$ with
+$\lambda\in\operatorname{supp}\sigma_\rho$ and is contained in
+$\{|u|=1/\sqrt3\}\cup[-1,-1/3]\cup[1/3,1]$.
 
-1. Prove weak convergence without passing to a subsequence.
-2. Determine the limiting measure, its support, or an exact characterization.
-3. Establish any arithmetic interpretation by a separate theorem.
+The Q8 and C4 limits are distinct: their fourth moments differ by
+$-8/729$.
+
+## 8. Remaining open work
+
+An explicit density or a more concrete description of
+$\operatorname{supp}\sigma_\rho$ remains open. Any arithmetic
+interpretation also requires a separate theorem.
 
 No graph cycle is identified with a rational prime, no graph-Artin pole
 is identified with a Riemann-zeta zero, and no RH-equivalent criterion
