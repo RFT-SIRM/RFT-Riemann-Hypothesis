@@ -73,10 +73,10 @@ The analytic support was expanded further. Dedekind-zeta continuation is constru
 The earlier selected-file text scan found no explicit `sorry` or top-level `axiom` declarations in 9 Sernau and 8 OpenAI files. It is not a transitive scan or a Lean axiom report. No local pinned Lean build has been performed. Full OpenAI import closure, package reachability, theorem-term provenance, theorem-specific axiom reports, and independent kernel replay remain open.
 ## Current continuation point — 25 December 2026
 
-- Active research branch: `research/rh-bridge-01`; current head at this handoff: `15ba3bd9c84ed368d5366a4e9d778c88578ceeff`.
+- Active research branch: `research/rh-bridge-01`. Inspect the live branch head and latest CI at the start of the next session rather than relying on a frozen SHA.
 - PR [#2 — Finite graph-Artin bridge for the SU(2) Sierpinski connection](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/pull/2) is open and unmerged. Its base is `main`; do not merge until the current required checks are green and the mathematical review is complete.
 - The finite graph-Artin identity and exact Q8/C4 voltage-cover verifier are recorded in [TWISTED_IHARA_ARTIN_BRIDGE.md](../proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md) and [check_quaternion_voltage_cover.py](../computational/check_quaternion_voltage_cover.py).
-- The dedicated graph-Artin CI job completed successfully on the current head. At handoff, the legacy project-integrity job is still running its high-precision small-angle, DLSF, and Green-pair checks; recheck the live run rather than copying an earlier green status.
+- The dedicated graph-Artin CI job completed successfully on the preceding code head `15ba3bd9c84ed368d5366a4e9d778c88578ceeff`. The later documentation commits require their own CI confirmation. Recheck the live run for the current PR head rather than copying an earlier green status.
 - Next research gate: `RH-GRAPH-ARTIN-01` — derive the pole distribution/asymptotics of the Q8 and C4 graph-Artin families under refinement. Keep this separate from the open classical `RH-BRIDGE-01`.
 - The finite graph-Artin identity is not a number-field L-function or a classical zeta identity. Graph cycles are not rational primes, and no RH proof is claimed.
 - S8 remains open. The complete OpenAI target import closure, reachable package roots, theorem-term provenance, theorem-specific axiom checks, and pinned Lean replay remain open.
