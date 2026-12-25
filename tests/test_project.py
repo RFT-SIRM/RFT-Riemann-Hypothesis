@@ -135,6 +135,29 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("eta = abs(parameter.imag)", script)
         self.assertIn("half-plane-series-tail", script)
 
+    def test_graph_artin_lean_project_is_exactly_pinned(self) -> None:
+        self.assertEqual(
+            (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
+            "leanprover/lean4:v4.37.1",
+        )
+        lakefile = (ROOT / "lakefile.lean").read_text(encoding="utf-8")
+        manifest = read_json(ROOT / "lake-manifest.json")
+        self.assertIn("58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf", lakefile)
+        mathlib = next(item for item in manifest["packages"] if item["name"] == "mathlib")
+        self.assertEqual(mathlib["rev"], "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf")
+        for relative in (
+            "GraphArtin.lean",
+            "GraphArtin/FourCycle.lean",
+            "GraphArtin/Stieltjes.lean",
+            "GraphArtin/AxiomAudit.lean",
+        ):
+            self.assertTrue((ROOT / relative).is_file(), relative)
+        stieltjes = (ROOT / "GraphArtin" / "Stieltjes.lean").read_text(encoding="utf-8")
+        four_cycle = (ROOT / "GraphArtin" / "FourCycle.lean").read_text(encoding="utf-8")
+        self.assertIn("symmetricRootStieltjes_identity", stieltjes)
+        self.assertIn("weightedFourCycleSum_recurrence", four_cycle)
+        self.assertIn("q8C4FourthMomentDifference_closed", four_cycle)
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
             with self.subTest(repository=item["repository"]):
