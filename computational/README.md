@@ -1,8 +1,15 @@
 # Computational research
 
-**Status: no RH computation is claimed in the bootstrap snapshot.**
+**Scope:** the repository now includes exact finite graph-Artin cover checks and bounded spectral regressions. No numerical or finite graph computation proving the classical Riemann Hypothesis is claimed.
 
 This directory is reserved for exact and numerical subprojects with explicit evidence boundaries.
+
+
+## Finite graph-Artin cover check
+
+`check_quaternion_voltage_cover.py` uses integer quaternion arithmetic and the pinned Sierpiński graph builder. It checks the Q8 and C4 face-cycle holonomy groups and connectedness of both derived voltage covers for levels 1 through 4. This is an exact finite combinatorial regression for the stated voltage assignment; it is not a calculation of the classical zeta function and does not settle the limiting graph-Artin pole problem.
+
+The independent `research-bridge` CI job runs this check together with bounded slices of the five research calculations. The scripts retain their full exploratory defaults when run outside CI.
 
 ## Required records
 

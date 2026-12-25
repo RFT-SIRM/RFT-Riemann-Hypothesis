@@ -1,6 +1,6 @@
 # RFT-Riemann-Hypothesis — continuation handoff
 
-Snapshot: 24 December 2026  
+Snapshot: 25 December 2026  
 Repository: https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis  
 Default branch: main  
 Research author: Evgeny Zaprudnov · RFT-SIRM Research  
@@ -71,13 +71,15 @@ The two prime inputs are proved through separate supporting chains. `PrimeTarget
 The analytic support was expanded further. Dedekind-zeta continuation is constructed from the trivial Hecke L-function after removing its simple pole; the equality on Re(s)>1 follows from Euler-product uniqueness, and zero reflection follows from the Tate functional equation. The Hecke modules prove zero-freeness on Re(s) ≥ 1 except the trivial pole: a 3–4–1 residue argument handles Re(s)=1, and Euler products handle Re(s)>1; the order at s=1 comes from Landau's positive-cone argument. Frobenius analytic continuation is assembled from finite Hecke-character expansions and residue identities. The Chebotarev derivation uses a local Fourier-testing Tauberian criterion that proves theta asymptotics and a natural prime-weight mean. The prime-ideal correction is bounded by R(p)=8p^(-3/2), a summable series. This is bounded source evidence, not a complete import-DAG or kernel-term audit.
 
 The earlier selected-file text scan found no explicit `sorry` or top-level `axiom` declarations in 9 Sernau and 8 OpenAI files. It is not a transitive scan or a Lean axiom report. No local pinned Lean build has been performed. Full OpenAI import closure, package reachability, theorem-term provenance, theorem-specific axiom reports, and independent kernel replay remain open.
-## Current continuation point
+## Current continuation point — 25 December 2026
 
-- The release-candidate baseline is `main` at `295f952f598c8c9aafaff29e17a5a02829db1695`; project-integrity run `51461795348` completed successfully for this exact commit. Inspect the live branch head and newest CI run at the start of the next session.
-- The last checked CI covers repository integrity only. It does not compile either external Lean project or establish theorem validity.
-- The RH target in README.md and RH_STATEMENT.md is displayed in Unicode notation with no visible TeX dollar delimiters.
-- The portfolio bridge review is recorded in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). General-Field-Theory FT-4 is a research candidate, not an RH proof route.
-- S8 remains open. In addition to the expanded import map, the source-level quantifiers of the finite comparison and the provenance of both prime inputs have been checked. The complete OpenAI target import closure, reachable package roots, theorem-term provenance, theorem-specific axiom checks, and pinned Lean replay remain open.
+- Active research branch: `research/rh-bridge-01`; current head at this handoff: `15ba3bd9c84ed368d5366a4e9d778c88578ceeff`.
+- PR [#2 — Finite graph-Artin bridge for the SU(2) Sierpinski connection](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/pull/2) is open and unmerged. Its base is `main`; do not merge until the current required checks are green and the mathematical review is complete.
+- The finite graph-Artin identity and exact Q8/C4 voltage-cover verifier are recorded in [TWISTED_IHARA_ARTIN_BRIDGE.md](../proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md) and [check_quaternion_voltage_cover.py](../computational/check_quaternion_voltage_cover.py).
+- The dedicated graph-Artin CI job completed successfully on the current head. At handoff, the legacy project-integrity job is still running its high-precision small-angle, DLSF, and Green-pair checks; recheck the live run rather than copying an earlier green status.
+- Next research gate: `RH-GRAPH-ARTIN-01` — derive the pole distribution/asymptotics of the Q8 and C4 graph-Artin families under refinement. Keep this separate from the open classical `RH-BRIDGE-01`.
+- The finite graph-Artin identity is not a number-field L-function or a classical zeta identity. Graph cycles are not rational primes, and no RH proof is claimed.
+- S8 remains open. The complete OpenAI target import closure, reachable package roots, theorem-term provenance, theorem-specific axiom checks, and pinned Lean replay remain open.
 ## RFT-SIRM portfolio bridge audit
 
 Read [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). The pinned portfolio sources were checked against theorem-level RH bridges. None is established. General-Field-Theory FT-4 is the nearest testable spectral-zeta / heat-kernel substrate, but its finite-level identities do not identify the Riemann zeta function and the required refinement / small-mass limit remains open. Do not call this an RH proof route.

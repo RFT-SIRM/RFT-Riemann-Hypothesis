@@ -36,6 +36,16 @@ This is a theorem about the infinitesimal coefficient on each finite graph in th
 
 
 
+## Finite graph-Artin connection — 25 December 2026
+
+At angle \\(\\theta=\\pi\\), the pinned non-commuting edge transports are exactly the two-dimensional representation of the quaternion group \\(Q_8\\); the commuting control is the sum of the two one-dimensional characters of \\(C_4\\). These assignments define connected voltage covers of each finite Sierpiński graph.
+
+For every finite level \\(m\\), the corresponding twisted adjacency matrix gives the pinned connection Laplacian as \\(H_m(\\pi)=D_m\\otimes I_2-M_{\\rho,m}\\). The Bass–Stark–Terras determinant formula for the associated graph Artin L-function specializes at \\(u=1\\) to this same matrix. The local-face spectral gap makes the determinant nonzero and fixes the leading Laurent coefficient.
+
+The exact derivation is in [the finite graph-Artin bridge note](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md); [the integer-quaternion verifier](computational/check_quaternion_voltage_cover.py) checks both voltage-cover groups and connectedness through level 4.
+
+This is a finite graph-theoretic L-function identity, not a number-field L-function or the Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. The limiting pole distribution and any arithmetic interpretation remain open; this result does not prove RH.
+
 ## The mathematical target
 
 For the meromorphic continuation of the Riemann zeta function, RH states that every nontrivial zero lies on the critical line:
