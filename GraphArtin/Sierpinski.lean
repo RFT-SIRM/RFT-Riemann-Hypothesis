@@ -303,6 +303,7 @@ theorem sgEdges_eq_sgFaceEdgesList (m : Nat) :
   | succ m ih =>
       simp only [sgEdges, sgFacesOrdered, sgFaceEdgesList_append,
         sgFaceEdgesList_map, ih]
+      exact (Finset.union_assoc _ _ _).symm
 
 /-- Every individual face side, including its distinguished flux edge,
 belongs to the graph edge family at that level. -/

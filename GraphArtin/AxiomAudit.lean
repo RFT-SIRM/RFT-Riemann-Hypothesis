@@ -22,5 +22,13 @@ import GraphArtin
 #print axioms RFT.GraphArtin.sgFaceAxis_lt_three
 #print axioms RFT.GraphArtin.sgThreePow_mod_three
 #print axioms RFT.GraphArtin.sgFaceAxis_childBlock
+#print axioms RFT.GraphArtin.sgFaceEdges_map
+
+#print axioms RFT.GraphArtin.sgFaceEdgesList_append
+
+#print axioms RFT.GraphArtin.sgFaceEdgesList_map
+
+#print axioms RFT.GraphArtin.sgFaceEdges_subset_list
+
 #print axioms RFT.GraphArtin.sgEdges_eq_sgFaceEdgesList
 #print axioms RFT.GraphArtin.sgFaceFluxEdge_mem_graph
