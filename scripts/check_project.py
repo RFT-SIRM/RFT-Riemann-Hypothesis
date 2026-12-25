@@ -195,22 +195,55 @@ def markdown_without_code(content: str) -> str:
 
 
 def validate_math_delimiters() -> list[str]:
-    """Require GitHub-native $...$ and $$...$$ syntax in every Markdown file."""
+    """Require fenced GitHub math blocks and readable, delimiter-free inline notation."""
     errors: list[str] = []
+    math_command = re.compile(r"\\[A-Za-z]+")
+    backtick = chr(96)
     for path in ROOT.rglob("*.md"):
         relative = path.relative_to(ROOT)
         if any(part.startswith(".") for part in relative.parts):
             continue
-        content = markdown_without_code(path.read_text(encoding="utf-8"))
-        for marker in (r"\(", r"\)", r"\[", r"\]"):
-            if marker in content:
-                errors.append(f"{relative} uses unsupported math delimiter {marker}; use $...$ or $$...$$")
-        if content.count("$") % 2:
-            errors.append(f"{relative} has an unmatched dollar math delimiter")
-        if re.search(r"(?m)^[ \t]*\$(?!\$)[ \t]*$", content):
-            errors.append(f"{relative} uses a standalone single-dollar delimiter")
-    return errors
+        lines = path.read_text(encoding="utf-8").splitlines()
+        fence_char: str | None = None
+        fence_length = 0
+        fence_info = ""
+        math_content_lines = 0
+        for line_number, line in enumerate(lines, start=1):
+            opening = re.match(r"^ {0,3}(" + re.escape(backtick) + r"{3,}|~{3,})(.*)$", line)
+            if fence_char is None and opening:
+                fence_char = opening.group(1)[0]
+                fence_length = len(opening.group(1))
+                info = opening.group(2).strip()
+                fence_info = info.split(maxsplit=1)[0] if info else ""
+                math_content_lines = 0
+                continue
+            if fence_char is not None:
+                if fence_info == "math":
+                    if line.strip():
+                        math_content_lines += 1
+                    if "$" in line:
+                        errors.append(f"{relative}:{line_number} contains a dollar delimiter inside a math block")
+                closing = re.match(r"^ {0,3}" + re.escape(fence_char) + "{" + str(fence_length) + r",}[ \t]*$", line)
+                if closing:
+                    if fence_info == "math" and math_content_lines == 0:
+                        errors.append(f"{relative}:{line_number} has an empty math block")
+                    fence_char = None
+                    fence_length = 0
+                    fence_info = ""
+                continue
 
+            visible = re.sub(r"(" + re.escape(backtick) + r"+).*?\1", "", line)
+            for marker in (r"\(", r"\)", r"\[", r"\]"):
+                if marker in visible:
+                    errors.append(f"{relative}:{line_number} uses unsupported math delimiter {marker}")
+            if "$" in visible:
+                errors.append(f"{relative}:{line_number} uses a dollar math delimiter; use a fenced math block or Unicode/HTML inline notation")
+            if math_command.search(visible):
+                errors.append(f"{relative}:{line_number} contains raw TeX outside a fenced math block")
+
+        if fence_char is not None:
+            errors.append(f"{relative} has an unclosed fenced block")
+    return errors
 def validate_local_links() -> list[str]:
     errors: list[str] = []
     for markdown in ROOT.rglob("*.md"):

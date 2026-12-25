@@ -28,13 +28,13 @@ The key intermediate modules are [ShortAndEnough.lean](https://github.com/lserna
 
 The route is organized around short forms, enough forms, integral forms, and covolume/height estimates:
 
-$$
+```math
 \text{short + enough + integral forms}
 \Longrightarrow \text{star inequality}
 \Longrightarrow \text{one-sided prime-error bound}
 \Longrightarrow \text{Landau non-vanishing}
 \Longrightarrow \text{RH}.
-$$
+```
 
 ### OpenAI
 
@@ -42,7 +42,7 @@ The pinned root is [OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean](https:
 
 The route is:
 
-$$
+```math
 \begin{aligned}
 \text{off-line Dedekind-zeta zero}
 &\Longrightarrow \text{Frobenius-weighted prime excess}\\
@@ -52,7 +52,7 @@ $$
 &\Longrightarrow \text{Dedekind critical-line theorem}\\
 &\Longrightarrow \text{RH over }\mathbb Q.
 \end{aligned}
-$$
+```
 
 The arithmetic and geometric estimates concern the same admissible families and the same pair of functionals. The contradiction compares a uniform upper bound with an arbitrarily large lower bound. This is a different proof architecture from the forms/covolume route.
 

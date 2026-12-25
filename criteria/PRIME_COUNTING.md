@@ -3,43 +3,43 @@
 ## Definitions
 
 Let the von Mangoldt function be
-$$
+```math
 \Lambda(n)=
 \begin{cases}
 \log p,&n=p^k\text{ for a prime }p\text{ and integer }k\geq1,\\
 0,&\text{otherwise},
 \end{cases}
-$$
-and define, for real $x\geq2$,
-$$
+```
+and define, for real x≥2,
+```math
 \psi(x)=\sum_{n\leq x}\Lambda(n),
 \qquad
 \pi(x)=\#\{p\leq x:p\text{ prime}\}.
-$$
+```
 Fix the logarithmic-integral normalization
-$$
+```math
 \mathrm{Li}_2(x)=\int_2^x\frac{dt}{\log t}.
-$$
-It differs by an additive constant from the principal-value convention $\mathrm{li}(x)$; this does not affect the asymptotic error term below.
+```
+It differs by an additive constant from the principal-value convention li(x); this does not affect the asymptotic error term below.
 
 ## Equivalent RH statements
 
 **von Koch's prime-counting form** is
-$$
+```math
 \boxed{
 \pi(x)=\mathrm{Li}_2(x)+O\!\left(\sqrt{x}\log x\right)
 \quad(x\to\infty).
 }
-$$
+```
 
 An equivalent Chebyshev-function form is
-$$
+```math
 \boxed{
 \psi(x)=x+O\!\left(\sqrt{x}(\log x)^2\right)
 \quad(x\to\infty).
 }
-$$
-Both estimates are equivalent to RH. The equivalence uses the explicit formula and the standard relations between $\pi(x)$, prime powers, and $\psi(x)$; the two error expressions are not identical term by term.
+```
+Both estimates are equivalent to RH. The equivalence uses the explicit formula and the standard relations between π(x), prime powers, and ψ(x); the two error expressions are not identical term by term.
 
 ## Sources
 
@@ -49,9 +49,9 @@ Both estimates are equivalent to RH. The equivalence uses the explicit formula a
 
 ## Research obligations
 
-- Fix endpoint conventions for $\pi(x)$, $\psi(x)$, and the logarithmic integral in any formal theorem.
+- Fix endpoint conventions for π(x), ψ(x), and the logarithmic integral in any formal theorem.
 - Derive the passage between the two summatory forms with the prime-power contribution and partial summation explicit.
-- Preserve whether a source states $O(\sqrt{x}\log x)$, $O(\sqrt{x}\log^2x)$, or $O(x^{1/2+\varepsilon})$; these forms are related but not interchangeable without an argument.
+- Preserve whether a source states O(√(x)log x), O(√(x)log²x), or O(x<sup>1/2+ε</sup>); these forms are related but not interchangeable without an argument.
 - A finite numerical plot is not the asymptotic theorem.
 
 **Passport status:** definitions, both standard RH-equivalent error forms, original von Koch source, and integral convention recorded. No independent proof of the asymptotic equivalences is claimed.

@@ -10,10 +10,10 @@ This is the first citable research snapshot of the RFT–Riemann Hypothesis proj
 ## Principal finite-graph result
 
 For the pinned index-oriented Sierpiński graph family, the written all-level Green-pair induction proves
-$$
+```math
 \lambda_m^{NC}-\lambda_m^C
 =\frac{2\cdot3^{m-1}+1}{36},\qquad m\ge1,
-$$
+```
 where the two terms are the scalar cycle-space Gram eigenvalues of the non-commuting rank-two SU(2) connection and its commuting control.
 
 The proof derives the unique colour-1 edge-orientation reversal in the third copy from the first-appearance vertex numbering at every level, and accounts for the additional one-dimensional macro-cycle created by three-copy gluing. The full proof and immutable upstream source revisions are in [CYCLE_GREEN_PAIR_RECURSION.md](../proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). The finite-angle determinant and DLSF normalization checks are documented in [BOUNDARY_SCHUR_RECURSION.md](../proof_audit/BOUNDARY_SCHUR_RECURSION.md).

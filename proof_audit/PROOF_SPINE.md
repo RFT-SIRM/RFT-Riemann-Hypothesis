@@ -14,11 +14,11 @@ The compact source states the final argument in src/New/Main.lean:
 3. Theorem C (Data.integral_forms_long) supplies a lower bound for the covolume of a nearly spanning integral family, using integral forms and height estimates.
 4. These ingredients are combined in star_inequality to control the remainder in the weighted prime count:
 
-$$
+```math
 m\,\mathrm{remainder}\leq (\log b)^2\,\mathrm{budget}.
-$$
+```
 
-5. The estimate on the remainder is converted into an eventual one-sided prime-sum estimate in eventually_primeError_le_rpow. The source comment describes the exponent as $8\varepsilon-\tfrac12$.
+5. The estimate on the remainder is converted into an eventual one-sided prime-sum estimate in eventually_primeError_le_rpow. The source comment describes the exponent as 8ε-(1)/(2).
 6. A Landau-type lemma, entireL_ne_zero_of_primeError_le, turns the one-sided prime-error bound into non-vanishing of the relevant entire L-function in a right half-plane.
 7. New.grh obtains the Dirichlet L-function non-vanishing statement for all moduli and characters, with the principal-character pole exception.
 8. New.zeros_on_line and New.zeta_zeros_on_line use the functional equation to place the relevant zeros on the critical line.

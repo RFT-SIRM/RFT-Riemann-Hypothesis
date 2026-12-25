@@ -51,7 +51,7 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertEqual(source["purpose"], "COMMUNITY_MAINTENANCE_OF_ALPOGE_SERNAU_PROOF")
         self.assertEqual(source["handling"], "READ_ONLY_EXTERNAL_SOURCE")
 
-    def test_every_markdown_formula_uses_github_native_delimiters(self) -> None:
+    def test_markdown_math_uses_fenced_blocks_without_dollar_delimiters(self) -> None:
         self.assertEqual(validate_math_delimiters(), [])
 
     def test_all_level_green_pair_result_is_a_written_proof(self) -> None:
@@ -296,7 +296,7 @@ class ResearchProjectTests(unittest.TestCase):
             with self.subTest(file=relative):
                 self.assertRegex((ROOT / relative).read_text(encoding="utf-8"), formula)
         claims = (ROOT / "CLAIMS_AND_EVIDENCE.md").read_text(encoding="utf-8")
-        self.assertIn(r"$\frac{2\cdot3^{m-1}+1}{36}$", claims)
+        self.assertIn("(2·3<sup>m-1</sup>+1)/(36)", claims)
 
 
 if __name__ == "__main__":

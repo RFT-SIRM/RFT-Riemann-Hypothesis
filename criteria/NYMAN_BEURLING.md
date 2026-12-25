@@ -1,30 +1,30 @@
 # Nyman–Beurling criterion
 
-## Exact $L^2$ statement
+## Exact L² statement
 
-For $0<\theta\leq1$ and $0<t\leq1$, define
-$$
+For 0<θ≤1 and 0<t≤1, define
+```math
 \rho_\theta(t)=\left\{\frac{\theta}{t}\right\},
-$$
-where $\{u\}=u-\lfloor u\rfloor$ is the fractional part.
+```
+where {u}=u-lfloor urfloor is the fractional part.
 
-Let $\mathcal B$ be the complex linear space of finite combinations
-$$
+Let B be the complex linear space of finite combinations
+```math
 f(t)=\sum_{k=1}^{N}c_k\rho_{\theta_k}(t),
 \qquad
 c_k\in\mathbb C,\quad 0<\theta_k\leq1,\quad
 \sum_{k=1}^{N}c_k\theta_k=0.
-$$
-The ambient space is complex $L^2((0,1),dt)$, with Lebesgue measure.
+```
+The ambient space is complex L²((0,1),dt), with Lebesgue measure.
 
 The following statements are equivalent:
-1. $\zeta(s)\neq0$ for every $s$ with $\Re s>1/2$;
-2. $\mathcal B$ is dense in $L^2(0,1)$;
-3. the indicator $1_{(0,1]}$ belongs to the $L^2$-closure of $\mathcal B$.
+1. ζ(s)≠0 for every s with ℜ s>1/2;
+2. B is dense in L²(0,1);
+3. the indicator 1<sub>(0,1]</sub> belongs to the L²-closure of B.
 
-By the functional equation and symmetry of nontrivial zeros about $\Re s=1/2$, item 1 is equivalent to RH.
+By the functional equation and symmetry of nontrivial zeros about ℜ s=1/2, item 1 is equivalent to RH.
 
-The coefficient field is $\mathbb C$ in this formulation. Real-coefficient variants occur in the literature; the scalar field must be explicit in any formal closure statement.
+The coefficient field is ℂ in this formulation. Real-coefficient variants occur in the literature; the scalar field must be explicit in any formal closure statement.
 
 ## Sources
 
@@ -34,7 +34,7 @@ The coefficient field is $\mathbb C$ in this formulation. Real-coefficient varia
 
 ## Research obligations
 
-- Freeze the complex scalar field and Lebesgue $L^2$ convention.
+- Freeze the complex scalar field and Lebesgue L² convention.
 - Reconstruct the equivalence between density of the entire space and approximation of the indicator.
 - Track the Mellin transform identity for the generators and the zero-free half-plane argument.
 - A finite-dimensional approximation to the indicator is not the density theorem.

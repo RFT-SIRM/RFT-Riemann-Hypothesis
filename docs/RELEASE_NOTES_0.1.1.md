@@ -33,9 +33,9 @@ The exact source revisions, Lean toolchains, Mathlib pins, and evidence boundari
 
 For the pinned index-oriented Sierpiński graph family, the written all-level Green-pair induction establishes:
 
-$$
+```math
 \boxed{\lambda_m^{NC}-\lambda_m^C=\frac{2\cdot3^{m-1}+1}{36},\qquad m\ge1.}
-$$
+```
 
 The proof accounts for the unique colour-1 edge-orientation reversal in the third copy and the additional one-dimensional macro-cycle created by recursive three-copy gluing. The graph and SU(2) conventions are pinned to Evgeny-Theorem commit `f3f0442c2070d938d72a7487260d1a50784ab687`; the three-copy gluing and orientation argument are pinned to General-Field-Theory commit `cb553d701feac8cbeab3ddbe49dc77fb6f0be82b`.
 
