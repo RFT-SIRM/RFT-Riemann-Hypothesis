@@ -14,7 +14,7 @@ The relevant operator construction is precise:
 
 1. `sg_tree_graph_with_faces` returns each elementary upward face as an ordered triple `(a,b,c)`. The order is inherited from the base face under orientation-preserving contractions, so it is counterclockwise in the planar embedding.
 2. `build_su2_bundle` assigns the flux matrix to the **unordered** edge `tuple(sorted((a,b)))`.
-3. The matrix is then placed in the increasing-vertex-index direction: the block from the smaller index to the larger index is `-U\), and the reverse block is `-U.conj().T`.
+3. The matrix is then placed in the increasing-vertex-index direction: the block from the smaller index to the larger index is `-U, and the reverse block is `-U.conj().T`.
 4. The non-commuting model uses axis `i mod 3`; the commuting control fixes the axis to z.
 
 This is a legitimate, definite connection convention. It is not silently replaced here by a face-oriented convention.
