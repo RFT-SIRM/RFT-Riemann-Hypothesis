@@ -130,6 +130,8 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("delta = mass + GAP", script)
         self.assertIn("def finite_complex_transform", script)
         self.assertIn("def check_commuting_complex_characters", script)
+        self.assertIn("def stieltjes_boundary_scan", script)
+        self.assertIn("Poisson-smoothed density only; not an exact support test", script)
         self.assertIn("eta = abs(parameter.imag)", script)
         self.assertIn("half-plane-series-tail", script)
 

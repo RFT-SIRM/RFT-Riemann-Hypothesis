@@ -332,10 +332,50 @@ def check_commuting_characters(level, mass):
     return 0.5 * (value_a + value_b)
 
 
+def stieltjes_boundary_scan(points=41, terms=32):
+    """Print Poisson-smoothed density profiles; diagnostic, not support proof."""
+    edge = 2.0 + math.sqrt(3.0)
+    grid = np.linspace(-edge, edge, points)
+    threshold_fraction = 0.05
+    print("BOUNDARY SCAN: Poisson-smoothed density only; not an exact support test")
+    for label, commuting in (("Q8", False), ("C4 control", True)):
+        for eta in (0.04, 0.02):
+            density = []
+            tail_max = 0.0
+            for x in grid:
+                value, tail = stieltjes_series(
+                    complex(float(x - 4.0), eta), commuting, terms
+                )
+                density.append(max(0.0, -value.imag / math.pi))
+                tail_max = max(tail_max, tail)
+            density = np.asarray(density)
+            peak = float(np.max(density))
+            active = density >= threshold_fraction * peak
+            bands = []
+            start = None
+            for index, enabled in enumerate(active):
+                if enabled and start is None:
+                    start = index
+                if start is not None and (not enabled or index == len(active) - 1):
+                    end = index if enabled and index == len(active) - 1 else index - 1
+                    bands.append((float(grid[start]), float(grid[end])))
+                    start = None
+            print(
+                f"  {label}, eta={eta:g}: peak={peak:.9g}, "
+                f"max-series-tail<={tail_max:.3e}, "
+                f"5%-of-peak bands={bands}"
+            )
+            print(
+                "    samples="
+                + ",".join(f"{x:.4f}:{rho:.6g}" for x, rho in zip(grid, density))
+            )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-level", type=int, default=4)
     parser.add_argument("--series-terms", type=int, default=24)
+    parser.add_argument("--boundary-scan", action="store_true")
     args = parser.parse_args()
     if not 1 <= args.max_level <= 4:
         raise SystemExit("--max-level must be between 1 and 4")
@@ -407,6 +447,9 @@ def main():
                     f"finite-rank bound={rank_bound:.3e}, "
                     f"|finite-limit|={abs(finite_value-value):.3e}"
                 )
+
+    if args.boundary_scan:
+        stieltjes_boundary_scan()
 
     print("PASS: differentiated Schur series and finite-rank Stieltjes checks")
 

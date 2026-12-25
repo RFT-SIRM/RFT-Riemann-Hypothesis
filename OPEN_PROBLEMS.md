@@ -86,4 +86,5 @@ Its support is characterized by the same quadratic relation over $\operatorname{
 
 **Sharper support bound:** the two local-face gaps for $H_-$ and $H_+$, combined with the rank-six corner correction, give $\operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3]$. Therefore the limiting non-universal poles lie in the inverse image of this shorter interval under $z\mapsto3z+1/z$, contained in the circle $|z|=1/\sqrt3$ and the two real intervals $[-a_+,-a_-]$ and $[a_-,a_+]$, with $a_\pm=(2+\sqrt3\pm\sqrt{4\sqrt3-5})/6$.
 
+**Numerical reconnaissance:** CI now samples the Poisson-smoothed values $-\pi^{-1}\operatorname{Im}m_\sigma(x+i\eta)$ for two small positive $\eta$ values across the sharper enclosure. These finite-$\eta$ profiles help identify candidate support components but are not an exact support theorem.
 **Remaining refinements:** the actual support components or an explicit density of $\sigma_\rho$ are not established; they require analysis of the Stieltjes boundary values. Any arithmetic interpretation still requires a separate theorem. The graph-Artin result is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.
