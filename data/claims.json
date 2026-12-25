@@ -147,9 +147,9 @@
     },
     {
       "id": "RFT-GRAPH-ARTIN-POLES-001",
-      "title": "The Q8/C4 graph-Artin pole measures converge weakly, have a sharpened support enclosure, and admit an explicit Schur-series Stieltjes transform.",
+      "title": "The Q8/C4 graph-Artin pole measures converge weakly, have a sharpened support enclosure, and admit real and complex Schur-series Stieltjes transforms.",
       "status": "WRITTEN_PROOF",
-      "scope": "For every finite level m and representation dimension d=2 (Q8) or d=1 (either C4 character), the poles at ±1 have exact order d(r_m-1); all zeros of the Bass determinant stay at least 1/7 away from both. The normalized root-counting measures of the remaining poles converge weakly to the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency matrices. The limiting adjacency support has the two-sided enclosure [-2-sqrt(3),2+sqrt(3)], and the non-universal pole support lies in the preimage under z -> 3z+1/z, contained in the circle |z|=1/sqrt(3) together with the two shorter real intervals defined in GRAPH_ARTIN_STIELTJES.md. The adjacency Stieltjes transform is computed for real w>2+sqrt(3) by a differentiated Schur series with a uniform geometric tail; the pole-measure transform follows by an exact rational formula. An explicit density, exact support components, and any arithmetic interpretation are not established.",
+      "scope": "For every finite level m and representation dimension d=2 (Q8) or d=1 (either C4 character), the poles at ±1 have exact order d(r_m-1); all zeros of the Bass determinant stay at least 1/7 away from both. The normalized root-counting measures of the remaining poles converge weakly to the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency matrices. The limiting adjacency support has the two-sided enclosure [-2-sqrt(3),2+sqrt(3)], and the non-universal pole support lies in the preimage under z -> 3z+1/z, contained in the circle |z|=1/sqrt(3) together with two shorter real intervals. The adjacency Stieltjes transform is represented for real w>2+sqrt(3) and for every nonreal w by the differentiated finite-dimensional Schur series, with explicit geometric tails in both domains. The pole-measure transform follows by an exact rational formula. An explicit density, exact support components, and any arithmetic interpretation are not established.",
       "sources": [
         "proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md",
         "proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md",
@@ -160,7 +160,7 @@
       ],
       "source_revision": null,
       "open_obligations": [
-        "Determine the actual support components or an explicit density of the limiting local spectral measure, using boundary values of the Stieltjes transform.",
+        "Determine the actual support components or an explicit density of the limiting local spectral measure, using boundary values of the complex Stieltjes transform.",
         "Establish a separate arithmetic theorem before proposing a number-theoretic interpretation."
       ]
     }

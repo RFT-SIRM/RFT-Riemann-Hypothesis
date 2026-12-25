@@ -82,7 +82,7 @@ $$
 $$
 Its support is characterized by the same quadratic relation over $\operatorname{supp}\sigma_\rho$ and is contained in $\{|u|=1/\sqrt3\}\cup[-1,-1/3]\cup[1/3,1]$. The Q8 and C4 limits are distinct, with fourth-moment difference $-8/729$.
 
-**New analytic tool:** [GRAPH_ARTIN_STIELTJES.md](proof_audit/GRAPH_ARTIN_STIELTJES.md) gives the adjacency Stieltjes transform for real $w>2+\sqrt3$ as the derivative of the Schur/Dirichlet log-determinant series, with the uniform truncation bound $(1+64/\delta^2)/(\delta\,3^{M+1})$, where $\delta=w-(2+\sqrt3)$. The pole-measure Stieltjes transform follows from $m_\mu(z)=1/(2z)+(3-z^{-2})m_\sigma(3z+1/z)/2$.
+**New analytic tool:** [GRAPH_ARTIN_STIELTJES.md](proof_audit/GRAPH_ARTIN_STIELTJES.md) gives the adjacency Stieltjes transform for real $w>2+\sqrt3$, with tail $(1+64/\delta^2)/(\delta\,3^{M+1})$, $\delta=w-(2+\sqrt3)$, and for every nonreal $w$, with tail $(1+64/\eta^2)/(\eta\,3^{M+1})$, $\eta=|\operatorname{Im}w|$. The latter follows from the sign-definite imaginary part of the Schur complement and provides the analytic transform throughout both half-planes. The pole-measure Stieltjes transform follows from $m_\mu(z)=1/(2z)+(3-z^{-2})m_\sigma(3z+1/z)/2$.
 
 **Sharper support bound:** the two local-face gaps for $H_-$ and $H_+$, combined with the rank-six corner correction, give $\operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3]$. Therefore the limiting non-universal poles lie in the inverse image of this shorter interval under $z\mapsto3z+1/z$, contained in the circle $|z|=1/\sqrt3$ and the two real intervals $[-a_+,-a_-]$ and $[a_-,a_+]$, with $a_\pm=(2+\sqrt3\pm\sqrt{4\sqrt3-5})/6$.
 

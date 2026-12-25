@@ -128,6 +128,10 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("GAP = 2.0 - math.sqrt(3.0)", script)
         self.assertIn("for mass in (-0.1, 0.0, 1.0, 2.0, 4.0)", script)
         self.assertIn("delta = mass + GAP", script)
+        self.assertIn("def finite_complex_transform", script)
+        self.assertIn("def check_commuting_complex_characters", script)
+        self.assertIn("eta = abs(parameter.imag)", script)
+        self.assertIn("half-plane-series-tail", script)
 
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:

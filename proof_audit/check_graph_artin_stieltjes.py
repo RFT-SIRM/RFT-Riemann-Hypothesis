@@ -73,7 +73,7 @@ def initial_states(theta, mass, commuting):
     mask[keep] = False
     interior = np.arange(matrix.shape[0])[mask]
     block = matrix[np.ix_(interior, interior)]
-    base_dot = float(np.trace(np.linalg.solve(block, np.eye(block.shape[0]))).real)
+    base_dot = complex(np.trace(np.linalg.solve(block, np.eye(block.shape[0]))))
     return response, response_dot, augmented, augmented_dot, base_dot
 
 
@@ -136,13 +136,19 @@ def assemble_augmented_with_derivative(response, response_dot, augmented,
 
 
 def stieltjes_series(mass, commuting, terms):
-    """Return m_sigma(4+mass) and the rigorous derivative-series tail."""
-    delta = mass + GAP
-    if delta <= 0:
-        raise ValueError("mass must be greater than -g, where g=2-sqrt(3)")
+    """Return m_sigma(4+mass) and the rigorous real/complex derivative tail."""
+    parameter = complex(mass)
+    if parameter.imag == 0.0:
+        clearance = parameter.real + GAP
+        if clearance <= 0:
+            raise ValueError("real mass must be greater than -g")
+        eta = clearance
+    else:
+        eta = abs(parameter.imag)
+
     theta = math.pi
     response, response_dot, augmented, augmented_dot, base_dot = initial_states(
-        theta, mass, commuting
+        theta, parameter, commuting
     )
     total = base_dot / 9.0
 
@@ -152,22 +158,25 @@ def stieltjes_series(mass, commuting, terms):
         )
         response_next, response_dot_next, glue, glue_dot = (
             assemble_corner_with_derivative(
-                response, response_dot, flipped, flipped_dot, mass
+                response, response_dot, flipped, flipped_dot, parameter
             )
         )
-        term = float(np.trace(np.linalg.solve(glue, glue_dot)).real)
-        assert term >= -2e-10, (level, term)
+        term = complex(np.trace(np.linalg.solve(glue, glue_dot)))
+        if parameter.imag == 0.0:
+            assert abs(term.imag) < 2e-8, (level, term)
+            assert term.real >= -2e-9, (level, term)
         total += term / (3.0 ** (level + 2))
 
         augmented, augmented_dot = assemble_augmented_with_derivative(
             response, response_dot, augmented, augmented_dot,
-            flipped, flipped_dot, mass
+            flipped, flipped_dot, parameter
         )
         response, response_dot = response_next, response_dot_next
 
-    tail = (1.0 + 64.0 / delta**2) / (delta * 3.0 ** (terms + 1))
-    return float(total), float(tail)
-
+    tail = (1.0 + 64.0 / eta**2) / (eta * 3.0 ** (terms + 1))
+    if parameter.imag == 0.0:
+        return float(complex(total).real), float(tail)
+    return complex(total), float(tail)
 
 def logdet_series(mass, commuting, terms):
     """Return the normalized logdet series and its rigorous Schur-series tail."""
@@ -243,6 +252,70 @@ def finite_level_transform(level, mass, commuting, sector=None):
     return transform_m, transform_h, rank_bound
 
 
+def finite_complex_transform(level, parameter, commuting, sector=None):
+    """Check the finite-rank resolvent identity at a nonreal spectral point."""
+    parameter = complex(parameter)
+    eta = abs(parameter.imag)
+    if eta == 0:
+        raise ValueError("complex resolvent regression requires nonzero imaginary part")
+
+    vertices, edges, _faces = sg_tree_graph_with_faces(level)
+    h, _ = build_su2_bundle(level, math.pi, commuting=commuting)
+    vcount = len(vertices)
+    degree = np.zeros(vcount, dtype=float)
+    for source, target in edges:
+        degree[source] += 1.0
+        degree[target] += 1.0
+
+    if sector is None:
+        h_use = h
+        diagonal_degree = np.repeat(degree, 2)
+        corners, _ = boundary_data(vertices, level)
+        boundary = vertex_dofs(corners)
+        dimension = 2 * vcount
+    else:
+        indices = np.arange(sector, 2 * vcount, 2)
+        h_use = h[np.ix_(indices, indices)]
+        diagonal_degree = degree
+        lookup = {point: i for i, point in enumerate(vertices)}
+        boundary = np.asarray([
+            lookup[(0.0, 0.0)], lookup[(1.0, 0.0)], lookup[(0.0, 1.0)]
+        ], dtype=int)
+        dimension = vcount
+
+    identity = np.eye(dimension, dtype=complex)
+    h_shifted = h_use + parameter * identity
+    adjacency = np.diag(diagonal_degree) - h_use
+    bulk = (4.0 + parameter) * identity - adjacency
+
+    projection = np.zeros((dimension, dimension), dtype=complex)
+    projection[boundary, boundary] = 1.0
+    error = float(np.max(np.abs(bulk - h_shifted - 2.0 * projection)))
+    assert error < 2e-9, error
+
+    trace_bulk = np.trace(np.linalg.solve(bulk, identity)) / dimension
+    trace_h = np.trace(np.linalg.solve(h_shifted, identity)) / dimension
+    rank_bound = 2.0 * len(boundary) / (dimension * eta**2)
+    assert abs(trace_bulk - trace_h) <= rank_bound + 2e-9
+    return complex(trace_bulk), complex(trace_h), float(rank_bound)
+
+
+def check_commuting_complex_characters(level, parameter):
+    vertices, _edges, _faces = sg_tree_graph_with_faces(level)
+    h, _ = build_su2_bundle(level, math.pi, commuting=True)
+    vcount = len(vertices)
+    plus = np.arange(0, 2 * vcount, 2)
+    minus = np.arange(1, 2 * vcount, 2)
+    assert np.max(np.abs(h[np.ix_(plus, minus)])) < 2e-9
+
+    value_a = finite_complex_transform(level, parameter, True, sector=0)[0]
+    value_b = finite_complex_transform(level, parameter, True, sector=1)[0]
+    combined = finite_complex_transform(level, parameter, True)[0]
+    assert abs(value_a - value_b) < 2e-8
+    assert abs(combined - 0.5 * (value_a + value_b)) < 2e-8
+    return 0.5 * (value_a + value_b)
+
+
 def check_commuting_characters(level, mass):
     vertices, _edges, _faces = sg_tree_graph_with_faces(level)
     h, _ = build_su2_bundle(level, math.pi, commuting=True)
@@ -306,6 +379,33 @@ def main():
                     f"H-resolvent={h_trace:.15g}, "
                     f"finite-rank bound={rank_bound:.3e}, "
                     f"|finite-limit|={abs(finite_m-value):.3e}"
+                )
+
+    for parameter in (0.25 + 0.15j, -0.1 + 0.35j, 1.0 + 0.6j):
+        eta = abs(parameter.imag)
+        print(f"complex t={parameter}, |Im t|={eta:g}:")
+        for commuting in (False, True):
+            value, tail = stieltjes_series(parameter, commuting, args.series_terms)
+            model = "C4 control" if commuting else "Q8"
+            print(
+                f"  {model}: m_sigma={value}, "
+                f"half-plane-series-tail<={tail:.3e}"
+            )
+            for level in range(1, args.max_level + 1):
+                if commuting:
+                    finite_value = check_commuting_complex_characters(level, parameter)
+                else:
+                    finite_value = finite_complex_transform(
+                        level, parameter, False
+                    )[0]
+                _bulk, h_value, rank_bound = finite_complex_transform(
+                    level, parameter, commuting
+                )
+                print(
+                    f"    m={level}, finite trace={finite_value}, "
+                    f"H-resolvent={h_value}, "
+                    f"finite-rank bound={rank_bound:.3e}, "
+                    f"|finite-limit|={abs(finite_value-value):.3e}"
                 )
 
     print("PASS: differentiated Schur series and finite-rank Stieltjes checks")

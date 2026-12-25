@@ -149,6 +149,73 @@ m_{\sigma_\rho}(4+t)
 $$
 Thus the Stieltjes transform is computable on the full real ray $w>2+\sqrt3$ using only the fixed-size boundary state, with a rigorous geometric truncation error. Since $g>0$, this domain includes $t=0$ and hence the point $w=4$.
 
+### Complex Stieltjes parameters
+
+The same differentiated recursion converges for every nonreal $t$. Put $\eta=|\operatorname{Im}t|>0$ and let $A(t)=H+tI$. Every principal block of $A(t)$ has inverse norm at most $1/\eta$. For a retained skeleton $S$ and eliminated interior $I$, write
+$$
+\mathscr S(t)=A_{SS}-A_{SI}A_{II}^{-1}A_{IS}.
+$$
+Set $Y=-A_{II}^{-1}A_{IS}$ and $X=(I,Y)^{\mathsf T}$. Then
+$$
+A(t)X=\begin{pmatrix}\mathscr S(t)\\0\end{pmatrix},
+\qquad
+\mathscr S(t)=X^*A(t)X.
+$$
+Taking imaginary parts gives
+$$
+\operatorname{sgn}(\operatorname{Im}t)\operatorname{Im}\mathscr S(t)
+=\eta X^*X\succeq\eta I.
+$$
+Thus every principal compression of the skeleton response, in particular the glue block $G_j(-t)$, has inverse norm at most $1/\eta$.
+
+The derivative is obtained directly from the Schur formula:
+$$
+\mathscr S'(t)=I+A_{SI}A_{II}^{-2}A_{IS},
+\qquad
+\|\mathscr S'(t)\|\le1+\frac{64}{\eta^2}.
+$$
+Consequently
+$$
+\left|\operatorname{Tr}\!\left(G_j(-t)^{-1}\dot G_j(t)\right)\right|
+\le\frac6\eta\left(1+\frac{64}{\eta^2}\right),
+\qquad
+\left|\frac{d}{dt}\log D_1(-t)\right|\le\frac6\eta.
+$$
+The derivative series (6) converges locally uniformly in both open half-planes, with truncation tail
+$$
+\boxed{
+\frac{1+64/\eta^2}{\eta\,3^{M+1}}.
+}
+$$
+
+To identify its sum, write $D_m(t)$ for the interior Dirichlet determinant and $S_m(t)$ for the six-dimensional outer-corner Schur response. The exact determinant recursion gives
+$$
+\frac{d}{dt}\log D_{m+1}(t)
+=3\frac{d}{dt}\log D_m(t)
++\operatorname{Tr}\!\left(G_m(-t)^{-1}\dot G_m(t)\right).
+$$
+The full determinant factorization gives
+$$
+\frac1{N_m}\operatorname{Tr}(H_m+tI)^{-1}
+=
+\frac1{N_m}\left[
+\frac{d}{dt}\log D_m(t)
++\operatorname{Tr}\!\left(S_m(t)^{-1}S_m'(t)\right)
+\right].
+$$
+The last trace is bounded in absolute value by $6(1+64/\eta^2)/\eta$, so its normalized contribution tends to zero. Solving the scalar recurrence and using the uniform tail bound yields (6) as the limit of the normalized resolvent trace of $H_m+tI$.
+
+Finally, the finite-rank resolvent identity from (1) gives
+$$
+\left|
+\frac1{N_m}\operatorname{Tr}(wI-M_m)^{-1}
+-\frac1{N_m}\operatorname{Tr}(H_m+tI)^{-1}
+\right|
+\le\frac{12}{N_m\eta^2},
+\qquad w=4+t.
+$$
+Since $\sigma_{m,\rho}\Rightarrow\sigma_\rho$ and $\lambda\mapsto(w-\lambda)^{-1}$ is bounded and continuous for nonreal $w$, the first normalized trace converges to $m_{\sigma_\rho}(w)$. Local uniform convergence justifies the limit. Thus (6) represents the Stieltjes transform throughout both nonreal half-planes, not only on the real ray $w>2+\sqrt3$. Its boundary values remain the route to determining the exact support components.
+
 ## 3. Stieltjes transform of the non-universal pole measure
 
 Let $\mu_\rho$ be the limiting non-universal pole measure. The weak-limit theorem expresses it as the symmetric quadratic-root push-forward of $\sigma_\rho$, where
