@@ -6,23 +6,25 @@ abstract: >-
   A source-pinned RFT-SIRM mathematical research snapshot covering the public
   Lean formalization landscape for the Riemann Hypothesis, classical proof
   reconstruction obligations, equivalent RH criteria, and an original
-  all-level finite-graph spectral identity. The wider RFT-SIRM programme
-  includes ARITHION, a typed source-language and exact mathematical-computing
-  toolkit with proof-carrying rational-equality certificates, independent
-  verification, selected Lean 4 formal models, explicit numerical semantics,
-  and finite graph and operator libraries. In this Riemann-Hypothesis
-  repository, ARITHION is documented as related research infrastructure and
-  is not a direct runtime dependency of the current research scripts. The
-  finite-graph identity is recorded as a written proof, not yet Lean-checked
-  or independently peer-reviewed. No continuum limit, zeta-function bridge,
-  or proof of the Riemann Hypothesis is claimed.
+  all-level finite-graph spectral identity. It additionally develops a finite
+  graph-Artin construction for the pinned Sierpiński-gasket SU(2) connection:
+  a Bass-Stark-Terras determinant identification for finite voltage covers,
+  exact pole-order and pole-exclusion results, weak convergence of normalized
+  non-universal graph-pole measures, and Stieltjes-transform formulas derived
+  from a finite-dimensional Schur recursion. A local Lean 4.37.1 / Mathlib
+  v4.37.1 library kernel-checks selected scalar recurrence, pointwise algebra,
+  and recursive graph-geometry declarations; the full graph-Artin, spectral-
+  measure, and weak-limit arguments are not formalized in Lean. These graph-
+  Artin objects are not identified with number-field L-functions or the
+  Riemann zeta function. No prime correspondence, RH-equivalent criterion,
+  continuum-limit bridge, or proof of RH is claimed.
 authors:
   - family-names: Zaprudnov
     given-names: Evgeny
     affiliation: RFT-SIRM Research
     orcid: "https://orcid.org/0009-0007-8052-390X"
-version: "0.1.1"
-date-released: "2026-12-24"
+version: "0.2.0"
+date-released: "2026-12-25"
 keywords:
   - Riemann Hypothesis
   - ARITHION
