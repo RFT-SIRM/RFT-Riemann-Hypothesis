@@ -4,18 +4,11 @@
 </p>
 
 <p align="center">
-  <a href="RH_STATEMENT.md"><img src="docs/badges/rh-target.svg" width="159" height="31" alt="EXACT RH TARGET: Statement and conventions"></a>&nbsp;&nbsp;
-  <a href="proof_audit/FIVE_THEOREMS.md"><img src="docs/badges/alpoge-sernau.svg" width="159" height="31" alt="ALPÖGE / SERNAU: Five declarations mapped"></a>&nbsp;&nbsp;
-  <a href="proof_audit/OPENAI_ERH.md"><img src="docs/badges/openai-extended-rh.svg" width="159" height="31" alt="OPENAI EXTENDED RH: Dedekind-zeta audit"></a>&nbsp;&nbsp;
-  <a href="proof_audit/RECONSTRUCTION_STATUS.md"><img src="docs/badges/classical-reconstruction.svg" width="159" height="31" alt="CLASSICAL PROOF: Open obligations tracked"></a>&nbsp;&nbsp;
-  <a href="criteria/README.md"><img src="docs/badges/equivalent-criteria.svg" width="159" height="31" alt="RH CRITERIA: Six formulations mapped"></a>
+  <a href="RH_STATEMENT.md"><img src="docs/badges/rh-target.svg" width="185" height="34" alt="EXACT RH TARGET: Statement and conventions"></a>&nbsp;&nbsp;&nbsp;  <a href="proof_audit/FIVE_THEOREMS.md"><img src="docs/badges/alpoge-sernau.svg" width="185" height="34" alt="ALPÖGE / SERNAU: Five declarations mapped"></a>&nbsp;&nbsp;&nbsp;  <a href="proof_audit/OPENAI_ERH.md"><img src="docs/badges/openai-extended-rh.svg" width="185" height="34" alt="OPENAI EXTENDED RH: Dedekind-zeta audit"></a>&nbsp;&nbsp;&nbsp;  <a href="proof_audit/RECONSTRUCTION_STATUS.md"><img src="docs/badges/classical-reconstruction.svg" width="185" height="34" alt="CLASSICAL PROOF: Open obligations tracked"></a>&nbsp;&nbsp;&nbsp;  <a href="criteria/README.md"><img src="docs/badges/equivalent-criteria.svg" width="185" height="34" alt="RH CRITERIA: Six formulations mapped"></a>
 </p>
 
 <p align="center">
-  <a href="proof_audit/CYCLE_GREEN_PAIR_RECURSION.md"><img src="docs/badges/finite-graph-theorem.svg" width="159" height="31" alt="FINITE-GRAPH RESULT: All-level written proof"></a>&nbsp;&nbsp;
-  <a href="proof_audit/BOUNDARY_SCHUR_RECURSION.md"><img src="docs/badges/boundary-schur.svg" width="159" height="31" alt="BOUNDARY SCHUR: Exact block recursion"></a>&nbsp;&nbsp;
-  <a href="CLAIMS_AND_EVIDENCE.md"><img src="docs/badges/claims-evidence.svg" width="159" height="31" alt="CLAIMS & EVIDENCE: Scope and status ledger"></a>&nbsp;&nbsp;
-  <a href=".github/workflows/ci.yml"><img src="docs/badges/project-integrity.svg" width="159" height="31" alt="PROJECT INTEGRITY: Tests and regressions"></a>&nbsp;&nbsp;
+  <a href="proof_audit/CYCLE_GREEN_PAIR_RECURSION.md"><img src="docs/badges/finite-graph-theorem.svg" width="185" height="34" alt="FINITE-GRAPH RESULT: All-level written proof"></a>&nbsp;&nbsp;&nbsp;  <a href="proof_audit/BOUNDARY_SCHUR_RECURSION.md"><img src="docs/badges/boundary-schur.svg" width="185" height="34" alt="BOUNDARY SCHUR: Exact block recursion"></a>&nbsp;&nbsp;&nbsp;  <a href="CLAIMS_AND_EVIDENCE.md"><img src="docs/badges/claims-evidence.svg" width="185" height="34" alt="CLAIMS &amp; EVIDENCE: Scope and status ledger"></a>&nbsp;&nbsp;&nbsp;  <a href=".github/workflows/ci.yml"><img src="docs/badges/project-integrity.svg" width="185" height="34" alt="PROJECT INTEGRITY: Tests and regressions"></a>&nbsp;&nbsp;&nbsp;  <a href="docs/RELEASE_NOTES_0.2.0.md"><img src="docs/badges/release-0.2.0.svg" width="185" height="34" alt="RESEARCH RELEASE 0.2.0: Graph-Artin milestone"></a>
 </p>
 
 <p align="center"><strong>RFT-SIRM Research</strong></p>
