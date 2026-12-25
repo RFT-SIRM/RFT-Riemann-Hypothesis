@@ -40,7 +40,7 @@ For this Riemann-Hypothesis snapshot, ARITHION is documented as related research
 For the pinned index-oriented Sierpiński graph family, an all-level induction proves the following exact difference between the scalar cycle-space Gram eigenvalues of the non-commuting rank-two SU(2) connection and its commuting control:
 
 ```math
-\\lambda_m^{NC}-\\lambda_m^{C}=\\frac{2\\cdot3^{m-1}+1}{36},\\qquad m\\ge1.
+\lambda_m^{NC}-\lambda_m^{C}=\frac{2\cdot3^{m-1}+1}{36},\qquad m\ge1.
 ```
 
 The proof reduces the result to three Green pairings of the graph Laplacian and accounts for the single copy-2 edge-orientation reversal. See [the complete Green-pair recursion](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md) and the source-pinned [finite-level determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md).
