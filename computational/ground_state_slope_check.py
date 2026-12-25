@@ -80,7 +80,10 @@ def gram_eigenvalues(m):
 
 
 THETA = 1e-3
-for level in range(1, 6):
+MAX_LEVEL = int(os.environ.get("RH_BRIDGE_MAX_LEVEL", "5"))
+if not 1 <= MAX_LEVEL <= 5:
+    raise SystemExit("RH_BRIDGE_MAX_LEVEL must be between 1 and 5")
+for level in range(1, MAX_LEVEL + 1):
     n, nc, c = gram_eigenvalues(level)
     row = [level, n]
     for commuting, value in ((False, nc), (True, c)):

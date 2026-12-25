@@ -31,6 +31,7 @@ The machine-readable registry is data/claims.json. This document explains the ev
 | RFT-RH-001 | The RFT-SIRM portfolio currently supplies a proved bridge to the nontrivial zeros of zeta. | NOT_ESTABLISHED | No such bridge is claimed in this repository. |
 | RFT-RH-002 | An independent RFT-SIRM proof of RH has been established. | NOT_ESTABLISHED | No proof is claimed. |
 | RFT-SG-GREEN-001 | The infinitesimal cycle-space Gram eigenvalue difference for the pinned non-commuting SU(2) gasket connection and its commuting control is exactly $\frac{2\cdot3^{m-1}+1}{36}$ for every level m≥1. | WRITTEN_PROOF | Exact finite-graph induction; no continuum limit or RH bridge is established. |
+| RFT-GRAPH-ARTIN-001 | At theta=pi, the pinned SU(2) connection is a Q8 voltage representation and its Artin graph L-function has Bass determinant factor H_m(pi). | WRITTEN_PROOF | Exact finite graph-Artin identity; no number-field zeta or classical RH connection is established. |
 | CRIT-001 | A criterion-by-criterion comparison has selected the first independent research target. | OPEN | Selection follows proof audit and reconstruction. |
 
 ## Required fields for every new claim

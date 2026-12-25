@@ -23,13 +23,20 @@ from graph.sg_graph import sg_tree_graph_with_faces  # noqa: E402
 from operators.operators import build_su2_bundle  # noqa: E402
 from su2.su2_utils import I2, su2_rotation  # noqa: E402
 
-for m in range(1, 8):
+STRUCTURE_MAX_LEVEL = int(os.environ.get("RH_BRIDGE_STRUCTURE_MAX_LEVEL", "7"))
+OPERATOR_MAX_LEVEL = int(os.environ.get("RH_BRIDGE_OPERATOR_MAX_LEVEL", "4"))
+if not 1 <= STRUCTURE_MAX_LEVEL <= 7:
+    raise SystemExit("RH_BRIDGE_STRUCTURE_MAX_LEVEL must be between 1 and 7")
+if not 1 <= OPERATOR_MAX_LEVEL <= 4:
+    raise SystemExit("RH_BRIDGE_OPERATOR_MAX_LEVEL must be between 1 and 4")
+
+for m in range(1, STRUCTURE_MAX_LEVEL + 1):
     V, E, F = sg_tree_graph_with_faces(m)
     edges = {tuple(sorted(e)) for e in E}
     tri = [tuple(sorted(p)) for f in F for p in ((f[0], f[1]), (f[1], f[2]), (f[0], f[2]))]
     assert len(tri) == len(set(tri)) == len(edges) == 3 ** (m + 1) and set(tri) == edges
     assert len(F) == 3 ** m and {v for f in F for v in f} == set(range(len(V)))
-print("structure: PASS (m = 1..7)")
+print(f"structure: PASS (m = 1..{STRUCTURE_MAX_LEVEL})")
 
 
 def triangle_min(u):
@@ -48,7 +55,7 @@ for t in list(rng.uniform(0, 8 * np.pi, 40)) + [0.05, np.pi, 2 * np.pi, 3 * np.p
     g = 2 - 2 * np.cos(abs((t / 2 + np.pi) % (2 * np.pi) - np.pi) / 3)
     for axis in range(3):
         err = max(err, abs(triangle_min(su2_rotation(axis, t)) - g))
-    for m in range(1, 5):
+    for m in range(1, OPERATOR_MAX_LEVEL + 1):
         for commuting in (False, True):
             h, _ = build_su2_bundle(m, t, commuting=commuting)
             margin = min(margin, np.linalg.eigvalsh(h)[0] - g)

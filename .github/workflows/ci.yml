@@ -58,3 +58,61 @@ jobs:
         env:
           ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
         run: python proof_audit/check_cycle_green_pairings.py
+
+  research-bridge:
+    name: Finite graph-Artin bridge and bounded regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check out the pinned SU(2) graph and operator source
+        uses: actions/checkout@v4
+        with:
+          repository: RFT-SIRM/Evgeny-Theorem
+          ref: f3f0442c2070d938d72a7487260d1a50784ab687
+          path: external/Evgeny-Theorem
+
+      - name: Install numerical dependencies
+        run: python -m pip install numpy==1.26.4 scipy==1.14.1
+
+      - name: Verify exact Q8 and C4 voltage covers
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+        run: python computational/check_quaternion_voltage_cover.py --max-level 4
+
+      - name: Verify exact finite Green-pair coefficients
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+        run: python computational/green_pair_exact_check.py 3
+
+      - name: Verify the ground-state slope on bounded levels
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+          RH_BRIDGE_MAX_LEVEL: "3"
+        run: python computational/ground_state_slope_check.py
+
+      - name: Verify the local spectral-gap checks on bounded levels
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+          RH_BRIDGE_STRUCTURE_MAX_LEVEL: "7"
+          RH_BRIDGE_OPERATOR_MAX_LEVEL: "2"
+        run: python computational/spectral_gap_check.py
+
+      - name: Reproduce the small-angle spectral scaling on bounded levels
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+          RH_BRIDGE_MAX_LEVEL: "2"
+        run: python computational/low_spectrum_scaling.py
+
+      - name: Reproduce the Gram-slope extrapolation on bounded levels
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+          RH_BRIDGE_MAX_LEVEL: "6"
+        run: python computational/gram_limit_extrapolation.py

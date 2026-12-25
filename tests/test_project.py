@@ -70,6 +70,17 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertEqual(dependencies[0]["commit"], "f3f0442c2070d938d72a7487260d1a50784ab687")
         self.assertEqual(dependencies[1]["commit"], "cb553d701feac8cbeab3ddbe49dc77fb6f0be82b")
 
+    def test_q8_artin_graph_bridge_has_a_finite_graph_evidence_boundary(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(item for item in registry["claims"] if item["id"] == "RFT-GRAPH-ARTIN-001")
+        self.assertEqual(claim["status"], "WRITTEN_PROOF")
+        self.assertIn("not the Riemann zeta function", claim["scope"])
+        for source in claim["sources"]:
+            self.assertTrue((ROOT / source).is_file(), source)
+        report = (ROOT / "proof_audit" / "TWISTED_IHARA_ARTIN_BRIDGE.md").read_text(encoding="utf-8")
+        self.assertIn("Stark and Terras", report)
+        self.assertIn("2(r_m-1)", report)
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
             with self.subTest(repository=item["repository"]):

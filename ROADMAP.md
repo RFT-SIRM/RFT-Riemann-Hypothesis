@@ -54,6 +54,9 @@ $$
 The proof is documented in [CYCLE_GREEN_PAIR_RECURSION.md](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). It does not establish a continuum limit or a theorem-level bridge to zeta/RH; S14 remains open.
 
 
+
+**Finite graph-Artin layer (25 December 2026):** at theta=pi, the pinned non-commuting connection is the standard two-dimensional representation of a connected Q8 voltage cover; the commuting control is the sum of two characters of a connected C4 cover. The Bass-Stark-Terras formula identifies the corresponding Artin determinant factor at u=1 with H_m(pi). The exact derivation is in [TWISTED_IHARA_ARTIN_BRIDGE.md](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md), with an integer-quaternion cover regression in CI. This is a finite graph-theoretic intermediate result, not a number-field zeta identity; S14 and RH-BRIDGE-01 remain open.
+
 ## R4 — New theorem and formalization
 **IN PROGRESS — finite-graph theorem written; formalization and independent review open**
 

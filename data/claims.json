@@ -127,6 +127,23 @@
         "Determine the refinement asymptotics of the commuting control Gram scalar and prove estimates uniform in graph level for the finite-angle determinant remainder.",
         "Establish a separate theorem-level bridge to a zeta function, an L-function, or an RH-equivalent criterion; none is currently known."
       ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-001",
+      "title": "At theta=pi, the pinned Sierpinski SU(2) connection gives a connected Q8 voltage cover whose two-dimensional Artin graph L-function has Bass determinant factor H_m(pi).",
+      "status": "WRITTEN_PROOF",
+      "scope": "A finite-level graph-theoretic identity for every m>=1. The graph Artin L-function is rational in its graph variable and is indexed by primitive graph cycles; it is not the Riemann zeta function, a number-field L-function, or a statement about their zeros.",
+      "sources": [
+        "proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md",
+        "computational/check_quaternion_voltage_cover.py",
+        "references/PROGRAMME_SOURCE_PINS.md"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Independently formalize or review the voltage-cover identification and the representation-specific Bass determinant specialization.",
+        "Determine the pole asymptotics of the Q8 and C4 graph-Artin families under refinement.",
+        "Establish a separate arithmetic theorem before interpreting any graph-cycle quantity as a number-theoretic prime or zeta object."
+      ]
     }
   ]
 }

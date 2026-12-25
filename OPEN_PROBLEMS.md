@@ -68,3 +68,10 @@ Formalize a new result only after a complete paper proof and exact source depend
 Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pinned graph and operator sources. Check the base Green potentials, the induction proving that the copy-2 reversal occurs at every level and affects exactly the distinguished flux edge, invariance of the two local Green drops, and the one-dimensional macro-cycle decomposition.
 
 **Acceptance:** an independent line-by-line mathematical review or a Lean development at a pinned toolchain with theorem-specific axiom and dependency reports. This task does not close the separate RH bridge.
+
+
+## RH-GRAPH-ARTIN-01 — Analyze the Q8/C4 Artin graph family
+
+Starting from the exact finite-level graph-Artin identity in proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md, determine the pole distribution and asymptotics of the non-commuting Q8 Artin L-functions and the two commuting C4 character factors as the Sierpiński level grows.
+
+**Acceptance:** an exact statement about the graph-L-function poles or a rigorously controlled limiting object, with the base graph, representation, normalization, and limiting process fixed. Any proposed number-theoretic interpretation must be a separate theorem. This item is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.

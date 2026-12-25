@@ -25,8 +25,11 @@ def lam(m):
     X=sl.splu(L).solve(Br@q)
     Pq=q-Br.T@X
     nc=(Pq**2).sum()/4; s=Pq.sum(1); return n,nc,float((s*s).sum())/4
+MAX_LEVEL = int(os.environ.get("RH_BRIDGE_MAX_LEVEL", "9"))
+if not 3 <= MAX_LEVEL <= 9:
+    raise SystemExit("RH_BRIDGE_MAX_LEVEL must be between 3 and 9")
 vals=[]
-for m in range(1,10):
+for m in range(1, MAX_LEVEL + 1):
     n,nc,c=lam(m); vals.append((n,nc,c)); print(m,n,nc/n,c/n,flush=True)
 x=[v[1]/v[0] for v in vals]; y=[v[2]/v[0] for v in vals]
 for nm,s in (("NC/N",x),("C/N",y)):
