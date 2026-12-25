@@ -47,7 +47,7 @@ The recursive graph construction writes \(G_{m+1}\) as three copies of \(G_m\), 
 2. copies zero and one retain the child edge transports;
 3. in copy two, exactly one flux edge, the distinguished edge incident to the child corner \(c_1\), has its orientation reversed; all other edge transports are unchanged.
 
-Thus, away from a fixed-radius neighbourhood of the six child-corner appearances and of that one exceptional edge, the rooted radius-\(R\) voltage-labelled neighbourhood in the parent is identical to the corresponding child neighbourhood. The degree is at most four, so the number of roots in these exceptional neighbourhoods is bounded by a constant \(C_R\) depending only on \(R\), not on \(m\). The change from sampling the three child copies with equal weights to sampling the parent vertices uniformly changes the weights only at the finitely many glue vertices; its total variation cost is also \(O(v_m^{-1})\).
+Thus, away from a fixed-radius neighbourhood of the six child-corner appearances and of that one exceptional edge, the rooted radius-\(R\) voltage-labelled neighbourhood in the parent is identical to the corresponding child neighbourhood. The degree is at most four, so the number of roots in these exceptional neighbourhoods is bounded by a constant \(C_R\) depending only on \(R\), not on \(m\). Identifying the six glue-corner appearances changes only finitely many sample entries, while the normalization changes each remaining vertex weight by a relative \(O(v_m^{-1})\); the combined total variation cost is \(O(v_m^{-1})\).
 
 Let \(\nu_{m,R}\) be the law of the rooted radius-\(R\) voltage-labelled neighbourhood of a uniformly chosen vertex of \(G_m\). The preceding coupling gives
 \[
