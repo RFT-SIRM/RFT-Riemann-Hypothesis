@@ -357,18 +357,24 @@ theorem sgFacesOrdered_nondegenerate (m : Nat) (face : SGFace)
       subst face
       norm_num [sgFaceVerticesDistinct]
   | succ m ih =>
-      simp only [sgFacesOrdered, List.mem_append, List.mem_map] at hface
-      rcases hface with h0 | h12
-      · obtain ⟨childFace, hchild, rfl⟩ := h0
-        exact sgFaceVerticesDistinct_map (sgCopy0 m)
-          (sgCopy0_injective m) childFace (ih childFace hchild)
-      · rcases h12 with h1 | h2
-        · obtain ⟨childFace, hchild, rfl⟩ := h1
+      change face ∈
+        (((sgFacesOrdered m).map (mapSGFace (sgCopy0 m)) ++
+          (sgFacesOrdered m).map (mapSGFace (sgCopy1 m))) ++
+          (sgFacesOrdered m).map (mapSGFace (sgCopy2 m))) at hface
+      rcases List.mem_append.mp hface with h01 | h2
+      · rcases List.mem_append.mp h01 with h0 | h1
+        · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h0
+          rw [← hEq]
+          exact sgFaceVerticesDistinct_map (sgCopy0 m)
+            (sgCopy0_injective m) childFace (ih childFace hchild)
+        · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h1
+          rw [← hEq]
           exact sgFaceVerticesDistinct_map (sgCopy1 m)
             (sgCopy1_injective m) childFace (ih childFace hchild)
-        · obtain ⟨childFace, hchild, rfl⟩ := h2
-          exact sgFaceVerticesDistinct_map (sgCopy2 m)
-            (sgCopy2_injective m) childFace (ih childFace hchild)
+      · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h2
+        rw [← hEq]
+        exact sgFaceVerticesDistinct_map (sgCopy2 m)
+          (sgCopy2_injective m) childFace (ih childFace hchild)
 
 /-- A nondegenerate triangular face has exactly three distinct sides. -/
 theorem sgFaceEdges_card_of_vertices_distinct (face : SGFace)
@@ -377,7 +383,33 @@ theorem sgFaceEdges_card_of_vertices_distinct (face : SGFace)
   rcases face with ⟨a, b, c⟩
   change a ≠ b ∧ b ≠ c ∧ c ≠ a at hface
   rcases hface with ⟨hab, hbc, hca⟩
-  simp [sgFaceEdges, sgEdge, hab, hbc, hca]
+  have hAB_BC : sgEdge a b ≠ sgEdge b c := by
+    intro h
+    have hmem : a ∈ sgEdge b c := by
+      simpa [h] using (show a ∈ sgEdge a b by simp [sgEdge])
+    simpa [sgEdge, hab, hca.symm] using hmem
+  have hAB_CA : sgEdge a b ≠ sgEdge c a := by
+    intro h
+    have hmem : b ∈ sgEdge c a := by
+      simpa [h] using (show b ∈ sgEdge a b by simp [sgEdge])
+    simpa [sgEdge, hbc, hab.symm] using hmem
+  have hBC_CA : sgEdge b c ≠ sgEdge c a := by
+    intro h
+    have hmem : b ∈ sgEdge c a := by
+      simpa [h] using (show b ∈ sgEdge b c by simp [sgEdge])
+    simpa [sgEdge, hbc, hab.symm] using hmem
+  have hOuter :
+      sgEdge a b ∉ insert (sgEdge b c) ({sgEdge c a} : Finset SGEdge) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    exact ⟨hAB_BC, hAB_CA⟩
+  have hInner : sgEdge b c ∉ ({sgEdge c a} : Finset SGEdge) := by
+    simp only [Finset.mem_singleton]
+    exact hBC_CA
+  change (insert (sgEdge a b)
+      (insert (sgEdge b c) ({sgEdge c a} : Finset SGEdge))).card = 3
+  rw [Finset.card_insert_of_not_mem hOuter]
+  rw [Finset.card_insert_of_not_mem hInner]
+  simp
 
 /-- Every ordered leaf face contributes exactly three distinct sides. -/
 theorem sgFacesOrdered_faceEdges_card (m : Nat) (face : SGFace)
