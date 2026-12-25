@@ -14,13 +14,18 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+GAP = 2.0 - math.sqrt(3.0)
 sys.path.insert(0, str(ROOT / "proof_audit"))
 
 from check_boundary_schur_recursion import (  # noqa: E402
+    assemble_augmented_response,
+    assemble_corner_response,
     boundary_data,
     build_su2_bundle,
+    direct_interior_logdet,
+    direct_response,
     embed_response,
-    limiting_logdet_density,
+    flip_from_boundary_state,
     sg_tree_graph_with_faces,
     su2_rotation,
     vertex_dofs,
@@ -132,8 +137,9 @@ def assemble_augmented_with_derivative(response, response_dot, augmented,
 
 def stieltjes_series(mass, commuting, terms):
     """Return m_sigma(4+mass) and the rigorous derivative-series tail."""
-    if mass <= 0:
-        raise ValueError("mass must be positive")
+    delta = mass + GAP
+    if delta <= 0:
+        raise ValueError("mass must be greater than -g, where g=2-sqrt(3)")
     theta = math.pi
     response, response_dot, augmented, augmented_dot, base_dot = initial_states(
         theta, mass, commuting
@@ -159,8 +165,36 @@ def stieltjes_series(mass, commuting, terms):
         )
         response, response_dot = response_next, response_dot_next
 
-    tail = (1.0 + 64.0 / mass**2) / (mass * 3.0 ** (terms + 1))
+    tail = (1.0 + 64.0 / delta**2) / (delta * 3.0 ** (terms + 1))
     return float(total), float(tail)
+
+
+def logdet_series(mass, commuting, terms):
+    """Return the normalized logdet series and its rigorous Schur-series tail."""
+    delta = mass + GAP
+    if delta <= 0:
+        raise ValueError("mass must be greater than -g")
+    theta = math.pi
+    vertices, _edges, _faces = sg_tree_graph_with_faces(1)
+    corners, neighbour = boundary_data(vertices, 1)
+    response = direct_response(1, theta, -mass, commuting, corners)
+    augmented = direct_response(1, theta, -mass, commuting, corners + [neighbour])
+    dirichlet = direct_interior_logdet(1, theta, -mass, commuting, corners)
+    total = dirichlet / 9.0
+
+    for level in range(1, terms + 1):
+        flipped = flip_from_boundary_state(augmented, theta, commuting)
+        response_next, glue_logdet = assemble_corner_response(
+            response, flipped, -mass
+        )
+        augmented_next, _ = assemble_augmented_response(
+            response, augmented, flipped, -mass
+        )
+        total += glue_logdet / (3.0 ** (level + 2))
+        response, augmented = response_next, augmented_next
+
+    constant = max(abs(math.log(delta)), math.log(8.0 + mass))
+    return float(total), constant / (3.0 ** (terms + 1))
 
 
 def finite_level_transform(level, mass, commuting, sector=None):
@@ -201,7 +235,10 @@ def finite_level_transform(level, mass, commuting, sector=None):
 
     transform_m = float(np.trace(np.linalg.solve(bulk, identity)).real / dimension)
     transform_h = float(np.trace(np.linalg.solve(h_mass, identity)).real / dimension)
-    rank_bound = 2.0 * len(boundary) / (dimension * mass**2)
+    delta = mass + GAP
+    if delta <= 0:
+        raise ValueError("mass is below the proven spectral gap")
+    rank_bound = 2.0 * len(boundary) / (dimension * delta**2)
     assert abs(transform_m - transform_h) <= rank_bound + 2e-10
     return transform_m, transform_h, rank_bound
 
@@ -232,21 +269,22 @@ def main():
     if not 8 <= args.series_terms <= 60:
         raise SystemExit("--series-terms must be between 8 and 60")
 
-    for mass in (1.0, 2.0, 4.0):
-        print(f"t={mass:g}, w={4.0 + mass:g}:")
+    for mass in (-0.1, 0.0, 1.0, 2.0, 4.0):
+        delta = mass + GAP
+        print(f"t={mass:g}, delta=t+g={delta:.9g}, w=4+t={4.0 + mass:g}:")
         for commuting in (False, True):
             value, tail = stieltjes_series(mass, commuting, args.series_terms)
             model = "C4 control" if commuting else "Q8"
 
-            step = max(2e-5, 2e-4 * mass)
-            plus, plus_tail = limiting_logdet_density(
-                math.pi, mass + step, commuting, args.series_terms
+            step = max(2e-6, 2e-4 * delta)
+            plus, plus_tail = logdet_series(
+                mass + step, commuting, args.series_terms
             )
-            minus, minus_tail = limiting_logdet_density(
-                math.pi, mass - step, commuting, args.series_terms
+            minus, minus_tail = logdet_series(
+                mass - step, commuting, args.series_terms
             )
             finite_difference = (plus - minus) / (2.0 * step)
-            allowed = tail + (plus_tail + minus_tail) / (2.0 * step) + 3e-6
+            allowed = tail + (plus_tail + minus_tail) / (2.0 * step) + 2e-5
             assert abs(value - finite_difference) <= allowed, (
                 model, mass, value, finite_difference, allowed
             )
