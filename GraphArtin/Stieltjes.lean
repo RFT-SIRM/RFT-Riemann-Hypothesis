@@ -13,8 +13,10 @@ theorem quadraticRoot_map (r λ : ℂ) (hr : r ≠ 0)
       3 * r + r⁻¹ - λ = (3 * r ^ 2 - λ * r + 1) / r := by
     field_simp [hr]
     ring
-  rw [hfactor, hroot]
-  simp
+  have hzero : 3 * r + r⁻¹ - λ = 0 := by
+    rw [hfactor, hroot]
+    simp
+  exact sub_eq_zero.mp hzero
 
 /--
 The symmetric resolvent of two numbers with sum λ/3 and product 1/3
