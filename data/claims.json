@@ -160,8 +160,42 @@
       ],
       "source_revision": null,
       "open_obligations": [
+        "Formalize the graph-level derivation of the weighted four-cycle recurrence, its identification with actual determinant-root fourth moments, the finite graph/voltage-cover/Bass identities, the spectral gap and rank-six comparison, the weak-limit measure argument, and the complex Schur-series convergence. The current kernel-checked algebraic subresults are recorded separately.",
         "Determine the actual support components or an explicit density of the limiting local spectral measure, using boundary values of the complex Stieltjes transform.",
         "Establish a separate arithmetic theorem before proposing a number-theoretic interpretation."
+      ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-001",
+      "title": "The scalar weighted-four-cycle recurrence consequences and finite fourth-moment expression are checked by the local Lean kernel.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "At the pinned Lean/Mathlib environment, Lean verifies the closed form and level-indexed recurrence for the rational sequence defined by T_0=-2/27 and T_(k+1)=3T_k+10/81, and verifies the exact algebraic simplification of the derived expression 8*T_m/(3*(3^m+1)). The recurrence is an input definition in the current Lean source: the proof that the actual weighted simple four-cycle sum on the pinned Sierpiński graphs satisfies this recurrence, and the identity with actual finite determinant-root fourth moments, are not yet formalized.",
+      "sources": [
+        "GraphArtin/FourCycle.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md"
+      ],
+      "source_revision": "8facb7809c76f517a2508438f0a9a0178d633d81",
+      "open_obligations": [
+        "Define the finite graph, simple four-cycles, holonomy weights, and boundary gluing in Lean.",
+        "Prove the graph gluing update T_(m+1)=3*T_m+10/81 from the actual cycle enumeration.",
+        "Prove that the finite fourth-moment trace difference is the stated weighted cycle sum."
+      ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-002",
+      "title": "The pointwise complex quadratic-root Stieltjes-kernel identity is checked by the local Lean kernel.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "For complex z, lam, r1, and r2 satisfying the explicitly stated root, sum, product, and nonzero-denominator hypotheses, Lean proves the root map 3*r+1/r=lam and the pointwise symmetric-resolvent identity. This is a scalar algebraic identity; it is not yet integrated against a measure and does not formalize the weak-limit or analytic Schur-series theorems.",
+      "sources": [
+        "GraphArtin/Stieltjes.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md"
+      ],
+      "source_revision": "8facb7809c76f517a2508438f0a9a0178d633d81",
+      "open_obligations": [
+        "Define the actual quadratic-root push-forward as a measure and prove the integral Stieltjes identity.",
+        "Connect the pointwise identity to the limiting adjacency spectral measure proved in the written weak-limit argument."
       ]
     }
   ]

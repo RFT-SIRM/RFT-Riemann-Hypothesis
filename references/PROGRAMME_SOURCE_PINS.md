@@ -43,3 +43,15 @@ The finite graph-Artin construction uses the following exact read-only source re
 - Reproducibility: the `research-bridge` GitHub Actions job checks out this commit by SHA before running the finite voltage-cover certificate.
 
 The source tree is read-only. The corresponding machine-readable pin is in `data/source-pins.json` under `research_dependencies`.
+
+
+## Local Lean formalization dependency
+
+The graph-Artin algebraic formalization is a separate repository-local Lake project:
+
+- Lean toolchain: `leanprover/lean4:v4.37.1`
+- Mathlib tag: `v4.37.1`
+- Mathlib commit: `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`
+- First successful kernel build and axiom-audit source revision: `8facb7809c76f517a2508438f0a9a0178d633d81`
+
+This local environment is independent of the read-only external RH proof environments audited above. Current formalization scope and remaining gates are in [LEAN_FORMALIZATION.md](../docs/LEAN_FORMALIZATION.md).

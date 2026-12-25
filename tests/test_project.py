@@ -158,6 +158,30 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("weightedFourCycleSum_recurrence", four_cycle)
         self.assertIn("q8C4FourthMomentDifference_closed", four_cycle)
 
+    def test_graph_artin_lean_claims_report_the_exact_kernel_scope(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claims = {item["id"]: item for item in registry["claims"]}
+        for claim_id in ("RFT-GRAPH-ARTIN-LEAN-001", "RFT-GRAPH-ARTIN-LEAN-002"):
+            self.assertEqual(claims[claim_id]["status"], "LEAN_CHECKED_LOCAL")
+            self.assertEqual(
+                claims[claim_id]["source_revision"],
+                "8facb7809c76f517a2508438f0a9a0178d633d81",
+            )
+        self.assertEqual(
+            claims["RFT-GRAPH-ARTIN-POLES-001"]["status"],
+            "WRITTEN_PROOF",
+        )
+        scope = (ROOT / "docs" / "LEAN_FORMALIZATION.md").read_text(encoding="utf-8")
+        self.assertIn("does not yet formalize", scope)
+        for relative in (
+            "GraphArtin/FourCycle.lean",
+            "GraphArtin/Stieltjes.lean",
+            "GraphArtin/AxiomAudit.lean",
+        ):
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotIn("sorryAx", source)
+            self.assertNotIn("admit", source)
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
             with self.subTest(repository=item["repository"]):

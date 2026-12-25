@@ -70,6 +70,21 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 **Acceptance:** an independent line-by-line mathematical review or a Lean development at a pinned toolchain with theorem-specific axiom and dependency reports. This task does not close the separate RH bridge.
 
 
+## RH-GRAPH-ARTIN-LEAN-01 — Complete the Lean formalization of the graph-Artin results
+
+**Initial algebraic tranche passed:** at commit `8facb7809c76f517a2508438f0a9a0178d633d81`, the pinned Lean 4.37.1 / Mathlib v4.37.1 project built successfully and the theorem-specific axiom audit completed. The scalar recurrence consequences and pointwise quadratic-root Stieltjes-kernel identities are recorded separately as `LEAN_CHECKED_LOCAL` claims `RFT-GRAPH-ARTIN-LEAN-001` and `RFT-GRAPH-ARTIN-LEAN-002`. Their exact scope and limitations are in [LEAN_FORMALIZATION.md](docs/LEAN_FORMALIZATION.md).
+
+**Remaining work before this formalization gate can be closed:**
+1. Define the finite Sierpiński graph, face/edge partition, and three-copy gluing in Lean.
+2. Define weighted simple four-cycles and holonomies; derive the cycle recurrence from graph gluing instead of taking it as a definition.
+3. Prove the finite fourth-moment trace identity for the Q8/C4 determinant-root measures.
+4. Formalize the Q8/C4 voltage-cover group, connectedness, representations, and Bass determinant specialization.
+5. Formalize universal pole multiplicities, local face gaps, rank-six spectral comparison, and the sharpened support enclosure.
+6. Formalize weak convergence, the limiting quadratic-root push-forward, and the measure-level Stieltjes identity.
+7. Formalize the complex Schur/Dirichlet recursion, half-plane positivity, differentiated series, and geometric tails.
+
+**Acceptance:** all of the above are proved by the local Lean kernel with pinned toolchain and Mathlib revisions, theorem-specific axiom reports, no `sorryAx`, and explicit source/dependency boundaries. Python numerical regressions remain independent diagnostics, not proofs.
+
 ## RH-GRAPH-ARTIN-01 — Determine the limiting Q8/C4 graph-Artin pole distribution (WEAK-LIMIT THEOREM SOLVED — 25 December 2026)
 
 **Solved result:** [GRAPH_ARTIN_WEAK_LIMIT.md](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md) proves weak convergence of the normalized non-universal pole measures for the Q8 representation and for either C4 character. The limit is the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency operators. The proof uses local weak convergence of the voltage-labelled graphs, convergence of the three-corner boundary resolvent, and a finite-rank determinant comparison followed by logarithmic-potential compactness.

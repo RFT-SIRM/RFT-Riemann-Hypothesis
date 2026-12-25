@@ -78,4 +78,6 @@ A successful build confirms that Lean accepts the development in the pinned envi
 
 - [Stieltjes transform of the Q8/C4 graph-Artin limits](GRAPH_ARTIN_STIELTJES.md): the exact transform is obtained by differentiating the finite-dimensional Dirichlet/Schur log-determinant series; includes a uniform derivative-tail bound and the rational transform formula for the pole measure.
 
+- [Lean formalization scope](../docs/LEAN_FORMALIZATION.md): current kernel-checked algebraic subresults and the remaining graph, spectral, measure, and Schur formalization gates.
+
 - §8 now derives scalar interior Dirichlet-determinant recurrences and reconstructs the full finite-graph determinant from the 6-by-6 boundary response.
