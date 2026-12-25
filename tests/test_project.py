@@ -91,7 +91,7 @@ class ResearchProjectTests(unittest.TestCase):
         for source in claim["sources"]:
             self.assertTrue((ROOT / source).is_file(), source)
         note = (ROOT / "proof_audit" / "GRAPH_ARTIN_POLE_DISTRIBUTION.md").read_text(encoding="utf-8")
-        for exact_statement in ("$|u-1|\\ge\\frac17$", "$-1/9$", "$-\\frac12\\log3$"):
+        for exact_statement in (r"|u-1|\ge\frac17", r"\longrightarrow-\frac19", r"\longrightarrow-\frac12\log3"):
             self.assertIn(exact_statement, note)
         self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
 
