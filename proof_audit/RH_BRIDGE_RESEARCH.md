@@ -21,15 +21,16 @@ $$\lambda^{NC}-\lambda^{C}=\tfrac14\Big(\sum_a|Pq_a|^2-\big|P\textstyle\sum_aq_a
 
 This confirms the coefficient and the orientation convention for five levels. It does **not** audit the induction, the copy-2 reversal lemma or the invariance of the local Green pairings for all $m$. Those remain WRITTEN_PROOF.
 
-## 2. The three routes
+## 2. The four routes
 
 | | Reusable | Missing | Known obstruction | Novelty |
 |---|---|---|---|---|
 | A. Spectral zeta, heat kernel, limit | weak limits $\nu_\theta,\nu^c_\theta$ on $[0,8]$; exact moments $I_k$; fixed-mass effective action | behaviour of $\nu_\theta$ near $0$; a refinement scaling that keeps the spectrum non-trivial; any identification with an arithmetic function | bounded support gives an entire limit (Prop. 1) | unknown; the gasket spectral zeta is classical, the twisted version is not checked against it |
 | B. Classical RH criteria | none beyond the criterion passports | a map from the cycle-space determinant or $\eta_\theta$ to Li, Weil, Nyman–Beurling, Robin, Lagarias or $\pi(x)$ data | none proved; no candidate map exists | none |
 | C. Arithmetic graph family | nothing from the Sierpiński family | a new family with a prime-indexed cycle structure and proved multiplicities | not studied here | would be new, nothing constructed |
+| D. Finite graph-Artin layer | an exact $Q_8$ voltage cover for the non-commuting connection and a $C_4$ cover for the control at $\theta=\pi$; Bass determinant specialization to $H_m(\pi)$ | a limiting family with an arithmetic interpretation or a map to a number-field $L$-function | each finite graph $L$-function is rational in its graph variable and uses graph cycles, not rational primes | exact finite graph-theoretic bridge; no classical RH bridge |
 
-Route A was worked, because it is the only one with defined objects to start from.
+Routes A–C remain open or obstructed as described. Route D is now established as a finite graph-Artin identity in [TWISTED_IHARA_ARTIN_BRIDGE.md](TWISTED_IHARA_ARTIN_BRIDGE.md); it is an intermediate graph-theoretic connection, not an arithmetic bridge to classical RH.
 
 ## 3. Route A
 
@@ -37,7 +38,7 @@ Route A was worked, because it is the only one with defined objects to start fro
 
 *Proof.* For $x\in[0,8]$ and $s=\sigma+i\tau$, $|(x+\mu)^{-s}|\le\max(\mu^{-\sigma},(8+\mu)^{-\sigma})$, locally bounded in $s$ and holomorphic in $s$ for each $x$. Differentiation under the integral (or Morera) gives holomorphy. Locally uniform convergence: $\{x\mapsto(x+\mu)^{-s}\}$ for $s$ in a compact set is uniformly bounded and equicontinuous on $[0,8]$, so weak convergence is uniform over that family by Arzelà–Ascoli. $\square$
 
-**Corollary (PROVED).** No fixed-$\mu>0$ limit of the normalized spectral zeta of a family of operators with spectra in $[0,8]$ equals $c\,\zeta(as+b)$, $\xi$, or any function with a pole in $\mathbb C$. This applies to $\eta_\theta$ as well. It is already recorded in the portfolio audit and is restated here with proof.
+**Corollary (PROVED).** No fixed-$\mu>0$ limit of these normalized transforms can equal a meromorphic function with a non-removable pole. In particular, for nonzero $a$ and $c$, it cannot equal $c\,\zeta(as+b)$ as a meromorphic function, because the affine pullback retains the pole. This applies to the fixed-mass transform of $\eta_\theta$ as well. The argument does **not** rule out entire functions such as the completed function $\xi(s)$; an identification with $\xi$ would require additional growth, functional-equation, and zero-set analysis.
 
 **Proposition 2 (PROVED): level-independent gap.** For every level $m\ge1$, every $\theta$ and both the non-commuting and the commuting connection,
 $$\lambda_{\min}(H_m)\ \ge\ g(\theta)=2-2\cos\frac{d(\theta)}3,\qquad d(\theta)=\operatorname{dist}\big(\theta/2,\,2\pi\mathbb Z\big),$$
@@ -121,23 +122,24 @@ each with an uncertainty that I estimate at a few units of the last digit (the e
 
 Exact values for $m=6,7$ (reconstructed from the double-precision solve by multiplying by $2\cdot3^{m+1}5^{m-1}$, which gives integers for $\lambda^{NC}$ to within $4\cdot10^{-4}$ and half-integers for $\lambda^C$; the same reconstruction reproduces the exact values for $m\le5$ and the all-level difference formula for $m=6,7$): $\lambda^{NC}_6=1212265735/(2\cdot3^7\cdot5^5)$ and $\lambda^{NC}_7=54544614676/(2\cdot3^8\cdot5^6)$. These two are numerically reconstructed and not exactly computed.
 
-**Negative search result (CHECKED, exact arithmetic on the seven values).** There is no linear recurrence of order $\le3$ with constant coefficients for $\lambda^{NC}_m$ or $\lambda^C_m$ separately (the difference satisfies the recurrence with characteristic polynomial $(x-1)(x-3)$). Neither sequence is a combination of at most six terms chosen from $3^m,m3^m,m^23^m,1,m,(3/5)^m,m(3/5)^m,(1/5)^m,(1/3)^m,(9/5)^m,(1/25)^m,(3/25)^m$ (with $3^m$ and $1$ always included). The seven values do not determine a longer recurrence. So no simple closed form was found; the recursion for these quantities is probably not a finite exponential sum, in line with the nonlinear renormalization map of the gasket, but this is a guess.
+**Exploratory fit (NUMERICAL; not a negative theorem).** A search over constant-coefficient recurrences of order at most three and a selected short list of exponential-polynomial terms did not find a simple fit for the two separate sequences. This search used numerically reconstructed higher-level values. In particular, the displayed $m=6,7$ values are reconstructed from double-precision solves, not exact rational computations. Therefore the earlier description of this search as "CHECKED, exact arithmetic on the seven values" would overstate the evidence. No non-existence theorem for a recurrence or finite exponential-sum representation is claimed. The observed values are only a guide for choosing the next Schur-recursion calculation.
 
-The constant $3/37\approx0.081081$ is excluded as the limit of $\lambda^{NC}_m/N_m$ by the extrapolation.
+The $m\le9$ sequence and Aitken extrapolation differ from $3/37\approx0.081081$ at the displayed precision. This is a numerical observation, not a proof that $3/37$ cannot be the limit.
 
 ## 4. Outcome
 
-None of the acceptance criteria A, B or C is met.
+None of the RH-oriented acceptance criteria A, B or C is met. Route D establishes a finite graph-Artin connection, but does not meet the classical zeta/RH bridge criterion.
 
 - A (bridge): no.
 - B (obstruction): proved for the fixed-angle bounded construction, with or without mass (Propositions 1 and 2). The obstruction for the full limiting procedure, including $\theta_m\to4\pi\mathbb Z$, scaling and unbounded limits, is not proved.
 - C (new arithmetic family): not constructed.
+- D (finite graph-Artin layer): established for each finite level at $\theta=\pi$; no classical zeta identification follows.
 
 What the pass did achieve: an independent finite confirmation of the coefficient for $m\le5$ by a method that does not use the Green-pair formula, a proof of the entire-limit statement, a proof that the spectral gap of the unscaled family is level-independent (Proposition 2), a proof that the ground-state slope at small angle equals the Green-pair Gram eigenvalue divided by the number of vertices (Proposition 3), and a precise list of open lemmas whose resolution would decide route A.
 
 ## 5. Next steps
 
-1. Derive a recursion for $\lambda^{NC}_m$ and $\lambda^C_m$ from the Schur complements in `BOUNDARY_SCHUR_RECURSION.md`. Section 3c shows that no constant-coefficient recurrence of order at most $3$ exists, so the recursion is expected to involve more than the cycle-space quantities of one level.
+1. Derive a recursion for $\lambda^{NC}_m$ and $\lambda^C_m$ from the Schur complements in `BOUNDARY_SCHUR_RECURSION.md`. The numerical reconnaissance has not found a low-order constant-coefficient recurrence, but it does not rule one out.
 2. Treat the regime $\theta_m\to4\pi\mathbb Z$: determine the small-$x$ behaviour of the spectral measures, and the density near $0$, under a scaling law derived from the Schur recursion. The fixed-angle gap is closed by Proposition 2.
 3. Check the log-periodic decimation structure of the twisted operator against the classical gasket results.
 4. Only if a quantity with a pole or an arithmetic coefficient pattern appears, test it against one fixed RH criterion with its full normalization.
@@ -155,3 +157,14 @@ What the pass did achieve: an independent finite confirmation of the coefficient
 **Not retrieved in this pass:** any treatment of magnetic or non-Abelian connection Laplacians on the gasket (the closest classical objects to the rescaled limit in section 3a); Kassel–Lévy on the infinitesimal determinant (cited in the Boundary Schur note); the Riemann–von Mangoldt counting formula; Montgomery's pair-correlation paper; Berry–Keating and Connes on spectral approaches to $\zeta$; Terras and Ihara on graph zeta functions.
 
 Whether the existence of the limit in section 3a, and the pole structure of its spectral zeta function, are known for the twisted operator is **not established by this survey**.
+
+
+## 7. Route D: the finite Q8/C4 Artin graph L-functions
+
+At $\\theta=\\pi$, the pinned edge matrices are exactly $-i\\sigma_x$, $-i\\sigma_y$, and $-i\\sigma_z$. They form the faithful two-dimensional representation of the quaternion group $Q_8$. The non-commuting edge assignment therefore defines a connected $Q_8$ voltage cover of each finite Sierpiński graph. The commuting control defines a connected $C_4$ cover, and its spin representation splits into two scalar characters.
+
+For the corresponding graph Artin L-function, the Bass-Stark-Terras determinant formula specializes at $u=1$ to the same connection Laplacian $H_m(\\pi)$. Because the proved local-face gap gives $H_m(\\pi)\\ge(2-\\sqrt3)I$, the determinant is nonzero and the leading pole coefficient is explicit. The complete domains, edge orientation, cover construction, Euler product, determinant identity, and Laurent normalization are proved in [TWISTED_IHARA_ARTIN_BRIDGE.md](TWISTED_IHARA_ARTIN_BRIDGE.md).
+
+The integer-quaternion cover test is [check_quaternion_voltage_cover.py](../computational/check_quaternion_voltage_cover.py). CI runs it on levels 1 through 4. The same job runs bounded reproducibility slices of the five numerical/exact scripts introduced in this research branch; their full exploratory ranges remain explicitly labelled as exact finite checks or floating-point diagnostics, not universal theorems.
+
+**Boundary:** graph prime cycles are not rational primes, and these finite Artin graph L-functions are rational functions in $u$. This result does not identify $\\zeta(s)$, $\\xi(s)$, any number-field L-function, or their zeros. The RH-BRIDGE-01 acceptance item remains OPEN.
