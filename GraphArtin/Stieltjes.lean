@@ -35,14 +35,27 @@ theorem symmetricRootResolvent_to_kernel
     calc
       (z - r₁) * (z - r₂) =
           z ^ 2 - z * (r₁ + r₂) + r₁ * r₂ := by ring
-      _ = z ^ 2 - z * lam / 3 + 1 / 3 := by rw [hsum, hprod]
+      _ = z ^ 2 - z * lam / 3 + 1 / 3 := by
+        rw [hsum, hprod]
+        ring
+  have hnum : (z - r₁) + (z - r₂) = 2 * (z - lam / 6) := by
+    calc
+      (z - r₁) + (z - r₂) = 2 * z - (r₁ + r₂) := by ring
+      _ = 2 * z - lam / 3 := by rw [hsum]
+      _ = 2 * (z - lam / 6) := by ring
   have hquad : z ^ 2 - z * lam / 3 + 1 / 3 ≠ 0 := by
-    have h := mul_ne_zero hz₁ hz₂
-    rw [hproduct] at h
-    exact h
-  field_simp [hz₁, hz₂, hquad]
-  rw [hsum, hprod]
-  ring
+    rw [← hproduct]
+    exact mul_ne_zero hz₁ hz₂
+  calc
+    ((z - r₁)⁻¹ + (z - r₂)⁻¹) / 2 =
+        ((z - r₁) + (z - r₂)) /
+          (2 * ((z - r₁) * (z - r₂))) := by
+            field_simp [hz₁, hz₂]
+            <;> ring
+    _ = (z - lam / 6) /
+          (z ^ 2 - z * lam / 3 + 1 / 3) := by
+            rw [hnum, hproduct]
+            field_simp [hquad]
 
 /--
 Rational Stieltjes-kernel substitution used for the quadratic-root
@@ -66,7 +79,7 @@ theorem stieltjesKernel_substitution
     rw [hfactor, h]
     simp
   field_simp [hz, hden, hquad]
-  ring
+  ring_nf
 
 /-- Full pointwise quadratic-root Stieltjes identity. -/
 theorem symmetricRootStieltjes_identity

@@ -52,8 +52,13 @@ theorem q8C4FourthMomentDifference_closed (m : Nat) :
     q8C4FourthMomentDifference m =
       -8 * ((3 : ℚ) ^ (m - 1) + 5) /
         (243 * ((3 : ℚ) ^ m + 1)) := by
+  have hden₁ : (3 : ℚ) * ((3 : ℚ) ^ m + 1) ≠ 0 := by
+    positivity
+  have hden₂ : (243 : ℚ) * ((3 : ℚ) ^ m + 1) ≠ 0 := by
+    positivity
   unfold q8C4FourthMomentDifference
   rw [weightedFourCycleSum_closed]
-  ring_nf
+  field_simp [hden₁, hden₂]
+  ring
 
 end RFT.GraphArtin
