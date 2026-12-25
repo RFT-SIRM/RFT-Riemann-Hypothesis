@@ -9,7 +9,7 @@ Fix one of the representations in the finite graph-Artin construction:
 - the two-dimensional faithful representation \(\rho\) of \(Q_8\), with \(d=2\); or
 - either one-dimensional character \(\rho\) of \(C_4\), with \(d=1\).
 
-Let \(G_m=(V_m,E_m)\) be the level-\(m\) Sierpiński graph from the pinned source **RFT-SIRM/Evgeny-Theorem** at commit [f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/commit/f3f0442c2070d938d72a7487260d1a50784ab687). Write \(V_m=|V_m|=(3^{m+1}+3)/2\). Let \(M_m=M_{\rho,m}\) be the Hermitian twisted adjacency matrix on \(\mathbb C^{V_m}\otimes\mathbb C^d\), and let \(D_m\) be the degree matrix tensored with \(I_d\).
+Let \(G_m=(V_m,E_m)\) be the level-\(m\) Sierpiński graph from the pinned source **RFT-SIRM/Evgeny-Theorem** at commit [f3f0442c2070d938d72a7487260d1a50784ab687](https://github.com/RFT-SIRM/Evgeny-Theorem/commit/f3f0442c2070d938d72a7487260d1a50784ab687). Write \(v_m:=|V_m|=(3^{m+1}+3)/2\). Let \(M_m=M_{\rho,m}\) be the Hermitian twisted adjacency matrix on \(\mathbb C^{v_m}\otimes\mathbb C^d\), and let \(D_m\) be the degree matrix tensored with \(I_d\).
 
 The pinned graph has degree two at its three outer corners and degree four at every other vertex. If \(\Pi_m\) is the orthogonal projection onto the \(3d\)-dimensional spin space at the outer corners, then
 \[
@@ -47,20 +47,20 @@ The recursive graph construction writes \(G_{m+1}\) as three copies of \(G_m\), 
 2. copies zero and one retain the child edge transports;
 3. in copy two, exactly one flux edge, the distinguished edge incident to the child corner \(c_1\), has its orientation reversed; all other edge transports are unchanged.
 
-Thus, away from a fixed-radius neighbourhood of the six child-corner appearances and of that one exceptional edge, the rooted radius-\(R\) voltage-labelled neighbourhood in the parent is identical to the corresponding child neighbourhood. The degree is at most four, so the number of roots in these exceptional neighbourhoods is bounded by a constant \(C_R\) depending only on \(R\), not on \(m\). The change from sampling the three child copies with equal weights to sampling the parent vertices uniformly changes the weights only at the finitely many glue vertices; its total variation cost is also \(O(V_m^{-1})\).
+Thus, away from a fixed-radius neighbourhood of the six child-corner appearances and of that one exceptional edge, the rooted radius-\(R\) voltage-labelled neighbourhood in the parent is identical to the corresponding child neighbourhood. The degree is at most four, so the number of roots in these exceptional neighbourhoods is bounded by a constant \(C_R\) depending only on \(R\), not on \(m\). The change from sampling the three child copies with equal weights to sampling the parent vertices uniformly changes the weights only at the finitely many glue vertices; its total variation cost is also \(O(v_m^{-1})\).
 
 Let \(\nu_{m,R}\) be the law of the rooted radius-\(R\) voltage-labelled neighbourhood of a uniformly chosen vertex of \(G_m\). The preceding coupling gives
 \[
 \|\nu_{m+1,R}-\nu_{m,R}\|_{\mathrm{TV}}
-\le \frac{C_R}{V_m}.
+\le \frac{C_R}{v_m}.
 \tag{3}
 \]
-Because \(V_m\asymp3^m\), the series \(\sum_mV_m^{-1}\) converges. Hence \(\nu_{m,R}\) converges in total variation for every fixed \(R\). The limits are consistent under restriction of radius, and define a limiting rooted voltage-labelled graph law.
+The vertex counts satisfy \(v_{m+1}=3v_m-3\), so \(v_m\asymp3^m\) and the series \(\sum_mv_m^{-1}\) converges. Hence \(\nu_{m,R}\) converges in total variation for every fixed \(R\). The limits are consistent under restriction of radius, and define a limiting rooted voltage-labelled graph law.
 
 For each integer \(k\ge0\), the normalized trace
 \[
-\frac{1}{dV_m}\operatorname{Tr}(M_m^k)
-=\frac1{V_m}\sum_{v\in V_m}
+\frac{1}{dv_m}\operatorname{Tr}(M_m^k)
+=\frac1{v_m}\sum_{v\in V_m}
   \frac1d\operatorname{tr}_d\bigl((M_m^k)_{vv}\bigr)
 \tag{4}
 \]
@@ -68,7 +68,7 @@ is the average of a bounded observable of the rooted radius-\(k\) neighbourhood.
 
 Let
 \[
-\sigma_{m,\rho}=\frac1{dV_m}
+\sigma_{m,\rho}=\frac1{dv_m}
  \sum_{\lambda\in\operatorname{spec}(M_m)}\delta_\lambda
 \]
 with eigenvalues counted with multiplicity. These are probability measures supported in \([-4,4]\). Compactness gives weakly convergent subsequences, and (4) shows that every such subsequence has the same moments. Polynomials are dense in \(C([-4,4])\), so a probability measure on this interval is uniquely determined by its moments. It follows that the full sequence converges weakly:
@@ -82,7 +82,7 @@ The two characters of \(C_4\) give the same measure. Their twisted adjacency mat
 
 ## 3. Convergence of the boundary resolvent
 
-Let \(J_m:\mathbb C^{3d}\to\mathbb C^{V_m}\otimes\mathbb C^d\) be the coordinate inclusion of the three ordered outer-corner spin spaces, and set
+Let \(J_m:\mathbb C^{3d}\to\mathbb C^{v_m}\otimes\mathbb C^d\) be the coordinate inclusion of the three ordered outer-corner spin spaces, and set
 \[
 G_m(w)=J_m^*(wI-M_m)^{-1}J_m,
 \qquad w\in\mathbb C\setminus[-4,4].
@@ -165,7 +165,7 @@ w(u)\sim3u,\qquad
 \]
 so \(F_\infty(u)\to(1/3)^{3d}\ne0\). Its zeros are therefore isolated on each component. In particular, \(F_\infty(u)\ne0\) for almost every \(u\in\Omega\). From (10),
 \[
-\frac1{2dV_m}\log|F_m(u)|\longrightarrow0
+\frac1{2dv_m}\log|F_m(u)|\longrightarrow0
 \quad\text{for almost every }u\in\mathbb C.
 \tag{11}
 \]
@@ -173,10 +173,10 @@ The complement of \(\Omega\) is just the real axis together with the circle \(|u
 
 ## 5. The bulk root measure
 
-Let \(\lambda_{m,1},\ldots,\lambda_{m,dV_m}\) be the eigenvalues of \(M_m\), counted with multiplicity. Since \(Q_m(u)\) is a polynomial in the Hermitian matrix \(M_m\),
+Let \(\lambda_{m,1},\ldots,\lambda_{m,dv_m}\) be the eigenvalues of \(M_m\), counted with multiplicity. Since \(Q_m(u)\) is a polynomial in the Hermitian matrix \(M_m\),
 \[
 \det Q_m(u)
-=\prod_{j=1}^{dV_m}
+=\prod_{j=1}^{dv_m}
   (1-\lambda_{m,j}u+3u^2).
 \tag{12}
 \]
@@ -227,7 +227,7 @@ No assertion that the support fills all of \(\Gamma\) is made; that would requir
 
 ## 6. Transfer of the limit from \(Q_m\) to the Bass polynomial \(P_m\)
 
-Let \(n_m=2dV_m\), and let \(\mu^P_{m,\rho}\) be the normalized zero measure of \(\det P_m\), with each zero counted with multiplicity and total mass one. Let \(c_m^P=3^{d(V_m-3)}\) and \(c_m^Q=3^{dV_m}\) be the leading coefficients of \(\det P_m\) and \(\det Q_m\), respectively. Define the centered logarithmic potentials
+Let \(n_m=2dv_m\), and let \(\mu^P_{m,\rho}\) be the normalized zero measure of \(\det P_m\), with each zero counted with multiplicity and total mass one. Let \(c_m^P=3^{d(v_m-3)}\) and \(c_m^Q=3^{dv_m}\) be the leading coefficients of \(\det P_m\) and \(\det Q_m\), respectively. Define the centered logarithmic potentials
 \[
 U^P_m(u)=\frac1{n_m}\log|\det P_m(u)|
           -\frac1{n_m}\log c_m^P,\qquad
@@ -253,7 +253,7 @@ U^P_m(u)-U^Q_m(u)
 for almost every \(u\), because
 \[
 \frac1{n_m}\log\frac{c_m^P}{c_m^Q}
-=-\frac{3\log3}{2V_m}\longrightarrow0.
+=-\frac{3\log3}{2v_m}\longrightarrow0.
 \]
 Thus \(U^P_m(u)\to U_{\mu_\rho}(u)\) almost everywhere.
 
@@ -283,7 +283,7 @@ The common compact support (18) upgrades vague convergence to weak convergence o
 Finally, the Bass-Stark-Terras identity is
 \[
 L_{\rho,m}(u)^{-1}
-=(1-u^2)^{d(V_m-3)}\det P_m(u).
+=(1-u^2)^{d(v_m-3)}\det P_m(u).
 \]
 The earlier pole-distribution theorem proves \(\det P_m(\pm1)\ne0\) and excludes every zero of \(\det P_m\) from fixed \(1/7\)-disks about \(\pm1\). Thus the zeros counted in \(\mu^P_{m,\rho}\) are exactly the non-universal graph-Artin poles, with multiplicity. Equation (20) is the desired weak convergence theorem.
 
