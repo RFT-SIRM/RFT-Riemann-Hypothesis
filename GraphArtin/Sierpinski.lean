@@ -446,13 +446,13 @@ theorem sgFacesOrdered_vertex_weight (m : Nat) (face : SGFace)
       · rcases List.mem_append.mp h01 with h0 | h1
         · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h0
           rw [← hEq, sgFaceVertex_map]
-          exact sgCopy0_weight m (sgFaceVertex childFace i) (ih childFace hchild i)
+          exact sgCopy0_weight m (sgFaceVertex childFace i) (ih childFace hchild)
         · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h1
           rw [← hEq, sgFaceVertex_map]
-          exact sgCopy1_weight m (sgFaceVertex childFace i) (ih childFace hchild i)
+          exact sgCopy1_weight m (sgFaceVertex childFace i) (ih childFace hchild)
       · obtain ⟨childFace, hchild, hEq⟩ := List.mem_map.mp h2
         rw [← hEq, sgFaceVertex_map]
-        exact sgCopy2_weight m (sgFaceVertex childFace i) (ih childFace hchild i)
+        exact sgCopy2_weight m (sgFaceVertex childFace i) (ih childFace hchild)
 
 /-- Tags for the three half-scale child copies. -/
 inductive SGChild
