@@ -43,6 +43,11 @@ jobs:
           ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
         run: python proof_audit/check_boundary_schur_recursion.py
 
+      - name: Verify graph-Artin Stieltjes transforms and derivative tails
+        env:
+          ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem
+        run: python proof_audit/check_graph_artin_stieltjes.py --max-level 4 --series-terms 24
+
       - name: Verify high-precision small-angle scaling
         env:
           ET_PATH: ${{ github.workspace }}/external/Evgeny-Theorem

@@ -82,4 +82,6 @@ $$
 $$
 Its support is characterized by the same quadratic relation over $\operatorname{supp}\sigma_\rho$ and is contained in $\{|u|=1/\sqrt3\}\cup[-1,-1/3]\cup[1/3,1]$. The Q8 and C4 limits are distinct, with fourth-moment difference $-8/729$.
 
-**Remaining refinements:** an explicit density or more concrete interval description of $\operatorname{supp}\sigma_\rho$ is not established. Any arithmetic interpretation still requires a separate theorem. The graph-Artin result is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.
+**New analytic tool:** [GRAPH_ARTIN_STIELTJES.md](proof_audit/GRAPH_ARTIN_STIELTJES.md) gives the adjacency Stieltjes transform on $w>4$ as the derivative of the Schur/Dirichlet log-determinant series, with a uniform truncation bound $(1+64/t^2)/(t3^{M+1})$. The pole-measure Stieltjes transform follows from $m_\mu(z)=1/(2z)+(3-z^{-2})m_\sigma(3z+1/z)/2$.
+
+**Remaining refinements:** an explicit density or more concrete interval description of $\operatorname{supp}\sigma_\rho$ is not established; the analytic continuation and its boundary values have not yet been used to locate the support components. Any arithmetic interpretation still requires a separate theorem. The graph-Artin result is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.

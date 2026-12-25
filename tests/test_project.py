@@ -108,6 +108,23 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertIn("shortest_path_length(adjacency, source, target) == 2**level", survey)
         self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
 
+    def test_graph_artin_stieltjes_transform_has_rigorous_tail(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(item for item in registry["claims"] if item["id"] == "RFT-GRAPH-ARTIN-POLES-001")
+        self.assertIn("proof_audit/GRAPH_ARTIN_STIELTJES.md", claim["sources"])
+        proof = (ROOT / "proof_audit" / "GRAPH_ARTIN_STIELTJES.md").read_text(encoding="utf-8")
+        for exact in (
+            r"m_{\sigma_\rho}(4+t)",
+            r"\frac{1+64/t^2}{t\,3^{M+1}}",
+            r"m_{\mu_\rho}(z)",
+            r"3z+\frac1z",
+        ):
+            self.assertIn(exact, proof)
+        script = (ROOT / "proof_audit" / "check_graph_artin_stieltjes.py").read_text(encoding="utf-8")
+        self.assertIn("schur_with_derivative", script)
+        self.assertIn("finite-rank bound", script)
+        self.assertIn("series-tail", script)
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
             with self.subTest(repository=item["repository"]):
