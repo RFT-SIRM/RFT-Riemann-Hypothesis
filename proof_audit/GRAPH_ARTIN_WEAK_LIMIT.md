@@ -269,7 +269,7 @@ The centered-potential representation
 ```math
 U^P_m(u)=\int\log|u-z|\,d\mu^P_{m,\rho}(z)
 ```
-therefore gives a uniform upper bound for U<sup>P</sup>ₘ on every compact subset of the plane. The compactness theorem for subharmonic functions now applies: every subsequence of U<sup>P</sup>ₘ has a further subsequence converging in L¹<sub>loc</sub>, unless it tends locally to −∞. The latter alternative is excluded by the finite almost-everywhere limit on Ω. Any L¹<sub>loc</sub> subsequential limit must equal U<sub>μ&lt;sub&gt;ρ&lt;/sub&gt;</sub> almost everywhere, because an L¹<sub>loc</sub>-convergent sequence has a further almost-everywhere convergent subsequence and the original sequence already has the pointwise limit above. Hence the whole sequence converges:
+therefore gives a uniform upper bound for U<sup>P</sup>ₘ on every compact subset of the plane. The compactness theorem for subharmonic functions now applies: every subsequence of U<sup>P</sup>ₘ has a further subsequence converging in L¹<sub>loc</sub>, unless it tends locally to −∞. The latter alternative is excluded by the finite almost-everywhere limit on Ω. Any L¹<sub>loc</sub> subsequential limit must equal U<sub>μ<sub>ρ</sub></sub> almost everywhere, because an L¹<sub>loc</sub>-convergent sequence has a further almost-everywhere convergent subsequence and the original sequence already has the pointwise limit above. Hence the whole sequence converges:
 ```math
 U^P_m\longrightarrow U_{\mu_\rho}
 \quad\text{in }L^1_{\mathrm{loc}}(\mathbb C).
