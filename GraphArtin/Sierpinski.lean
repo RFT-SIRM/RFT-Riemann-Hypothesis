@@ -192,6 +192,7 @@ theorem sgFacesOrdered_length (m : Nat) :
       calc
         (sgFacesOrdered (m + 1)).length = 3 ^ m + 3 ^ m + 3 ^ m := by
           simp [sgFacesOrdered, ih]
+          omega
         _ = 3 ^ (m + 1) := by
           rw [pow_succ]
           omega
@@ -207,7 +208,7 @@ theorem sgThreePow_mod_three (m : Nat) (hm : 0 < m) :
     3 ^ m % 3 = 0 := by
   cases m with
   | zero => omega
-  | succ m => simp [pow_succ, Nat.mul_mod]
+  | succ m => simp [pow_succ]
 
 /--
 At every positive parent level, the face-index axis is inherited unchanged
