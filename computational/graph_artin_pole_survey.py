@@ -30,6 +30,79 @@ ROOT_UPPER = 2.0 + math.sqrt(5.0)
 ROOT_SEPARATION = 1.0 / 7.0
 
 
+def enumerate_simple_cycles(adjacency: list[set[int]], length: int):
+    cycles = []
+    for start in range(len(adjacency)):
+        def extend(path: list[int]) -> None:
+            if len(path) == length:
+                if start in adjacency[path[-1]] and path[1] < path[-1]:
+                    cycles.append(tuple(path))
+                return
+            for nxt in sorted(adjacency[path[-1]]):
+                if nxt > start and nxt not in path:
+                    extend(path + [nxt])
+        extend([start])
+    return cycles
+
+
+def qmul(left, right):
+    a, b, c, d = left
+    e, f, g, h = right
+    return (
+        a*e-b*f-c*g-d*h,
+        a*f+b*e+c*h-d*g,
+        a*g-b*h+c*e+d*f,
+        a*h+b*g-c*f+d*e,
+    )
+
+
+def qinv(q):
+    return (q[0], -q[1], -q[2], -q[3])
+
+
+Q_ONE = (1, 0, 0, 0)
+Q_AXES = ((0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+C4_REAL = (1, 0, -1, 0)
+
+
+def exact_four_cycle_sum(cycles, degree, boundary, faces):
+    flux = {
+        tuple(sorted((a, b))): index % 3
+        for index, (a, b, _c) in enumerate(faces)
+    }
+    total = Fraction(0, 1)
+    boundary_delta = {}
+    for cycle in cycles:
+        q_holonomy = Q_ONE
+        c4_exponent = 0
+        flux_count = 0
+        for source, target in zip(cycle, cycle[1:] + cycle[:1]):
+            key = tuple(sorted((source, target)))
+            if key not in flux:
+                continue
+            axis = Q_AXES[flux[key]]
+            if source < target:
+                edge_q = axis
+                c4_exponent += 1
+            else:
+                edge_q = qinv(axis)
+                c4_exponent -= 1
+            q_holonomy = qmul(q_holonomy, edge_q)
+            flux_count += 1
+        delta = q_holonomy[0] - C4_REAL[c4_exponent % 4]
+        denominator = math.prod(degree[v] - 1 for v in cycle)
+        total += Fraction(delta, denominator)
+        outer = [v for v in cycle if v in boundary]
+        assert len(outer) <= 1
+        if outer:
+            assert outer[0] not in boundary_delta
+            boundary_delta[outer[0]] = delta
+            assert flux_count in (0, 2)
+    assert len(boundary_delta) == 3
+    assert sorted(boundary_delta.values()) == [-1, -1, 0]
+    return total
+
+
 def exact_graph_checks(level: int):
     vertices, edges, faces = sg_tree_graph_with_faces(level)
     n = len(vertices)
@@ -63,22 +136,19 @@ def exact_graph_checks(level: int):
     assert not any(a in boundary and b in boundary for a, b in edge_set)
     assert sum(1 for a, b in edge_set if a in boundary or b in boundary) == 6
 
-    triangles = []
-    for a in range(n):
-        for b in adjacency[a]:
-            if b <= a:
-                continue
-            for c in adjacency[a].intersection(adjacency[b]):
-                if c > b:
-                    triangles.append((a, b, c))
+    triangles = enumerate_simple_cycles(adjacency, 3)
+    four_cycles = enumerate_simple_cycles(adjacency, 4)
     assert len(triangles) == 4 * 3**(level - 1)
+    assert len(four_cycles) == 3**level
+    exact_T = exact_four_cycle_sum(four_cycles, degree, boundary, faces)
+    assert exact_T == -Fraction(3**(level - 1) + 5, 81)
 
     weighted_sum = sum(
         (Fraction(1, (degree[a] - 1) * (degree[b] - 1)) for a, b in edge_set),
         Fraction(0, 1),
     )
     assert weighted_sum == Fraction(E + 12, 9)
-    return vertices, edges, degree, boundary, F, triangles
+    return vertices, edges, degree, boundary, F, triangles, four_cycles, exact_T
 
 
 def check_triangle_holonomies(M: np.ndarray, triangles, d: int) -> None:
@@ -153,10 +223,14 @@ def survey(level: int, label: str, H: np.ndarray, degree: list[int],
         f"min|u|={np.min(modulus):.9f}, max|u|={np.max(modulus):.9f}, "
         f"gap(+1)={gap_plus:.9f}, gap(-1)={gap_minus:.9f}"
     )
+    fourth_mean = np.mean(roots**4)
+    assert abs(fourth_mean.imag) < 2e-5
     print(
         f"  mean(u^2)={np.mean(roots**2).real:.9f}; "
+        f"mean(u^4)={fourth_mean.real:.9f}; "
         f"mean(log|u|)={np.mean(np.log(modulus)):.9f}"
     )
+    return float(fourth_mean.real)
 
 
 def main() -> None:
@@ -168,7 +242,7 @@ def main() -> None:
 
     print(f"uniform spectral gap={GAP:.15f}; pole-free radius={ROOT_SEPARATION}")
     for level in range(1, args.max_level+1):
-        vertices, edges, degree, boundary, F, triangles = exact_graph_checks(level)
+        vertices, edges, degree, boundary, F, triangles, four_cycles, exact_T = exact_graph_checks(level)
         H_nc, _ = build_su2_bundle(level, math.pi, commuting=False)
         H_c, _ = build_su2_bundle(level, math.pi, commuting=True)
         plus_idx = np.arange(0, 2*len(vertices), 2)
@@ -181,9 +255,17 @@ def main() -> None:
             f"m={level}: V={len(vertices)}, E={len(edges)}, "
             f"F={F}, all simple 3-cycles={len(triangles)}"
         )
-        survey(level, "Q8", H_nc, degree, boundary, triangles, F)
-        survey(level, "C4 character A", H_c4_a, degree, boundary, triangles, F)
-        survey(level, "C4 character B", H_c4_b, degree, boundary, triangles, F)
+        q8_fourth = survey(level, "Q8", H_nc, degree, boundary, triangles, F)
+        c4a_fourth = survey(level, "C4 character A", H_c4_a, degree, boundary, triangles, F)
+        c4b_fourth = survey(level, "C4 character B", H_c4_b, degree, boundary, triangles, F)
+        exact_difference = 4.0 * float(exact_T) / len(vertices)
+        assert abs((q8_fourth - c4a_fourth) - exact_difference) < 3e-4
+        assert abs(c4a_fourth - c4b_fourth) < 3e-4
+        print(
+            f"  exact four-cycle sum T_m={exact_T}; "
+            f"Q8-C4 mean fourth moment={q8_fourth-c4a_fourth:.9f} "
+            f"(exact {exact_difference:.9f})"
+        )
 
     print("PASS: graph-Artin pole bounds and finite-level root diagnostics")
 

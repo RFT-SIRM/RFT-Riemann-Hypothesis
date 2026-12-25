@@ -71,7 +71,7 @@ This project separates machine-checked formal validity, full human-readable reco
 - No RFT-SIRM proof of RH is claimed, and no theorem linking the Sierpiński/SU(2) operators to the nontrivial zeros of the classical Riemann zeta function is established.
 - A finite graph-Artin identity is now established for the pinned connection at theta = pi: the non-commuting operator corresponds to a connected Q8 voltage cover, while the commuting control corresponds to the two characters of a connected C4 cover. The Bass-Stark-Terras formula identifies the graph-Artin determinant factor at u = 1 with the finite-level connection Laplacian.
 - This graph L-function is indexed by primitive graph cycles and is rational in its graph variable. No graph cycle has been identified with a rational prime, and no map to the classical zeta function, a number-field L-function, an explicit formula, or a prime-counting object is established.
-- The limiting pole distribution of the Q8/C4 graph-Artin families remains open under RH-GRAPH-ARTIN-01.
+- The Q8/C4 graph-Artin pole measures have exact fourth-moment separation tending to $-8/729$, in addition to the proved universal pole orders, uniform $1/7$ exclusion radius, compact support, and lower moments. The unique weak limit and any arithmetic interpretation remain open under RH-GRAPH-ARTIN-01; see [GRAPH_ARTIN_POLE_DISTRIBUTION.md](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md).
 - No local Lean formalization of RH or an equivalent criterion is claimed.
 - Neither external Lean proof line has been independently rebuilt by this repository.
 

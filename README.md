@@ -50,7 +50,7 @@ This is a finite graph-theoretic L-function identity, not a number-field L-funct
 
 For every finite level, the Q8 factor has pole order $3^{m+1}-3$ at each of $u=\pm1$; each C4 character has order $(3^{m+1}-3)/2$. All other poles stay at distance at least $1/7$ from both points, uniformly in the graph level.
 
-The normalized measures of the remaining poles are supported in one fixed compact annulus. Their first and third complex moments are zero, their second moment tends to $-1/9$, and their mean logarithmic modulus tends to $-\frac12\log3$. The full limiting distribution is not yet identified. See [the pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md).
+The normalized measures of the remaining poles are supported in one fixed compact annulus. Their first and third complex moments are zero, their second moment tends to $-1/9$, and their mean logarithmic modulus tends to $-\frac12\log3$. Their fourth moments distinguish Q8 from either C4 character by the exact difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$. The full limiting distribution is not yet identified. See [the pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md).
 
 ## The mathematical target
 

@@ -74,6 +74,8 @@ Review the induction in proof_audit/CYCLE_GREEN_PAIR_RECURSION.md against the pi
 
 **Established partial result:** [GRAPH_ARTIN_POLE_DISTRIBUTION.md](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md) proves the exact universal poles at $u=\pm1$, their level-dependent orders, a uniform $1/7$ exclusion radius for every other pole, a compact annulus containing the remaining poles, and exact formulas for their first three moments and logarithmic radial mean. Every subsequential weak limit of the normalized non-universal pole measures obeys these constraints.
 
-**Remaining task:** prove that the normalized non-universal pole measures converge without passing to a subsequence, determine the limiting measure or its support, and find a statistic that distinguishes the Q8 factor from the two C4 character factors. The numerical finite-level survey in computational/graph_artin_pole_survey.py is diagnostic, not a proof of convergence.
+**Additional established result:** the exact fourth moments distinguish Q8 from either C4 character, with normalized difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$; the weighted four-cycle induction and exact finite-level regression are in section 6 of the pole-distribution proof.
+
+**Remaining task:** prove that the normalized non-universal pole measures converge without passing to a subsequence and determine the limiting measure or its support. The numerical finite-level survey in computational/graph_artin_pole_survey.py is diagnostic, not a proof of convergence.
 
 **Acceptance:** a unique weak-limit theorem or an equally strong exact characterization of the limiting pole distribution, with the base graph, representation, normalization, and limiting process fixed. Any number-theoretic interpretation must be a separate theorem. This is not a classical Riemann-Hypothesis proof and does not close RH-BRIDGE-01.

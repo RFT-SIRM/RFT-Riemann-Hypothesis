@@ -93,6 +93,10 @@ class ResearchProjectTests(unittest.TestCase):
         note = (ROOT / "proof_audit" / "GRAPH_ARTIN_POLE_DISTRIBUTION.md").read_text(encoding="utf-8")
         for exact_statement in (r"|u-1|\ge\frac17", r"\longrightarrow-\frac19", r"\longrightarrow-\frac12\log3"):
             self.assertIn(exact_statement, note)
+        self.assertIn(r"\longrightarrow-\frac8{729}", note)
+        survey = (ROOT / "computational" / "graph_artin_pole_survey.py").read_text(encoding="utf-8")
+        self.assertIn("exact_T == -Fraction(3**(level - 1) + 5, 81)", survey)
+        self.assertIn("mean(u^4)", survey)
         self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
 
     def test_portfolio_repositories_are_context_only(self) -> None:

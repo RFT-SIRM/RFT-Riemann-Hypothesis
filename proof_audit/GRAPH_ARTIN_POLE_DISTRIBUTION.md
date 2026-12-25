@@ -245,7 +245,7 @@ $$
 and the remaining determinant poles account for the complementary
 fraction, also tending to one half.
 
-## 6. Remaining open work
+## 7. Remaining open work
 
 The exact universal poles, their orders, a uniform exclusion radius,
 compact support, and the first three moments plus logarithmic mean of
@@ -260,3 +260,136 @@ the remaining poles are established. Still open are:
 No graph cycle is identified with a rational prime, no graph-Artin pole
 is identified with a Riemann-zeta zero, and no RH-equivalent criterion
 is proved.
+
+
+## 6. The fourth pole moment separates Q8 from C4
+
+For a simple 4-cycle $C$, let $\alpha_Q(C)\in Q_8$ and
+$\alpha_4(C)\in C_4$ be the ordered holonomies. Define
+
+$$
+\delta(C)=
+\operatorname{Re}\frac{\operatorname{Tr}\rho_Q(\alpha_Q(C))}{2}
+-\operatorname{Re}\chi_4(\alpha_4(C)).
+$$
+
+The real parts are independent of the starting point and orientation.
+Let $q_v=\deg(v)-1$ and put
+
+$$
+T_m=\sum_{C\text{ simple }4\text{-cycle}}
+\frac{\delta(C)}{\prod_{v\in C}q_v}.
+$$
+
+### Base case
+
+At level one there are exactly three simple 4-cycles, one through
+each outer corner. The cycles through $c_0$ and $c_1$ each contain
+two flux edges with distinct Q8 axes. Their Q8 normalized real trace
+is zero; the two C4 phases have opposite orientations and multiply
+to the identity, whose real character is one. Thus $\delta=-1$
+on these two cycles. The cycle through $c_2$ has no flux edge, so
+$\delta=0$. Each cycle contains one degree-two corner and three
+degree-four vertices, hence has weight $1/27$. Therefore
+
+$$
+T_1=-\frac2{27}=-\frac6{81}.
+$$
+
+### Three-copy induction
+
+The level-$(m+1)$ graph is the union of three level-$m$ copies,
+meeting pairwise at one vertex. A simple cycle using two copies
+cannot close because those copies have only one common vertex. A
+cycle using all three copies must traverse a path between distinct
+outer corners inside each copy; each path has length at least two.
+It therefore has length at least six. Every simple 4-cycle at level
+$m+1$ is inherited from exactly one child, and there are $3^m$ of
+them.
+
+Each child has three boundary 4-cycles with values $(-1,-1,0)$ at
+the ordered corners $(c_0,c_1,c_2)$. When a child corner is glued,
+its degree changes from two to four and its cycle weight is divided
+by three. The corner maps are
+
+$$
+\begin{aligned}
+\phi_0:(c_0,c_1,c_2)&\mapsto(p_0,g_{01},g_{20}),\\
+\phi_1:(c_0,c_1,c_2)&\mapsto(g_{01},p_1,g_{12}),\\
+\phi_2:(c_0,c_1,c_2)&\mapsto(g_{20},g_{12},p_2).
+\end{aligned}
+$$
+
+Ignoring the orientation reversal for a moment, the reweighting
+increases the total by
+
+$$
+\frac2{81}+\frac2{81}+\frac4{81}=\frac8{81}.
+$$
+
+There is exactly one further orientation reversal in copy 2: the
+distinguished flux edge incident to its child corner $c_1$, as
+proved in [BOUNDARY_SCHUR_RECURSION.md](BOUNDARY_SCHUR_RECURSION.md),
+§2. This edge lies on the child boundary 4-cycle at $c_1$ together
+with the adjacent flux edge of the next colour. The axes are $y,z$
+for Q8 and both are $z$ for C4. Before reversal the C4 phases cancel;
+after reversal their product is $-1$. The Q8 product remains an
+imaginary quaternion and its normalized real trace remains zero.
+Thus $\delta$ changes from $-1$ to $+1$. The cycle is now a glue
+cycle, so its weight is $1/81$ and the additional correction is
+$2/81$. It follows that
+
+$$
+\boxed{T_{m+1}=3T_m+\frac{10}{81}.}
+$$
+
+Solving this recurrence with the base value gives
+
+$$
+\boxed{T_m=-\frac{3^{m-1}+5}{81}.}
+$$
+
+### Fourth pole moment
+
+Set $A=Q^{-1}M$ and $C=Q^{-1}$, with $Q=(D-I)\otimes I_d$.
+The coefficient of $t^4$ in $\log\det(I-tA+t^2C)$ is
+
+$$
+-\frac12\operatorname{Tr}C^2
++\operatorname{Tr}(A^2C)
+-\frac14\operatorname{Tr}A^4.
+$$
+
+The first two terms divided by representation dimension are the
+same for Q8 and either C4 character: $C$ is scalar on each spin
+fibre, and a length-two backtrack has identity holonomy. Every
+length-four closed walk that is not a simple 4-cycle contains a
+backtrack, so its normalized trace also agrees in the two
+representations. Each undirected simple 4-cycle contributes eight
+oriented rooted walks. Consequently,
+
+$$
+\frac{\operatorname{Tr}A_{Q_8,m}^4}{2}
+-\operatorname{Tr}A_{C_4,m}^4
+=8T_m
+=-\frac{8(3^{m-1}+5)}{81}.
+$$
+
+Using
+$\log\prod_j(1-tu_j)=-\sum_{k\ge1}t^k\sum_j u_j^k/k$,
+the same identity holds for the fourth power sums of the determinant
+roots. Under the normalization defining $\mu_{m,\rho}$ this gives
+
+$$
+\boxed{
+\int z^4\,d\mu_{m,Q_8}(z)
+-\int z^4\,d\mu_{m,C_4}(z)
+=-\frac{8(3^{m-1}+5)}{243(3^m+1)}
+\longrightarrow-\frac8{729}.
+}
+$$
+
+Thus the Q8 and C4 non-universal pole measures are already
+distinguished by an exact fourth-moment statistic at every finite
+level, with nonzero limiting separation. This does not prove
+convergence of either measure or identify its support.
