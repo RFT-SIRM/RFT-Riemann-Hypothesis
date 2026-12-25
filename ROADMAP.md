@@ -54,10 +54,15 @@ $$
 The proof is documented in [CYCLE_GREEN_PAIR_RECURSION.md](proof_audit/CYCLE_GREEN_PAIR_RECURSION.md). It does not establish a continuum limit or a theorem-level bridge to zeta/RH; S14 remains open.
 
 
+
+**Finite graph-Artin layer (25 December 2026):** at theta=pi, the pinned non-commuting connection is the standard two-dimensional representation of a connected Q8 voltage cover; the commuting control is the sum of two characters of a connected C4 cover. The Bass-Stark-Terras formula identifies the corresponding Artin determinant factor at u=1 with H_m(pi). The exact derivation is in [TWISTED_IHARA_ARTIN_BRIDGE.md](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md), with an integer-quaternion cover regression in CI. This is a finite graph-theoretic intermediate result, not a number-field zeta identity; S14 and RH-BRIDGE-01 remain open.
+
+**Graph-Artin weak-limit theorem (25 December 2026):** the normalized non-universal pole measures are proved to converge weakly to the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency operators. The proof and boundary-resolvent argument are in [GRAPH_ARTIN_WEAK_LIMIT.md](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md). The adjacency Stieltjes transform is computed on real $w>2+\sqrt3$ and throughout both nonreal half-planes by differentiating the Schur/Dirichlet log-determinant series, with explicit derivative tails; the pole-measure transform follows by a rational substitution. The proof and regression are in [GRAPH_ARTIN_STIELTJES.md](proof_audit/GRAPH_ARTIN_STIELTJES.md). An explicit density/support decomposition and an arithmetic interpretation remain open.
+
 ## R4 — New theorem and formalization
 **IN PROGRESS — finite-graph theorem written; formalization and independent review open**
 
-The all-level Green-pair theorem is recorded with pinned source revisions and regression scripts. The next acceptance gate is independent proof review, followed where appropriate by a pinned Lean formalization and theorem-specific axiom/dependency audit. The continuum zero-angle/refinement limit and any RH bridge remain separate open problems.
+The all-level Green-pair theorem is recorded with pinned source revisions and regression scripts. The local Lean package now kernel-checks the scalar algebra, the initial barycentric three-copy geometry, and exact edge coverage by the ordered leaf-face sides (`RFT-GRAPH-ARTIN-LEAN-004`, source revision `1f1adcedf7b50a30fd5ca054c385698e2977d25b`). The next formalization gate is to prove nondegeneracy and pairwise disjointness of face-edge sets, exact V/E/F counts, and correspondence with the pinned source indices before encoding the oriented transports and deriving the graph cycle recurrence. The fourth-moment trace identity, weak-limit measure argument, and analytic Schur results remain outside Lean. The continuum zero-angle/refinement limit and any RH bridge remain separate open problems.
 
 ## R5 — Independent assessment
 **OPEN**

@@ -127,6 +127,114 @@
         "Determine the refinement asymptotics of the commuting control Gram scalar and prove estimates uniform in graph level for the finite-angle determinant remainder.",
         "Establish a separate theorem-level bridge to a zeta function, an L-function, or an RH-equivalent criterion; none is currently known."
       ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-001",
+      "title": "At theta=pi, the pinned Sierpinski SU(2) connection gives a connected Q8 voltage cover whose two-dimensional Artin graph L-function has Bass determinant factor H_m(pi).",
+      "status": "WRITTEN_PROOF",
+      "scope": "A finite-level graph-theoretic identity for every m>=1. The graph Artin L-function is rational in its graph variable and is indexed by primitive graph cycles; it is not the Riemann zeta function, a number-field L-function, or a statement about their zeros.",
+      "sources": [
+        "proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md",
+        "computational/check_quaternion_voltage_cover.py",
+        "references/PROGRAMME_SOURCE_PINS.md"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Independently formalize or review the voltage-cover identification and the representation-specific Bass determinant specialization.",
+        "Determine the pole asymptotics of the Q8 and C4 graph-Artin families under refinement.",
+        "Establish a separate arithmetic theorem before interpreting any graph-cycle quantity as a number-theoretic prime or zeta object."
+      ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-POLES-001",
+      "title": "The Q8/C4 graph-Artin pole measures converge weakly, have a sharpened support enclosure, and admit real and complex Schur-series Stieltjes transforms.",
+      "status": "WRITTEN_PROOF",
+      "scope": "For every finite level m and representation dimension d=2 (Q8) or d=1 (either C4 character), the poles at ±1 have exact order d(r_m-1); all zeros of the Bass determinant stay at least 1/7 away from both. The normalized root-counting measures of the remaining poles converge weakly to the quadratic-root push-forward of the unique limiting local spectral measure of the twisted adjacency matrices. The limiting adjacency support has the two-sided enclosure [-2-sqrt(3),2+sqrt(3)], and the non-universal pole support lies in the preimage under z -> 3z+1/z, contained in the circle |z|=1/sqrt(3) together with two shorter real intervals. The adjacency Stieltjes transform is represented for real w>2+sqrt(3) and for every nonreal w by the differentiated finite-dimensional Schur series, with explicit geometric tails in both domains. The pole-measure transform follows by an exact rational formula. An explicit density, exact support components, and any arithmetic interpretation are not established.",
+      "sources": [
+        "proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md",
+        "proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md",
+        "proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md",
+        "computational/graph_artin_pole_survey.py",
+        "proof_audit/GRAPH_ARTIN_STIELTJES.md",
+        "proof_audit/check_graph_artin_stieltjes.py"
+      ],
+      "source_revision": null,
+      "open_obligations": [
+        "Formalize the graph-level derivation of the weighted four-cycle recurrence, its identification with actual determinant-root fourth moments, the finite graph/voltage-cover/Bass identities, the spectral gap and rank-six comparison, the weak-limit measure argument, and the complex Schur-series convergence. The current kernel-checked algebraic subresults are recorded separately.",
+        "Determine the actual support components or an explicit density of the limiting local spectral measure, using boundary values of the complex Stieltjes transform.",
+        "Establish a separate arithmetic theorem before proposing a number-theoretic interpretation."
+      ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-001",
+      "title": "The scalar weighted-four-cycle recurrence consequences and finite fourth-moment expression are checked by the local Lean kernel.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "At the pinned Lean/Mathlib environment, Lean verifies the closed form and level-indexed recurrence for the rational sequence defined by T_0=-2/27 and T_(k+1)=3T_k+10/81, and verifies the exact algebraic simplification of the derived expression 8*T_m/(3*(3^m+1)). The recurrence is an input definition in the current Lean source: the proof that the actual weighted simple four-cycle sum on the pinned Sierpiński graphs satisfies this recurrence, and the identity with actual finite determinant-root fourth moments, are not yet formalized.",
+      "sources": [
+        "GraphArtin/FourCycle.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md"
+      ],
+      "source_revision": "8facb7809c76f517a2508438f0a9a0178d633d81",
+      "open_obligations": [
+        "Define the finite graph, simple four-cycles, holonomy weights, and boundary gluing in Lean.",
+        "Prove the graph gluing update T_(m+1)=3*T_m+10/81 from the actual cycle enumeration.",
+        "Prove that the finite fourth-moment trace difference is the stated weighted cycle sum."
+      ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-002",
+      "title": "The pointwise complex quadratic-root Stieltjes-kernel identity is checked by the local Lean kernel.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "For complex z, lam, r1, and r2 satisfying the explicitly stated root, sum, product, and nonzero-denominator hypotheses, Lean proves the root map 3*r+1/r=lam and the pointwise symmetric-resolvent identity. This is a scalar algebraic identity; it is not yet integrated against a measure and does not formalize the weak-limit or analytic Schur-series theorems.",
+      "sources": [
+        "GraphArtin/Stieltjes.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md"
+      ],
+      "source_revision": "8facb7809c76f517a2508438f0a9a0178d633d81",
+      "open_obligations": [
+        "Define the actual quadratic-root push-forward as a measure and prove the integral Stieltjes identity.",
+        "Connect the pointwise identity to the limiting adjacency spectral measure proved in the written weak-limit argument."
+      ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-003",
+      "title": "The preliminary integer-barycentric Sierpinski vertex model has kernel-checked child-map and level invariants.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "At the pinned local Lean environment, the three child maps on Nat-valued barycentric triples are injective and send coordinate sum 2^m to 2^(m+1). For each pair of child maps, equality of images of level-m triples forces the common image to be the corresponding glue midpoint; every element of the recursively defined sgVertices m has coordinate sum 2^m. The file also defines recursive finite vertex, edge, and face families, but this claim does not assert their equivalence to the pinned index-ordered graph builder, exact edge/face uniqueness or partition, cardinality formulae, or flux-orientation conventions.",
+      "sources": [
+        "GraphArtin/Sierpinski.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md",
+        "https://github.com/RFT-SIRM/Evgeny-Theorem/blob/f3f0442c2070d938d72a7487260d1a50784ab687/src/graph/sg_graph.py"
+      ],
+      "source_revision": "RFT-Riemann-Hypothesis@1bba785461801796b50a73522fd0b1b3c8198363",
+      "open_obligations": [
+        "Prove the correspondence between the barycentric finite-set model and the pinned index-ordered graph builder, including source vertex and face ordering.",
+        "Prove the exact child intersections on the recursively generated vertex sets, distinct endpoints and face vertices, duplicate-free edge and face unions, the vertex/edge/face counts, and the face-edge partition.",
+        "Formalize the source face-order modulo-three axis rule, the index-oriented flux-edge convention, and the unique copy-2 orientation reversal.",
+        "Derive the weighted simple four-cycle recurrence from the formal graph gluing and identify the resulting expression with the finite determinant-root fourth-moment trace difference."
+      ]
+    },
+    {
+      "id": "RFT-GRAPH-ARTIN-LEAN-004",
+      "title": "The recursively defined Sierpinski edge family is exactly the union of the sides of its ordered leaf faces, and every distinguished face flux edge belongs to the graph.",
+      "status": "LEAN_CHECKED_LOCAL",
+      "scope": "At the pinned Lean/Mathlib environment, the recursive graph edge family sgEdges m equals sgFaceEdgesList (sgFacesOrdered m) for every level m, and the distinguished first side of each ordered face belongs to sgEdges m. This is exact edge coverage by face sides. It does not establish that the face-edge sets are pairwise disjoint, that each edge has a unique face owner, or the exact vertex/edge/face cardinalities. The equality is for the repository's recursive barycentric model; its bijective correspondence with the pinned source's vertex-index and edge-orientation conventions is still open.",
+      "sources": [
+        "GraphArtin/Sierpinski.lean",
+        "GraphArtin/AxiomAudit.lean",
+        "docs/LEAN_FORMALIZATION.md",
+        "https://github.com/RFT-SIRM/Evgeny-Theorem/blob/f3f0442c2070d938d72a7487260d1a50784ab687/src/graph/sg_graph.py"
+      ],
+      "source_revision": "RFT-Riemann-Hypothesis@1f1adcedf7b50a30fd5ca054c385698e2977d25b",
+      "open_obligations": [
+        "Prove that each recursive leaf face has three distinct vertices and three distinct sides, and that side sets of distinct leaf faces are pairwise disjoint; this would upgrade coverage to a face-edge partition.",
+        "Prove exact vertex, edge, and face cardinalities and the bijection between the barycentric model and the pinned source's vertex/face indices.",
+        "Formalize the source's exact oriented flux-edge convention, the Q8/C4 transports, and the exceptional copy-2 orientation reversal.",
+        "Derive the weighted simple four-cycle recurrence from the graph gluing and identify it with the finite determinant-root fourth-moment trace difference."
+      ]
     }
   ]
 }

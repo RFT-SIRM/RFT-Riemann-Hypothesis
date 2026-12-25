@@ -1,6 +1,6 @@
 # Current status
 
-**Snapshot date: 24 December 2026**
+**Snapshot date: 25 December 2026**
 
 This is a dated status record. When a primary source changes, update this file and the corresponding claim-ledger entry with the new date and source revision.
 
@@ -68,9 +68,11 @@ This project separates machine-checked formal validity, full human-readable reco
 
 ## 7. RFT-SIRM status
 
-- No RFT-SIRM proof of RH is claimed.
-- No theorem linking the existing Sierpiński/SU(2) operator families to the nontrivial zeros of zeta is established here.
-- No RFT-SIRM invariant has yet been identified with a zeta, L-function, explicit-formula, or prime-counting object by a proved map.
+- No RFT-SIRM proof of RH is claimed, and no theorem linking the Sierpiński/SU(2) operators to the nontrivial zeros of the classical Riemann zeta function is established.
+- A finite graph-Artin identity is now established for the pinned connection at theta = pi: the non-commuting operator corresponds to a connected Q8 voltage cover, while the commuting control corresponds to the two characters of a connected C4 cover. The Bass-Stark-Terras formula identifies the graph-Artin determinant factor at u = 1 with the finite-level connection Laplacian.
+- This graph L-function is indexed by primitive graph cycles and is rational in its graph variable. No graph cycle has been identified with a rational prime, and no map to the classical zeta function, a number-field L-function, an explicit formula, or a prime-counting object is established.
+- The normalized non-universal Q8/C4 graph-Artin pole measures now have a proved unique weak limit: the quadratic-root push-forward of the limiting local spectral measure of the twisted adjacency operators. The two local-face gaps imply $\operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3]$, sharpening the pole-support enclosure to the circle $|u|=1/\sqrt3$ and the two real intervals $[-a_+,-a_-]$, $[a_-,a_+]$, where $a_\pm=(2+\sqrt3\pm\sqrt{4\sqrt3-5})/6$. The Q8/C4 fourth-moment separation tends to $-8/729$. The limiting adjacency Stieltjes transform now has a differentiated Schur-series formula on real $w>2+\sqrt3$ and for every nonreal $w$, with explicit uniform tails in both domains; the pole-measure transform follows by an exact rational substitution. Exact support components, explicit density, and any arithmetic interpretation remain open.
+- The local `GraphArtin` Lean package now has 28 theorem-specific declarations in its kernel axiom audit. Alongside the scalar algebra and barycentric child-map geometry, commit `1f1adcedf7b50a30fd5ca054c385698e2977d25b` proves `sgEdges m = sgFaceEdgesList (sgFacesOrdered m)` for every level and proves that each face's distinguished first side belongs to the graph. Twenty-four declarations use only the standard Lean/Mathlib axioms `[propext, Classical.choice, Quot.sound]`, three child-map injectivity results use only `propext`, `sgFaceAxis_lt_three` has no axiomatic dependencies, and no `sorryAx` appears. This is exact edge coverage, not yet a face-edge partition: pairwise disjointness, unique edge ownership, nondegenerate faces, exact vertex/edge/face counts, source-index correspondence, oriented flux transports, and the copy-2 reversal remain open. This is not a formalization of RH or an RH-equivalent criterion.
 - No local Lean formalization of RH or an equivalent criterion is claimed.
 - Neither external Lean proof line has been independently rebuilt by this repository.
 
@@ -176,7 +178,7 @@ The normalized log-determinant difference and the normalized resolvent-trace dif
 
 The fixed-angle small-mass limit is now also established at written-proof level. Every elementary face has exactly one flux edge; the face-edge incidence count equals the graph edge count, so the faces partition the edges. The 6-by-6 face operator has least eigenvalue $2-2\cos(\arccos(\cos(\theta/2))/3)$, positive for $\theta\notin4\pi\mathbb Z$. Summing the local quadratic-form bounds gives a level-independent global spectral gap for both connections. At $\theta\in2\pi\mathbb Z$ the two connections coincide exactly. Hence the normalized log-determinant difference has a finite $\mu\downarrow0$ limit at every angle. For nontrivial angles the unshifted limiting spectral-zeta difference is entire, not a direct source of the Riemann-zeta pole. Full derivation: [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §7.
 
-The all-order recurrence remains a written proof rather than a complete Lean theorem; no RH bridge is identified. Next: investigate a separately specified, level-rescaled operator and test whether it has a proved arithmetic transform. S14 remains open and no RFT-SIRM RH proof is claimed.
+The all-order recurrence remains a written proof rather than a complete Lean theorem. This fixed-angle spectral-zeta route does not produce a classical zeta/RH bridge. Separately, the finite graph-Artin identity at theta = pi is now established: the non-commuting connection gives a Q8 voltage cover, the commuting control gives a C4 cover, and the Bass determinant specializes to the finite-level connection Laplacian; see [TWISTED_IHARA_ARTIN_BRIDGE.md](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md). Its non-universal pole measures now have a proved unique weak limit; the limiting local adjacency density and any arithmetic interpretation remain open. For S14, the next step remains a separately specified, level-rescaled operator and a proved arithmetic transform. The graph-Artin weak-limit theorem and the arithmetic bridge are distinct gates; no RFT-SIRM RH proof is claimed.
 
 
 ## 18. Continuum-scaling audit of the GFT connection family
@@ -192,7 +194,7 @@ for every fixed $\theta\notin4\pi\mathbb Z$. Thus the present fixed-angle family
 
 Write $d_{4\pi\mathbb Z}(\theta)=\min_{k\in\mathbb Z}|\theta-4\pi k|$. For a level-dependent angle $\theta_m$, the local obstruction is asymptotic to $5^m d_{4\pi\mathbb Z}(\theta_m)^2/24$. Keeping this bounded requires $d_{4\pi\mathbb Z}(\theta_m)=O(5^{-m/2})$; this is necessary, not sufficient. The repository source does not define the connection curvature or any canonical angle scaling on the resistance space. Numerical scaling scenarios and the distinction between the SG dynamical zeta polynomial $z(5-4z)$ and the interval polynomial $2z(2-z)$ are recorded in [proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md](proof_audit/FIXED_MASS_SPECTRAL_LIMIT.md), §8.
 
-The standard SG spectral zeta therefore cannot be relabelled as the Riemann zeta. The fixed-angle FT-4 candidate does not supply an RH bridge; S14 remains open. The next task is to define and prove a continuum gauge-field scaling, not to start a release.
+The standard SG spectral zeta therefore cannot be relabelled as the Riemann zeta. The fixed-angle FT-4 candidate does not supply a classical zeta/RH bridge; the finite Q8/C4 graph-Artin identity is a separate finite-graph result and does not resolve the continuum-scaling obstruction. S14 remains open. The next task is to define and prove a continuum gauge-field scaling, not to start a release.
 
 
 ## 19. Magnetic spectral-decimation compatibility audit
@@ -355,4 +357,4 @@ This is an exact classical theorem about the infinitesimal cycle-space Gram coef
 
 The source-pinned regression uses fraction-free exact arithmetic through level 4 and an independent floating-point solve through level 6. The maximum observed floating-point discrepancy for the three colour pairings and two local transfer pairings is $3.755\times10^{-13}$ in run 51440995064. The independent triangle calibration gives $\Gamma=1/144$, $T=3$, and direct leading determinant coefficient $1/16=T^2\Gamma$.
 
-The DLSF application and fixed-level finite-angle determinant checks are recorded in §19 of [the DLSF and finite-angle determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md). They do not determine the commuting control scalar, give estimates uniform in graph level, or justify exchanging $m\to\infty$ and $\theta\downarrow0$. No zeta/L-function identity or RH-equivalent bridge has been established.
+The DLSF application and fixed-level finite-angle determinant checks are recorded in §19 of [the DLSF and finite-angle determinant audit](proof_audit/BOUNDARY_SCHUR_RECURSION.md). They do not determine the commuting control scalar, give estimates uniform in graph level, or justify exchanging $m\to\infty$ and $\theta\downarrow0$. This DLSF route does not yield a zeta/L-function identity. Separately, the finite graph-Artin identity in [TWISTED_IHARA_ARTIN_BRIDGE.md](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md) gives a graph-theoretic L-function determinant formula, but neither result establishes a number-field zeta identity or an RH-equivalent criterion.

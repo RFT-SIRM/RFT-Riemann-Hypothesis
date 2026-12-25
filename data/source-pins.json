@@ -125,5 +125,15 @@
     "tests_per_python_version": 433,
     "lean_toolchain": "leanprover/lean4:v4.33.1",
     "relationship_to_this_repository": "SHARED_RESEARCH_PROGRAMME_CONTEXT_NOT_RUNTIME_DEPENDENCY"
+  },
+  "local_formalization": {
+    "location": "repository root",
+    "lean_toolchain": "leanprover/lean4:v4.37.1",
+    "mathlib_repository": "leanprover-community/mathlib4",
+    "mathlib_tag": "v4.37.1",
+    "mathlib_commit": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "verified_source_revision": "8facb7809c76f517a2508438f0a9a0178d633d81",
+    "purpose": "Local Lean formalization of graph-Artin algebraic subresults; not a runtime dependency and not an import of external RH proofs.",
+    "handling": "PINNED_LOCAL_FORMALIZATION_DEPENDENCY"
   }
 }

@@ -49,6 +49,24 @@ This is a theorem about the infinitesimal coefficient on each finite graph in th
 
 
 
+## Finite graph-Artin connection — 25 December 2026
+
+At angle $\theta=\pi$, the pinned non-commuting edge transports are exactly the two-dimensional representation of the quaternion group $Q_8$; the commuting control is the sum of the two one-dimensional characters of $C_4$. These assignments define connected voltage covers of each finite Sierpiński graph.
+
+For every finite level $m$, the corresponding twisted adjacency matrix gives the pinned connection Laplacian as $H_m(\pi)=D_m\otimes I_2-M_{\rho,m}$. The Bass–Stark–Terras determinant formula for the associated graph Artin L-function specializes at $u=1$ to this same matrix. The local-face spectral gap makes the determinant nonzero and fixes the leading Laurent coefficient.
+
+The exact derivation is in [the finite graph-Artin bridge note](proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md); [the integer-quaternion verifier](computational/check_quaternion_voltage_cover.py) checks both voltage-cover groups and connectedness through level 4.
+
+This is a finite graph-theoretic L-function identity, not a number-field L-function or the Riemann zeta function. Its Euler factors are indexed by primitive graph cycles, not rational primes. The unique weak limit of the non-universal poles is now proved as the quadratic-root push-forward of a limiting local adjacency spectral measure; its explicit density and any arithmetic interpretation remain open. This result does not prove RH.
+
+## Graph-Artin poles under refinement
+
+For every finite level, the Q8 factor has pole order $3^{m+1}-3$ at each of $u=\pm1$; each C4 character has order $(3^{m+1}-3)/2$. All other poles stay at distance at least $1/7$ from both points, uniformly in the graph level.
+
+The normalized measures of the remaining poles converge weakly. The limit is the quadratic-root push-forward of the unique local weak limit of the twisted adjacency spectral measures, with support characterized by $3u^2-\lambda u+1=0$ for $\lambda$ in the limiting adjacency support. The local-face gaps for both sign choices of the connection Laplacian imply the sharper enclosure $\operatorname{supp}\sigma_\rho\subset[-2-\sqrt3,2+\sqrt3]$, so the pole support is contained in $\{|u|=1/\sqrt3\}\cup[-a_+,-a_-]\cup[a_-,a_+]$, where $a_\pm=(2+\sqrt3\pm\sqrt{4\sqrt3-5})/6$. The whole containing set is not asserted to be filled. Their first and third complex moments are zero, their second moment tends to $-1/9$, and their mean logarithmic modulus tends to $-\frac12\log3$. Their fourth moments distinguish Q8 from either C4 character by the exact difference $-8(3^{m-1}+5)/(243(3^m+1))\to-8/729$. An explicit density remains unknown. The adjacency Stieltjes transform is now given by the differentiated finite-dimensional Schur series both for real $w>2+\sqrt3$ and throughout both nonreal half-planes, with explicit geometric tails; the pole-measure transform follows by $m_\mu(z)=1/(2z)+(3-z^{-2})m_\sigma(3z+1/z)/2$. See [the pole-distribution proof](proof_audit/GRAPH_ARTIN_POLE_DISTRIBUTION.md), [the weak-limit proof](proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md), and [the Stieltjes-transform derivation](proof_audit/GRAPH_ARTIN_STIELTJES.md).
+
+The local Lean layer now has a kernel-checked algebraic slice and a preliminary exact barycentric graph-geometry slice. The geometry slice proves injectivity and level preservation of the three child maps, forces any pairwise child-image collision to its designated midpoint, and proves the coordinate-sum invariant for recursively defined vertices. It does not yet prove correspondence to the pinned index-ordered graph, exact edge/face partition or counts, or flux orientation. The graph-derived four-cycle recurrence, finite determinant-root moment identity, measure-level transform, and full graph-Artin/weak-limit/Schur proofs remain open for formalization. See [LEAN_FORMALIZATION.md](docs/LEAN_FORMALIZATION.md).
+
 ## The mathematical target
 
 For the meromorphic continuation of the Riemann zeta function, RH states that every nontrivial zero lies on the critical line:

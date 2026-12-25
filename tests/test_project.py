@@ -70,6 +70,149 @@ class ResearchProjectTests(unittest.TestCase):
         self.assertEqual(dependencies[0]["commit"], "f3f0442c2070d938d72a7487260d1a50784ab687")
         self.assertEqual(dependencies[1]["commit"], "cb553d701feac8cbeab3ddbe49dc77fb6f0be82b")
 
+    def test_q8_artin_graph_bridge_has_a_finite_graph_evidence_boundary(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(item for item in registry["claims"] if item["id"] == "RFT-GRAPH-ARTIN-001")
+        self.assertEqual(claim["status"], "WRITTEN_PROOF")
+        self.assertIn("not the Riemann zeta function", claim["scope"])
+        for source in claim["sources"]:
+            self.assertTrue((ROOT / source).is_file(), source)
+        report = (ROOT / "proof_audit" / "TWISTED_IHARA_ARTIN_BRIDGE.md").read_text(encoding="utf-8")
+        self.assertIn("Stark and Terras", report)
+        self.assertIn("2(r_m-1)", report)
+        source_pins = (ROOT / "references" / "PROGRAMME_SOURCE_PINS.md").read_text(encoding="utf-8")
+        self.assertIn("f3f0442c2070d938d72a7487260d1a50784ab687", source_pins)
+
+    def test_graph_artin_pole_distribution_claim_has_explicit_limits(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(item for item in registry["claims"] if item["id"] == "RFT-GRAPH-ARTIN-POLES-001")
+        self.assertEqual(claim["status"], "WRITTEN_PROOF")
+        self.assertIn("weakly", claim["scope"])
+        self.assertIn("proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md", claim["sources"])
+        for source in claim["sources"]:
+            self.assertTrue((ROOT / source).is_file(), source)
+        weak_limit = (ROOT / "proof_audit" / "GRAPH_ARTIN_WEAK_LIMIT.md").read_text(encoding="utf-8")
+        self.assertIn(r"3u^2-\lambda u+1=0", weak_limit)
+        self.assertIn(r"\operatorname{supp}\sigma_\rho", weak_limit)
+        self.assertIn("finite-rank boundary correction", weak_limit)
+        self.assertIn("a_+", weak_limit)
+        self.assertIn(r"L^1_{\mathrm{loc}}", weak_limit)
+        note = (ROOT / "proof_audit" / "GRAPH_ARTIN_POLE_DISTRIBUTION.md").read_text(encoding="utf-8")
+        for exact_statement in (r"|u-1|\ge\frac17", r"\longrightarrow-\frac19", r"\longrightarrow-\frac12\log3"):
+            self.assertIn(exact_statement, note)
+        self.assertIn(r"\longrightarrow-\frac8{729}", note)
+        survey = (ROOT / "computational" / "graph_artin_pole_survey.py").read_text(encoding="utf-8")
+        self.assertIn("exact_T == -Fraction(3**(level - 1) + 5, 81)", survey)
+        self.assertIn("mean(u^4)", survey)
+        self.assertIn("Q = I - u*M + 3*u*u*I", survey)
+        self.assertIn("boundary_factor = boundary_identity - 2*u*G", survey)
+        self.assertIn("shortest_path_length(adjacency, source, target) == 2**level", survey)
+        self.assertIn("RH-GRAPH-ARTIN-01", (ROOT / "OPEN_PROBLEMS.md").read_text(encoding="utf-8"))
+
+    def test_graph_artin_stieltjes_transform_has_rigorous_tail(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(item for item in registry["claims"] if item["id"] == "RFT-GRAPH-ARTIN-POLES-001")
+        self.assertIn("proof_audit/GRAPH_ARTIN_STIELTJES.md", claim["sources"])
+        proof = (ROOT / "proof_audit" / "GRAPH_ARTIN_STIELTJES.md").read_text(encoding="utf-8")
+        for exact in (
+            r"m_{\sigma_\rho}(4+t)",
+            r"\frac{1+64/\delta^2}{\delta\,3^{M+1}}",
+            r"m_{\mu_\rho}(z)",
+            r"3z+\frac1z",
+        ):
+            self.assertIn(exact, proof)
+        script = (ROOT / "proof_audit" / "check_graph_artin_stieltjes.py").read_text(encoding="utf-8")
+        self.assertIn("schur_with_derivative", script)
+        self.assertIn("finite-rank bound", script)
+        self.assertIn("series-tail", script)
+        self.assertIn("GAP = 2.0 - math.sqrt(3.0)", script)
+        self.assertIn("for mass in (-0.1, 0.0, 1.0, 2.0, 4.0)", script)
+        self.assertIn("delta = mass + GAP", script)
+        self.assertIn("def finite_complex_transform", script)
+        self.assertIn("def check_commuting_complex_characters", script)
+        self.assertIn("def stieltjes_boundary_scan", script)
+        self.assertIn("Poisson-smoothed density only; not an exact support test", script)
+        self.assertIn("eta = abs(parameter.imag)", script)
+        self.assertIn("half-plane-series-tail", script)
+
+    def test_graph_artin_lean_project_is_exactly_pinned(self) -> None:
+        self.assertEqual(
+            (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip(),
+            "leanprover/lean4:v4.37.1",
+        )
+        lakefile = (ROOT / "lakefile.lean").read_text(encoding="utf-8")
+        manifest = read_json(ROOT / "lake-manifest.json")
+        self.assertIn("58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf", lakefile)
+        mathlib = next(item for item in manifest["packages"] if item["name"] == "mathlib")
+        self.assertEqual(mathlib["rev"], "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf")
+        for relative in (
+            "GraphArtin.lean",
+            "GraphArtin/FourCycle.lean",
+            "GraphArtin/Sierpinski.lean",
+            "GraphArtin/Stieltjes.lean",
+            "GraphArtin/AxiomAudit.lean",
+        ):
+            self.assertTrue((ROOT / relative).is_file(), relative)
+        stieltjes = (ROOT / "GraphArtin" / "Stieltjes.lean").read_text(encoding="utf-8")
+        four_cycle = (ROOT / "GraphArtin" / "FourCycle.lean").read_text(encoding="utf-8")
+        self.assertIn("symmetricRootStieltjes_identity", stieltjes)
+        self.assertIn("weightedFourCycleSum_recurrence", four_cycle)
+        self.assertIn("q8C4FourthMomentDifference_closed", four_cycle)
+
+    def test_graph_artin_lean_claims_report_the_exact_kernel_scope(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claims = {item["id"]: item for item in registry["claims"]}
+        for claim_id in ("RFT-GRAPH-ARTIN-LEAN-001", "RFT-GRAPH-ARTIN-LEAN-002"):
+            self.assertEqual(claims[claim_id]["status"], "LEAN_CHECKED_LOCAL")
+            self.assertEqual(
+                claims[claim_id]["source_revision"],
+                "8facb7809c76f517a2508438f0a9a0178d633d81",
+            )
+        self.assertEqual(
+            claims["RFT-GRAPH-ARTIN-POLES-001"]["status"],
+            "WRITTEN_PROOF",
+        )
+        scope = (ROOT / "docs" / "LEAN_FORMALIZATION.md").read_text(encoding="utf-8")
+        self.assertIn("does not yet formalize", scope)
+        for relative in (
+            "GraphArtin/FourCycle.lean",
+            "GraphArtin/Sierpinski.lean",
+            "GraphArtin/Stieltjes.lean",
+            "GraphArtin/AxiomAudit.lean",
+        ):
+            source = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotIn("sorryAx", source)
+            self.assertNotIn("admit", source)
+
+    def test_graph_artin_recursive_face_edge_coverage_is_kernel_checked(self) -> None:
+        registry = read_json(ROOT / "data" / "claims.json")
+        claim = next(
+            item for item in registry["claims"]
+            if item["id"] == "RFT-GRAPH-ARTIN-LEAN-004"
+        )
+        self.assertEqual(claim["status"], "LEAN_CHECKED_LOCAL")
+        self.assertEqual(
+            claim["source_revision"],
+            "RFT-Riemann-Hypothesis@1f1adcedf7b50a30fd5ca054c385698e2977d25b",
+        )
+        self.assertIn("pairwise disjoint", claim["scope"])
+        for source in claim["sources"]:
+            if source.startswith("https://"):
+                continue
+            self.assertTrue((ROOT / source).is_file(), source)
+        geometry = (ROOT / "GraphArtin" / "Sierpinski.lean").read_text(encoding="utf-8")
+        self.assertIn("theorem sgEdges_eq_sgFaceEdgesList", geometry)
+        self.assertIn("theorem sgFaceFluxEdge_mem_graph", geometry)
+        audit = (ROOT / "GraphArtin" / "AxiomAudit.lean").read_text(encoding="utf-8")
+        self.assertIn("#print axioms RFT.GraphArtin.sgEdges_eq_sgFaceEdgesList", audit)
+        self.assertIn("#print axioms RFT.GraphArtin.sgFaceFluxEdge_mem_graph", audit)
+        scope = (ROOT / "docs" / "LEAN_FORMALIZATION.md").read_text(encoding="utf-8")
+        self.assertIn("exact edge coverage", scope)
+        self.assertIn("pairwise disjointness", scope)
+        self.assertNotIn("face-edge partition is kernel-checked", scope)
+        self.assertNotIn("sorryAx", geometry)
+        self.assertNotIn("admit", geometry)
+
     def test_portfolio_repositories_are_context_only(self) -> None:
         for item in read_json(ROOT / "data" / "source-pins.json")["programme_context"]:
             with self.subTest(repository=item["repository"]):

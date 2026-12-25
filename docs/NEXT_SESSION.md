@@ -1,6 +1,6 @@
 # RFT-Riemann-Hypothesis — continuation handoff
 
-Snapshot: 24 December 2026  
+Snapshot: 25 December 2026  
 Repository: https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis  
 Default branch: main  
 Research author: Evgeny Zaprudnov · RFT-SIRM Research  
@@ -20,6 +20,9 @@ ORCID: https://orcid.org/0009-0007-8052-390X
 - **S2:** community cleanup classified as the same Alpöge/Sernau proof lineage, not a third independent proof.
 - **S3:** static audit of the OpenAI extended formalization. Full map: [proof_audit/OPENAI_ERH.md](../proof_audit/OPENAI_ERH.md).
 - **S4:** measured the available execution container and recorded a source-specific NO-GO decision for both Lean builds. Details: [docs/RESOURCE_AUDIT.md](RESOURCE_AUDIT.md).
+- **RH-GRAPH-ARTIN-01 weak-limit gate:** proved the unique weak limit of the normalized non-universal Q8/C4 graph-Artin pole measures as a quadratic-root push-forward of the local adjacency spectral limit. Full written proof: [GRAPH_ARTIN_WEAK_LIMIT.md](../proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md). Explicit density and an arithmetic bridge remain open.
+- **Graph-Artin Stieltjes gate:** derived the limiting adjacency Stieltjes transform for real $w>2+\sqrt3$ and every nonreal $w$ from the differentiated finite-dimensional Schur/Dirichlet series, with explicit derivative-tail bounds; the pole-measure transform is an exact rational substitution. The two local-face gaps sharpen the adjacency support to $[-2-\sqrt3,2+\sqrt3]$ and the corresponding pole-support enclosure to shorter real intervals. Proofs: [GRAPH_ARTIN_STIELTJES.md](../proof_audit/GRAPH_ARTIN_STIELTJES.md) and [GRAPH_ARTIN_WEAK_LIMIT.md](../proof_audit/GRAPH_ARTIN_WEAK_LIMIT.md). The optional finite-$\\eta$ scan reports candidate bands only; use the complex Stieltjes boundary values as $\\eta\\downarrow0$ to locate the actual support components; no explicit density or arithmetic bridge is claimed.
+- **Lean algebraic and graph-geometry slices passed:** the initial algebraic declarations were kernel-checked at `8facb7809c76f517a2508438f0a9a0178d633d81`; the child-map geometry at `1bba785461801796b50a73522fd0b1b3c8198363`; and the recursive face-edge coverage slice at `1f1adcedf7b50a30fd5ca054c385698e2977d25b`. At the latter revision, Lean 4.37.1 / Mathlib v4.37.1 passed `lake build GraphArtin` and `AxiomAudit` for all 28 declarations. Twenty-four report `[propext, Classical.choice, Quot.sound]`, three injectivity declarations report only `[propext]`, `sgFaceAxis_lt_three` reports no axioms, and no `sorryAx` occurs. The new theorem `sgEdges_eq_sgFaceEdgesList` proves exact edge coverage by the sides of the source-ordered leaf faces; `sgFaceFluxEdge_mem_graph` proves every distinguished face side belongs to the graph. This is not yet a face-edge partition: pairwise disjointness and unique ownership, nondegenerate face endpoints, exact V/E/F counts, and the source-index correspondence remain open. Next: prove the disjointness/count/identification layer, then orient the flux edges and encode the copy-2 reversal. The weighted cycle recurrence derivation, fourth-moment trace identification, full weak-limit and Schur proofs remain open. See [LEAN_FORMALIZATION.md](../docs/LEAN_FORMALIZATION.md).
 
 ## Last verified project-integrity CI
 
@@ -71,13 +74,15 @@ The two prime inputs are proved through separate supporting chains. `PrimeTarget
 The analytic support was expanded further. Dedekind-zeta continuation is constructed from the trivial Hecke L-function after removing its simple pole; the equality on Re(s)>1 follows from Euler-product uniqueness, and zero reflection follows from the Tate functional equation. The Hecke modules prove zero-freeness on Re(s) ≥ 1 except the trivial pole: a 3–4–1 residue argument handles Re(s)=1, and Euler products handle Re(s)>1; the order at s=1 comes from Landau's positive-cone argument. Frobenius analytic continuation is assembled from finite Hecke-character expansions and residue identities. The Chebotarev derivation uses a local Fourier-testing Tauberian criterion that proves theta asymptotics and a natural prime-weight mean. The prime-ideal correction is bounded by R(p)=8p^(-3/2), a summable series. This is bounded source evidence, not a complete import-DAG or kernel-term audit.
 
 The earlier selected-file text scan found no explicit `sorry` or top-level `axiom` declarations in 9 Sernau and 8 OpenAI files. It is not a transitive scan or a Lean axiom report. No local pinned Lean build has been performed. Full OpenAI import closure, package reachability, theorem-term provenance, theorem-specific axiom reports, and independent kernel replay remain open.
-## Current continuation point
+## Current continuation point — 25 December 2026
 
-- The release-candidate baseline is `main` at `295f952f598c8c9aafaff29e17a5a02829db1695`; project-integrity run `51461795348` completed successfully for this exact commit. Inspect the live branch head and newest CI run at the start of the next session.
-- The last checked CI covers repository integrity only. It does not compile either external Lean project or establish theorem validity.
-- The RH target in README.md and RH_STATEMENT.md is displayed in Unicode notation with no visible TeX dollar delimiters.
-- The portfolio bridge review is recorded in [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). General-Field-Theory FT-4 is a research candidate, not an RH proof route.
-- S8 remains open. In addition to the expanded import map, the source-level quantifiers of the finite comparison and the provenance of both prime inputs have been checked. The complete OpenAI target import closure, reachable package roots, theorem-term provenance, theorem-specific axiom checks, and pinned Lean replay remain open.
+- Active research branch: `research/rh-bridge-01`. Inspect the live branch head and latest CI at the start of the next session rather than relying on a frozen SHA.
+- PR [#2 — Finite graph-Artin bridge for the SU(2) Sierpinski connection](https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis/pull/2) is open and unmerged. Its base is `main`; do not merge until the current required checks are green and the mathematical review is complete.
+- The finite graph-Artin identity and exact Q8/C4 voltage-cover verifier are recorded in [TWISTED_IHARA_ARTIN_BRIDGE.md](../proof_audit/TWISTED_IHARA_ARTIN_BRIDGE.md) and [check_quaternion_voltage_cover.py](../computational/check_quaternion_voltage_cover.py).
+- The dedicated graph-Artin CI job completed successfully on the preceding code head `15ba3bd9c84ed368d5366a4e9d778c88578ceeff`. The later documentation commits require their own CI confirmation. Recheck the live run for the current PR head rather than copying an earlier green status.
+- The pole-distribution theorem now includes exact universal pole orders, a uniform $1/7$ exclusion radius, compact support, moments through order four, and Q8/C4 fourth-moment separation tending to $-8/729$. The remaining target under `RH-GRAPH-ARTIN-01` is uniqueness and identification of the weak limit; keep it separate from classical `RH-BRIDGE-01`.
+- The finite graph-Artin identity is not a number-field L-function or a classical zeta identity. Graph cycles are not rational primes, and no RH proof is claimed.
+- S8 remains open. The complete OpenAI target import closure, reachable package roots, theorem-term provenance, theorem-specific axiom checks, and pinned Lean replay remain open.
 ## RFT-SIRM portfolio bridge audit
 
 Read [proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md](../proof_audit/RFT_PORTFOLIO_BRIDGE_AUDIT.md). The pinned portfolio sources were checked against theorem-level RH bridges. None is established. General-Field-Theory FT-4 is the nearest testable spectral-zeta / heat-kernel substrate, but its finite-level identities do not identify the Riemann zeta function and the required refinement / small-mass limit remains open. Do not call this an RH proof route.
