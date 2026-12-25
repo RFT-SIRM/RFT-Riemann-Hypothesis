@@ -296,7 +296,7 @@ class ResearchProjectTests(unittest.TestCase):
             with self.subTest(file=relative):
                 self.assertRegex((ROOT / relative).read_text(encoding="utf-8"), formula)
         claims = (ROOT / "CLAIMS_AND_EVIDENCE.md").read_text(encoding="utf-8")
-        self.assertIn("(2·3<sup>m-1</sup>+1)/(36)", claims)
+        self.assertIn("(2·3<sup>m−1</sup>+1)/(36)", claims)
 
 
 if __name__ == "__main__":
