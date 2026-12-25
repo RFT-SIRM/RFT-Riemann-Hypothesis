@@ -82,10 +82,22 @@ theorem stieltjesKernel_substitution
       (3 * z⁻¹ * (z ^ 2 - z * lam / 3 + 1 / 3))⁻¹ =
         z / (3 * (z ^ 2 - z * lam / 3 + 1 / 3)) := by
     field_simp [hz, hquad]
-    ring
+  have hdenPoly :
+      1 - z * lam + z ^ 2 * 3 ≠ 0 := by
+    have hfactorPoly :
+        1 - z * lam + z ^ 2 * 3 =
+          3 * (z ^ 2 - z * lam / 3 + 1 / 3) := by
+      ring
+    rw [hfactorPoly]
+    exact mul_ne_zero (by norm_num) hquad
+  have hdenPolyInv :
+      (1 - z * lam + z ^ 2 * 3) *
+          (1 - z * lam + z ^ 2 * 3)⁻¹ = 1 :=
+    mul_inv_cancel₀ hdenPoly
   rw [hfactor, hinv]
   field_simp [hz, hquad]
-  ring
+  ring_nf
+  linear_combination 6 * hdenPolyInv
 
 /-- Full pointwise quadratic-root Stieltjes identity. -/
 theorem symmetricRootStieltjes_identity
