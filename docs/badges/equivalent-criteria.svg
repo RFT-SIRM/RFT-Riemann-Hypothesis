@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="168" height="34" viewBox="0 0 168 34" role="img" aria-label="RH CRITERIA: Six formulations mapped">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A3157"/><stop offset="1" stop-color="#0D1932"/></linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB28C" stop-opacity=".95"/><stop offset=".48" stop-color="#FFB28C" stop-opacity=".28"/><stop offset="1" stop-color="#FFB28C" stop-opacity=".72"/></linearGradient>
-    <linearGradient id="stripe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB28C"/><stop offset="1" stop-color="#FFB28C" stop-opacity=".42"/></linearGradient>
-  </defs>
-  <rect x=".5" y=".5" width="167" height="33" rx="6" fill="url(#bg)" stroke="url(#rim)" stroke-width="1"/>
-  <rect x="1.5" y="1.5" width="165" height="31" rx="5" fill="none" stroke="#FFFFFF" stroke-opacity=".08"/>
-  <path d="M6.5 1.5h-1.5a3.5 3.5 0 0 0-3.5 3.5v24a3.5 3.5 0 0 0 3.5 3.5h1.5z" fill="url(#stripe)"/>
-  <g transform="translate(9 9)" fill="none" stroke="#FFB28C" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v2M3 5l2 1M13 5l-2 1"/><path d="M2 7h12M8 7v5M4 12h8M6 14h4"/><circle cx="8" cy="5" r="2"/></g>
-  <path d="M31 6v22" stroke="#FFB28C" stroke-opacity=".23"/>
-  <text x="37" y="12.1" fill="#FFB28C" font-family="Arial,Helvetica,sans-serif" font-size="6.25" font-weight="700" letter-spacing=".52">RH CRITERIA</text>
-  <text x="37" y="24.5" fill="#F4F7FC" font-family="Arial,Helvetica,sans-serif" font-size="9.1" font-weight="700" letter-spacing=".06">Six formulations mapped</text>
-  <path d="m157 14 3 3-3 3m3-3h-5" fill="none" stroke="#FFB28C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".78"/>
+<defs>
+  <linearGradient id="badge-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE1B5"/><stop offset="1" stop-color="#FFC46F"/></linearGradient>
+  <linearGradient id="badge-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B66A20"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B66A20"/></linearGradient>
+</defs>
+<rect x="1.2" y="1.2" width="165.6" height="31.6" rx="8" fill="none" stroke="#B66A20" stroke-opacity=".18" stroke-width="3"/>
+<rect x="1.2" y="1.2" width="165.6" height="31.6" rx="8" fill="url(#badge-bg)" stroke="url(#badge-rim)" stroke-width="1.35"/>
+<path d="M9 3.1H159" stroke="#FFFFFF" stroke-opacity=".88" stroke-width=".9" stroke-linecap="round"/>
+<circle cx="17" cy="17" r="10.1" fill="#FFFFFF" fill-opacity=".78" stroke="#B66A20" stroke-width="1"/>
+<circle cx="17" cy="17" r="7.6" fill="none" stroke="#B66A20" stroke-opacity=".32" stroke-width=".75"/>
+<g fill="none" stroke="#B66A20" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8v2.1M3 5.2l2 1M13 5.2l-2 1M2 8h12M8 8v4.5M4 12.5h8M6 14.5h4"/><circle cx="8" cy="5" r="2"/></g>
+<text x="31" y="13" font-family="Arial,Helvetica,sans-serif" font-size="6.0" font-weight="700" letter-spacing=".55" fill="#B66A20">RH CRITERIA</text>
+<text x="31" y="25.8" font-family="Arial,Helvetica,sans-serif" font-size="8.35" font-weight="700" letter-spacing=".02" fill="#573512">Six formulations mapped</text>
+<circle cx="155.5" cy="17" r="4.5" fill="#FFC46F" stroke="#B66A20" stroke-width=".9"/>
+<circle cx="155.5" cy="17" r="1.35" fill="#B66A20"/>
 </svg>
